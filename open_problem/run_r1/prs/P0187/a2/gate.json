@@ -1,0 +1,694 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 13371,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Identity.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "7d8c553dfa364567211ede891be999ab6979d79b7b46fd0bd1599fb95dbf547a",
+ "head": "0cdb7daca9e45f41dd2edd20a6078dbe08e59aea",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0181",
+   "P0129",
+   "P0092",
+   "P0166"
+  ],
+  "tags": [
+   "upper-bound",
+   "accounting",
+   "coin-model",
+   "process"
+  ],
+  "title": "Summed regret identity for P0181's round-level process (P0166's C9, first step): over i.i.d. round coins (law wR as a PMF) and for fixed sampling/filter bits, E[total loss over T rounds] = \u03a3_t E_{coins < t}[(1/S)\u00b7\u03a3_y posVal], and against any fixed arm i the expected regret splits exactly into (nExp/S)\u00b7\u03a3_t E[aPol \u2212 \u2113_t(i)] + (nSB/S)\u00b7\u03a3_t E[bPol \u2212 \u2113_t(i)] + (1/S)\u00b7\u03a3_t E[\u03a3_y probeVal] (ALG term, BASE term, probing term); no bound on any of the three terms",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.lossD",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192\n        (P : Pool.P0181.Par n \u03b9) \u2192\n          Pool.P0001.LossSeq n \u2192\n            (\u03b9 \u2192 Bool) \u2192\n              (Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) \u2192\n                Pool.P0181.RC P \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Pool.P0181.RC P) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0187.ext",
+    "Pool.P0181.play",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "1434600214",
+   "value_hash": "724434420"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.avg_lossD",
+   "external_refs": 44,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0187.ext_snoc_agree",
+    "Pool.P0181.condLoss",
+    "Pool.P0187.nu_toReal",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0181.play_congr",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0187.lossD",
+    "Pool.P0187.ext",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0181.play",
+    "Pool.P0181.wR",
+    "Pool.P0001.LossSeq",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0181.RC"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (hS : instLTNat.lt 0 P.S) (hN : instLTNat.lt 0 P.N)\n  (rc0 : Pool.P0181.RC P) {t : Nat} (\u03c9' : Fin t \u2192 Pool.P0181.RC P),\n  Eq\n    (Finset.univ.sum fun z =>\n      instHMul.hMul (PMF.instFunLike.coe (Pool.P0187.nu P hS hN) z).toReal\n        (Pool.P0187.lossD P \u2113 \u03c9s \u03c6 rc0 t (Fin.snoc \u03c9' z)))\n    (Pool.P0181.condLoss P \u2113 \u03c9s \u03c6 (Pool.P0187.ext P rc0 \u03c9') t)",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0181.condLoss",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0187.lossD",
+    "Pool.P0187.ext",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0001.LossSeq",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "3884384580",
+   "value_hash": "3783452190"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.ext",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192\n        (P : Pool.P0181.Par n \u03b9) \u2192 Pool.P0181.RC P \u2192 {t : Nat} \u2192 (Fin t \u2192 Pool.P0181.RC P) \u2192 Nat \u2192 Pool.P0181.RC P",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "3291254274",
+   "value_hash": "3938993327"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.expected_regret_eq",
+   "external_refs": 79,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.posVal",
+    "Pool.P0181.Par.K",
+    "Pool.P0129.expect",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.Par.N",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0187.posVal_decomp",
+    "Pool.P0092.wgt",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0092.sum_wgt",
+    "Pool.P0187.ext",
+    "Pool.P0187.nSB",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0181.play",
+    "Pool.P0001.LossSeq",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC",
+    "Pool.P0187.nExp",
+    "Pool.P0187.expected_loss_eq",
+    "Pool.P0181.aPol"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (hS : instLTNat.lt 0 P.S) (hN : instLTNat.lt 0 P.N)\n  (rc0 : Pool.P0181.RC P) (T : Nat) (i : Fin n),\n  Eq\n    (instHSub.hSub\n      (Pool.P0129.expect (Pool.P0187.nu P hS hN) T fun \u03c9 =>\n        (Finset.range T).sum fun u => (\u2113 u (Pool.P0181.play P \u2113 (Pool.P0187.ext P rc0 \u03c9) \u03c9s \u03c6 u)).toNat.cast)\n      ((Finset.range T).sum fun u => (\u2113 u i).toNat.cast))\n    ((Finset.range T).sum fun t =>\n      Pool.P0129.expect (Pool.P0187.nu P hS hN) t fun \u03c9' =>\n        instHAdd.hAdd\n          (instHAdd.hAdd\n            (instHMul.hMul (instHDiv.hDiv (Pool.P0187.nExp P).cast P.S.cast)\n              (instHSub.hSub (Pool.P0181.aPol P \u2113 \u03c9s \u03c6 (Pool.P0187.ext P rc0 \u03c9') t) (\u2113 t i).toNat.cast))\n            (instHMul.hMul (instHDiv.hDiv (Pool.P0187.nSB P).cast P.S.cast)\n              (instHSub.hSub (Pool.P0181.bPol P \u2113 (Pool.P0187.ext P rc0 \u03c9') t) (\u2113 t i).toNat.cast)))\n          (instHMul.hMul (instHDiv.hDiv 1 P.S.cast)\n            (Finset.univ.sum fun y => Pool.P0187.probeVal P \u2113 \u03c9s \u03c6 (Pool.P0187.ext P rc0 \u03c9') t y)))",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0129.expect",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.Par.N",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0187.ext",
+    "Pool.P0187.nSB",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0181.play",
+    "Pool.P0001.LossSeq",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC",
+    "Pool.P0187.nExp",
+    "Pool.P0181.aPol"
+   ],
+   "type_hash": "3899314887",
+   "value_hash": "2305769167"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.nu_toReal",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.S",
+    "Pool.P0181.wR",
+    "Pool.P0187.wR_nonneg",
+    "Pool.P0181.RC"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (hS : instLTNat.lt 0 P.S)\n  (hN : instLTNat.lt 0 P.N) (rc : Pool.P0181.RC P),\n  Eq (PMF.instFunLike.coe (Pool.P0187.nu P hS hN) rc).toReal (Pool.P0181.wR P rc)",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.S",
+    "Pool.P0181.wR",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "2785289780",
+   "value_hash": "2090575972"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.posVal_split",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.posVal",
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.Par.isBase",
+    "Pool.P0181.Par.isSlot",
+    "Pool.P0181.Par.slot_base",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.occAt",
+    "Pool.P0181.RC",
+    "Pool.P0181.aPol",
+    "Pool.P0181.isExp"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0181.RC P) (u : Nat) (y : Fin P.S),\n  Eq (Pool.P0181.posVal P \u2113 \u03c9s \u03c6 \u03c9 u y)\n    (instHAdd.hAdd (ite (Eq (Pool.P0181.isExp P y) Bool.true) (Pool.P0181.aPol P \u2113 \u03c9s \u03c6 \u03c9 u) (Pool.P0181.bPol P \u2113 \u03c9 u))\n      (Pool.P0187.probeVal P \u2113 \u03c9s \u03c6 \u03c9 u y))",
+   "stmt_deps": [
+    "Pool.P0181.posVal",
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC",
+    "Pool.P0181.aPol",
+    "Pool.P0181.isExp"
+   ],
+   "type_hash": "3274103413",
+   "value_hash": "1582750390"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.expected_loss_eq",
+   "external_refs": 87,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.posVal",
+    "Pool.P0181.Par.K",
+    "Pool.P0129.expect_runSum_succ",
+    "Pool.P0129.expect",
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0181.condLoss",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0092.wgt",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0187.lossD",
+    "Pool.P0187.ext",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0092.runSum",
+    "Pool.P0181.play",
+    "Pool.P0187.runSum_lossD",
+    "Pool.P0001.LossSeq",
+    "Pool.P0187.avg_lossD",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0181.condLoss_eq",
+    "Pool.P0181.RC"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (hS : instLTNat.lt 0 P.S) (hN : instLTNat.lt 0 P.N)\n  (rc0 : Pool.P0181.RC P) (T : Nat),\n  Eq\n    (Pool.P0129.expect (Pool.P0187.nu P hS hN) T fun \u03c9 =>\n      (Finset.range T).sum fun u => (\u2113 u (Pool.P0181.play P \u2113 (Pool.P0187.ext P rc0 \u03c9) \u03c9s \u03c6 u)).toNat.cast)\n    ((Finset.range T).sum fun t =>\n      Pool.P0129.expect (Pool.P0187.nu P hS hN) t fun \u03c9' =>\n        instHMul.hMul (instHDiv.hDiv 1 P.S.cast)\n          (Finset.univ.sum fun y => Pool.P0181.posVal P \u2113 \u03c9s \u03c6 (Pool.P0187.ext P rc0 \u03c9') t y))",
+   "stmt_deps": [
+    "Pool.P0181.posVal",
+    "Pool.P0181.Par.K",
+    "Pool.P0129.expect",
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0187.ext",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0181.play",
+    "Pool.P0001.LossSeq",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "139890080",
+   "value_hash": "2583764032"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.wR_nonneg",
+   "external_refs": 65,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0050.CoinAlg.\u03bd",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0181.wR",
+    "Pool.P0181.RC",
+    "Pool.P0050.CoinAlg.\u03bc"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (rc : Pool.P0181.RC P),\n  Real.instLE.le 0 (Pool.P0181.wR P rc)",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.wR",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "3724854560",
+   "value_hash": "3376769541"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.probeVal",
+   "external_refs": 25,
+   "kind": "def",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192\n        (P : Pool.P0181.Par n \u03b9) \u2192\n          Pool.P0001.LossSeq n \u2192\n            (\u03b9 \u2192 Bool) \u2192 (Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 Pool.P0181.RC P) \u2192 Nat \u2192 Fin P.S \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.Par.isSlot",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0181.occAt",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "3892905978",
+   "value_hash": "169561494"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.runSum_lossD",
+   "external_refs": 99,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.play_congr",
+    "Pool.P0181.Agree.mono",
+    "Pool.P0187.lossD",
+    "Pool.P0187.ext",
+    "Pool.P0187.ext_init_agree",
+    "Pool.P0092.runSum",
+    "Pool.P0181.play",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.RC"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (rc0 : Pool.P0181.RC P) (t : Nat)\n  (\u03c9 : Fin t \u2192 Pool.P0181.RC P),\n  Eq (Pool.P0092.runSum (Pool.P0187.lossD P \u2113 \u03c9s \u03c6 rc0) t \u03c9)\n    ((Finset.range t).sum fun u => (\u2113 u (Pool.P0181.play P \u2113 (Pool.P0187.ext P rc0 \u03c9) \u03c9s \u03c6 u)).toNat.cast)",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0187.lossD",
+    "Pool.P0187.ext",
+    "Pool.P0092.runSum",
+    "Pool.P0181.play",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "1145100027",
+   "value_hash": "749075527"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.sum_wR",
+   "external_refs": 154,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0050.CoinAlg.\u03bd",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0181.wR",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0092.sum_toReal_one",
+    "Pool.P0181.RC",
+    "Pool.P0050.CoinAlg.\u03bc"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9),\n  instLTNat.lt 0 P.S \u2192 instLTNat.lt 0 P.N \u2192 Eq (Finset.univ.sum fun rc => Pool.P0181.wR P rc) 1",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0181.wR",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "733282421",
+   "value_hash": "2453836474"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.posVal_decomp",
+   "external_refs": 219,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.posVal",
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0187.posVal_split",
+    "Pool.P0187.nSB",
+    "Pool.P0181.Par.S",
+    "Pool.P0187.nExp_add_nSB",
+    "Pool.P0001.LossSeq",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC",
+    "Pool.P0187.nExp",
+    "Pool.P0181.aPol",
+    "Pool.P0181.isExp"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool),\n  instLTNat.lt 0 P.S \u2192\n    \u2200 (\u03c9 : Nat \u2192 Pool.P0181.RC P) (u : Nat) (g : Real),\n      Eq\n        (instHSub.hSub\n          (instHMul.hMul (instHDiv.hDiv 1 P.S.cast) (Finset.univ.sum fun y => Pool.P0181.posVal P \u2113 \u03c9s \u03c6 \u03c9 u y)) g)\n        (instHAdd.hAdd\n          (instHAdd.hAdd\n            (instHMul.hMul (instHDiv.hDiv (Pool.P0187.nExp P).cast P.S.cast)\n              (instHSub.hSub (Pool.P0181.aPol P \u2113 \u03c9s \u03c6 \u03c9 u) g))\n            (instHMul.hMul (instHDiv.hDiv (Pool.P0187.nSB P).cast P.S.cast)\n              (instHSub.hSub (Pool.P0181.bPol P \u2113 \u03c9 u) g)))\n          (instHMul.hMul (instHDiv.hDiv 1 P.S.cast) (Finset.univ.sum fun y => Pool.P0187.probeVal P \u2113 \u03c9s \u03c6 \u03c9 u y)))",
+   "stmt_deps": [
+    "Pool.P0181.posVal",
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0187.nSB",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC",
+    "Pool.P0187.nExp",
+    "Pool.P0181.aPol"
+   ],
+   "type_hash": "2812685629",
+   "value_hash": "1637028775"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.nExp_add_nSB",
+   "external_refs": 51,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0187.nSB",
+    "Pool.P0181.Par.S",
+    "Pool.P0187.nExp",
+    "Pool.P0181.isExp"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9),\n  Eq (instHAdd.hAdd (Pool.P0187.nExp P).cast (Pool.P0187.nSB P).cast) P.S.cast",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0187.nSB",
+    "Pool.P0181.Par.S",
+    "Pool.P0187.nExp"
+   ],
+   "type_hash": "2972239682",
+   "value_hash": "2730491288"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.nSB",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 {\u03b9 : Type} \u2192 [inst : LinearOrder \u03b9] \u2192 [inst_1 : Fintype \u03b9] \u2192 Pool.P0181.Par n \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.S",
+    "Pool.P0181.isExp"
+   ],
+   "type_hash": "394026255",
+   "value_hash": "3962973537"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.ext_snoc_agree",
+   "external_refs": 132,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0187.ext",
+    "Pool.P0181.RC"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (rc0 : Pool.P0181.RC P)\n  {t : Nat} (\u03c9 : Fin t \u2192 Pool.P0181.RC P) (z : Pool.P0181.RC P),\n  Pool.P0181.Agree P (Pool.P0187.ext P rc0 (Fin.snoc \u03c9 z)) (Function.update (Pool.P0187.ext P rc0 \u03c9) t z)\n    (instHAdd.hAdd t 1)",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0187.ext",
+    "Pool.P0181.RC",
+    "Pool.P0181.Agree"
+   ],
+   "type_hash": "383029261",
+   "value_hash": "2536935531"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.ext_init_agree",
+   "external_refs": 73,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0187.ext",
+    "Pool.P0181.RC"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (rc0 : Pool.P0181.RC P)\n  {t : Nat} (\u03c9 : Fin (instHAdd.hAdd t 1) \u2192 Pool.P0181.RC P),\n  Pool.P0181.Agree P (Pool.P0187.ext P rc0 (Fin.init \u03c9)) (Pool.P0187.ext P rc0 \u03c9) t",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0187.ext",
+    "Pool.P0181.RC",
+    "Pool.P0181.Agree"
+   ],
+   "type_hash": "2828958965",
+   "value_hash": "3927762959"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.nExp",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 {\u03b9 : Type} \u2192 [inst : LinearOrder \u03b9] \u2192 [inst_1 : Fintype \u03b9] \u2192 Pool.P0181.Par n \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.S",
+    "Pool.P0181.isExp"
+   ],
+   "type_hash": "394026255",
+   "value_hash": "4282652898"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.nu.congr_simp",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.S",
+    "Pool.P0181.RC"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (hS : instLTNat.lt 0 P.S)\n  (hN : instLTNat.lt 0 P.N), Eq (Pool.P0187.nu P hS hN) (Pool.P0187.nu P hS hN)",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0187.nu",
+    "Pool.P0181.Par.S",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "1115981637",
+   "value_hash": "4146415021"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0187.nu",
+   "external_refs": 35,
+   "kind": "def",
+   "module": "Pool.P0187.Identity",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192 (P : Pool.P0181.Par n \u03b9) \u2192 instLTNat.lt 0 P.S \u2192 instLTNat.lt 0 P.N \u2192 PMF (Pool.P0181.RC P)",
+   "stmt_deps": [
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0187.sum_wR",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0181.wR",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0187.wR_nonneg",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "1802436850",
+   "value_hash": "2286177450"
+  }
+ ],
+ "lines": 192,
+ "modules": [
+  "Pool.P0187.Identity"
+ ],
+ "pr": "P0187",
+ "replay": {
+  "Pool.P0187.Identity": {
+   "constants": 35,
+   "ok": true,
+   "replay": "Pool.P0187.Identity"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793901364.8899906,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 26.9,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0187-revision-95a6c1/ws"
+}

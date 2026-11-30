@@ -1,0 +1,116 @@
+=== Gate report for P0058 (pool HEAD 0acb84dc8c; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, TypeFlip.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (11; statements printed without notations; axioms walked):
+  [theorem] Pool.P0058.piS_image_false   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι α : Type} [Fintype ι] [inst : DecidableEq ι] [Fintype α] [DecidableEq α] (τ : α → ι),
+        Function.Injective τ →
+          ∀ (p : ι → Real) (S : Finset α),
+            Eq (Pool.P0048.piS p (Finset.image τ S) fun x => Bool.false) (S.prod fun x => instHSub.hSub 1 (p (τ x)))
+  [def] Pool.P0058.coinsOf   axioms: propext, Quot.sound, Classical.choice
+      {ι α : Type} → [DecidableEq ι] → (α → ι) → (α → Finset ι) → Finset α → Finset ι
+  [theorem] Pool.P0058.force_force_of_subset   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [Fintype ι] [inst : DecidableEq ι] {A D : Finset ι},
+        Finset.instPartialOrder.le A D →
+          ∀ (u v ω : ι → Bool), Eq (Pool.P0048.force D v (Pool.P0048.force A u ω)) (Pool.P0048.force D v ω)
+  [theorem] Pool.P0058.piS_coinsOf   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι α : Type} [Fintype ι] [inst : DecidableEq ι] [inst_1 : Fintype α] [DecidableEq α] (τ : α → ι) (φ : α → Finset ι),
+        Function.Injective τ →
+          (∀ (x y : α), Not (SetLike.instMembership.mem (φ y) (τ x))) →
+            (∀ (x y : α), Ne x y → Disjoint (φ x) (φ y)) →
+              ∀ (p : ι → Real) (S : Finset α),
+                Eq (Pool.P0048.piS p (Pool.P0058.coinsOf τ φ S) (Pool.P0058.vT τ))
+                  (S.prod fun x => instHMul.hMul (p (τ x)) ((φ x).prod fun c => instHSub.hSub 1 (p c)))
+  [theorem] Pool.P0058.typeFlip   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι α : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Fintype α] [DecidableEq α] (p : ι → Real),
+        (∀ (x : ι), Real.instLE.le 0 (p x)) →
+          (∀ (x : ι), Real.instLE.le (p x) 1) →
+            ∀ (Mem Prb : (ι → Bool) → Finset α) (G : (ι → Bool) → Prop) [inst_4 : DecidablePred G] (A D : Finset α → Finset ι)
+              (vM : Finset α → ι → Bool) (k : Nat) (κ : Real),
+              Real.instLE.le 0 κ →
+                (∀ (S : Finset α), Finset.instPartialOrder.le (A S) (D S)) →
+                  (∀ (ω : ι → Bool) (S : Finset α),
+                      Finset.instPartialOrder.le S (Prb ω) → Pool.P0048.EvS (A S) (fun x => Bool.false) ω) →
+                    (∀ (ω : ι → Bool) (S : Finset α),
+                        Finset.instPartialOrder.le S (Prb ω) →
+                          G ω → Finset.instPartialOrder.le S (Mem (Pool.P0048.force (D S) (vM S) ω))) →
+                      (∀ (S : Finset α),
+                          Eq S.card k →
+                            Real.instLE.le (Pool.P0048.piS p (A S) fun x => Bool.false)
+                              (instHMul.hMul (instHPow.hPow κ k) (Pool.P0048.piS p (D S) (vM S)))) →
+                        Real.instLE.le
+                          (Finset.univ.sum fun ω =>
+                            instHMul.hMul (Pool.P0048.wtv p ω) (instHMul.hMul (ite (G ω) 1 0) ((Prb ω).card.choose k).cast))
+                          (instHMul.hMul (instHPow.hPow κ k)
+                            (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0048.wtv p ω) ((Mem ω).card.choose k).cast))
+  [theorem] Pool.P0058.typeFlip_tail   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι α : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Fintype α] [DecidableEq α] (p : ι → Real),
+        (∀ (x : ι), Real.instLE.le 0 (p x)) →
+          (∀ (x : ι), Real.instLE.le (p x) 1) →
+            ∀ (Mem Prb : (ι → Bool) → Finset α) (G : (ι → Bool) → Prop) [inst_4 : DecidablePred G] (A D : Finset α → Finset ι)
+              (vM : Finset α → ι → Bool) (k : Nat) (κ : Real),
+              Real.instLE.le 0 κ →
+                (∀ (S : Finset α), Finset.instPartialOrder.le (A S) (D S)) →
+                  (∀ (ω : ι → Bool) (S : Finset α),
+                      Finset.instPartialOrder.le S (Prb ω) → Pool.P0048.EvS (A S) (fun x => Bool.false) ω) →
+                    (∀ (ω : ι → Bool) (S : Finset α),
+                        Finset.instPartialOrder.le S (Prb ω) →
+                          G ω → Finset.instPartialOrder.le S (Mem (Pool.P0048.force (D S) (vM S) ω))) →
+                      (∀ (S : Finset α),
+                          Eq S.card k →
+                            Real.instLE.le (Pool.P0048.piS p (A S) fun x => Bool.false)
+                              (instHMul.hMul (instHPow.hPow κ k) (Pool.P0048.piS p (D S) (vM S)))) →
+                        ∀ (N : Nat),
+                          Real.instLE.le
+                            (instHMul.hMul
+                              (Finset.univ.sum fun ω =>
+                                instHMul.hMul (Pool.P0048.wtv p ω) (ite (And (G ω) (instLENat.le N (Prb ω).card)) 1 0))
+                              (N.choose k).cast)
+                            (instHMul.hMul (instHPow.hPow κ k)
+                              (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0048.wtv p ω) ((Mem ω).card.choose k).cast))
+  [def] Pool.P0058.vT   axioms: propext, Quot.sound, Classical.choice
+      {ι α : Type} → [DecidableEq ι] → [Fintype α] → (α → ι) → ι → Bool
+  [theorem] Pool.P0058.ratio_le_two_pow   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι α : Type} [Fintype ι] [inst : DecidableEq ι] [inst_1 : Fintype α] [DecidableEq α] (τ : α → ι) (φ : α → Finset ι),
+        Function.Injective τ →
+          (∀ (x y : α), Not (SetLike.instMembership.mem (φ y) (τ x))) →
+            (∀ (x y : α), Ne x y → Disjoint (φ x) (φ y)) →
+              ∀ (p : ι → Real),
+                (∀ (x : ι), Real.instLE.le 0 (p x)) →
+                  (∀ (x : ι), Real.instLE.le (p x) 1) →
+                    (∀ (x : α), Eq (p (τ x)) (1 / 2)) →
+                      (∀ (x : α), Real.instLE.le (1 / 2) ((φ x).prod fun c => instHSub.hSub 1 (p c))) →
+                        ∀ (S : Finset α),
+                          Real.instLE.le (Pool.P0048.piS p (Finset.image τ S) fun x => Bool.false)
+                            (instHMul.hMul (instHPow.hPow 2 S.card)
+                              (Pool.P0048.piS p (Pool.P0058.coinsOf τ φ S) (Pool.P0058.vT τ)))
+  [theorem] Pool.P0058.expect_choose_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι α : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Fintype α] [DecidableEq α] (p : ι → Real),
+        (∀ (x : ι), Real.instLE.le 0 (p x)) →
+          (∀ (x : ι), Real.instLE.le (p x) 1) →
+            ∀ (Mem : (ι → Bool) → Finset α) (Pm k : Nat),
+              (∀ (ω : ι → Bool), instLENat.le (Mem ω).card Pm) →
+                Real.instLE.le (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0048.wtv p ω) ((Mem ω).card.choose k).cast)
+                  (Pm.choose k).cast
+  [theorem] Pool.P0058.typeFlip_trivial   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι α : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype α] [DecidableEq α] (τ : α → ι),
+        Function.Injective τ →
+          ∀ (p : ι → Real),
+            (∀ (x : ι), Real.instLE.le 0 (p x)) →
+              (∀ (x : ι), Real.instLE.le (p x) 1) →
+                (∀ (x : α), Eq (p (τ x)) (1 / 2)) →
+                  ∀ (k : Nat),
+                    Real.instLE.le
+                      (Finset.univ.sum fun ω =>
+                        instHMul.hMul (Pool.P0048.wtv p ω)
+                          (instHMul.hMul 1
+                            ((Finset.filter (fun x => Eq (ω (τ x)) Bool.false) Finset.univ).card.choose k).cast))
+                      (instHMul.hMul (instHPow.hPow 2 k)
+                        (Finset.univ.sum fun ω =>
+                          instHMul.hMul (Pool.P0048.wtv p ω)
+                            ((Finset.filter (fun x => Eq (ω (τ x)) Bool.true) Finset.univ).card.choose k).cast))
+  [theorem] Pool.P0058.choose_card_eq_sum   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] [inst_1 : DecidableEq α] (X : Finset α) (k : Nat),
+        Eq (X.card.choose k).cast ((Finset.powersetCard k Finset.univ).sum fun S => ite (Finset.instPartialOrder.le S X) 1 0)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,377 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 22929,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "FOFreed.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "fe65dcb551895fbe144f639b68a37ad9bc5d9e583b643a516d2d0d82213f25cc",
+ "head": "bf3ea0a0bacf2ad65475895c2db726fb48aa526b",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0095",
+   "P0100",
+   "P0105"
+  ],
+  "tags": [
+   "one-free-query",
+   "concentration",
+   "estimation",
+   "upper-bound"
+  ],
+  "title": "Length-dependent (Freedman) concentration of the one-free-observation slot estimates: for one copy and units [a,b), without overflow, the estimate exceeds the true slotted loss by \u2265 2\u221a(s\u00b7(b\u2212a)\u00b7x) + 2s\u00b7x with probability \u2264 e^{\u2212x} (vs P0105's horizon-scale (s+1)\u221a(T log)); and forced copy-last runs have at most one more start-pool member than the actual run",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.tune_le",
+   "external_refs": 297,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [],
+   "statement": "\u2200 {sR len x : Real},\n  Real.instLT.lt 0 sR \u2192\n    Real.instLT.lt 0 len \u2192\n      Real.instLT.lt 0 x \u2192\n        have \u03ba := Real.instMin.min (instHDiv.hDiv 1 sR) (instHDiv.hDiv x (instHMul.hMul sR len)).sqrt;\n        And (Real.instLT.lt 0 \u03ba)\n          (And (Real.instLE.le (instHMul.hMul \u03ba sR) 1)\n            (Real.instLE.le (instHAdd.hAdd (instHMul.hMul \u03ba (instHMul.hMul sR len)) (instHDiv.hDiv x \u03ba))\n              (instHAdd.hAdd (instHMul.hMul 2 (instHMul.hMul (instHMul.hMul sR len) x).sqrt)\n                (instHMul.hMul (instHMul.hMul 2 sR) x))))",
+   "stmt_deps": [],
+   "type_hash": "3886788108",
+   "value_hash": "2383997250"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.obs_part",
+   "external_refs": 88,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (s : Nat) (L w : Nat \u2192 \u03b9 \u2192 Real) (u : Nat) (o : Option \u03b9),\n  Eq (Finset.univ.sum fun x => instHMul.hMul (w u x) (ite (Eq o (Option.some x)) (instHMul.hMul s.cast (L u x)) 0))\n    (Pool.P0115.obs_part.match_1 (fun o => Real) o (fun _ => 0) fun x' =>\n      instHMul.hMul (w u x') (instHMul.hMul s.cast (L u x')))",
+   "stmt_deps": [],
+   "type_hash": "4075991028",
+   "value_hash": "3216630706"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.sum_wIv_sq",
+   "external_refs": 78,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [
+    "Pool.P0105.wIv"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (c : \u03b9) (a b u : Nat),\n  Eq (Finset.univ.sum fun x => instHPow.hPow (Pool.P0105.wIv c a b u x) 2)\n    (ite (And (instLENat.le a u) (instLTNat.lt u b)) 1 0)",
+   "stmt_deps": [
+    "Pool.P0105.wIv"
+   ],
+   "type_hash": "2282344479",
+   "value_hash": "3439616237"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.fo_interval_freedman",
+   "external_refs": 320,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [
+    "Pool.P0105.foV",
+    "Pool.P0105.SlotSum",
+    "Pool.P0115.sum_wIv_sq",
+    "Pool.P0092.wgt",
+    "Pool.P0115.errIncr_freedman",
+    "Pool.P0105.foErr",
+    "Pool.P0115.sum_range_ind",
+    "Pool.P0092.runSum",
+    "Pool.P0115.tune_le",
+    "Pool.P0105.runSum_foErr_eq",
+    "Pool.P0105.extY",
+    "Pool.P0092.wgt_nonneg",
+    "Pool.P0105.wIv",
+    "Pool.P0105.errIncr",
+    "Pool.P0095.Chat",
+    "Pool.P0105.Vat",
+    "Pool.P0105.sum_wIv",
+    "Pool.P0092.probGe",
+    "Pool.P0105.slotLayout_fo"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) [inst_2 : NeZero s] (\u03bd : PMF (Fin s)),\n  (\u2200 (z : Fin s), Eq (PMF.instFunLike.coe \u03bd z).toReal (instHDiv.hDiv 1 s.cast)) \u2192\n    Pool.P0105.SlotSum s occ \u2192\n      (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (L u x)) \u2192\n        (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (L u x) 1) \u2192\n          \u2200 (c : \u03b9) {a b T : Nat},\n            instLTNat.lt a b \u2192\n              instLENat.le b T \u2192\n                \u2200 {x : Real},\n                  Real.instLT.lt 0 x \u2192\n                    Real.instLE.le\n                      (Finset.univ.sum fun \u03c9 =>\n                        instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9)\n                          (ite\n                            (And\n                              (\u2200 (u : Nat),\n                                instLTNat.lt u T \u2192\n                                  instLENat.le\n                                    (Pool.P0105.Vat E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 (Pool.P0105.extY s \u03c9) u).card\n                                    s)\n                              (Real.instLE.le\n                                (instHAdd.hAdd\n                                  (instHMul.hMul 2\n                                    (instHMul.hMul (instHMul.hMul s.cast (instHSub.hSub b a).cast) x).sqrt)\n                                  (instHMul.hMul (instHMul.hMul 2 s.cast) x))\n                                (instHSub.hSub\n                                  (instHSub.hSub\n                                    (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 (Pool.P0105.extY s \u03c9) c b)\n                                    (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 (Pool.P0105.extY s \u03c9) c a))\n                                  ((Finset.Ico a b).sum fun u =>\n                                    ite\n                                      (SetLike.instMembership.mem\n                                        (Pool.P0105.Vat E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 (Pool.P0105.extY s \u03c9) u)\n                                        c)\n                                      (L u c) 0))))\n                            1 0))\n                      (Real.exp (Real.instNeg.neg x))",
+   "stmt_deps": [
+    "Pool.P0105.SlotSum",
+    "Pool.P0092.wgt",
+    "Pool.P0105.extY",
+    "Pool.P0095.Chat",
+    "Pool.P0105.Vat"
+   ],
+   "type_hash": "1847064425",
+   "value_hash": "2470269260"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.errIncr_sq",
+   "external_refs": 397,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [
+    "Pool.P0105.SlotLayout",
+    "Pool.P0115.obs_part",
+    "Pool.P0105.errIncr",
+    "Pool.P0115.errIncr_split"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real)\n  (Vf : (u : Nat) \u2192 (Fin u \u2192 Fin s) \u2192 Finset \u03b9) (ocf : (u : Nat) \u2192 (Fin u \u2192 Fin s) \u2192 Fin s \u2192 Option \u03b9) [NeZero s],\n  Pool.P0105.SlotLayout s Vf ocf \u2192\n    (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (abs (L u x)) 1) \u2192\n      \u2200 (w : Nat \u2192 \u03b9 \u2192 Real) (u : Nat) (h : Fin u \u2192 Fin s),\n        Real.instLE.le\n          (Finset.univ.sum fun z =>\n            instHMul.hMul (instHDiv.hDiv 1 s.cast) (instHPow.hPow (Pool.P0105.errIncr s L Vf ocf w u (Fin.snoc h z)) 2))\n          (instHMul.hMul s.cast (Finset.univ.sum fun x => instHPow.hPow (w u x) 2))",
+   "stmt_deps": [
+    "Pool.P0105.SlotLayout",
+    "Pool.P0105.errIncr"
+   ],
+   "type_hash": "58326537",
+   "value_hash": "2493541970"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.Vat_forced_card_le",
+   "external_refs": 97,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.fo_forced_erase",
+    "Pool.P0095.members_erase",
+    "Pool.P0065.startPools",
+    "Pool.P0065.startPools_erase",
+    "Pool.P0052.AgreeOff",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun",
+    "Pool.P0095.occSort",
+    "Pool.P0065.forceF",
+    "Pool.P0105.Vat",
+    "Pool.P0095.foRun_free_eq",
+    "Pool.P0095.members",
+    "Pool.P0065.forceS",
+    "Pool.P0095.occLast"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {c : \u03b9} {\u03c9s : \u03b9 \u2192 Bool},\n  Eq (\u03c9s c) Bool.false \u2192\n    \u2200 (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (u : Nat),\n      instLENat.le\n        (Pool.P0105.Vat E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occLast s c) (Pool.P0065.forceS \u03c9s c)\n            (Pool.P0065.forceF K \u03c6 c) y u).card\n        (instHAdd.hAdd (Pool.P0105.Vat E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occSort s) \u03c9s \u03c6 y u).card 1)",
+   "stmt_deps": [
+    "Pool.P0095.occSort",
+    "Pool.P0065.forceF",
+    "Pool.P0105.Vat",
+    "Pool.P0065.forceS",
+    "Pool.P0095.occLast"
+   ],
+   "type_hash": "518456415",
+   "value_hash": "3559631993"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.runV_det",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [
+    "Pool.P0100.runV"
+   ],
+   "statement": "\u2200 {Z : Type} (v : Nat \u2192 Real) (T : Nat) (\u03c9 : Fin T \u2192 Z),\n  Eq (Pool.P0100.runV (fun u x => v u) T \u03c9) ((Finset.range T).sum fun u => v u)",
+   "stmt_deps": [
+    "Pool.P0100.runV"
+   ],
+   "type_hash": "3951407614",
+   "value_hash": "963473039"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.errIncr_le",
+   "external_refs": 182,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [
+    "Pool.P0115.obs_part",
+    "Pool.P0105.errIncr"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real)\n  (Vf : (u : Nat) \u2192 (Fin u \u2192 Fin s) \u2192 Finset \u03b9) (ocf : (u : Nat) \u2192 (Fin u \u2192 Fin s) \u2192 Fin s \u2192 Option \u03b9),\n  (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (L u x)) \u2192\n    (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (L u x) 1) \u2192\n      \u2200 (w : Nat \u2192 \u03b9 \u2192 Real),\n        (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (w u x)) \u2192\n          (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (w u x) 1) \u2192\n            \u2200 (u : Nat) (\u03c9 : Fin (instHAdd.hAdd u 1) \u2192 Fin s),\n              Real.instLE.le (Pool.P0105.errIncr s L Vf ocf w u \u03c9) s.cast",
+   "stmt_deps": [
+    "Pool.P0105.errIncr"
+   ],
+   "type_hash": "761667733",
+   "value_hash": "999344480"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.errIncr_split",
+   "external_refs": 119,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [
+    "Pool.P0105.errIncr"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real)\n  (Vf : (u : Nat) \u2192 (Fin u \u2192 Fin s) \u2192 Finset \u03b9) (ocf : (u : Nat) \u2192 (Fin u \u2192 Fin s) \u2192 Fin s \u2192 Option \u03b9)\n  (w : Nat \u2192 \u03b9 \u2192 Real) (u : Nat) (h : Fin u \u2192 Fin s) (z : Fin s),\n  instLENat.le (Vf u h).card s \u2192\n    Eq (Pool.P0105.errIncr s L Vf ocf w u (Fin.snoc h z))\n      (instHSub.hSub\n        (Finset.univ.sum fun x =>\n          instHMul.hMul (w u x) (ite (Eq (ocf u h z) (Option.some x)) (instHMul.hMul s.cast (L u x)) 0))\n        (Finset.univ.sum fun x => instHMul.hMul (w u x) (ite (SetLike.instMembership.mem (Vf u h) x) (L u x) 0)))",
+   "stmt_deps": [
+    "Pool.P0105.errIncr"
+   ],
+   "type_hash": "910062171",
+   "value_hash": "95020444"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.sum_range_ind",
+   "external_refs": 143,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [],
+   "statement": "\u2200 {a b T : Nat},\n  instLENat.le b T \u2192\n    Eq ((Finset.range T).sum fun u => ite (And (instLENat.le a u) (instLTNat.lt u b)) 1 0) (instHSub.hSub b a).cast",
+   "stmt_deps": [],
+   "type_hash": "1606409115",
+   "value_hash": "130034541"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.errIncr_freedman",
+   "external_refs": 202,
+   "kind": "theorem",
+   "module": "Pool.P0115.FOFreed",
+   "proof_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0100.freedman_coins",
+    "Pool.P0105.SlotLayout",
+    "Pool.P0115.errIncr_sq",
+    "Pool.P0115.runV_det",
+    "Pool.P0092.runSum",
+    "Pool.P0115.errIncr_le",
+    "Pool.P0105.errIncr",
+    "Pool.P0092.probGe",
+    "Pool.P0105.errIncr_mean",
+    "Pool.P0100.runV"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real)\n  (Vf : (u : Nat) \u2192 (Fin u \u2192 Fin s) \u2192 Finset \u03b9) (ocf : (u : Nat) \u2192 (Fin u \u2192 Fin s) \u2192 Fin s \u2192 Option \u03b9) [NeZero s]\n  (\u03bd : PMF (Fin s)),\n  (\u2200 (z : Fin s), Eq (PMF.instFunLike.coe \u03bd z).toReal (instHDiv.hDiv 1 s.cast)) \u2192\n    Pool.P0105.SlotLayout s Vf ocf \u2192\n      (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (L u x)) \u2192\n        (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (L u x) 1) \u2192\n          \u2200 (w : Nat \u2192 \u03b9 \u2192 Real),\n            (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (w u x)) \u2192\n              (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (w u x) 1) \u2192\n                \u2200 {\u03ba : Real},\n                  Real.instLT.lt 0 \u03ba \u2192\n                    Real.instLE.le (instHMul.hMul \u03ba s.cast) 1 \u2192\n                      \u2200 (T : Nat) (x : Real),\n                        Real.instLE.le\n                          (Pool.P0092.probGe \u03bd T\n                            (fun \u03c9 =>\n                              instHSub.hSub (Pool.P0092.runSum (Pool.P0105.errIncr s L Vf ocf w) T \u03c9)\n                                (instHMul.hMul \u03ba\n                                  ((Finset.range T).sum fun u =>\n                                    instHMul.hMul s.cast (Finset.univ.sum fun x' => instHPow.hPow (w u x') 2))))\n                            (instHDiv.hDiv x \u03ba))\n                          (Real.exp (Real.instNeg.neg x))",
+   "stmt_deps": [
+    "Pool.P0105.SlotLayout",
+    "Pool.P0092.runSum",
+    "Pool.P0105.errIncr",
+    "Pool.P0092.probGe"
+   ],
+   "type_hash": "3713077116",
+   "value_hash": "244531603"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0115.Tests.layout1",
+   "external_refs": 50,
+   "kind": "theorem",
+   "module": "Pool.P0115.Tests",
+   "proof_deps": [
+    "Pool.P0115.Tests.ocf1",
+    "Pool.P0115.Tests.Vf1"
+   ],
+   "statement": "Pool.P0105.SlotLayout 1 Pool.P0115.Tests.Vf1 Pool.P0115.Tests.ocf1",
+   "stmt_deps": [
+    "Pool.P0115.Tests.ocf1",
+    "Pool.P0105.SlotLayout",
+    "Pool.P0115.Tests.Vf1"
+   ],
+   "type_hash": "787967006",
+   "value_hash": "2307702471"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0115.Tests.ocf1",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0115.Tests",
+   "proof_deps": [],
+   "statement": "(u : Nat) \u2192 (Fin u \u2192 Fin 1) \u2192 Fin 1 \u2192 Option (Fin 1)",
+   "stmt_deps": [],
+   "type_hash": "625521070",
+   "value_hash": "1453188575"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext"
+   ],
+   "const": "Pool.P0115.Tests.Vf1",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0115.Tests",
+   "proof_deps": [],
+   "statement": "(u : Nat) \u2192 (Fin u \u2192 Fin 1) \u2192 Finset (Fin 1)",
+   "stmt_deps": [],
+   "type_hash": "1481011134",
+   "value_hash": "1542187741"
+  }
+ ],
+ "lines": 354,
+ "modules": [
+  "Pool.P0115.FOFreed",
+  "Pool.P0115.Tests"
+ ],
+ "pr": "P0115",
+ "replay": {
+  "Pool.P0115.FOFreed": {
+   "constants": 34,
+   "ok": true,
+   "replay": "Pool.P0115.FOFreed"
+  },
+  "Pool.P0115.Tests": {
+   "constants": 6,
+   "ok": true,
+   "replay": "Pool.P0115.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793770605.629137,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 35.7,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0115-submit-3dac63/ws"
+}

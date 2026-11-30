@@ -1,0 +1,533 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 18700,
+ "checker_errors": [],
+ "claims": [
+  {
+   "bound": "\u00d5(\u221a(nT)) regret with polylog(nT) bits, conditional on StepAtIn CoinCls c k",
+   "decl": "Pool.P0173.mainCoin",
+   "direction": "upper",
+   "present": true,
+   "text": "If P0161's one-level step at rate qOf holds for homogeneous coin-algorithm bases with coin-algorithm outputs, then homogeneous polylog-memory machines with regret C'\u221a(nT)\u00b7polylog(nT) (some C', k' as in MinimaxPolylogAchievable; the exponent 2k of the proof's witness is not stated in Lean) exist for all 1 \u2264 n \u2264 T."
+  }
+ ],
+ "files": [
+  "PR.md",
+  "Statement.lean",
+  "StepClass.lean",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "0d2fafd3b10eefd4648e72b7241a13519c0f87be959a07fcf96782c03fe0cb7a",
+ "head": "ce8ccd7ac0efd69ba5033de5f6a7fb5c8cdc9f65",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0161",
+   "P0050",
+   "P0166"
+  ],
+  "tags": [
+   "upper-bound",
+   "recursion",
+   "coin-model",
+   "interface"
+  ],
+  "title": "P0161's one-level step at rate qOf restricted to a class of machines (bases and outputs in the class): with a homogeneous zero-bit member it still implies MinimaxPolylogAchievable; instance: machines of homogeneous P0050 coin algorithms (CoinCls), the class P0166 \u00a71.2 proposes for a formal step; with the trivial class it is exactly P0161's DZStepAt",
+  "type": "conditional"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.mainCoin",
+   "external_refs": 2,
+   "kind": "theorem",
+   "module": "Pool.P0173.Statement",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0173.minimax_of_StepAtCoin",
+    "Pool.P0173.CoinCls",
+    "Pool.P0173.StepAtIn"
+   ],
+   "statement": "\u2200 {c : Real} {k : Nat},\n  Pool.P0173.StepAtIn (fun {n} M => Pool.P0173.CoinCls M) c k \u2192 Pool.P0001.MinimaxPolylogAchievable",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0173.CoinCls",
+    "Pool.P0173.StepAtIn",
+    "Pool.P0001.MinimaxPolylogAchievable"
+   ],
+   "type_hash": "383301548",
+   "value_hash": "1259657391"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.mainIn",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0173.Statement",
+   "proof_deps": [
+    "Pool.P0173.minimax_of_StepAtIn",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0173.StepAtIn"
+   ],
+   "statement": "\u2200 {Cls : {n : Nat} \u2192 Pool.P0001.Machine n \u2192 Prop} {c : Real} {k : Nat},\n  Pool.P0173.StepAtIn (fun {n} => Cls) c k \u2192\n    (\u2200 (n : Nat),\n        instLENat.le 1 n \u2192 Exists fun M0 => And (Cls M0) (And M0.IsHomogeneous (Real.instLE.le M0.memBits 0))) \u2192\n      Pool.P0001.MinimaxPolylogAchievable",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0173.StepAtIn",
+    "Pool.P0001.MinimaxPolylogAchievable"
+   ],
+   "type_hash": "3032575472",
+   "value_hash": "516663791"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.CoinHom",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Pool.P0050.CoinAlg n \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg.S",
+    "Pool.P0050.CoinAlg.upd",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0050.CoinAlg.act",
+    "Pool.P0050.CoinAlg.Z"
+   ],
+   "type_hash": "2826430479",
+   "value_hash": "2643429970"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.trivCoin",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [],
+   "statement": "(n : Nat) \u2192 instLENat.le 1 n \u2192 Pool.P0050.CoinAlg n",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0050.CoinAlg.mk"
+   ],
+   "type_hash": "643114491",
+   "value_hash": "271889762"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.minimax_of_StepAtCoin",
+   "external_refs": 2,
+   "kind": "theorem",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [
+    "Pool.P0173.minimax_of_StepAtIn",
+    "Pool.P0001.Machine",
+    "Pool.P0173.coinCls_zero",
+    "Pool.P0173.CoinCls",
+    "Pool.P0173.StepAtIn"
+   ],
+   "statement": "\u2200 {c : Real} {k : Nat},\n  Pool.P0173.StepAtIn (fun {n} M => Pool.P0173.CoinCls M) c k \u2192 Pool.P0001.MinimaxPolylogAchievable",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0173.CoinCls",
+    "Pool.P0173.StepAtIn",
+    "Pool.P0001.MinimaxPolylogAchievable"
+   ],
+   "type_hash": "383301548",
+   "value_hash": "475439807"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.coinCls_zero",
+   "external_refs": 47,
+   "kind": "theorem",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0050.CoinAlg.S",
+    "Pool.P0050.CoinAlg.upd",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0050.CoinAlg.act",
+    "Pool.P0173.CoinHom",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0173.toMachine_isHomogeneous",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0173.CoinCls",
+    "Pool.P0173.trivCoin",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "statement": "\u2200 (n : Nat),\n  instLENat.le 1 n \u2192 Exists fun M0 => And (Pool.P0173.CoinCls M0) (And M0.IsHomogeneous (Real.instLE.le M0.memBits 0))",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0173.CoinCls"
+   ],
+   "type_hash": "1432738256",
+   "value_hash": "1102248377"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.StepAtIn",
+   "external_refs": 39,
+   "kind": "def",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [],
+   "statement": "({n : Nat} \u2192 Pool.P0001.Machine n \u2192 Prop) \u2192 Real \u2192 Nat \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0161.qOf",
+    "Pool.P0001.Machine",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "11244473",
+   "value_hash": "2261176316"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.stepAtIn_true",
+   "external_refs": 47,
+   "kind": "theorem",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [
+    "Pool.P0161.DZStepAt",
+    "Pool.P0161.qOf",
+    "Pool.P0001.Machine",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret",
+    "Pool.P0173.StepAtIn"
+   ],
+   "statement": "\u2200 {c : Real} {k : Nat}, Iff (Pool.P0173.StepAtIn (fun {n} x => True) c k) (Pool.P0161.DZStepAt c k)",
+   "stmt_deps": [
+    "Pool.P0161.DZStepAt",
+    "Pool.P0001.Machine",
+    "Pool.P0173.StepAtIn"
+   ],
+   "type_hash": "2997571836",
+   "value_hash": "2376257040"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.minimax_of_StepAtIn",
+   "external_refs": 308,
+   "kind": "theorem",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0161.Lg_nonneg",
+    "Pool.P0161.triv_memBits",
+    "Pool.P0161.one_le_Lam",
+    "Pool.P0161.triv_isHomogeneous",
+    "Pool.P0001.Family",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0161.triv",
+    "Pool.P0001.LossSeq",
+    "Pool.P0161.natLog_le_two_log",
+    "Pool.P0001.MemoryBound",
+    "Pool.P0001.regret",
+    "Pool.P0161.Lam",
+    "Pool.P0001.RegretBound",
+    "Pool.P0161.one_le_log",
+    "Pool.P0173.StepAtIn",
+    "Pool.P0173.exists_machineIn",
+    "Pool.P0161.regret_one"
+   ],
+   "statement": "\u2200 {Cls : {n : Nat} \u2192 Pool.P0001.Machine n \u2192 Prop} {c : Real} {k : Nat},\n  Pool.P0173.StepAtIn (fun {n} => Cls) c k \u2192\n    (\u2200 (n : Nat),\n        instLENat.le 1 n \u2192 Exists fun M0 => And (Cls M0) (And M0.IsHomogeneous (Real.instLE.le M0.memBits 0))) \u2192\n      Pool.P0001.MinimaxPolylogAchievable",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0173.StepAtIn",
+    "Pool.P0001.MinimaxPolylogAchievable"
+   ],
+   "type_hash": "3032575472",
+   "value_hash": "3206538724"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.CoinCls",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Pool.P0001.Machine n \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0173.CoinHom",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "type_hash": "1261478738",
+   "value_hash": "1404437648"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.exists_machineIn",
+   "external_refs": 453,
+   "kind": "theorem",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [
+    "Pool.P0161.qOf",
+    "Pool.P0001.Machine",
+    "Pool.P0161.cLg_le_Lam",
+    "Pool.P0161.one_le_Lam",
+    "Pool.P0161.Lam_mono",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret",
+    "Pool.P0161.step_arith",
+    "Pool.P0161.Lam",
+    "Pool.P0173.StepAtIn",
+    "Pool.P0001.regret_le"
+   ],
+   "statement": "\u2200 {Cls : {n : Nat} \u2192 Pool.P0001.Machine n \u2192 Prop} {c : Real} {k : Nat},\n  Pool.P0173.StepAtIn (fun {n} => Cls) c k \u2192\n    (\u2200 (n : Nat),\n        instLENat.le 1 n \u2192 Exists fun M0 => And (Cls M0) (And M0.IsHomogeneous (Real.instLE.le M0.memBits 0))) \u2192\n      \u2200 {n : Nat},\n        instLENat.le 1 n \u2192\n          \u2200 (H : Nat),\n            instLENat.le 1 H \u2192\n              Exists fun M =>\n                And (Cls M)\n                  (And M.IsHomogeneous\n                    (And (Real.instLE.le M.memBits (instHMul.hMul (Nat.log 2 H).cast (Pool.P0161.Lam c k n H)))\n                      (\u2200 (\u2113 : Pool.P0001.LossSeq n),\n                        Real.instLE.le (Pool.P0001.regret M \u2113 H)\n                          (instHMul.hMul (instHMul.hMul 12 (instHPow.hPow (Pool.P0161.Lam c k n H) 2))\n                            (instHMul.hMul n.cast H.cast).sqrt))))",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret",
+    "Pool.P0161.Lam",
+    "Pool.P0173.StepAtIn"
+   ],
+   "type_hash": "1326086328",
+   "value_hash": "3848921601"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.toMachine_isHomogeneous",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0173.StepClass",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0050.CoinAlg.S",
+    "Pool.P0050.CoinAlg.\u03bd",
+    "Pool.P0050.CoinAlg.upd",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0001.Machine.next",
+    "Pool.P0050.CoinAlg.act",
+    "Pool.P0173.CoinHom",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0001.Machine.State",
+    "Pool.P0050.CoinAlg.\u03bc",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "statement": "\u2200 {n : Nat} {A : Pool.P0050.CoinAlg n}, Pool.P0173.CoinHom A \u2192 A.toMachine.IsHomogeneous",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0173.CoinHom",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "type_hash": "2835983354",
+   "value_hash": "1279428760"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.Tests.trivCoin_mem",
+   "external_refs": 49,
+   "kind": "theorem",
+   "module": "Pool.P0173.Tests",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0050.CoinAlg.S",
+    "Pool.P0050.CoinAlg.upd",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0050.CoinAlg.act",
+    "Pool.P0173.CoinHom",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0173.coinCls_zero",
+    "Pool.P0173.CoinCls",
+    "Pool.P0173.trivCoin",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "statement": "\u2200 (n : Nat) (hn : instLENat.le 1 n),\n  And (Pool.P0173.CoinCls (Pool.P0173.trivCoin n hn).toMachine)\n    (Real.instLE.le (Pool.P0173.trivCoin n hn).toMachine.memBits 0)",
+   "stmt_deps": [
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0173.CoinCls",
+    "Pool.P0173.trivCoin",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "type_hash": "1982625964",
+   "value_hash": "3642098787"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.Tests.empty_class_no_zero",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0173.Tests",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits"
+   ],
+   "statement": "Not\n  (\u2200 (n : Nat),\n    instLENat.le 1 n \u2192 Exists fun M0 => And ((fun x => False) M0) (And M0.IsHomogeneous (Real.instLE.le M0.memBits 0)))",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits"
+   ],
+   "type_hash": "1897989949",
+   "value_hash": "1928871808"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.Tests.true_class",
+   "external_refs": 4,
+   "kind": "theorem",
+   "module": "Pool.P0173.Tests",
+   "proof_deps": [
+    "Pool.P0173.stepAtIn_true"
+   ],
+   "statement": "\u2200 (c : Real) (k : Nat), Iff (Pool.P0173.StepAtIn (fun {n} x => True) c k) (Pool.P0161.DZStepAt c k)",
+   "stmt_deps": [
+    "Pool.P0161.DZStepAt",
+    "Pool.P0001.Machine",
+    "Pool.P0173.StepAtIn"
+   ],
+   "type_hash": "2997571836",
+   "value_hash": "27149627"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0173.Tests.empty_class_step",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0173.Tests",
+   "proof_deps": [
+    "Pool.P0161.qOf",
+    "Pool.P0001.Machine",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret"
+   ],
+   "statement": "\u2200 (c : Real) (k : Nat), Pool.P0173.StepAtIn (fun {n} x => False) c k",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0173.StepAtIn"
+   ],
+   "type_hash": "2270177964",
+   "value_hash": "1105664155"
+  }
+ ],
+ "lines": 310,
+ "modules": [
+  "Pool.P0173.Statement",
+  "Pool.P0173.StepClass",
+  "Pool.P0173.Tests"
+ ],
+ "pr": "P0173",
+ "replay": {
+  "Pool.P0173.Statement": {
+   "constants": 2,
+   "ok": true,
+   "replay": "Pool.P0173.Statement"
+  },
+  "Pool.P0173.StepClass": {
+   "constants": 15,
+   "ok": true,
+   "replay": "Pool.P0173.StepClass"
+  },
+  "Pool.P0173.Tests": {
+   "constants": 4,
+   "ok": true,
+   "replay": "Pool.P0173.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793780819.818754,
+ "type": "conditional",
+ "violations": [],
+ "wall_s": 47.2,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0173-revision-3dc7bd/ws"
+}

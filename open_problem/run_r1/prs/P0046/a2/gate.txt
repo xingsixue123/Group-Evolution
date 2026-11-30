@@ -1,0 +1,121 @@
+=== Gate report for P0046 (pool HEAD ecfa68cf8a; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Bridge.lean, Coins.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (19; statements printed without notations; axioms walked):
+  [theorem] Pool.P0046.bprob_const_eq_prob   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : Real) (A : (ι → Bool) → Prop),
+        Eq (Pool.P0046.bprob (fun x => p) A) (Pool.P0034.prob p A)
+  [theorem] Pool.P0046.bw_const_eq_wt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (p : Real) (ω : ι → Bool),
+        Eq (Pool.P0046.bw (fun x => p) ω) (Pool.P0034.wt p ω)
+  [theorem] Pool.P0046.bE_filter   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (p : Real) (Q : Finset I) (h : Finset I → Real),
+        Eq (Pool.P0046.bE (fun x => p) fun x => h (Finset.filter (fun c => Eq (x c) Bool.true) Q))
+          (Q.powerset.sum fun F =>
+            instHMul.hMul
+              (instHMul.hMul (instHPow.hPow p F.card) (instHPow.hPow (instHSub.hSub 1 p) (instHSub.hSub Q.card F.card)))
+              (h F))
+  [theorem] Pool.P0046.bE_add   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (q : I → Real) (f g : (I → Bool) → Real),
+        Eq (Pool.P0046.bE q fun x => instHAdd.hAdd (f x) (g x)) (instHAdd.hAdd (Pool.P0046.bE q f) (Pool.P0046.bE q g))
+  [def] Pool.P0046.bw   axioms: propext, Quot.sound, Classical.choice
+      {I : Type u_1} → [Fintype I] → (I → Real) → (I → Bool) → Real
+  [def] Pool.P0046.bprob   axioms: propext, Quot.sound, Classical.choice
+      {I : Type u_1} → [Fintype I] → [DecidableEq I] → (I → Real) → ((I → Bool) → Prop) → Real
+  [theorem] Pool.P0046.sum_bw2   axioms: propext, Quot.sound, Classical.choice
+      ∀ {σ : Type u_2} {κ : Type u_3} [inst : Fintype σ] [inst_1 : Fintype κ] [inst_2 : DecidableEq σ]
+        [inst_3 : DecidableEq κ] (q : σ → κ → Real), Eq (Finset.univ.sum fun ω => Pool.P0046.bw2 q ω) 1
+  [theorem] Pool.P0046.fresh_slot_set   axioms: propext, Quot.sound, Classical.choice
+      ∀ {σ : Type u_2} {κ : Type u_3} [inst : Fintype σ] [inst_1 : Fintype κ] [inst_2 : DecidableEq σ]
+        [inst_3 : DecidableEq κ] (q : σ → κ → Real) (s₀ : σ) (p : Real),
+        (∀ (c : κ), Eq (q s₀ c) p) →
+          ∀ (X : (σ → κ → Bool) → Finset κ),
+            (∀ (ω ω' : σ → κ → Bool), (∀ (s : σ), Ne s s₀ → Eq (ω s) (ω' s)) → Eq (X ω) (X ω')) →
+              ∀ (G : Finset κ → Finset κ → Real),
+                Eq
+                  (Finset.univ.sum fun ω =>
+                    instHMul.hMul (Pool.P0046.bw2 q ω) (G (X ω) (Finset.filter (fun c => Eq (ω s₀ c) Bool.true) (X ω))))
+                  (Finset.univ.sum fun ω =>
+                    instHMul.hMul (Pool.P0046.bw2 q ω)
+                      ((X ω).powerset.sum fun F =>
+                        instHMul.hMul
+                          (instHMul.hMul (instHPow.hPow p F.card)
+                            (instHPow.hPow (instHSub.hSub 1 p) (instHSub.hSub (X ω).card F.card)))
+                          (G (X ω) F)))
+  [theorem] Pool.P0046.bE_mul_of_indep   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (q : I → Real) (P : I → Prop) [DecidablePred P]
+        (f g : (I → Bool) → Real),
+        (∀ (ω ω' : I → Bool), (∀ (i : I), P i → Eq (ω i) (ω' i)) → Eq (f ω) (f ω')) →
+          (∀ (ω ω' : I → Bool), (∀ (i : I), Not (P i) → Eq (ω i) (ω' i)) → Eq (g ω) (g ω')) →
+            Eq (Pool.P0046.bE q fun ω => instHMul.hMul (f ω) (g ω)) (instHMul.hMul (Pool.P0046.bE q f) (Pool.P0046.bE q g))
+  [theorem] Pool.P0046.bE_ind   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (q : I → Real) (a : I),
+        Eq (Pool.P0046.bE q fun x => ite (Eq (x a) Bool.true) 1 0) (q a)
+  [theorem] Pool.P0046.bw_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} [inst : Fintype I] [DecidableEq I] {q : I → Real},
+        (∀ (i : I), And (Real.instLE.le 0 (q i)) (Real.instLE.le (q i) 1)) →
+          ∀ (ω : I → Bool), Real.instLE.le 0 (Pool.P0046.bw q ω)
+  [theorem] Pool.P0046.bprob_exists_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {q : I → Real},
+        (∀ (i : I), And (Real.instLE.le 0 (q i)) (Real.instLE.le (q i) 1)) →
+          ∀ {β : Type u_2} (S : Finset β) (P : β → (I → Bool) → Prop),
+            Real.instLE.le (Pool.P0046.bprob q fun ω => Exists fun b => And (SetLike.instMembership.mem S b) (P b ω))
+              (S.sum fun b => Pool.P0046.bprob q (P b))
+  [theorem] Pool.P0046.sum_bw   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] (q : I → Real),
+        Eq (Finset.univ.sum fun ω => Pool.P0046.bw q ω) 1
+  [def] Pool.P0046.bw2   axioms: propext, Quot.sound, Classical.choice
+      {σ : Type u_2} → {κ : Type u_3} → [Fintype σ] → [Fintype κ] → (σ → κ → Real) → (σ → κ → Bool) → Real
+  [theorem] Pool.P0046.fresh_slot   axioms: propext, Quot.sound, Classical.choice
+      ∀ {σ : Type u_2} {κ : Type u_3} [inst : Fintype σ] [inst_1 : Fintype κ] [inst_2 : DecidableEq σ]
+        [inst_3 : DecidableEq κ] (q : σ → κ → Real) (s₀ : σ) (p : Real),
+        (∀ (c : κ), Eq (q s₀ c) p) →
+          ∀ (X : (σ → κ → Bool) → Finset κ),
+            (∀ (ω ω' : σ → κ → Bool), (∀ (s : σ), Ne s s₀ → Eq (ω s) (ω' s)) → Eq (X ω) (X ω')) →
+              ∀ (G : (σ → κ → Bool) → Finset κ → Real),
+                (∀ (ω ω' : σ → κ → Bool), (∀ (s : σ), Ne s s₀ → Eq (ω s) (ω' s)) → Eq (G ω) (G ω')) →
+                  Eq
+                    (Finset.univ.sum fun ω =>
+                      instHMul.hMul (Pool.P0046.bw2 q ω) (G ω (Finset.filter (fun c => Eq (ω s₀ c) Bool.true) (X ω))))
+                    (Finset.univ.sum fun ω =>
+                      instHMul.hMul (Pool.P0046.bw2 q ω)
+                        ((X ω).powerset.sum fun F =>
+                          instHMul.hMul
+                            (instHMul.hMul (instHPow.hPow p F.card)
+                              (instHPow.hPow (instHSub.hSub 1 p) (instHSub.hSub (X ω).card F.card)))
+                            (G ω F)))
+  [theorem] Pool.P0046.bprob_le_one   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {q : I → Real},
+        (∀ (i : I), And (Real.instLE.le 0 (q i)) (Real.instLE.le (q i) 1)) →
+          ∀ (P : (I → Bool) → Prop), Real.instLE.le (Pool.P0046.bprob q P) 1
+  [theorem] Pool.P0046.bprob_mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} [inst : Fintype I] [inst_1 : DecidableEq I] {q : I → Real},
+        (∀ (i : I), And (Real.instLE.le 0 (q i)) (Real.instLE.le (q i) 1)) →
+          ∀ {P P' : (I → Bool) → Prop},
+            (∀ (ω : I → Bool), P ω → P' ω) → Real.instLE.le (Pool.P0046.bprob q P) (Pool.P0046.bprob q P')
+  [theorem] Pool.P0046.fresh_slot_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {σ : Type u_2} {κ : Type u_3} [inst : Fintype σ] [inst_1 : Fintype κ] [inst_2 : DecidableEq σ]
+        [inst_3 : DecidableEq κ] (q : σ → κ → Real),
+        (∀ (s : σ) (c : κ), And (Real.instLE.le 0 (q s c)) (Real.instLE.le (q s c) 1)) →
+          ∀ (s₀ : σ) (p : Real),
+            (∀ (c : κ), Eq (q s₀ c) p) →
+              ∀ (X : (σ → κ → Bool) → Finset κ),
+                (∀ (ω ω' : σ → κ → Bool), (∀ (s : σ), Ne s s₀ → Eq (ω s) (ω' s)) → Eq (X ω) (X ω')) →
+                  ∀ (A : Finset κ → Finset κ → Prop) [inst_4 : (Q F : Finset κ) → Decidable (A Q F)] (δ : Real),
+                    (∀ (Q : Finset κ),
+                        Real.instLE.le
+                          (Q.powerset.sum fun F =>
+                            instHMul.hMul
+                              (instHMul.hMul (instHPow.hPow p F.card)
+                                (instHPow.hPow (instHSub.hSub 1 p) (instHSub.hSub Q.card F.card)))
+                              (ite (A Q F) 1 0))
+                          δ) →
+                      Real.instLE.le
+                        (Finset.univ.sum fun ω =>
+                          instHMul.hMul (Pool.P0046.bw2 q ω)
+                            (ite (A (X ω) (Finset.filter (fun c => Eq (ω s₀ c) Bool.true) (X ω))) 1 0))
+                        δ
+  [def] Pool.P0046.bE   axioms: propext, Quot.sound, Classical.choice
+      {I : Type u_1} → [Fintype I] → [DecidableEq I] → (I → Real) → ((I → Bool) → Real) → Real
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

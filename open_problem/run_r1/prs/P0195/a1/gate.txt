@@ -1,0 +1,153 @@
+=== Gate report for P0195 (pool HEAD 855f41303e; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: MgfConc.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (12; statements printed without notations; axioms walked):
+  [def] Pool.P0195.MgfUp   axioms: propext, Classical.choice, Quot.sound
+      {Z : Type} →
+        [Fintype Z] → PMF Z → ((s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real) → (Nat → Real) → (Nat → Real) → Prop
+  [theorem] Pool.P0195.mgfUp_of_incrV   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real) {r v : Nat → Real},
+        Pool.P0158.IncrV ν D r v → Pool.P0195.MgfUp ν D r v
+  [theorem] Pool.P0195.runSum_gD_det_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} (v : Nat → Real),
+        (∀ (s : Nat), Real.instLE.le 0 (v s)) →
+          ∀ (gate : (s : Nat) → (Fin s → Z) → Bool) (a b t : Nat) (ω : Fin t → Z),
+            Real.instLE.le (Pool.P0092.runSum (Pool.P0139.gD (fun s x => v s) gate a b) t ω)
+              ((Finset.Ico a b).sum fun s => ite (instLTNat.lt s t) (v s) 0)
+  [theorem] Pool.P0195.interval_tail_neg_mgf   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real)
+        (gate : (s : Nat) → (Fin s → Z) → Bool) {r v : Nat → Real},
+        Pool.P0195.MgfUp ν (fun s ω => Real.instNeg.neg (D s ω)) r v →
+          (∀ (s : Nat), Real.instLE.le 0 (v s)) →
+            ∀ {ρ L : Real},
+              Real.instLT.lt 0 ρ →
+                Real.instLT.lt 0 L →
+                  ∀ {a b T : Nat},
+                    instLENat.le b T →
+                      (∀ (s : Nat), instLENat.le a s → instLTNat.lt s b → Real.instLE.le (r s) ρ) →
+                        Real.instLE.le
+                          (Pool.P0092.probGe ν T
+                            (fun ω => Real.instNeg.neg (Pool.P0092.runSum (Pool.P0139.gD D gate a b) T ω))
+                            (Pool.P0158.widV ((Finset.Ico a b).sum fun s => v s) ρ L))
+                          (Real.exp (Real.instNeg.neg L))
+  [theorem] Pool.P0195.runSum_comp   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real) (v : Nat → Real)
+        (gate : (s : Nat) → (Fin s → Z) → Bool) (a b : Nat) (κ : Real) (t : Nat) (ω : Fin t → Z),
+        Eq
+          (Pool.P0092.runSum
+            (Pool.P0139.gD
+              (fun s ω =>
+                ite (And (instLENat.le a s) (instLTNat.lt s b))
+                  (instHSub.hSub (instHMul.hMul κ (D s ω)) (instHMul.hMul (instHPow.hPow κ 2) (v s))) 0)
+              gate a b)
+            t ω)
+          (instHSub.hSub (instHMul.hMul κ (Pool.P0092.runSum (Pool.P0139.gD D gate a b) t ω))
+            (instHMul.hMul (instHPow.hPow κ 2) (Pool.P0092.runSum (Pool.P0139.gD (fun s x => v s) gate a b) t ω)))
+  [theorem] Pool.P0195.interval_tail_mgf   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real)
+        (gate : (s : Nat) → (Fin s → Z) → Bool) {r v : Nat → Real},
+        Pool.P0195.MgfUp ν D r v →
+          (∀ (s : Nat), Real.instLE.le 0 (v s)) →
+            ∀ {ρ L : Real},
+              Real.instLT.lt 0 ρ →
+                Real.instLT.lt 0 L →
+                  ∀ {a b T : Nat},
+                    instLENat.le b T →
+                      (∀ (s : Nat), instLENat.le a s → instLTNat.lt s b → Real.instLE.le (r s) ρ) →
+                        Real.instLE.le
+                          (Pool.P0092.probGe ν T (Pool.P0092.runSum (Pool.P0139.gD D gate a b) T)
+                            (Pool.P0158.widV ((Finset.Ico a b).sum fun s => v s) ρ L))
+                          (Real.exp (Real.instNeg.neg L))
+  [theorem] Pool.P0195.prob_not_goodV_mgf   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real)
+        (gate : (s : Nat) → (Fin s → Z) → Bool) {r v : Nat → Real},
+        Pool.P0195.MgfUp ν D r v →
+          Pool.P0195.MgfUp ν (fun s ω => Real.instNeg.neg (D s ω)) r v →
+            (∀ (s : Nat), Real.instLE.le 0 (v s)) →
+              ∀ (ρ : Nat → Nat → Real),
+                (∀ (a b : Nat), Real.instLT.lt 0 (ρ a b)) →
+                  (∀ (a b s : Nat), instLENat.le a s → instLTNat.lt s b → Real.instLE.le (r s) (ρ a b)) →
+                    ∀ {L : Real},
+                      Real.instLT.lt 0 L →
+                        ∀ (T : Nat),
+                          Real.instLE.le
+                            (Finset.univ.sum fun ω =>
+                              instHMul.hMul (Pool.P0092.wgt ν ω) (ite (Pool.P0158.GoodV D gate v ρ L T ω) 0 1))
+                            (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2))
+                              (Real.exp (Real.instNeg.neg L)))
+  [theorem] Pool.P0195.prod_mgf   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Y : Type} [inst : Fintype Y] {B : Nat} (w : Y → Real),
+        (∀ (y : Y), Real.instLE.le 0 (w y)) →
+          Eq (Finset.univ.sum fun y => w y) 1 →
+            ∀ (g : Fin B → Y → Real),
+              (∀ (t : Fin B), Eq (Finset.univ.sum fun y => instHMul.hMul (w y) (g t y)) 0) →
+                ∀ {κ : Real},
+                  (∀ (t : Fin B) (y : Y), Ne (w y) 0 → Real.instLE.le (instHMul.hMul κ (g t y)) 1) →
+                    Real.instLE.le
+                      (Finset.univ.sum fun z =>
+                        instHMul.hMul (Finset.univ.prod fun t => w (z t))
+                          (Real.exp (instHMul.hMul κ (Finset.univ.sum fun t => g t (z t)))))
+                      (Real.exp
+                        (instHMul.hMul (instHPow.hPow κ 2)
+                          (Finset.univ.sum fun t => Finset.univ.sum fun y => instHMul.hMul (w y) (instHPow.hPow (g t y) 2))))
+  [theorem] Pool.P0195.mgfUp_of_rounds   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Y : Type} [inst : Fintype Y] {B : Nat} (ν : PMF (Fin B → Y)) (w : Y → Real),
+        (∀ (y : Y), Real.instLE.le 0 (w y)) →
+          Eq (Finset.univ.sum fun y => w y) 1 →
+            (∀ (zc : Fin B → Y), Eq (PMF.instFunLike.coe ν zc).toReal (Finset.univ.prod fun t => w (zc t))) →
+              ∀ (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Fin B → Y) → Real)
+                (g : (s : Nat) → (Fin s → Fin B → Y) → Fin B → Y → Real),
+                (∀ (s : Nat) (ω : Fin s → Fin B → Y) (zc : Fin B → Y),
+                    Eq (D s (Fin.snoc ω zc)) (Finset.univ.sum fun t => g s ω t (zc t))) →
+                  (∀ (s : Nat) (ω : Fin s → Fin B → Y) (t : Fin B),
+                      Eq (Finset.univ.sum fun y => instHMul.hMul (w y) (g s ω t y)) 0) →
+                    ∀ {r v : Nat → Real},
+                      (∀ (s : Nat) (ω : Fin s → Fin B → Y) (t : Fin B) (y : Y),
+                          Ne (w y) 0 → Real.instLE.le (g s ω t y) (r s)) →
+                        (∀ (s : Nat) (ω : Fin s → Fin B → Y),
+                            Real.instLE.le
+                              (Finset.univ.sum fun t =>
+                                Finset.univ.sum fun y => instHMul.hMul (w y) (instHPow.hPow (g s ω t y) 2))
+                              (v s)) →
+                          Pool.P0195.MgfUp ν D r v
+  [theorem] Pool.P0195.Tests.range_needed   axioms: propext, Classical.choice, Quot.sound
+      And
+        (Eq
+          (Finset.univ.sum fun y =>
+            instHMul.hMul (ite (Eq y Bool.true) (1 / 10000) (9999 / 10000)) (ite (Eq y Bool.true) (9999 / 100) (-1 / 100)))
+          0)
+        (Not
+          (Real.instLE.le
+            (Finset.univ.sum fun y =>
+              instHMul.hMul (ite (Eq y Bool.true) (1 / 10000) (9999 / 10000))
+                (Real.exp (instHMul.hMul 1 (ite (Eq y Bool.true) (9999 / 100) (-1 / 100)))))
+            (Real.exp
+              (instHMul.hMul (instHPow.hPow 1 2)
+                (Finset.univ.sum fun y =>
+                  instHMul.hMul (ite (Eq y Bool.true) (1 / 10000) (9999 / 10000))
+                    (instHPow.hPow (ite (Eq y Bool.true) (9999 / 100) (-1 / 100)) 2))))))
+  [theorem] Pool.P0195.Tests.slot_goodV_mgf   axioms: propext, Classical.choice, Quot.sound
+      ∀ (L : Real),
+        Real.instLT.lt 0 L →
+          ∀ (T : Nat) (gate : (s : Nat) → (Fin s → Fin 4) → Bool),
+            Real.instLE.le
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0092.wgt Pool.P0158.Tests.ν4 ω)
+                  (ite
+                    (Pool.P0158.GoodV (fun s ω => instHSub.hSub (Pool.P0158.Tests.Ys s ω) 1) gate Pool.P0158.Tests.cs
+                      (Pool.P0158.rmax1 Pool.P0158.Tests.cs) L T ω)
+                    0 1))
+              (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2)) (Real.exp (Real.instNeg.neg L)))
+  [theorem] Pool.P0195.Tests.unit_mgf_round_range   axioms: propext, Classical.choice, Quot.sound
+      Real.instLE.le
+        (Finset.univ.sum fun z =>
+          instHMul.hMul (Finset.univ.prod fun t => (fun y => ite (Eq y Bool.true) (1 / 4) (3 / 4)) (z t))
+            (Real.exp (instHMul.hMul (1 / 3) (Finset.univ.sum fun t => (fun x y => ite (Eq y Bool.true) 3 (-1)) t (z t)))))
+        (Real.exp
+          (instHMul.hMul (instHPow.hPow (1 / 3) 2)
+            (Finset.univ.sum fun t =>
+              Finset.univ.sum fun y =>
+                instHMul.hMul ((fun y => ite (Eq y Bool.true) (1 / 4) (3 / 4)) y)
+                  (instHPow.hPow ((fun x y => ite (Eq y Bool.true) 3 (-1)) t y) 2))))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

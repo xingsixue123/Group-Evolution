@@ -1,0 +1,232 @@
+=== Gate report for P0074 (pool HEAD 446e252cfb; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Cert.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (10; statements printed without notations; axioms walked):
+  [theorem] Pool.P0074.mem_tpools_of_start   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {C : ι → Nat → Real} {θ : Real}
+        {R K D Lv : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat},
+        instLTNat.lt 0 D →
+          ∀ {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {u r ℓ : Nat} {f : ι},
+            SetLike.instMembership.mem
+                (Pool.P0065.startPools E thr0 D Lv Bt ωs (instHAdd.hAdd u 1)
+                  (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ (instHAdd.hAdd u 1)) r ℓ)
+                f →
+              instLENat.le (E f) u →
+                Exists fun r' =>
+                  Exists fun ℓ' =>
+                    SetLike.instMembership.mem (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ (instHAdd.hAdd u 1) r' ℓ') f
+  [theorem] Pool.P0074.present_back   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {C : ι → Nat → Real} {θ : Real}
+        {R K D Lv : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat},
+        instLTNat.lt 0 D →
+          ∀ {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {f : ι} (d x u : Nat),
+            Eq x (instHAdd.hAdd u d) →
+              instLENat.le (E f) u →
+                (Exists fun r =>
+                    Exists fun ℓ =>
+                      SetLike.instMembership.mem
+                        (Pool.P0065.startPools E thr0 D Lv Bt ωs x (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ x) r ℓ)
+                        f) →
+                  Exists fun r =>
+                    Exists fun ℓ =>
+                      SetLike.instMembership.mem
+                        (Pool.P0065.startPools E thr0 D Lv Bt ωs u (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ u) r ℓ)
+                        f
+  [theorem] Pool.P0074.evict_spec   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {C : ι → Nat → Real} {θ : Real}
+        {R K D Lv : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ {T : Nat} (cstar : Nat → Nat → ι),
+                (∀ (j a : Nat),
+                    instLENat.le j (instHSub.hSub D 1) → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                  (∀ (j a : Nat),
+                      instLENat.le j (instHSub.hSub D 1) →
+                        Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                    ∀ {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {j a e : Nat},
+                      instLTNat.lt j D →
+                        Nat.instDvd.dvd (Bt j) a →
+                          Eq (Pool.P0065.evict E thr0 C θ R K D Lv Bt lev T cstar ωs φ j a) (Option.some e) →
+                            And (Eq (E (cstar j a)) a)
+                              (Exists fun x =>
+                                And (instLENat.le a x)
+                                  (And (Eq (instHAdd.hAdd x 1) e)
+                                    (And (instLENat.le e T)
+                                      (And
+                                        (Pool.P0065.SAlive E thr0 C θ R K D Lv Bt lev (Pool.P0065.forceS ωs (cstar j a))
+                                          (Pool.P0065.forceF K φ (cstar j a)) x (cstar j a))
+                                        (Not
+                                          (Pool.P0065.Alive E thr0 C θ R K D Lv Bt lev (Pool.P0065.forceS ωs (cstar j a))
+                                            (Pool.P0065.forceF K φ (cstar j a)) (instHAdd.hAdd x 1) (cstar j a)))))))
+  [theorem] Pool.P0074.evict_cert   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ {T : Nat} (cu : Nat → ι → Real) (cstar : Nat → Nat → ι),
+                (∀ (j a : Nat),
+                    instLENat.le j (instHSub.hSub D 1) → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                  (∀ (j a : Nat),
+                      instLENat.le j (instHSub.hSub D 1) →
+                        Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                    ∀ {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {j a e : Nat},
+                      instLTNat.lt j D →
+                        Nat.instDvd.dvd (Bt j) a →
+                          Eq (ωs (cstar j a)) Bool.false →
+                            Eq (Pool.P0065.evict E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev T cstar ωs φ j a)
+                                (Option.some e) →
+                              ∀ (A : Nat → Real) (Rh : Real),
+                                (∀ (u : Nat) (f : ι),
+                                    (Exists fun r =>
+                                        Exists fun ℓ =>
+                                          SetLike.instMembership.mem
+                                            (Pool.P0065.startPools E thr0 D Lv Bt ωs u
+                                              (Pool.P0065.tpools E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev ωs φ u) r ℓ)
+                                            f) →
+                                      Real.instLE.le (A u) (instHAdd.hAdd (cu u f) Rh)) →
+                                  Real.instLE.le ((Finset.Ico a e).sum fun u => A u)
+                                    (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico a e).sum fun u => cu u (cstar j a)) θ)
+                                      (instHMul.hMul (instHSub.hSub e a).cast Rh))
+  [theorem] Pool.P0074.sum_le_pieceSum_interval   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E : ι → Nat} (cu : Nat → ι → Real) (A : Nat → Real) (α β : Real),
+        Real.instLE.le 0 β →
+          ∀ (t : Nat) (ch : List ι) (a : Nat),
+            Pool.P0030.ChainOK E t ch a →
+              (∀ (f : ι),
+                  List.instMembership.mem ch f →
+                    ∀ (s s' : Nat),
+                      instLENat.le (E f) s →
+                        instLENat.le s s' →
+                          instLENat.le s' t →
+                            Real.instLE.le ((Finset.Ico s s').sum fun u => A u)
+                              (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f) α)
+                                (instHMul.hMul β (instHSub.hSub s' s).cast))) →
+                Real.instLE.le ((Finset.Ico a t).sum fun u => A u)
+                  (instHAdd.hAdd
+                    (instHAdd.hAdd (Pool.P0030.pieceSum E (Pool.P0061.cumL cu) t ch a) (instHMul.hMul ch.length.cast α))
+                    (instHMul.hMul β (instHSub.hSub t a).cast))
+  [theorem] Pool.P0074.thread_cert   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat},
+        instLTNat.lt 0 D →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ (cu : Nat → ι → Real) {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {c : ι},
+                Eq (ωs c) Bool.false →
+                  ∀ {x : Nat},
+                    instLENat.le (E c) x →
+                      Pool.P0065.SAlive E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev (Pool.P0065.forceS ωs c)
+                          (Pool.P0065.forceF K φ c) x c →
+                        Not
+                            (Pool.P0065.Alive E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev (Pool.P0065.forceS ωs c)
+                              (Pool.P0065.forceF K φ c) (instHAdd.hAdd x 1) c) →
+                          ∀ (A : Nat → Real) (Rh : Real),
+                            (∀ (u : Nat) (f : ι),
+                                (Exists fun r =>
+                                    Exists fun ℓ =>
+                                      SetLike.instMembership.mem
+                                        (Pool.P0065.startPools E thr0 D Lv Bt ωs u
+                                          (Pool.P0065.tpools E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev ωs φ u) r ℓ)
+                                        f) →
+                                  Real.instLE.le (A u) (instHAdd.hAdd (cu u f) Rh)) →
+                              Real.instLE.le ((Finset.Ico (E c) (instHAdd.hAdd x 1)).sum fun u => A u)
+                                (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico (E c) (instHAdd.hAdd x 1)).sum fun u => cu u c) θ)
+                                  (instHMul.hMul (instHSub.hSub (instHAdd.hAdd x 1) (E c)).cast Rh))
+  [theorem] Pool.P0074.mem_start_of_tpools   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {C : ι → Nat → Real} {θ : Real}
+        {R K D Lv : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool}
+        {u r ℓ : Nat} {f : ι},
+        SetLike.instMembership.mem (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ (instHAdd.hAdd u 1) r ℓ) f →
+          Exists fun ℓ' =>
+            SetLike.instMembership.mem
+              (Pool.P0065.startPools E thr0 D Lv Bt ωs u (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ u) r ℓ') f
+  [theorem] Pool.P0074.thread_cert_interval   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat},
+        instLTNat.lt 0 D →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ (cu : Nat → ι → Real) {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {c : ι},
+                Eq (ωs c) Bool.false →
+                  ∀ {x : Nat},
+                    instLENat.le (E c) x →
+                      Pool.P0065.SAlive E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev (Pool.P0065.forceS ωs c)
+                          (Pool.P0065.forceF K φ c) x c →
+                        Not
+                            (Pool.P0065.Alive E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev (Pool.P0065.forceS ωs c)
+                              (Pool.P0065.forceF K φ c) (instHAdd.hAdd x 1) c) →
+                          ∀ (A : Nat → Real) (α β : Real),
+                            Real.instLE.le 0 α →
+                              Real.instLE.le 0 β →
+                                (∀ (f : ι) (s s' : Nat),
+                                    instLENat.le s s' →
+                                      (∀ (u : Nat),
+                                          instLENat.le s u →
+                                            instLTNat.lt u s' →
+                                              Exists fun r =>
+                                                Exists fun ℓ =>
+                                                  SetLike.instMembership.mem
+                                                    (Pool.P0065.startPools E thr0 D Lv Bt ωs u
+                                                      (Pool.P0065.tpools E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev ωs φ u)
+                                                      r ℓ)
+                                                    f) →
+                                        Real.instLE.le ((Finset.Ico s s').sum fun u => A u)
+                                          (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f) α)
+                                            (instHMul.hMul β (instHSub.hSub s' s).cast))) →
+                                  Real.instLE.le ((Finset.Ico (E c) (instHAdd.hAdd x 1)).sum fun u => A u)
+                                    (instHAdd.hAdd
+                                      (instHAdd.hAdd
+                                        (instHAdd.hAdd ((Finset.Ico (E c) (instHAdd.hAdd x 1)).sum
+  [theorem] Pool.P0074.evict_cert_interval   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ {T : Nat} (cu : Nat → ι → Real) (cstar : Nat → Nat → ι),
+                (∀ (j a : Nat),
+                    instLENat.le j (instHSub.hSub D 1) → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                  (∀ (j a : Nat),
+                      instLENat.le j (instHSub.hSub D 1) →
+                        Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                    ∀ {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {j a e : Nat},
+                      instLTNat.lt j D →
+                        Nat.instDvd.dvd (Bt j) a →
+                          Eq (ωs (cstar j a)) Bool.false →
+                            Eq (Pool.P0065.evict E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev T cstar ωs φ j a)
+                                (Option.some e) →
+                              ∀ (A : Nat → Real) (α β : Real),
+                                Real.instLE.le 0 α →
+                                  Real.instLE.le 0 β →
+                                    (∀ (f : ι) (s s' : Nat),
+                                        instLENat.le s s' →
+                                          (∀ (u : Nat),
+                                              instLENat.le s u →
+                                                instLTNat.lt u s' →
+                                                  Exists fun r =>
+                                                    Exists fun ℓ =>
+                                                      SetLike.instMembership.mem
+                                                        (Pool.P0065.startPools E thr0 D Lv Bt ωs u
+                                                          (Pool.P0065.tpools E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev ωs
+                                                            φ u)
+                                                          r ℓ)
+                                                        f) →
+                                            Real.instLE.le ((Finset.Ico s s').sum fun u => A u)
+                                              (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f) α)
+                                                (i
+  [theorem] Pool.P0074.Tests.learner_hyp_satisfiable   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (cu : Nat → ι → Real),
+        (∀ (u : Nat) (f : ι), Real.instLE.le 0 (cu u f)) →
+          ∀ (α β : Real),
+            Real.instLE.le 0 α →
+              Real.instLE.le 0 β →
+                ∀ (P : ι → Nat → Prop) (f : ι) (s s' : Nat),
+                  instLENat.le s s' →
+                    (∀ (u : Nat), instLENat.le s u → instLTNat.lt u s' → P f u) →
+                      Real.instLE.le ((Finset.Ico s s').sum fun u => 0)
+                        (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f) α)
+                          (instHMul.hMul β (instHSub.hSub s' s).cast))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

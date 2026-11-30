@@ -1,0 +1,535 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.prob_not_stepGood",
+  "external_refs": 327,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0139.gD",
+   "Pool.P0092.wgt",
+   "Pool.P0092.probGe_exists_le",
+   "Pool.P0092.runSum",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0149.tail_of_step",
+   "Pool.P0149.StepGood",
+   "Pool.P0092.probGe_mono",
+   "Pool.P0092.probGe"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) {\u03ba : Real},\n  Real.instLT.lt 0 \u03ba \u2192\n    (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z),\n        Real.instLE.le\n          (Finset.univ.sum fun z =>\n            instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (Real.exp (instHMul.hMul \u03ba (D s (Fin.snoc \u03c9' z)))))\n          1) \u2192\n      \u2200 (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (L : Real) (T : Nat),\n        Real.instLE.le\n          (Finset.univ.sum fun \u03c9 =>\n            instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9) (ite (Pool.P0149.StepGood D gate (instHDiv.hDiv L \u03ba) T \u03c9) 0 1))\n          (instHMul.hMul (instHPow.hPow (instHAdd.hAdd T.cast 1) 2) (Real.exp (Real.instNeg.neg L)))",
+  "stmt_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0149.StepGood"
+  ],
+  "type_hash": "3123268763",
+  "value_hash": "888349357"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.ixV_one_step",
+  "external_refs": 366,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0146.obsMass",
+   "Pool.P0047.exp_ix_le",
+   "Pool.P0146.obsMass_nonneg",
+   "Pool.P0092.sum_toReal_one",
+   "Pool.P0149.ixEstV",
+   "Pool.P0149.ixErrV"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (Y : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Real)\n  (\u2113 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) (obs : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) {\u03b3 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z) (z : Z), Real.instLE.le 0 (Y s \u03c9' z)) \u2192\n      (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z) (z : Z), Real.instLE.le (Y s \u03c9' z) 1) \u2192\n        (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z), Real.instLE.le 0 (\u2113 s \u03c9')) \u2192\n          (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z),\n              Real.instLE.le\n                (Finset.univ.sum fun z =>\n                  instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (ite (Eq (obs s \u03c9' z) Bool.true) (Y s \u03c9' z) 0))\n                (instHMul.hMul (\u2113 s \u03c9') (Pool.P0146.obsMass \u03bd obs s \u03c9'))) \u2192\n            \u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z),\n              Real.instLE.le\n                (Finset.univ.sum fun z =>\n                  instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal\n                    (Real.exp (instHMul.hMul (instHMul.hMul 2 \u03b3) (Pool.P0149.ixErrV \u03bd Y \u2113 obs \u03b3 s (Fin.snoc \u03c9' z)))))\n                1",
+  "stmt_deps": [
+   "Pool.P0146.obsMass",
+   "Pool.P0149.ixErrV"
+  ],
+  "type_hash": "1175303145",
+  "value_hash": "4107137824"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.prob_not_stepGood_family",
+  "external_refs": 131,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0149.prob_not_stepGood",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0149.StepGood"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) {\u03b9 : Type} (I : Finset \u03b9)\n  (D : \u03b9 \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (gate : \u03b9 \u2192 (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) {\u03ba : Real},\n  Real.instLT.lt 0 \u03ba \u2192\n    (\u2200 (i : \u03b9),\n        SetLike.instMembership.mem I i \u2192\n          \u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z),\n            Real.instLE.le\n              (Finset.univ.sum fun z =>\n                instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (Real.exp (instHMul.hMul \u03ba (D i s (Fin.snoc \u03c9' z)))))\n              1) \u2192\n      \u2200 (L : Real) (T : Nat),\n        Real.instLE.le\n          (Finset.univ.sum fun \u03c9 =>\n            instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9)\n              (ite\n                (\u2200 (i : \u03b9), SetLike.instMembership.mem I i \u2192 Pool.P0149.StepGood (D i) (gate i) (instHDiv.hDiv L \u03ba) T \u03c9)\n                0 1))\n          (instHMul.hMul I.card.cast\n            (instHMul.hMul (instHPow.hPow (instHAdd.hAdd T.cast 1) 2) (Real.exp (Real.instNeg.neg L))))",
+  "stmt_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0149.StepGood"
+  ],
+  "type_hash": "3574393809",
+  "value_hash": "394555655"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.ixErrV",
+  "external_refs": 15,
+  "kind": "def",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192\n  [Fintype Z] \u2192\n    PMF Z \u2192\n      ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Real) \u2192\n        ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) \u2192\n          ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) \u2192 Real \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0149.ixEstV"
+  ],
+  "type_hash": "3954046824",
+  "value_hash": "2215749599"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.tail_of_step",
+  "external_refs": 196,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0139.gD",
+   "Pool.P0092.wgt",
+   "Pool.P0092.runSum",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0092.probGe",
+   "Pool.P0149.expSum_le_of_step"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) {\u03ba : Real},\n  Real.instLT.lt 0 \u03ba \u2192\n    (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z),\n        Real.instLE.le\n          (Finset.univ.sum fun z =>\n            instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (Real.exp (instHMul.hMul \u03ba (D s (Fin.snoc \u03c9' z)))))\n          1) \u2192\n      \u2200 (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (a b T : Nat) (L : Real),\n        Real.instLE.le (Pool.P0092.probGe \u03bd T (Pool.P0092.runSum (Pool.P0139.gD D gate a b) T) (instHDiv.hDiv L \u03ba))\n          (Real.exp (Real.instNeg.neg L))",
+  "stmt_deps": [
+   "Pool.P0139.gD",
+   "Pool.P0092.runSum",
+   "Pool.P0092.probGe"
+  ],
+  "type_hash": "710376685",
+  "value_hash": "3767929012"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.StepGood",
+  "external_refs": 13,
+  "kind": "def",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192\n  ((s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) \u2192\n    ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192 Real \u2192 (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prop",
+  "stmt_deps": [
+   "Pool.P0139.gD",
+   "Pool.P0092.runSum"
+  ],
+  "type_hash": "1438564010",
+  "value_hash": "1416996289"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.ixEstV_le_of_good",
+  "external_refs": 199,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0146.runSum_sub",
+   "Pool.P0139.gD",
+   "Pool.P0092.runSum",
+   "Pool.P0149.StepGood",
+   "Pool.P0149.ixEstV",
+   "Pool.P0149.ixErrV"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (Y : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Real)\n  (\u2113 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) (obs : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) (\u03b3 : Real)\n  (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (L : Real) {t : Nat} {\u03c9 : Fin t \u2192 Z},\n  Pool.P0149.StepGood (Pool.P0149.ixErrV \u03bd Y \u2113 obs \u03b3) gate (instHDiv.hDiv L (instHMul.hMul 2 \u03b3)) t \u03c9 \u2192\n    \u2200 {a b : Nat},\n      instLENat.le a b \u2192\n        instLENat.le b t \u2192\n          Real.instLT.lt (Pool.P0092.runSum (Pool.P0139.gD (Pool.P0149.ixEstV \u03bd Y obs \u03b3) gate a b) t \u03c9)\n            (instHAdd.hAdd (Pool.P0092.runSum (Pool.P0139.gD (fun s \u03c9 => \u2113 s (Fin.init \u03c9)) gate a b) t \u03c9)\n              (instHDiv.hDiv L (instHMul.hMul 2 \u03b3)))",
+  "stmt_deps": [
+   "Pool.P0139.gD",
+   "Pool.P0092.runSum",
+   "Pool.P0149.StepGood",
+   "Pool.P0149.ixEstV",
+   "Pool.P0149.ixErrV"
+  ],
+  "type_hash": "2538661324",
+  "value_hash": "3934937551"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.prob_not_ixGoodV",
+  "external_refs": 72,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0149.ixV_one_step",
+   "Pool.P0149.prob_not_stepGood",
+   "Pool.P0146.obsMass",
+   "Pool.P0149.ixErrV"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (Y : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Real)\n  (\u2113 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) (obs : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) {\u03b3 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z) (z : Z), Real.instLE.le 0 (Y s \u03c9' z)) \u2192\n      (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z) (z : Z), Real.instLE.le (Y s \u03c9' z) 1) \u2192\n        (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z), Real.instLE.le 0 (\u2113 s \u03c9')) \u2192\n          (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z),\n              Real.instLE.le\n                (Finset.univ.sum fun z =>\n                  instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (ite (Eq (obs s \u03c9' z) Bool.true) (Y s \u03c9' z) 0))\n                (instHMul.hMul (\u2113 s \u03c9') (Pool.P0146.obsMass \u03bd obs s \u03c9'))) \u2192\n            \u2200 (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (L : Real) (T : Nat),\n              Real.instLE.le\n                (Finset.univ.sum fun \u03c9 =>\n                  instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9)\n                    (ite\n                      (Pool.P0149.StepGood (Pool.P0149.ixErrV \u03bd Y \u2113 obs \u03b3) gate (instHDiv.hDiv L (instHMul.hMul 2 \u03b3)) T\n                        \u03c9)\n                      0 1))\n                (instHMul.hMul (instHPow.hPow (instHAdd.hAdd T.cast 1) 2) (Real.exp (Real.instNeg.neg L)))",
+  "stmt_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0149.StepGood",
+   "Pool.P0146.obsMass",
+   "Pool.P0149.ixErrV"
+  ],
+  "type_hash": "3359926650",
+  "value_hash": "3044334298"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.stepGood_prefix",
+  "external_refs": 70,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0139.runSum_gD_stable",
+   "Pool.P0139.gD",
+   "Pool.P0092.runSum",
+   "Pool.P0149.StepGood"
+  ],
+  "statement": "\u2200 {Z : Type} (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (thr : Real)\n  (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n  Pool.P0149.StepGood D gate thr (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192 Pool.P0149.StepGood D gate thr t \u03c9",
+  "stmt_deps": [
+   "Pool.P0149.StepGood"
+  ],
+  "type_hash": "1737388007",
+  "value_hash": "2395291906"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.mean_const",
+  "external_refs": 90,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0146.obsMass"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (\u2113 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real)\n  (obs : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) (s : Nat) (\u03c9' : Fin s \u2192 Z),\n  Eq\n    (Finset.univ.sum fun z =>\n      instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (ite (Eq (obs s \u03c9' z) Bool.true) (\u2113 s \u03c9') 0))\n    (instHMul.hMul (\u2113 s \u03c9') (Pool.P0146.obsMass \u03bd obs s \u03c9'))",
+  "stmt_deps": [
+   "Pool.P0146.obsMass"
+  ],
+  "type_hash": "2847247243",
+  "value_hash": "3562545579"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.expSum_le_of_step",
+  "external_refs": 160,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0139.gD",
+   "Pool.P0092.wgt",
+   "Pool.P0092.runSum",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0092.sum_toReal_one",
+   "Pool.P0064.sum_split",
+   "Pool.P0092.wgt_snoc",
+   "Pool.P0139.gD_snoc"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) {\u03ba : Real},\n  (\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Z),\n      Real.instLE.le\n        (Finset.univ.sum fun z =>\n          instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (Real.exp (instHMul.hMul \u03ba (D s (Fin.snoc \u03c9' z)))))\n        1) \u2192\n    \u2200 (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (a b t : Nat),\n      Real.instLE.le\n        (Finset.univ.sum fun \u03c9 =>\n          instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9)\n            (Real.exp (instHMul.hMul \u03ba (Pool.P0092.runSum (Pool.P0139.gD D gate a b) t \u03c9))))\n        1",
+  "stmt_deps": [
+   "Pool.P0139.gD",
+   "Pool.P0092.wgt",
+   "Pool.P0092.runSum"
+  ],
+  "type_hash": "2283544812",
+  "value_hash": "2535031129"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.ixEstV",
+  "external_refs": 24,
+  "kind": "def",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192\n  [Fintype Z] \u2192\n    PMF Z \u2192\n      ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Real) \u2192\n        ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) \u2192 Real \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0146.obsMass"
+  ],
+  "type_hash": "2317560281",
+  "value_hash": "3604576221"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.ixErrV_const",
+  "external_refs": 123,
+  "kind": "theorem",
+  "module": "Pool.P0149.IXValue",
+  "proof_deps": [
+   "Pool.P0146.obsMass",
+   "Pool.P0146.ixErr",
+   "Pool.P0149.ixEstV",
+   "Pool.P0149.ixErrV"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (\u2113 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real)\n  (obs : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) (\u03b3 : Real),\n  Eq (Pool.P0149.ixErrV \u03bd (fun s \u03c9' x => \u2113 s \u03c9') \u2113 obs \u03b3) (Pool.P0146.ixErr \u03bd \u2113 obs \u03b3)",
+  "stmt_deps": [
+   "Pool.P0146.ixErr",
+   "Pool.P0149.ixErrV"
+  ],
+  "type_hash": "2795010485",
+  "value_hash": "1227391364"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.Tests.Ydraw",
+  "external_refs": 15,
+  "kind": "def",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [],
+  "statement": "(s : Nat) \u2192 (Fin s \u2192 Prod Bool Bool) \u2192 Prod Bool Bool \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "695155153",
+  "value_hash": "3327228203"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.Tests.\u03bd4_apply",
+  "external_refs": 105,
+  "kind": "theorem",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [
+   "Pool.P0149.Tests.\u03bd4"
+  ],
+  "statement": "\u2200 (z : Prod Bool Bool), Eq (PMF.instFunLike.coe Pool.P0149.Tests.\u03bd4 z).toReal (1 / 4)",
+  "stmt_deps": [
+   "Pool.P0149.Tests.\u03bd4"
+  ],
+  "type_hash": "3123313368",
+  "value_hash": "1003785206"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.Tests.obsMass_sel",
+  "external_refs": 119,
+  "kind": "theorem",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [
+   "Pool.P0149.Tests.obsSel",
+   "Pool.P0149.Tests.\u03bd4_apply",
+   "Pool.P0149.Tests.\u03bd4",
+   "Pool.P0146.obsMass"
+  ],
+  "statement": "\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Prod Bool Bool),\n  Eq (Pool.P0146.obsMass Pool.P0149.Tests.\u03bd4 Pool.P0149.Tests.obsSel s \u03c9') (1 / 2)",
+  "stmt_deps": [
+   "Pool.P0149.Tests.obsSel",
+   "Pool.P0149.Tests.\u03bd4",
+   "Pool.P0146.obsMass"
+  ],
+  "type_hash": "3006223784",
+  "value_hash": "3141816080"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.Tests.step_fails_without_mean",
+  "external_refs": 138,
+  "kind": "theorem",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [
+   "Pool.P0092.Tests.fair",
+   "Pool.P0146.obsMass",
+   "Pool.P0092.sum_toReal_one",
+   "Pool.P0149.ixEstV",
+   "Pool.P0149.ixErrV"
+  ],
+  "statement": "Real.instLT.lt 1\n  (Finset.univ.sum fun z =>\n    instHMul.hMul (PMF.instFunLike.coe Pool.P0092.Tests.fair z).toReal\n      (Real.exp\n        (instHMul.hMul (instHMul.hMul 2 1)\n          (Pool.P0149.ixErrV Pool.P0092.Tests.fair (fun x x_1 x_2 => 1) (fun x x_1 => 0) (fun x x_1 x_2 => Bool.true) 1\n            0 (Fin.snoc Fin.elim0 z)))))",
+  "stmt_deps": [
+   "Pool.P0092.Tests.fair",
+   "Pool.P0149.ixErrV"
+  ],
+  "type_hash": "2912070834",
+  "value_hash": "1830498708"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.Tests.hmean_draw",
+  "external_refs": 127,
+  "kind": "theorem",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [
+   "Pool.P0149.Tests.obsSel",
+   "Pool.P0149.Tests.\u03bd4_apply",
+   "Pool.P0149.Tests.Ydraw",
+   "Pool.P0149.Tests.obsMass_sel",
+   "Pool.P0149.Tests.\u03bd4",
+   "Pool.P0146.obsMass",
+   "Pool.P0149.Tests.\u2113pol"
+  ],
+  "statement": "\u2200 (s : Nat) (\u03c9' : Fin s \u2192 Prod Bool Bool),\n  Real.instLE.le\n    (Finset.univ.sum fun z =>\n      instHMul.hMul (PMF.instFunLike.coe Pool.P0149.Tests.\u03bd4 z).toReal\n        (ite (Eq (Pool.P0149.Tests.obsSel s \u03c9' z) Bool.true) (Pool.P0149.Tests.Ydraw s \u03c9' z) 0))\n    (instHMul.hMul (Pool.P0149.Tests.\u2113pol s \u03c9') (Pool.P0146.obsMass Pool.P0149.Tests.\u03bd4 Pool.P0149.Tests.obsSel s \u03c9'))",
+  "stmt_deps": [
+   "Pool.P0149.Tests.obsSel",
+   "Pool.P0149.Tests.Ydraw",
+   "Pool.P0149.Tests.\u03bd4",
+   "Pool.P0146.obsMass",
+   "Pool.P0149.Tests.\u2113pol"
+  ],
+  "type_hash": "3914484208",
+  "value_hash": "3527776167"
+ },
+ {
+  "axioms": [],
+  "const": "Pool.P0149.Tests.obsSel",
+  "external_refs": 5,
+  "kind": "def",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [],
+  "statement": "(s : Nat) \u2192 (Fin s \u2192 Prod Bool Bool) \u2192 Prod Bool Bool \u2192 Bool",
+  "stmt_deps": [],
+  "type_hash": "861904735",
+  "value_hash": "1259926649"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.Tests.\u03bd4",
+  "external_refs": 87,
+  "kind": "def",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [],
+  "statement": "PMF (Prod Bool Bool)",
+  "stmt_deps": [],
+  "type_hash": "472457169",
+  "value_hash": "56123622"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.Tests.\u2113pol",
+  "external_refs": 21,
+  "kind": "def",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [],
+  "statement": "(s : Nat) \u2192 (Fin s \u2192 Prod Bool Bool) \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "2038670114",
+  "value_hash": "1446432318"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.Tests.draw_bound",
+  "external_refs": 104,
+  "kind": "theorem",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [
+   "Pool.P0149.Tests.obsSel",
+   "Pool.P0092.wgt",
+   "Pool.P0149.Tests.Ydraw",
+   "Pool.P0149.Tests.hmean_draw",
+   "Pool.P0149.Tests.\u03bd4",
+   "Pool.P0149.StepGood",
+   "Pool.P0149.prob_not_ixGoodV",
+   "Pool.P0149.Tests.\u2113pol",
+   "Pool.P0149.ixErrV"
+  ],
+  "statement": "\u2200 (\u03b3 L : Real),\n  Real.instLT.lt 0 \u03b3 \u2192\n    \u2200 (gate : (s : Nat) \u2192 (Fin s \u2192 Prod Bool Bool) \u2192 Bool) (T : Nat),\n      Real.instLE.le\n        (Finset.univ.sum fun \u03c9 =>\n          instHMul.hMul (Pool.P0092.wgt Pool.P0149.Tests.\u03bd4 \u03c9)\n            (ite\n              (Pool.P0149.StepGood\n                (Pool.P0149.ixErrV Pool.P0149.Tests.\u03bd4 Pool.P0149.Tests.Ydraw Pool.P0149.Tests.\u2113pol\n                  Pool.P0149.Tests.obsSel \u03b3)\n                gate (instHDiv.hDiv L (instHMul.hMul 2 \u03b3)) T \u03c9)\n              0 1))\n        (instHMul.hMul (instHPow.hPow (instHAdd.hAdd T.cast 1) 2) (Real.exp (Real.instNeg.neg L)))",
+  "stmt_deps": [
+   "Pool.P0149.Tests.obsSel",
+   "Pool.P0092.wgt",
+   "Pool.P0149.Tests.Ydraw",
+   "Pool.P0149.Tests.\u03bd4",
+   "Pool.P0149.StepGood",
+   "Pool.P0149.Tests.\u2113pol",
+   "Pool.P0149.ixErrV"
+  ],
+  "type_hash": "1293378687",
+  "value_hash": "2249387514"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0149.Tests.bridge_example",
+  "external_refs": 23,
+  "kind": "theorem",
+  "module": "Pool.P0149.Tests",
+  "proof_deps": [
+   "Pool.P0149.Tests.obsSel",
+   "Pool.P0149.Tests.\u03bd4",
+   "Pool.P0149.ixErrV_const",
+   "Pool.P0149.Tests.\u2113pol"
+  ],
+  "statement": "\u2200 (\u03b3 : Real),\n  Eq (Pool.P0149.ixErrV Pool.P0149.Tests.\u03bd4 (fun x x_1 x_2 => 1 / 2) Pool.P0149.Tests.\u2113pol Pool.P0149.Tests.obsSel \u03b3)\n    (Pool.P0146.ixErr Pool.P0149.Tests.\u03bd4 Pool.P0149.Tests.\u2113pol Pool.P0149.Tests.obsSel \u03b3)",
+  "stmt_deps": [
+   "Pool.P0149.Tests.obsSel",
+   "Pool.P0149.Tests.\u03bd4",
+   "Pool.P0149.Tests.\u2113pol",
+   "Pool.P0146.ixErr",
+   "Pool.P0149.ixErrV"
+  ],
+  "type_hash": "2619260017",
+  "value_hash": "2490385565"
+ }
+]

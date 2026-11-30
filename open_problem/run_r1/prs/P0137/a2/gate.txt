@@ -1,0 +1,81 @@
+=== Gate report for P0137 (pool HEAD c46e2d9834; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: CostB.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (8; statements printed without notations; axioms walked):
+  [def] Pool.P0137.KB   axioms: propext, Quot.sound, Classical.choice
+      Nat → (Nat → Nat) → (Nat → Nat → Pool.P0135.Out) → List Pool.P0135.RecB → Nat → Nat
+  [theorem] Pool.P0137.chainB_stop_unique   axioms: propext, Quot.sound, Classical.choice
+      ∀ {T : Nat} (L : List Pool.P0135.RecB) (τ : Nat),
+        Pool.P0135.ChainB T τ L →
+          ∀ (c : Nat), instLENat.le (List.filter (fun x => (instDecidableEqNat x.stop c).decide (Eq x.stop c)) L).length 1
+  [theorem] Pool.P0137.chainB_stop_gt   axioms: propext
+      ∀ {T : Nat} (L : List Pool.P0135.RecB) (τ : Nat),
+        Pool.P0135.ChainB T τ L → ∀ (y : Pool.P0135.RecB), List.instMembership.mem L y → instLTNat.lt τ y.stop
+  [theorem] Pool.P0137.card_shortB_finest   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {L : List Pool.P0135.RecB} {τ0 : Nat},
+            Pool.P0135.ChainB T τ0 L →
+              (∀ (x : Pool.P0135.RecB),
+                  List.instMembership.mem L x → Pool.P0135.RecOKB R T B t g (fun p j => Pool.P0135.IsBevEnd L p j) x) →
+                instLENat.le
+                  (List.filter
+                      (fun x =>
+                        (Pool.P0135.counted x).and
+                          (((Pool.P0135.len x).decLt (B (instHSub.hSub R 1))).decide
+                            (instLTNat.lt (Pool.P0135.len x) (B (instHSub.hSub R 1)))))
+                      L).length
+                  (instHAdd.hAdd (Pool.P0135.nBadB T B t (instHSub.hSub R 1))
+                    (List.countP (Pool.P0135.bevLe (instHSub.hSub R 1)) L))
+  [theorem] Pool.P0137.sum_sqrtB_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          Real.instLE.le
+            (List.map (fun x => (Pool.P0135.len x).cast.sqrt)
+                (List.filter Pool.P0135.counted (Pool.P0135.theWalkB R T B t g))).sum
+            (instHAdd.hAdd
+              (instHAdd.hAdd (instHDiv.hDiv T.cast (B 0).cast.sqrt)
+                ((Finset.Ico 1 R).sum fun j =>
+                  instHDiv.hDiv
+                    (instHMul.hMul (B (instHSub.hSub j 1)).cast
+                      (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub j 1)).cast)
+                    (B j).cast.sqrt))
+              (instHMul.hMul (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub R 1)).cast
+                (B (instHSub.hSub R 1)).cast.sqrt))
+  [theorem] Pool.P0137.Tests.not_chain_same_stop   axioms: propext, Quot.sound, Classical.choice
+      Not
+        (Pool.P0135.ChainB 8 0
+          (List.cons { start := 0, stop := 4, lvl := 0, free := Bool.false, out := Pool.P0135.Out.cov 4 }
+            (List.cons { start := 2, stop := 4, lvl := 1, free := Bool.false, out := Pool.P0135.Out.cov 4 } List.nil)))
+  [theorem] Pool.P0137.Tests.sqrt_J   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le
+        (List.map (fun x => (Pool.P0135.len x).cast.sqrt)
+            (List.filter Pool.P0135.counted
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI))).sum
+        (instHAdd.hAdd
+          (instHAdd.hAdd (instHDiv.hDiv 8 (Pool.P0135.Tests.BI 0).cast.sqrt)
+            ((Finset.Ico 1 2).sum fun j =>
+              instHDiv.hDiv
+                (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast
+                  (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                      (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                      (instHSub.hSub j 1)).cast)
+                (Pool.P0135.Tests.BI j).cast.sqrt))
+          (instHMul.hMul
+            (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                (instHSub.hSub 2 1)).cast
+            (Pool.P0135.Tests.BI (instHSub.hSub 2 1)).cast.sqrt))
+  [theorem] Pool.P0137.Tests.card_J   axioms: propext, Quot.sound, Classical.choice
+      instLENat.le
+        (List.filter
+            (fun x =>
+              (Pool.P0135.counted x).and
+                (((Pool.P0135.len x).decLt (Pool.P0135.Tests.BI (instHSub.hSub 2 1))).decide
+                  (instLTNat.lt (Pool.P0135.len x) (Pool.P0135.Tests.BI (instHSub.hSub 2 1)))))
+            (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)).length
+        (instHAdd.hAdd (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub 2 1))
+          (List.countP (Pool.P0135.bevLe (instHSub.hSub 2 1))
+            (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

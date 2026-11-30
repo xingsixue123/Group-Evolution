@@ -1,0 +1,181 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 14227,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Tests.lean",
+  "WalkLvl.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "fa04395f5869c158098bd86587761d5c414e96252fb95e5b61f91426f30afb14",
+ "head": "5b64ac25fd34157e54243fe08aa8994ffbbbd3bd",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0207",
+   "P0135",
+   "P0200",
+   "P0197",
+   "P0185"
+  ],
+  "tags": [
+   "walk",
+   "expectation",
+   "assembly",
+   "upper-bound"
+  ],
+  "title": "P0207's expected walk right-hand side LEVEL BY LEVEL: each level's bad count is bounded both by the expected total bad count Kb (P0185) and by its number of epoch starts NE/Bt j + 1 (nBadB_le_mult), so E[NE\u00b7a\u2080 + \u03a3_j Bt(j\u22121)\u00b7nBad_{j\u22121}\u00b7a_j + nBad_{D\u22121}\u00b7c] \u2264 NE\u00b7a\u2080 + \u03a3_j Bt(j\u22121)\u00b7a_j\u00b7min(Kb, NE/Bt(j\u22121) + 1) + c\u00b7min(Kb, NE/Bt(D\u22121) + 1) (exp_walkRHS_lvl); P0207's single weight M\u00b7Kb charges the coarse levels' weights \u221a(Bt\u00b7Kc) to all \u2248 n\u00b7polylog bad points",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0264.Tests.card_mult_example",
+   "external_refs": 30,
+   "kind": "theorem",
+   "module": "Pool.P0264.Tests",
+   "proof_deps": [
+    "Pool.P0264.card_mult_le"
+   ],
+   "statement": "instLENat.le (Finset.filter (fun s => Nat.instDvd.dvd 4 s) (Finset.range 10)).card (instHAdd.hAdd (10 / 4) 1)",
+   "stmt_deps": [],
+   "type_hash": "3305979101",
+   "value_hash": "192955548"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0264.nBadB_le_mult",
+   "external_refs": 38,
+   "kind": "theorem",
+   "module": "Pool.P0264.WalkLvl",
+   "proof_deps": [
+    "Pool.P0135.instDecidableEqOut",
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.nBadB",
+    "Pool.P0264.card_mult_le"
+   ],
+   "statement": "\u2200 (NE : Nat) (B : Nat \u2192 Nat) (t : Nat \u2192 Nat \u2192 Pool.P0135.Out) (j : Nat),\n  instLTNat.lt 0 (B j) \u2192 instLENat.le (Pool.P0135.nBadB NE B t j) (instHAdd.hAdd (instHDiv.hDiv NE (B j)) 1)",
+   "stmt_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.nBadB"
+   ],
+   "type_hash": "3137540439",
+   "value_hash": "3135084333"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0264.card_mult_le",
+   "external_refs": 230,
+   "kind": "theorem",
+   "module": "Pool.P0264.WalkLvl",
+   "proof_deps": [],
+   "statement": "\u2200 (NE B : Nat),\n  instLTNat.lt 0 B \u2192\n    instLENat.le (Finset.filter (fun s => Nat.instDvd.dvd B s) (Finset.range NE)).card\n      (instHAdd.hAdd (instHDiv.hDiv NE B) 1)",
+   "stmt_deps": [],
+   "type_hash": "896344538",
+   "value_hash": "2964831128"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0264.exp_walkRHS_lvl",
+   "external_refs": 305,
+   "kind": "theorem",
+   "module": "Pool.P0264.WalkLvl",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.dzUpd",
+    "Pool.P0048.wtv_nonneg",
+    "Pool.P0264.nBadB_le_mult",
+    "Pool.P0135.nBadB",
+    "Pool.P0156.gChat",
+    "Pool.P0082.SlotC",
+    "Pool.P0200.wR_nonneg_\u03bc",
+    "Pool.P0197.sum_card_filter_eq",
+    "Pool.P0048.wtv",
+    "Pool.P0168.fChat",
+    "Pool.P0048.sum_wtv",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0097.sum_wR",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0176.sortLay",
+    "Pool.P0186.outMix",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0197.nBadB_le",
+    "Pool.P0200.zE",
+    "Pool.P0200.extE",
+    "Pool.P0176.lastLay",
+    "Pool.P0082.coinFintype"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) {Y X : Type} [inst_2 : Fintype Y] (zOf : Y \u2192 Fin B \u2192 Pool.P0176.RT D sl) (ext : Y \u2192 X)\n  (xd : X) (rhX : (Nat \u2192 X) \u2192 Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) (\u03bc : Y \u2192 Real) {NE Lt : Nat},\n  (\u2200 (y : Y), Real.instLE.le 0 (\u03bc y)) \u2192\n    Eq (Finset.univ.sum fun y => \u03bc y) 1 \u2192\n      \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9),\n        (\u2200 (j a : Nat), instLTNat.lt j D \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a) \u2192\n          instLTNat.lt 0 D \u2192\n            (\u2200 (j : Nat), instLTNat.lt 0 (Bt j)) \u2192\n              \u2200 (p : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Real),\n                (\u2200 (x : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9), Real.instLE.le 0 (p x)) \u2192\n                  (\u2200 (x : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9), Real.instLE.le (p x) 1) \u2192\n                    \u2200 (a : Nat \u2192 Real) (c Kb : Real),\n                      (\u2200 (j : Nat), Real.instLE.le 0 (a j)) \u2192\n                        Real.instLE.le 0 c \u2192\n                          Real.instLE.le\n                              (Finset.univ.sum fun \u03c9 =>\n                                instHMul.hMul (Pool.P0048.wtv p \u03c9)\n                                  (Finset.univ.sum fun yy =>\n                                    instHMul.hMul (Pool.P0070.wR \u03bc yy)\n                                      (Finset.filter\n                                            (fun ja =>\n                                              And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n                                                (And\n                                                  (Eq (Pool.P0082.\u03c9sC E NE D Lt K \u03c9 (cstar ja.fst.val ja.snd.val))\n                                                    Bool.false)\n                                                  (Eq \u22ef Option.none)))\n                                            Finset.univ).card.cast))\n                              Kb \u2192\n                            Real.instLE.le\n                              (Finset.univ.sum fun \u03c9 =>\n                                instHMul.hMul (Pool.P0048.wtv p \u03c9)\n                                  (Finset.univ.sum fun yy =>\n                                    instHMul.hMul (Pool.P0070.wR \u03bc yy)\n                                      (instHAdd.hAdd\n                                        (instHAdd.hAdd (instHMul.hMul NE.cast (a 0))\n                                          ((Finset.Ico 1 D).sum fun j =>\n                                            instHMul.hMul (instHMul.hMul (Bt (instHSub.hSub j 1)).cast \u22ef.cast) (a j)))\n                                        (instHMul.hMul\n                                          (Pool.P0135.nBadB NE Bt\n                                              (fun \u03c4 r =>\n                                                Pool.P0186.outMix E thr0 \u03b8 R K D Lv Bt lev\n                                                  (Pool.P0176.dzUpd D Lv sl B Bm xr \u2113r (rhX (Pool.P0200.extE ext xd yy))\n                                                    (Pool.P0176.sortLay sl) (Pool.P0200.zE sl B zOf yy))\n                                                  Finset.instEmptyCollection.emptyCollection (fun c' => \u22ef)\n                                                  (fun x => Finset.instEmptyCollection.emptyCollection)\n                                                  (instHSub.hSub D 1) NE (Pool.P0082.\u03c9sC E NE D Lt K \u03c9)\n                                                  (Pool.P0082.\u03c6C NE D Lt K \u03c9) (cstar r \u03c4))\n                                              (instHSub.hSub D 1)).cast\n                                          c))))\n                              (instHAdd.hAdd\n                                (instHAdd.hAdd (instHMul.hMul NE.cast (a 0))\n                                  ((Finset.Ico 1 D).sum fun j =>\n                                    instHMul.hMul (instHMul.hMul (Bt (instHSub.hSub j 1)).cast (a j))\n               ",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.dzUpd",
+    "Pool.P0135.nBadB",
+    "Pool.P0156.gChat",
+    "Pool.P0082.SlotC",
+    "Pool.P0048.wtv",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0176.sortLay",
+    "Pool.P0186.outMix",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0200.zE",
+    "Pool.P0200.extE",
+    "Pool.P0176.lastLay",
+    "Pool.P0082.coinFintype"
+   ],
+   "type_hash": "4159732814",
+   "value_hash": "1905920326"
+  }
+ ],
+ "lines": 176,
+ "modules": [
+  "Pool.P0264.Tests",
+  "Pool.P0264.WalkLvl"
+ ],
+ "pr": "P0264",
+ "replay": {
+  "Pool.P0264.Tests": {
+   "constants": 1,
+   "ok": true,
+   "replay": "Pool.P0264.Tests"
+  },
+  "Pool.P0264.WalkLvl": {
+   "constants": 11,
+   "ok": true,
+   "replay": "Pool.P0264.WalkLvl"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793911545.098477,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 40.5,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0264-submit-e35187/ws"
+}

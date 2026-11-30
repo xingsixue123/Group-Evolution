@@ -1,0 +1,135 @@
+=== Gate report for P0241 (pool HEAD b99ed6c8d0; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: AlgBridge.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (7; statements printed without notations; axioms walked):
+  [theorem] Pool.P0241.alg_vs_base   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat}
+        {upd : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι)} {aux0 : Finset ι}
+        {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {ℓ cI : Nat → ι → Real}
+        {A Atrue V cB drawn bpol Bhat : Nat → Real} {α Γ Ψ : Real} {W WD WB : Nat → Real},
+        Pool.P0186.ActHyp E thr0 θ R K D Lv Bt lev upd aux0 ωs φ ℓ cI A Atrue V cB drawn bpol Bhat α Γ Ψ W WD WB →
+          ∀ (s s' : Nat),
+            instLENat.le s s' →
+              Real.instLE.le ((Finset.Ico s s').sum fun u => Atrue u)
+                (instHAdd.hAdd
+                  (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => bpol u) (instHAdd.hAdd (instHAdd.hAdd Ψ α) Γ))
+                    (WD (instHSub.hSub s' s)))
+                  ((Finset.Ico s s').sum fun u => V u))
+  [theorem] Pool.P0241.hA_of_actHyp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρr : Pool.P0212.AState ι → Finset ι → Real) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC (Pool.P0212.withAlg P η L N G γ wE ρr)) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin (Pool.P0212.withAlg P η L N G γ wE ρr).K → ι → Bool) (T : Nat),
+        instLTNat.lt 0 P.D →
+          instLTNat.lt 0 P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv) →
+              ∀ {cI : Nat → ι → Real} {A V cB drawn Bhat : Nat → Real} {α Γ Ψ : Real} {W WD WB : Nat → Real},
+                Pool.P0241.ActHypD P η L N G γ wE ρr ℓ ω ωs φ T cI A V cB drawn Bhat α Γ Ψ W WD WB →
+                  ∀ (x : ι) (t : Nat),
+                    instLENat.le t T →
+                      instLTNat.lt ((Pool.P0212.withAlg P η L N G γ wE ρr).E x) t →
+                        (∀ (u : Nat),
+                            instLENat.le ((Pool.P0212.withAlg P η L N G γ wE ρr).E x) u →
+                              instLTNat.lt u t →
+                                SetLike.instMembership.mem
+                                  (Pool.P0194.active (Pool.P0212.withAlg P η L N G γ wE ρr) ℓ ω ωs φ u) x) →
+                          Real.instLE.le
+                            (Pool.P0154.isum (fun u => Pool.P0194.aPol (Pool.P0212.withAlg P η L N G γ wE ρr) ℓ ωs φ ω u)
+                              ((Pool.P0212.withAlg P η L N G γ wE ρr).E x) t)
+                            (instHAdd.hAdd
+                              (Pool.P0154.isum (fun u => Pool.P0194.ℓr (Pool.P0212.withAlg P η L N G γ wE ρr) ℓ u x)
+                                ((Pool.P0212.withAlg P η L N G γ wE ρr).E x) t)
+                              (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd Ψ α) Γ)
+                                (Pool.P0154.isum V ((Pool.P0212.withAlg P η L N G γ wE ρr).E x) t)))
+  [theorem] Pool.P0241.probe_credit_actHyp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρr : Pool.P0212.AState ι → Finset ι → Real) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC (Pool.P0212.withAlg P η L N G γ wE ρr)) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin (Pool.P0212.withAlg P η L N G γ wE ρr).K → ι → Bool) (T : Nat) (hD : instLTNat.lt 0 P.D)
+        (hLv : instLTNat.lt 0 P.Lv) (hlev : ∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv)
+        {cI : Nat → ι → Real} {A V cB drawn Bhat : Nat → Real} {α Γ Ψ : Real} {W WD WB : Nat → Real},
+        Pool.P0241.ActHypD P η L N G γ wE ρr ℓ ω ωs φ T cI A V cB drawn Bhat α Γ Ψ W WD WB →
+          (∀ (m : Nat), Real.instLE.le (WD m) 0) →
+            (∀ (u : Nat), Real.instLE.le 0 (V u)) →
+              Real.instLE.le 0 (instHAdd.hAdd (instHAdd.hAdd Ψ α) Γ) →
+                ∀ (rc0 : Pool.P0194.RC (Pool.P0212.withAlg P η L N G γ wE ρr)),
+                  instLENat.le 1 T →
+                    ∀ {Lw : Real},
+                      Real.instLT.lt 0 Lw →
+                        instLTNat.lt 0 (Pool.P0212.withAlg P η L N G γ wE ρr).Bmin →
+                          Pool.P0191.LayOK (Pool.P0212.withAlg P η L N G γ wE ρr).sl
+                              (Pool.P0212.withAlg P η L N G γ wE ρr).lay →
+                            (∀ (j : Fin (Pool.P0212.withAlg P η L N G γ wE ρr).D),
+                                Real.instLT.lt 0 ((Pool.P0212.withAlg P η L N G γ wE ρr).xr j)) →
+                              (∀ (i j : Fin (Pool.P0212.withAlg P η L N G γ wE ρr).D),
+                                  instLEFin.le i j →
+                                    Real.instLE.le ((Pool.P0212.withAlg P η L N G γ wE ρr).xr j)
+                                      ((Pool.P0212.withAlg P η L N G γ wE ρr).xr i)) →
+                                Real.instLE.le 0 (Pool.P0212.withAlg P η L N G γ wE ρr).cB →
+                                  (∀ (x : ι) (c : Nat), Real.instLE.le 0 ((Pool.P0212.withAlg P η L N G γ wE ρr).Λ x c)) →
+                                    (∀ (t : Nat),
+                                        instLTNat.lt t T →
+                                          Pool.P0176.Fits (Pool.P0212.withAlg P η L N G γ wE ρr).Lv
+                                            (Pool.P0212.withAlg P η L N G γ wE ρr).sl
+                                            (Pool.P0194.sp (Pool.P0212.withAlg P η L N G γ wE ρr) ℓ ω ωs φ t)) →
+                            
+  [theorem] Pool.P0241.alg_vs_copy   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat}
+        {upd : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι)} {aux0 : Finset ι}
+        {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {ℓ cI : Nat → ι → Real}
+        {A Atrue V cB drawn bpol Bhat : Nat → Real} {α Γ Ψ : Real} {W WD WB : Nat → Real},
+        Pool.P0186.ActHyp E thr0 θ R K D Lv Bt lev upd aux0 ωs φ ℓ cI A Atrue V cB drawn bpol Bhat α Γ Ψ W WD WB →
+          ∀ (f : ι) (s s' : Nat),
+            instLENat.le s s' →
+              Pool.P0186.PresAct E thr0 θ R K D Lv Bt lev upd aux0 ωs φ f s s' →
+                Real.instLE.le ((Finset.Ico s s').sum fun u => Atrue u)
+                  (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => ℓ u f) (instHAdd.hAdd (instHAdd.hAdd Ψ α) Γ))
+                    ((Finset.Ico s s').sum fun u => V u))
+  [theorem] Pool.P0241.hint_of_actHyp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρr : Pool.P0212.AState ι → Finset ι → Real) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC (Pool.P0212.withAlg P η L N G γ wE ρr)) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin (Pool.P0212.withAlg P η L N G γ wE ρr).K → ι → Bool) (T : Nat) {cI : Nat → ι → Real}
+        {A V cB drawn Bhat : Nat → Real} {α Γ Ψ : Real} {W WD WB : Nat → Real},
+        Pool.P0241.ActHypD P η L N G γ wE ρr ℓ ω ωs φ T cI A V cB drawn Bhat α Γ Ψ W WD WB →
+          (∀ (m : Nat), Real.instLE.le (WD m) 0) →
+            ∀ (a b : Nat),
+              instLENat.le a b →
+                instLENat.le b T →
+                  Real.instLE.le
+                    (Real.instNeg.neg
+                      (Pool.P0154.isum
+                        (fun u =>
+                          instHSub.hSub (Pool.P0194.bPol (Pool.P0212.withAlg P η L N G γ wE ρr) ℓ ω u)
+                            (Pool.P0194.aPol (Pool.P0212.withAlg P η L N G γ wE ρr) ℓ ωs φ ω u))
+                        a b))
+                    (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd Ψ α) Γ) (Pool.P0154.isum V a b))
+                      (instHMul.hMul 0 (instHSub.hSub b.cast a.cast).sqrt))
+  [def] Pool.P0241.ActHypD   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              (P : Pool.P0194.ParD n ι) →
+                (η : Real) →
+                  (L N G : Nat) →
+                    (γ wE : Real) →
+                      (ρr : Pool.P0212.AState ι → Finset ι → Real) →
+                        Pool.P0001.LossSeq n →
+                          (Nat → Pool.P0194.RC (Pool.P0212.withAlg P η L N G γ wE ρr)) →
+                            (ι → Bool) →
+                              (Nat → Nat → Nat → Fin (Pool.P0212.withAlg P η L N G γ wE ρr).K → ι → Bool) →
+                                Nat →
+                                  (Nat → ι → Real) →
+                                    (Nat → Real) →
+                                      (Nat → Real) →
+                                        (Nat → Real) →
+                                          (Nat → Real) →
+                                            (Nat → Real) →
+                                              Real → Real → Real → (Nat → Real) → (Nat → Real) → (Nat → Real) → Prop
+  [theorem] Pool.P0241.Tests.hWD_zero   axioms: propext, Quot.sound, Classical.choice
+      ∀ (m : Nat), Real.instLE.le ((fun x => 0) m) 0
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

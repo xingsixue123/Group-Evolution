@@ -1,0 +1,295 @@
+=== Gate report for P0172 (pool HEAD 2313358106; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Round.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (46; statements printed without notations; axioms walked):
+  [theorem] Pool.P0172.uniform_draw_expect   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι}
+        (hp : ∀ (i : ι), Real.instLE.le 0 (p i)) (hsum : Eq (Finset.univ.sum fun i => p i) 1) (ν : PMF (Fin N)),
+        (∀ (u : Fin N), Eq (PMF.instFunLike.coe ν u).toReal (instHDiv.hDiv 1 N.cast)) →
+          ∀ (f : ι → Real),
+            Eq (Finset.univ.sum fun u => instHMul.hMul (PMF.instFunLike.coe ν u).toReal (f (Pool.P0172.draw p N b hp hsum u)))
+              (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (f i))
+  [theorem] Pool.P0172.played_loss_diff   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : ι → Real),
+                (∀ (i : ι), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : ι), Real.instLE.le (ℓ i) 1) →
+                    Real.instLE.le
+                      (abs
+                        (instHSub.hSub (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (ℓ i))
+                          (Finset.univ.sum fun i => instHMul.hMul (p i) (ℓ i))))
+                      (instHDiv.hDiv (instHSub.hSub (Fintype.card ι).cast 1) N.cast)
+  [theorem] Pool.P0172.sum_le_card_filter   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [Fintype ι] [DecidableEq ι] {p : ι → Real} {s : Finset ι} (g : ι → Real) (c : Real),
+        (∀ (i : ι), SetLike.instMembership.mem s i → Eq (p i) 0 → Eq (g i) 0) →
+          (∀ (i : ι), SetLike.instMembership.mem s i → Real.instLE.le (g i) c) →
+            Real.instLE.le (s.sum fun i => g i) (instHMul.hMul (Finset.filter (fun i => Ne (p i) 0) s).card.cast c)
+  [theorem] Pool.P0172.ix_second_moment_le_supp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : ι → Real),
+                (∀ (i : ι), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : ι), Real.instLE.le (ℓ i) 1) →
+                    ∀ {γ : Real},
+                      Real.instLT.lt 0 γ →
+                        Real.instLE.le
+                          (Finset.univ.sum fun i =>
+                            instHDiv.hDiv
+                              (instHMul.hMul (instHMul.hMul (p i) (Pool.P0172.pt p N b i)) (instHPow.hPow (ℓ i) 2))
+                              (instHPow.hPow (instHAdd.hAdd (Pool.P0172.pt p N b i) γ) 2))
+                          (instHMul.hMul (Pool.P0172.suppB p b).card.cast
+                            (instHAdd.hAdd 1 (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 4 N.cast) γ))))
+  [theorem] Pool.P0172.p_le_pt_add   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (i : ι), Real.instLE.le (p i) (instHAdd.hAdd (Pool.P0172.pt p N b i) (instHDiv.hDiv 1 N.cast))
+  [theorem] Pool.P0172.played_le_ix_mean_supp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : ι → Real),
+                (∀ (i : ι), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : ι), Real.instLE.le (ℓ i) 1) →
+                    ∀ {γ : Real},
+                      Real.instLT.lt 0 γ →
+                        Real.instLE.le (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (ℓ i))
+                          (instHAdd.hAdd
+                            (Finset.univ.sum fun i =>
+                              instHMul.hMul (p i)
+                                (instHDiv.hDiv (instHMul.hMul (Pool.P0172.pt p N b i) (ℓ i))
+                                  (instHAdd.hAdd (Pool.P0172.pt p N b i) γ)))
+                            (instHMul.hMul (Pool.P0172.suppB p b).card.cast (instHAdd.hAdd γ (instHDiv.hDiv 2 N.cast))))
+  [theorem] Pool.P0172.played_loss_diff_supp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : ι → Real),
+                (∀ (i : ι), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : ι), Real.instLE.le (ℓ i) 1) →
+                    Real.instLE.le
+                      (abs
+                        (instHSub.hSub (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (ℓ i))
+                          (Finset.univ.sum fun i => instHMul.hMul (p i) (ℓ i))))
+                      (instHDiv.hDiv (instHSub.hSub (Pool.P0172.suppB p b).card.cast 1) N.cast)
+  [theorem] Pool.P0172.card_erase_filter_le_suppB   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {b : ι},
+        Real.instLE.le (Finset.filter (fun i => Ne (p i) 0) (Finset.univ.erase b)).card.cast
+          (instHSub.hSub (Pool.P0172.suppB p b).card.cast 1)
+  [theorem] Pool.P0172.pt_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι} (i : ι),
+        Real.instLE.le 0 (Pool.P0172.pt p N b i)
+  [def] Pool.P0172.cntF   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [inst : Fintype ι] → [DecidableEq ι] → (ι → Real) → Nat → ι → Fin (Fintype.card ι) → Nat
+  [theorem] Pool.P0172.uniform_draw_mass   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι}
+        (hp : ∀ (i : ι), Real.instLE.le 0 (p i)) (hsum : Eq (Finset.univ.sum fun i => p i) 1) (ν : PMF (Fin N)),
+        (∀ (u : Fin N), Eq (PMF.instFunLike.coe ν u).toReal (instHDiv.hDiv 1 N.cast)) →
+          ∀ (i : ι),
+            Eq
+              (Finset.univ.sum fun u =>
+                instHMul.hMul (PMF.instFunLike.coe ν u).toReal (ite (Eq (Pool.P0172.draw p N b hp hsum u) i) 1 0))
+              (Pool.P0172.pt p N b i)
+  [theorem] Pool.P0172.sum_cntF   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        (∀ (i : ι), Real.instLE.le 0 (p i)) →
+          Eq (Finset.univ.sum fun i => p i) 1 → Eq (Finset.univ.sum fun k => Pool.P0172.cntF p N b k) N
+  [def] Pool.P0172.cnt   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → Real) → Nat → ι → ι → Nat
+  [theorem] Pool.P0172.mem_suppB_b   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {b : ι},
+        SetLike.instMembership.mem (Pool.P0172.suppB p b) b
+  [theorem] Pool.P0172.bias_term_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {a γ : Real} (N : Nat),
+        Real.instLE.le 0 a →
+          Real.instLT.lt 0 γ →
+            Real.instLE.le (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd a (instHDiv.hDiv 1 N.cast)) γ) (instHAdd.hAdd a γ))
+              (instHAdd.hAdd γ (instHDiv.hDiv 1 N.cast))
+  [def] Pool.P0172.suppB   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → Real) → ι → Finset ι
+  [def] Pool.P0172.draw   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [inst : Fintype ι] →
+          [DecidableEq ι] →
+            (p : ι → Real) →
+              (N : Nat) → ι → (∀ (i : ι), Real.instLE.le 0 (p i)) → Eq (Finset.univ.sum fun i => p i) 1 → Fin N → ι
+  [theorem] Pool.P0172.ix_bias_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : ι → Real),
+                (∀ (i : ι), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : ι), Real.instLE.le (ℓ i) 1) →
+                    ∀ {γ : Real},
+                      Real.instLT.lt 0 γ →
+                        Real.instLE.le
+                          (Finset.univ.sum fun i =>
+                            instHDiv.hDiv (instHMul.hMul (instHMul.hMul (p i) (ℓ i)) γ)
+                              (instHAdd.hAdd (Pool.P0172.pt p N b i) γ))
+                          (instHMul.hMul (Fintype.card ι).cast (instHAdd.hAdd γ (instHDiv.hDiv 1 N.cast)))
+  [theorem] Pool.P0172.sum_draw_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι}
+        (hp : ∀ (i : ι), Real.instLE.le 0 (p i)) (hsum : Eq (Finset.univ.sum fun i => p i) 1) {M : Type}
+        [inst_2 : AddCommMonoid M] (f : ι → M),
+        Eq (Finset.univ.sum fun u => f (Pool.P0172.draw p N b hp hsum u))
+          (Finset.univ.sum fun i => instHSMul.hSMul (Pool.P0172.cnt p N b i) (f i))
+  [def] Pool.P0172.pt   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [Fintype ι] → [DecidableEq ι] → (ι → Real) → Nat → ι → ι → Real
+  [theorem] Pool.P0172.p_le_pt_b   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 → Real.instLE.le (p b) (Pool.P0172.pt p N b b)
+  [theorem] Pool.P0172.sum_pt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 → Eq (Finset.univ.sum fun i => Pool.P0172.pt p N b i) 1
+  [theorem] Pool.P0172.pt_eq_zero_of   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b i : ι},
+        Ne i b → Eq (p i) 0 → Eq (Pool.P0172.pt p N b i) 0
+  [theorem] Pool.P0172.moment_term_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {a γ : Real} (N : Nat),
+        Real.instLE.le 0 a →
+          Real.instLT.lt 0 γ →
+            Real.instLE.le
+              (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd a (instHDiv.hDiv 1 N.cast)) a)
+                (instHPow.hPow (instHAdd.hAdd a γ) 2))
+              (instHAdd.hAdd 1 (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 4 N.cast) γ)))
+  [theorem] Pool.P0172.ix_bias_le_supp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : ι → Real),
+                (∀ (i : ι), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : ι), Real.instLE.le (ℓ i) 1) →
+                    ∀ {γ : Real},
+                      Real.instLT.lt 0 γ →
+                        Real.instLE.le
+                          (Finset.univ.sum fun i =>
+                            instHDiv.hDiv (instHMul.hMul (instHMul.hMul (p i) (ℓ i)) γ)
+                              (instHAdd.hAdd (Pool.P0172.pt p N b i) γ))
+                          (instHMul.hMul (Pool.P0172.suppB p b).card.cast (instHAdd.hAdd γ (instHDiv.hDiv 1 N.cast)))
+  [theorem] Pool.P0172.lt_pt_add_of_ne   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          ∀ {i : ι}, Ne i b → Real.instLT.lt (p i) (instHAdd.hAdd (Pool.P0172.pt p N b i) (instHDiv.hDiv 1 N.cast))
+  [theorem] Pool.P0172.ix_second_moment_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : ι → Real),
+                (∀ (i : ι), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : ι), Real.instLE.le (ℓ i) 1) →
+                    ∀ {γ : Real},
+                      Real.instLT.lt 0 γ →
+                        Real.instLE.le
+                          (Finset.univ.sum fun i =>
+                            instHDiv.hDiv
+                              (instHMul.hMul (instHMul.hMul (p i) (Pool.P0172.pt p N b i)) (instHPow.hPow (ℓ i) 2))
+                              (instHPow.hPow (instHAdd.hAdd (Pool.P0172.pt p N b i) γ) 2))
+                          (instHMul.hMul (Fintype.card ι).cast
+                            (instHAdd.hAdd 1 (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 4 N.cast) γ))))
+  [theorem] Pool.P0172.sum_cnt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        (∀ (i : ι), Real.instLE.le 0 (p i)) →
+          Eq (Finset.univ.sum fun i => p i) 1 → Eq (Finset.univ.sum fun i => Pool.P0172.cnt p N b i) N
+  [theorem] Pool.P0172.pt_of_ne   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b i : ι},
+        Ne i b → Eq (Pool.P0172.pt p N b i) (instHDiv.hDiv (Nat.floor (instHMul.hMul N.cast (p i))).cast N.cast)
+  [theorem] Pool.P0172.sum_uniform_draw   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι}
+        (hp : ∀ (i : ι), Real.instLE.le 0 (p i)) (hsum : Eq (Finset.univ.sum fun i => p i) 1) (f : ι → Real),
+        Eq (Finset.univ.sum fun u => instHMul.hMul (instHDiv.hDiv 1 N.cast) (f (Pool.P0172.draw p N b hp hsum u)))
+          (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (f i))
+  [theorem] Pool.P0172.pt_le_of_ne   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) → ∀ {i : ι}, Ne i b → Real.instLE.le (Pool.P0172.pt p N b i) (p i)
+  [theorem] Pool.P0172.card_filter_le_suppB   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {b : ι},
+        Real.instLE.le (Finset.filter (fun i => Ne (p i) 0) Finset.univ).card.cast (Pool.P0172.suppB p b).card.cast
+  [theorem] Pool.P0172.ix_second_moment_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι}
+        (hp : ∀ (i : ι), Real.instLE.le 0 (p i)) (hsum : Eq (Finset.univ.sum fun i => p i) 1) (ℓ : ι → Real) (γ : Real),
+        Eq
+          (Finset.univ.sum fun u =>
+            instHMul.hMul (instHDiv.hDiv 1 N.cast)
+              (Finset.univ.sum fun i =>
+                instHMul.hMul (p i)
+                  (instHPow.hPow
+                    (ite (Eq (Pool.P0172.draw p N b hp hsum u) i)
+                      (instHDiv.hDiv (ℓ i) (instHAdd.hAdd (Pool.P0172.pt p N b i) γ)) 0)
+                    2)))
+          (Finset.univ.sum fun i =>
+            instHDiv.hDiv (instHMul.hMul (instHMul.hMul (p i) (Pool.P0172.pt p N b i)) (instHPow.hPow (ℓ i) 2))
+              (instHPow.hPow (instHAdd.hAdd (Pool.P0172.pt p N b i) γ) 2))
+  [theorem] Pool.P0172.ix_mean_split   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι} (ℓ : ι → Real) {γ : Real},
+        Real.instLT.lt 0 γ →
+          Eq (Finset.univ.sum fun i => instHMul.hMul (p i) (ℓ i))
+            (instHAdd.hAdd
+              (Finset.univ.sum fun i =>
+                instHMul.hMul (p i)
+                  (instHDiv.hDiv (instHMul.hMul (Pool.P0172.pt p N b i) (ℓ i)) (instHAdd.hAdd (Pool.P0172.pt p N b i) γ)))
+              (Finset.univ.sum fun i =>
+                instHDiv.hDiv (instHMul.hMul (instHMul.hMul (p i) (ℓ i)) γ) (instHAdd.hAdd (Pool.P0172.pt p N b i) γ)))
+  [theorem] Pool.P0172.sum_floor_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        (∀ (i : ι), Real.instLE.le 0 (p i)) →
+          Eq (Finset.univ.sum fun i => p i) 1 →
+            instLENat.le ((Finset.univ.erase b).sum fun j => Nat.floor (instHMul.hMul N.cast (p j))) N
+  [theorem] Pool.P0172.played_le_ix_mean   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real} {N : Nat} {b : ι},
+        instLTNat.lt 0 N →
+          (∀ (i : ι), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : ι → Real),
+                (∀ (i : ι), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : ι), Real.instLE.le (ℓ i) 1) →
+                    ∀ {γ : Real},
+                      Real.instLT.lt 0 γ →
+                        Real.instLE.le (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (ℓ i))
+                          (instHAdd.hAdd
+                            (Finset.univ.sum fun i =>
+                              instHMul.hMul (p i)
+                                (instHDiv.hDiv (instHMul.hMul (Pool.P0172.pt p N b i) (ℓ i))
+                                  (instHAdd.hAdd (Pool.P0172.pt p N b i) γ)))
+                            (instHMul.hMul (Fintype.card ι).cast (instHAdd.hAdd γ (instHDiv.hDiv 2 N.cast))))
+  [theorem] Pool.P0172.Tests.asleep_zero   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0172.pt Pool.P0172.Tests.p3 7 1 0) 0
+  [theorem] Pool.P0172.Tests.card_suppB_p3   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0172.suppB Pool.P0172.Tests.p3 1).card 2
+  [def] Pool.P0172.Tests.ν2   axioms: propext, Quot.sound, Classical.choice
+      PMF (Fin 2)
+  [theorem] Pool.P0172.Tests.draw_count   axioms: propext, Quot.sound, Classical.choice
+      Eq
+        (Finset.univ.sum fun u =>
+          ite (Eq (Pool.P0172.draw Pool.P0172.Tests.p3 2 0 Pool.P0172.Tests.p3_nonneg Pool.P0172.Tests.p3_sum u) 2) 1 0)
+        1
+  [theorem] Pool.P0172.Tests.p3_sum   axioms: propext, Quot.sound, Classical.choice
+      Eq (Finset.univ.sum fun i => Pool.P0172.Tests.p3 i) 1
+  [def] Pool.P0172.Tests.p3   axioms: propext, Quot.sound, Classical.choice
+      Fin 3 → Real
+  [theorem] Pool.P0172.Tests.pt_N2   axioms: propext, Quot.sound, Classical.choice
+      And (Eq (Pool.P0172.pt Pool.P0172.Tests.p3 2 0 1) 0)
+        (And (Eq (Pool.P0172.pt Pool.P0172.Tests.p3 2 0 2) (1 / 2)) (Eq (Pool.P0172.pt Pool.P0172.Tests.p3 2 0 0) (1 / 2)))
+  [theorem] Pool.P0172.Tests.p3_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ (i : Fin 3), Real.instLE.le 0 (Pool.P0172.Tests.p3 i)
+  [theorem] Pool.P0172.Tests.pt_ne_p   axioms: propext, Quot.sound, Classical.choice
+      Ne (Pool.P0172.pt Pool.P0172.Tests.p3 2 0) Pool.P0172.Tests.p3
+  [theorem] Pool.P0172.Tests.hν2   axioms: propext, Quot.sound, Classical.choice
+      ∀ (u : Fin 2), Eq (PMF.instFunLike.coe Pool.P0172.Tests.ν2 u).toReal (instHDiv.hDiv 1 (Nat.cast 2))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

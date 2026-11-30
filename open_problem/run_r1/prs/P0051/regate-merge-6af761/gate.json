@@ -1,0 +1,1170 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 15273,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "CoinProc.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "596f89f0e2decff455dc533ea538bf4a448ad9e1d1b7336343b7a25db8add4c5",
+ "head": "c92d466038270beaebdc54ccea4e0431d43bfbde",
+ "header": {
+  "challenges": [],
+  "depends": [],
+  "tags": [
+   "infrastructure",
+   "coin-model",
+   "pool",
+   "upper-bound"
+  ],
+  "title": "Coin processes as K-query machines (P0045 C7, generic part): state law = push-forward of an explicit product coin law; expected loss and regret = expectation of the pathwise loss/regret over the whole-horizon coin product",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc",
+   "external_refs": 3,
+   "kind": "inductive",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Type 1",
+   "stmt_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk"
+   ],
+   "type_hash": "432182150",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.recOn",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192\n  {motive : Pool.P0051.CoinProc n K \u2192 Sort u} \u2192\n    (t : Pool.P0051.CoinProc n K) \u2192\n      ((State : Type) \u2192\n          [fintypeState : Fintype State] \u2192\n            (RA : Type) \u2192\n              [fintypeRA : Fintype RA] \u2192\n                (RN : Type) \u2192\n                  [fintypeRN : Fintype RN] \u2192\n                    (init : State) \u2192\n                      (\u03bcA : Nat \u2192 PMF RA) \u2192\n                        (\u03bcN : Nat \u2192 PMF RN) \u2192\n                          (actF : Nat \u2192 State \u2192 RA \u2192 Pool.P0015.QAct n K) \u2192\n                            (nextF : Nat \u2192 State \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN \u2192 State) \u2192\n                              motive\n                                { State := State, fintypeState := fintypeState, RA := RA, fintypeRA := fintypeRA,\n                                  RN := RN, fintypeRN := fintypeRN, init := init, \u03bcA := \u03bcA, \u03bcN := \u03bcN, actF := actF,\n                                  nextF := nextF }) \u2192\n        motive t",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.rec",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk"
+   ],
+   "type_hash": "3133134763",
+   "value_hash": "34960410"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.mk.noConfusion",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192\n  {P : Sort u} \u2192\n    {State : Type} \u2192\n      {fintypeState : Fintype State} \u2192\n        {RA : Type} \u2192\n          {fintypeRA : Fintype RA} \u2192\n            {RN : Type} \u2192\n              {fintypeRN : Fintype RN} \u2192\n                {init : State} \u2192\n                  {\u03bcA : Nat \u2192 PMF RA} \u2192\n                    {\u03bcN : Nat \u2192 PMF RN} \u2192\n                      {actF : Nat \u2192 State \u2192 RA \u2192 Pool.P0015.QAct n K} \u2192\n                        {nextF : Nat \u2192 State \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN \u2192 State} \u2192\n                          {State' : Type} \u2192\n                            {fintypeState' : Fintype State'} \u2192\n                              {RA' : Type} \u2192\n                                {fintypeRA' : Fintype RA'} \u2192\n                                  {RN' : Type} \u2192\n                                    {fintypeRN' : Fintype RN'} \u2192\n                                      {init' : State'} \u2192\n                                        {\u03bcA' : Nat \u2192 PMF RA'} \u2192\n                                          {\u03bcN' : Nat \u2192 PMF RN'} \u2192\n                                            {actF' : Nat \u2192 State' \u2192 RA' \u2192 Pool.P0015.QAct n K} \u2192\n                                              {nextF' :\n                                                  Nat \u2192\n                                                    State' \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN' \u2192 State'} \u2192\n                                                Eq\n                                                    { State := State, fintypeState := fintypeState, RA := RA,\n                                                      fintypeRA := fintypeRA, RN := RN, fintypeRN := fintypeRN,\n                                                      init := init, \u03bcA := \u03bcA, \u03bcN := \u03bcN, actF := actF, nextF := nextF }\n                                                    { State := State', fintypeState := fintypeState', RA := RA',\n                                                      fintypeRA := fintypeRA', RN := RN', fintypeRN := fintypeRN',\n                                                      init := init', \u03bcA := \u03bcA', \u03bcN := \u03bcN', actF := actF',\n                                                      nextF := nextF' } \u2192\n                                                  (Eq State State' \u2192\n                                                      HEq fintypeState fintypeState' \u2192\n                                                        Eq RA RA' \u2192\n                                                          HEq fintypeRA fintypeRA' \u2192\n                                                            Eq RN RN' \u2192\n                                                              HEq fintypeRN fintypeRN' \u2192\n                                                                HEq init init' \u2192\n                                                                  HEq \u03bcA \u03bcA' \u2192\n                                                                    HEq \u03bcN \u03bcN' \u2192\n                                                                      HEq actF actF' \u2192 HEq nextF nextF' \u2192 P) \u2192\n                                                    P",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.noConfusion",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk"
+   ],
+   "type_hash": "1599294254",
+   "value_hash": "1694723999"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.nextF",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192\n  (self : Pool.P0051.CoinProc n K) \u2192 Nat \u2192 self.State \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 self.RN \u2192 self.State",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.State"
+   ],
+   "type_hash": "220142943",
+   "value_hash": "2146146926"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.fintypeRA",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (self : Pool.P0051.CoinProc n K) \u2192 Fintype self.RA",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "1758112854",
+   "value_hash": "3160961498"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.fintypeRN",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (self : Pool.P0051.CoinProc n K) \u2192 Fintype self.RN",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc"
+   ],
+   "type_hash": "738915899",
+   "value_hash": "779143329"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.restrict",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192\n  (P : Pool.P0051.CoinProc n K) \u2192 {T t : Nat} \u2192 instLENat.le t T \u2192 (Fin T \u2192 Prod P.RA P.RN) \u2192 Fin t \u2192 Prod P.RA P.RN",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "2887511834",
+   "value_hash": "2219155218"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.pairLaw_apply",
+   "external_refs": 97,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0051.CoinProc.pairLaw",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.\u03bcA",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.toReal_bind_apply",
+    "Pool.P0051.CoinProc.\u03bcN",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "statement": "\u2200 {n K : Nat} (P : Pool.P0051.CoinProc n K) (t : Nat) (r : Prod P.RA P.RN),\n  Eq (PMF.instFunLike.coe (P.pairLaw t) r).toReal\n    (instHMul.hMul (PMF.instFunLike.coe (P.\u03bcA t) r.fst).toReal (PMF.instFunLike.coe (P.\u03bcN t) r.snd).toReal)",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.pairLaw",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.\u03bcA",
+    "Pool.P0051.CoinProc.\u03bcN",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "161614114",
+   "value_hash": "553181464"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.bernWt",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 (\u03b9 \u2192 Bool) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "4246180904",
+   "value_hash": "663240120"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.RN",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 Pool.P0051.CoinProc n K \u2192 Type",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc"
+   ],
+   "type_hash": "4121185032",
+   "value_hash": "2223558879"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.coinLaw_apply",
+   "external_refs": 128,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0051.CoinProc.pairLaw",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.toReal_bind_apply",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "statement": "\u2200 {n K : Nat} (P : Pool.P0051.CoinProc n K) (t : Nat) (\u03c9 : Fin t \u2192 Prod P.RA P.RN),\n  Eq (PMF.instFunLike.coe (P.coinLaw t) \u03c9).toReal\n    (Finset.univ.prod fun i => (PMF.instFunLike.coe (P.pairLaw i.val) (\u03c9 i)).toReal)",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.pairLaw",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "1434688672",
+   "value_hash": "3153902005"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.sum_expLoss_eq_E_pathLoss",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0015.QMachine.expLoss",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0051.CoinProc.lossAt",
+    "Pool.P0051.CoinProc.restrict",
+    "Pool.P0015.E_sum",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0051.CoinProc.E_coinLaw_restrict",
+    "Pool.P0051.CoinProc.pathLoss",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.E",
+    "Pool.P0051.CoinProc.expLoss_eq_E",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "statement": "\u2200 {n K : Nat} (P : Pool.P0051.CoinProc n K) (\u2113 : Pool.P0001.LossSeq n) (T : Nat),\n  Eq ((Finset.range T).sum fun t => P.toQMachine.expLoss \u2113 t) (Pool.P0015.E (P.coinLaw T) (P.pathLoss \u2113 T))",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0015.QMachine.expLoss",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0051.CoinProc.pathLoss",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.E",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "200576544",
+   "value_hash": "985788201"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.stateDist_eq",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0015.QMachine.stateDist",
+    "Pool.P0051.CoinProc.pairLaw",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.runF",
+    "Pool.P0051.CoinProc.init",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0051.CoinProc.nextF",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0015.QAct",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0051.CoinProc.\u03bcA",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.State",
+    "Pool.P0015.qobs",
+    "Pool.P0051.CoinProc.actF",
+    "Pool.P0051.CoinProc.\u03bcN",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "statement": "\u2200 {n K : Nat} (P : Pool.P0051.CoinProc n K) (\u2113 : Pool.P0001.LossSeq n) (t : Nat),\n  Eq (P.toQMachine.stateDist \u2113 t) (PMF.map (P.runF \u2113 t) (P.coinLaw t))",
+   "stmt_deps": [
+    "Pool.P0015.QMachine.stateDist",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.runF",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0051.CoinProc.State",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "3050569336",
+   "value_hash": "1436864553"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.ctorIdx",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 Pool.P0051.CoinProc n K \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc"
+   ],
+   "type_hash": "951879458",
+   "value_hash": "1364233901"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.RA",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 Pool.P0051.CoinProc n K \u2192 Type",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc"
+   ],
+   "type_hash": "4121185032",
+   "value_hash": "1501336231"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.toQMachine",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 Pool.P0051.CoinProc n K \u2192 Pool.P0015.QMachine n K",
+   "stmt_deps": [
+    "Pool.P0015.QMachine.mk",
+    "Pool.P0015.QMachine",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.init",
+    "Pool.P0051.CoinProc.fintypeState",
+    "Pool.P0051.CoinProc.nextF",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.\u03bcA",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.State",
+    "Pool.P0051.CoinProc.actF",
+    "Pool.P0051.CoinProc.\u03bcN",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "1860432376",
+   "value_hash": "1289934239"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.expLoss_eq_E",
+   "external_refs": 44,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0051.CoinProc.stateDist_eq",
+    "Pool.P0015.QMachine.stateDist",
+    "Pool.P0051.CoinProc.pairLaw",
+    "Pool.P0015.E_map",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.runF",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0015.QMachine.expLoss",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.E_bind",
+    "Pool.P0015.QMachine.expLoss_eq",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc.lossAt",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0051.CoinProc.\u03bcA",
+    "Pool.P0015.E_const",
+    "Pool.P0051.CoinProc.State",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.E",
+    "Pool.P0051.CoinProc.actF",
+    "Pool.P0051.CoinProc.\u03bcN",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "statement": "\u2200 {n K : Nat} (P : Pool.P0051.CoinProc n K) (\u2113 : Pool.P0001.LossSeq n) (t : Nat),\n  Eq (P.toQMachine.expLoss \u2113 t) (Pool.P0015.E (P.coinLaw (instHAdd.hAdd t 1)) (P.lossAt \u2113 t))",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0015.QMachine.expLoss",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0051.CoinProc.lossAt",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.E",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "874074008",
+   "value_hash": "2220429180"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.casesOn",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192\n  {motive : Pool.P0051.CoinProc n K \u2192 Sort u} \u2192\n    (t : Pool.P0051.CoinProc n K) \u2192\n      ((State : Type) \u2192\n          [fintypeState : Fintype State] \u2192\n            (RA : Type) \u2192\n              [fintypeRA : Fintype RA] \u2192\n                (RN : Type) \u2192\n                  [fintypeRN : Fintype RN] \u2192\n                    (init : State) \u2192\n                      (\u03bcA : Nat \u2192 PMF RA) \u2192\n                        (\u03bcN : Nat \u2192 PMF RN) \u2192\n                          (actF : Nat \u2192 State \u2192 RA \u2192 Pool.P0015.QAct n K) \u2192\n                            (nextF : Nat \u2192 State \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN \u2192 State) \u2192\n                              motive\n                                { State := State, fintypeState := fintypeState, RA := RA, fintypeRA := fintypeRA,\n                                  RN := RN, fintypeRN := fintypeRN, init := init, \u03bcA := \u03bcA, \u03bcN := \u03bcN, actF := actF,\n                                  nextF := nextF }) \u2192\n        motive t",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.rec",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk"
+   ],
+   "type_hash": "3133134763",
+   "value_hash": "679559034"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.coinLaw",
+   "external_refs": 21,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (P : Pool.P0051.CoinProc n K) \u2192 (t : Nat) \u2192 PMF (Fin t \u2192 Prod P.RA P.RN)",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.pairLaw",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "1152869137",
+   "value_hash": "2783777934"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.bernVec",
+   "external_refs": 35,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [Fintype \u03b9] \u2192\n    [DecidableEq \u03b9] \u2192\n      (p : \u03b9 \u2192 Real) \u2192 (\u2200 (i : \u03b9), And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) \u2192 PMF (\u03b9 \u2192 Bool)",
+   "stmt_deps": [
+    "Pool.P0051.sum_bernWt",
+    "Pool.P0051.bernWt",
+    "Pool.P0051.bernWt_nonneg"
+   ],
+   "type_hash": "1320841069",
+   "value_hash": "192887704"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.sum_bernWt",
+   "external_refs": 69,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0051.bernWt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (p : \u03b9 \u2192 Real),\n  Eq (Finset.univ.sum fun \u03c9 => Pool.P0051.bernWt p \u03c9) 1",
+   "stmt_deps": [
+    "Pool.P0051.bernWt"
+   ],
+   "type_hash": "1234645251",
+   "value_hash": "658236026"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.mk",
+   "external_refs": 3,
+   "kind": "constructor",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192\n  (State : Type) \u2192\n    [fintypeState : Fintype State] \u2192\n      (RA : Type) \u2192\n        [fintypeRA : Fintype RA] \u2192\n          (RN : Type) \u2192\n            [fintypeRN : Fintype RN] \u2192\n              State \u2192\n                (Nat \u2192 PMF RA) \u2192\n                  (Nat \u2192 PMF RN) \u2192\n                    (Nat \u2192 State \u2192 RA \u2192 Pool.P0015.QAct n K) \u2192\n                      (Nat \u2192 State \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN \u2192 State) \u2192 Pool.P0051.CoinProc n K",
+   "stmt_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs"
+   ],
+   "type_hash": "2631595518",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.\u03bcN",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (self : Pool.P0051.CoinProc n K) \u2192 Nat \u2192 PMF self.RN",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc"
+   ],
+   "type_hash": "2728856519",
+   "value_hash": "1948849090"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.actF",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (self : Pool.P0051.CoinProc n K) \u2192 Nat \u2192 self.State \u2192 self.RA \u2192 Pool.P0015.QAct n K",
+   "stmt_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.State",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "1460794707",
+   "value_hash": "4134661605"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.rec",
+   "external_refs": 3,
+   "kind": "recursor",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192\n  {motive : Pool.P0051.CoinProc n K \u2192 Sort u} \u2192\n    ((State : Type) \u2192\n        [fintypeState : Fintype State] \u2192\n          (RA : Type) \u2192\n            [fintypeRA : Fintype RA] \u2192\n              (RN : Type) \u2192\n                [fintypeRN : Fintype RN] \u2192\n                  (init : State) \u2192\n                    (\u03bcA : Nat \u2192 PMF RA) \u2192\n                      (\u03bcN : Nat \u2192 PMF RN) \u2192\n                        (actF : Nat \u2192 State \u2192 RA \u2192 Pool.P0015.QAct n K) \u2192\n                          (nextF : Nat \u2192 State \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN \u2192 State) \u2192\n                            motive\n                              { State := State, fintypeState := fintypeState, RA := RA, fintypeRA := fintypeRA,\n                                RN := RN, fintypeRN := fintypeRN, init := init, \u03bcA := \u03bcA, \u03bcN := \u03bcN, actF := actF,\n                                nextF := nextF }) \u2192\n      (t : Pool.P0051.CoinProc n K) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk"
+   ],
+   "type_hash": "606853397",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.bernWt_nonneg",
+   "external_refs": 133,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [DecidableEq \u03b9] {p : \u03b9 \u2192 Real},\n  (\u2200 (i : \u03b9), And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) \u2192\n    \u2200 (\u03c9 : \u03b9 \u2192 Bool), Real.instLE.le 0 (Pool.P0051.bernWt p \u03c9)",
+   "stmt_deps": [
+    "Pool.P0051.bernWt"
+   ],
+   "type_hash": "1339567446",
+   "value_hash": "2737407359"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.noConfusionType",
+   "external_refs": 5,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "Sort u \u2192 {n K : Nat} \u2192 Pool.P0051.CoinProc n K \u2192 {n' K' : Nat} \u2192 Pool.P0051.CoinProc n' K' \u2192 Sort u",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.casesOn",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs"
+   ],
+   "type_hash": "1549223908",
+   "value_hash": "2128331384"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.State",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 Pool.P0051.CoinProc n K \u2192 Type",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc"
+   ],
+   "type_hash": "4121185032",
+   "value_hash": "3008438823"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.bernVec_apply",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0051.bernWt",
+    "Pool.P0051.bernVec",
+    "Pool.P0051.bernWt_nonneg"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real}\n  (hp : \u2200 (i : \u03b9), And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) (\u03c9 : \u03b9 \u2192 Bool),\n  Eq (PMF.instFunLike.coe (Pool.P0051.bernVec p hp) \u03c9).toReal (Pool.P0051.bernWt p \u03c9)",
+   "stmt_deps": [
+    "Pool.P0051.bernWt",
+    "Pool.P0051.bernVec"
+   ],
+   "type_hash": "469765012",
+   "value_hash": "298191949"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.E_coinLaw_restrict",
+   "external_refs": 45,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0051.CoinProc.pairLaw",
+    "Pool.P0015.E_map",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0015.E_bind",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0051.CoinProc.restrict",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.E_const",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.E",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "statement": "\u2200 {n K : Nat} (P : Pool.P0051.CoinProc n K) {t : Nat} (g : (Fin t \u2192 Prod P.RA P.RN) \u2192 Real) (T : Nat)\n  (h : instLENat.le t T), Eq (Pool.P0015.E (P.coinLaw T) fun \u03c9 => g (P.restrict h \u03c9)) (Pool.P0015.E (P.coinLaw t) g)",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0051.CoinProc.restrict",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.E",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "2877977512",
+   "value_hash": "745419961"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.mk.sizeOf_spec",
+   "external_refs": 14,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0015.QObs"
+   ],
+   "statement": "\u2200 {n K : Nat} (State : Type) [fintypeState : Fintype State] (RA : Type) [fintypeRA : Fintype RA] (RN : Type)\n  [fintypeRN : Fintype RN] (init : State) (\u03bcA : Nat \u2192 PMF RA) (\u03bcN : Nat \u2192 PMF RN)\n  (actF : Nat \u2192 State \u2192 RA \u2192 Pool.P0015.QAct n K)\n  (nextF : Nat \u2192 State \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN \u2192 State),\n  Eq\n    ((Pool.P0051.CoinProc._sizeOf_inst n K).sizeOf\n      { State := State, fintypeState := fintypeState, RA := RA, fintypeRA := fintypeRA, RN := RN,\n        fintypeRN := fintypeRN, init := init, \u03bcA := \u03bcA, \u03bcN := \u03bcN, actF := actF, nextF := nextF })\n    (instHAdd.hAdd\n      (instHAdd.hAdd\n        (instHAdd.hAdd\n          (instHAdd.hAdd\n            (instHAdd.hAdd\n              (instHAdd.hAdd (instHAdd.hAdd 1 ((instSizeOfDefault Type).sizeOf State))\n                ((instSizeOfDefault (Fintype State)).sizeOf fintypeState))\n              ((instSizeOfDefault Type).sizeOf RA))\n            ((instSizeOfDefault (Fintype RA)).sizeOf fintypeRA))\n          ((instSizeOfDefault Type).sizeOf RN))\n        ((instSizeOfDefault (Fintype RN)).sizeOf fintypeRN))\n      ((instSizeOfDefault State).sizeOf init))",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.rec",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk"
+   ],
+   "type_hash": "978534840",
+   "value_hash": "2499975432"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.regret_eq_E",
+   "external_refs": 67,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.regret",
+    "Pool.P0051.CoinProc.sum_expLoss_eq_E_pathLoss",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0015.QMachine.expLoss",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0001.bestLoss",
+    "Pool.P0051.CoinProc.pathLoss",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.E",
+    "Pool.P0015.sum_toReal",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "statement": "\u2200 {n K : Nat} (P : Pool.P0051.CoinProc n K) (\u2113 : Pool.P0001.LossSeq n) (T : Nat),\n  Eq (P.toQMachine.regret \u2113 T)\n    (Pool.P0015.E (P.coinLaw T) fun \u03c9 => instHSub.hSub (P.pathLoss \u2113 T \u03c9) (Pool.P0001.bestLoss \u2113 T))",
+   "stmt_deps": [
+    "Pool.P0015.QMachine.regret",
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.fintypeRN",
+    "Pool.P0051.CoinProc.coinLaw",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0001.bestLoss",
+    "Pool.P0051.CoinProc.pathLoss",
+    "Pool.P0051.CoinProc.fintypeRA",
+    "Pool.P0015.E",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "2584974248",
+   "value_hash": "3051663922"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.\u03bcA",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (self : Pool.P0051.CoinProc n K) \u2192 Nat \u2192 PMF self.RA",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "4017067860",
+   "value_hash": "856063001"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.pairLaw",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (P : Pool.P0051.CoinProc n K) \u2192 Nat \u2192 PMF (Prod P.RA P.RN)",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.\u03bcA",
+    "Pool.P0051.CoinProc.\u03bcN",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "4020311865",
+   "value_hash": "1471767440"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.noConfusion",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{P : Sort u} \u2192\n  {n K : Nat} \u2192\n    {t : Pool.P0051.CoinProc n K} \u2192\n      {n' K' : Nat} \u2192\n        {t' : Pool.P0051.CoinProc n' K'} \u2192 Eq n n' \u2192 Eq K K' \u2192 HEq t t' \u2192 Pool.P0051.CoinProc.noConfusionType P t t'",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.casesOn",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc.noConfusionType",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs"
+   ],
+   "type_hash": "2415211772",
+   "value_hash": "3157259205"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.mk.inj",
+   "external_refs": 7,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk",
+    "Pool.P0051.CoinProc.mk.noConfusion"
+   ],
+   "statement": "\u2200 {n K : Nat} {State : Type} {fintypeState : Fintype State} {RA : Type} {fintypeRA : Fintype RA} {RN : Type}\n  {fintypeRN : Fintype RN} {init : State} {\u03bcA : Nat \u2192 PMF RA} {\u03bcN : Nat \u2192 PMF RN}\n  {actF : Nat \u2192 State \u2192 RA \u2192 Pool.P0015.QAct n K}\n  {nextF : Nat \u2192 State \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN \u2192 State} {State_1 : Type}\n  {fintypeState_1 : Fintype State_1} {RA_1 : Type} {fintypeRA_1 : Fintype RA_1} {RN_1 : Type}\n  {fintypeRN_1 : Fintype RN_1} {init_1 : State_1} {\u03bcA_1 : Nat \u2192 PMF RA_1} {\u03bcN_1 : Nat \u2192 PMF RN_1}\n  {actF_1 : Nat \u2192 State_1 \u2192 RA_1 \u2192 Pool.P0015.QAct n K}\n  {nextF_1 : Nat \u2192 State_1 \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN_1 \u2192 State_1},\n  Eq\n      { State := State, fintypeState := fintypeState, RA := RA, fintypeRA := fintypeRA, RN := RN,\n        fintypeRN := fintypeRN, init := init, \u03bcA := \u03bcA, \u03bcN := \u03bcN, actF := actF, nextF := nextF }\n      { State := State_1, fintypeState := fintypeState_1, RA := RA_1, fintypeRA := fintypeRA_1, RN := RN_1,\n        fintypeRN := fintypeRN_1, init := init_1, \u03bcA := \u03bcA_1, \u03bcN := \u03bcN_1, actF := actF_1, nextF := nextF_1 } \u2192\n    And (Eq State State_1)\n      (And (HEq fintypeState fintypeState_1)\n        (And (Eq RA RA_1)\n          (And (HEq fintypeRA fintypeRA_1)\n            (And (Eq RN RN_1)\n              (And (HEq fintypeRN fintypeRN_1)\n                (And (HEq init init_1)\n                  (And (HEq \u03bcA \u03bcA_1) (And (HEq \u03bcN \u03bcN_1) (And (HEq actF actF_1) (HEq nextF nextF_1))))))))))",
+   "stmt_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk"
+   ],
+   "type_hash": "927905522",
+   "value_hash": "2144339254"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.init",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (self : Pool.P0051.CoinProc n K) \u2192 self.State",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.State"
+   ],
+   "type_hash": "1829364949",
+   "value_hash": "2023470645"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.playBlind_toQMachine",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0051.CoinProc.nextF",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0051.CoinProc.State",
+    "Pool.P0015.QMachine.next",
+    "Pool.P0051.CoinProc.\u03bcN"
+   ],
+   "statement": "\u2200 {n : Nat} (P : Pool.P0051.CoinProc n 1),\n  (\u2200 (t : Nat) (s : P.State) (a : Pool.P0015.QAct n 1) (y y' : Bool) (o : Fin 1 \u2192 Bool) (r : P.RN),\n      Eq (P.nextF t s a { fst := y, snd := o } r) (P.nextF t s a { fst := y', snd := o } r)) \u2192\n    Pool.P0027.PlayBlind P.toQMachine",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.nextF",
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0027.PlayBlind",
+    "Pool.P0051.CoinProc.State"
+   ],
+   "type_hash": "2376480790",
+   "value_hash": "3144597396"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.restrict.congr_simp",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.restrict",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "statement": "\u2200 {n K : Nat} (P : Pool.P0051.CoinProc n K) {T t : Nat} (h : instLENat.le t T) (\u03c9 \u03c9_1 : Fin T \u2192 Prod P.RA P.RN),\n  Eq \u03c9 \u03c9_1 \u2192 \u2200 (a a_1 : Fin t), Eq a a_1 \u2192 Eq (P.restrict h \u03c9 a) (P.restrict h \u03c9_1 a_1)",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.restrict",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "3361015443",
+   "value_hash": "63141803"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.memBits_toQMachine",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0015.QMachine.memBits",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine"
+   ],
+   "statement": "\u2200 {n K : Nat} (P : Pool.P0051.CoinProc n K), Eq P.toQMachine.memBits (Real.logb 2 (Fintype.card P.State).cast)",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.fintypeState",
+    "Pool.P0015.QMachine.memBits",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.toQMachine",
+    "Pool.P0051.CoinProc.State"
+   ],
+   "type_hash": "1462880262",
+   "value_hash": "1111574954"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.mk.injEq",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.mk.inj",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk"
+   ],
+   "statement": "\u2200 {n K : Nat} (State : Type) [fintypeState : Fintype State] (RA : Type) [fintypeRA : Fintype RA] (RN : Type)\n  [fintypeRN : Fintype RN] (init : State) (\u03bcA : Nat \u2192 PMF RA) (\u03bcN : Nat \u2192 PMF RN)\n  (actF : Nat \u2192 State \u2192 RA \u2192 Pool.P0015.QAct n K)\n  (nextF : Nat \u2192 State \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN \u2192 State) (State_1 : Type)\n  (fintypeState_1 : Fintype State_1) (RA_1 : Type) (fintypeRA_1 : Fintype RA_1) (RN_1 : Type)\n  (fintypeRN_1 : Fintype RN_1) (init_1 : State_1) (\u03bcA_1 : Nat \u2192 PMF RA_1) (\u03bcN_1 : Nat \u2192 PMF RN_1)\n  (actF_1 : Nat \u2192 State_1 \u2192 RA_1 \u2192 Pool.P0015.QAct n K)\n  (nextF_1 : Nat \u2192 State_1 \u2192 Pool.P0015.QAct n K \u2192 Pool.P0015.QObs K \u2192 RN_1 \u2192 State_1),\n  Eq\n    (Eq\n      { State := State, fintypeState := fintypeState, RA := RA, fintypeRA := fintypeRA, RN := RN,\n        fintypeRN := fintypeRN, init := init, \u03bcA := \u03bcA, \u03bcN := \u03bcN, actF := actF, nextF := nextF }\n      { State := State_1, fintypeState := fintypeState_1, RA := RA_1, fintypeRA := fintypeRA_1, RN := RN_1,\n        fintypeRN := fintypeRN_1, init := init_1, \u03bcA := \u03bcA_1, \u03bcN := \u03bcN_1, actF := actF_1, nextF := nextF_1 })\n    (And (Eq State State_1)\n      (And (HEq fintypeState fintypeState_1)\n        (And (Eq RA RA_1)\n          (And (HEq fintypeRA fintypeRA_1)\n            (And (Eq RN RN_1)\n              (And (HEq fintypeRN fintypeRN_1)\n                (And (HEq init init_1)\n                  (And (HEq \u03bcA \u03bcA_1) (And (HEq \u03bcN \u03bcN_1) (And (HEq actF actF_1) (HEq nextF nextF_1)))))))))))",
+   "stmt_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0051.CoinProc",
+    "Pool.P0015.QObs",
+    "Pool.P0051.CoinProc.mk"
+   ],
+   "type_hash": "1741051121",
+   "value_hash": "3899826554"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.runF",
+   "external_refs": 18,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (P : Pool.P0051.CoinProc n K) \u2192 Pool.P0001.LossSeq n \u2192 (t : Nat) \u2192 (Fin t \u2192 Prod P.RA P.RN) \u2192 P.State",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.init",
+    "Pool.P0051.CoinProc.nextF",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.State",
+    "Pool.P0015.qobs",
+    "Pool.P0051.CoinProc.actF",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "4184808658",
+   "value_hash": "3593502607"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.pathLoss",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (P : Pool.P0051.CoinProc n K) \u2192 Pool.P0001.LossSeq n \u2192 (T : Nat) \u2192 (Fin T \u2192 Prod P.RA P.RN) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.lossAt",
+    "Pool.P0051.CoinProc.restrict",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "1996162258",
+   "value_hash": "1133302841"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.fintypeState",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 (self : Pool.P0051.CoinProc n K) \u2192 Fintype self.State",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.State"
+   ],
+   "type_hash": "2006217931",
+   "value_hash": "261348894"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0051.CoinProc.lossAt",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0051.CoinProc",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192\n  (P : Pool.P0051.CoinProc n K) \u2192 Pool.P0001.LossSeq n \u2192 (t : Nat) \u2192 (Fin (instHAdd.hAdd t 1) \u2192 Prod P.RA P.RN) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0051.CoinProc.RN",
+    "Pool.P0051.CoinProc.runF",
+    "Pool.P0001.LossSeq",
+    "Pool.P0051.CoinProc",
+    "Pool.P0051.CoinProc.actF",
+    "Pool.P0051.CoinProc.RA"
+   ],
+   "type_hash": "1099455776",
+   "value_hash": "1552407258"
+  }
+ ],
+ "lines": 250,
+ "modules": [
+  "Pool.P0051.CoinProc"
+ ],
+ "pr": "P0051",
+ "replay": {
+  "Pool.P0051.CoinProc": {
+   "constants": 70,
+   "ok": true,
+   "replay": "Pool.P0051.CoinProc"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793762126.1628277,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 27.9,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0051-merge-13589f/ws"
+}

@@ -1,0 +1,313 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 19995,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "FinKL.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "51a4cdc73a8b91667aa5196b647df3cb1974b50b3266013d3680079a48f124bd",
+ "head": "541b1b12fba29bfc9c8f4741beb202ce53a1ae78",
+ "header": {
+  "challenges": [],
+  "depends": [],
+  "tags": [
+   "lower-bound",
+   "information",
+   "infrastructure"
+  ],
+  "title": "Finite KL toolkit: log-sum inequality, one-step chain/data-processing bound, Pinsker, Bernoulli KL bound",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.bin_pinsker",
+   "external_refs": 176,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [
+    "Pool.P0035.bin_pinsker_aux"
+   ],
+   "statement": "\u2200 (P Q : Real),\n  Real.instLE.le 0 P \u2192\n    Real.instLE.le P 1 \u2192\n      Real.instLT.lt 0 Q \u2192\n        Real.instLT.lt Q 1 \u2192\n          Real.instLE.le (instHMul.hMul 2 (instHPow.hPow (instHSub.hSub P Q) 2))\n            (instHAdd.hAdd (instHMul.hMul P (Real.log (instHDiv.hDiv P Q)))\n              (instHMul.hMul (instHSub.hSub 1 P) (Real.log (instHDiv.hDiv (instHSub.hSub 1 P) (instHSub.hSub 1 Q)))))",
+   "stmt_deps": [],
+   "type_hash": "3524067204",
+   "value_hash": "41839794"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.klv_bern_half_le",
+   "external_refs": 376,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [
+    "Pool.P0035.klv",
+    "Pool.P0035.bern"
+   ],
+   "statement": "\u2200 (\u03b5 : Real),\n  Real.instLE.le 0 \u03b5 \u2192\n    Real.instLE.le (instHMul.hMul 4 (instHPow.hPow \u03b5 2)) (1 / 2) \u2192\n      Real.instLE.le (Pool.P0035.klv (Pool.P0035.bern (1 / 2)) (Pool.P0035.bern (instHSub.hSub (1 / 2) \u03b5)))\n        (instHMul.hMul 4 (instHPow.hPow \u03b5 2))",
+   "stmt_deps": [
+    "Pool.P0035.klv",
+    "Pool.P0035.bern"
+   ],
+   "type_hash": "138968906",
+   "value_hash": "1185861091"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.push",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [],
+   "statement": "{X : Type u_2} \u2192 {Y : Type u_3} \u2192 [Fintype X] \u2192 (X \u2192 Real) \u2192 (X \u2192 Y \u2192 Real) \u2192 Y \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1111366528",
+   "value_hash": "3306103918"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.sum_bern",
+   "external_refs": 50,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [
+    "Pool.P0035.bern"
+   ],
+   "statement": "\u2200 (p : Real), Eq (Finset.univ.sum fun b => Pool.P0035.bern p b) 1",
+   "stmt_deps": [
+    "Pool.P0035.bern"
+   ],
+   "type_hash": "646261055",
+   "value_hash": "624910010"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.pinsker",
+   "external_refs": 248,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [
+    "Pool.P0035.klv_nonneg",
+    "Pool.P0035.klv",
+    "Pool.P0035.log_sum_le",
+    "Pool.P0035.bin_pinsker"
+   ],
+   "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] (p q : \u03b1 \u2192 Real),\n  (\u2200 (a : \u03b1), Real.instLE.le 0 (p a)) \u2192\n    (\u2200 (a : \u03b1), Real.instLE.le 0 (q a)) \u2192\n      (\u2200 (a : \u03b1), Eq (q a) 0 \u2192 Eq (p a) 0) \u2192\n        Eq (Finset.univ.sum fun a => p a) 1 \u2192\n          Eq (Finset.univ.sum fun a => q a) 1 \u2192\n            Real.instLE.le (instHPow.hPow (Finset.univ.sum fun a => abs (instHSub.hSub (p a) (q a))) 2)\n              (instHMul.hMul 2 (Pool.P0035.klv p q))",
+   "stmt_deps": [
+    "Pool.P0035.klv"
+   ],
+   "type_hash": "1442911791",
+   "value_hash": "3806669871"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.klv_self",
+   "external_refs": 69,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [
+    "Pool.P0035.klv"
+   ],
+   "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] (p : \u03b1 \u2192 Real), (\u2200 (a : \u03b1), Real.instLE.le 0 (p a)) \u2192 Eq (Pool.P0035.klv p p) 0",
+   "stmt_deps": [
+    "Pool.P0035.klv"
+   ],
+   "type_hash": "1096856785",
+   "value_hash": "66679833"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.klv_nonneg",
+   "external_refs": 65,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [
+    "Pool.P0035.klv",
+    "Pool.P0035.log_sum_le"
+   ],
+   "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] (p q : \u03b1 \u2192 Real),\n  (\u2200 (a : \u03b1), Real.instLE.le 0 (p a)) \u2192\n    (\u2200 (a : \u03b1), Real.instLE.le 0 (q a)) \u2192\n      (\u2200 (a : \u03b1), Eq (q a) 0 \u2192 Eq (p a) 0) \u2192\n        Eq (Finset.univ.sum fun a => p a) 1 \u2192\n          Eq (Finset.univ.sum fun a => q a) 1 \u2192 Real.instLE.le 0 (Pool.P0035.klv p q)",
+   "stmt_deps": [
+    "Pool.P0035.klv"
+   ],
+   "type_hash": "1860888030",
+   "value_hash": "1814839127"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.bern",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [],
+   "statement": "Real \u2192 Bool \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "3469732765",
+   "value_hash": "282640766"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.log_sum_le",
+   "external_refs": 219,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type u_2} (s : Finset \u03b9) (a b : \u03b9 \u2192 Real),\n  (\u2200 (i : \u03b9), SetLike.instMembership.mem s i \u2192 Real.instLE.le 0 (a i)) \u2192\n    (\u2200 (i : \u03b9), SetLike.instMembership.mem s i \u2192 Real.instLE.le 0 (b i)) \u2192\n      (\u2200 (i : \u03b9), SetLike.instMembership.mem s i \u2192 Eq (b i) 0 \u2192 Eq (a i) 0) \u2192\n        Real.instLE.le\n          (instHMul.hMul (s.sum fun i => a i) (Real.log (instHDiv.hDiv (s.sum fun i => a i) (s.sum fun i => b i))))\n          (s.sum fun i => instHMul.hMul (a i) (Real.log (instHDiv.hDiv (a i) (b i))))",
+   "stmt_deps": [],
+   "type_hash": "1187846186",
+   "value_hash": "3872459498"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.klv",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [],
+   "statement": "{\u03b1 : Type u_1} \u2192 [Fintype \u03b1] \u2192 (\u03b1 \u2192 Real) \u2192 (\u03b1 \u2192 Real) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2469086053",
+   "value_hash": "2103363825"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.bern_pos",
+   "external_refs": 139,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [
+    "Pool.P0035.bern"
+   ],
+   "statement": "\u2200 {p : Real}, Real.instLT.lt 0 p \u2192 Real.instLT.lt p 1 \u2192 \u2200 (b : Bool), Real.instLT.lt 0 (Pool.P0035.bern p b)",
+   "stmt_deps": [
+    "Pool.P0035.bern"
+   ],
+   "type_hash": "418827555",
+   "value_hash": "1458196102"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.bern_nonneg",
+   "external_refs": 123,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [
+    "Pool.P0035.bern"
+   ],
+   "statement": "\u2200 {p : Real}, Real.instLE.le 0 p \u2192 Real.instLE.le p 1 \u2192 \u2200 (b : Bool), Real.instLE.le 0 (Pool.P0035.bern p b)",
+   "stmt_deps": [
+    "Pool.P0035.bern"
+   ],
+   "type_hash": "3247619279",
+   "value_hash": "3183586960"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.bin_pinsker_aux",
+   "external_refs": 457,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [],
+   "statement": "\u2200 (P Q : Real),\n  Real.instLE.le 0 P \u2192\n    Real.instLE.le P Q \u2192\n      Real.instLT.lt Q 1 \u2192\n        Real.instLT.lt 0 Q \u2192\n          Real.instLE.le (instHMul.hMul 2 (instHPow.hPow (instHSub.hSub P Q) 2))\n            (instHAdd.hAdd (instHMul.hMul P (Real.log (instHDiv.hDiv P Q)))\n              (instHMul.hMul (instHSub.hSub 1 P) (Real.log (instHDiv.hDiv (instHSub.hSub 1 P) (instHSub.hSub 1 Q)))))",
+   "stmt_deps": [],
+   "type_hash": "559981034",
+   "value_hash": "1537725025"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0035.klv_push_le",
+   "external_refs": 189,
+   "kind": "theorem",
+   "module": "Pool.P0035.FinKL",
+   "proof_deps": [
+    "Pool.P0035.klv",
+    "Pool.P0035.log_sum_le",
+    "Pool.P0035.push"
+   ],
+   "statement": "\u2200 {X : Type u_2} {Y : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] (\u03bc \u03bc' : X \u2192 Real) (K K' : X \u2192 Y \u2192 Real),\n  (\u2200 (x : X), Real.instLE.le 0 (\u03bc x)) \u2192\n    (\u2200 (x : X), Real.instLE.le 0 (\u03bc' x)) \u2192\n      (\u2200 (x : X) (y : Y), Real.instLE.le 0 (K x y)) \u2192\n        (\u2200 (x : X) (y : Y), Real.instLE.le 0 (K' x y)) \u2192\n          (\u2200 (x : X), Ne (\u03bc x) 0 \u2192 Eq (Finset.univ.sum fun y => K x y) 1) \u2192\n            (\u2200 (x : X), Eq (\u03bc' x) 0 \u2192 Eq (\u03bc x) 0) \u2192\n              (\u2200 (x : X) (y : Y), Ne (\u03bc x) 0 \u2192 Eq (K' x y) 0 \u2192 Eq (K x y) 0) \u2192\n                Real.instLE.le (Pool.P0035.klv (Pool.P0035.push \u03bc K) (Pool.P0035.push \u03bc' K'))\n                  (instHAdd.hAdd (Pool.P0035.klv \u03bc \u03bc')\n                    (Finset.univ.sum fun x => instHMul.hMul (\u03bc x) (Pool.P0035.klv (K x) (K' x))))",
+   "stmt_deps": [
+    "Pool.P0035.klv",
+    "Pool.P0035.push"
+   ],
+   "type_hash": "222174266",
+   "value_hash": "543203614"
+  }
+ ],
+ "lines": 359,
+ "modules": [
+  "Pool.P0035.FinKL"
+ ],
+ "pr": "P0035",
+ "replay": {
+  "Pool.P0035.FinKL": {
+   "constants": 27,
+   "ok": true,
+   "replay": "Pool.P0035.FinKL"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793760113.0858614,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 35.0,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0035-merge-a60b76/ws"
+}

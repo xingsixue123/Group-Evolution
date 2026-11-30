@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""lean-check <id>: run the pool gate's checks on /workspace/Pool/<id> locally, without submitting: PR structure and
+command whitelist, build (pool + this PR), kernel replay of the PR's modules, and the inventory checks (namespace
+Pool.<id>, no axioms beyond the standard ones). The same rules as the gate; the gate's own run is authoritative.
+
+lean-check --evidence <id> <Evidence/File.lean>: check an evidence file against PR <id> the way the harness will
+(header line, whitelist, build as a module of the PR, axioms, relation to its target).
+
+Builds wait for a shared build slot."""
+import json, os, re, shutil, subprocess, sys
+sys.path.insert(0, "/opt/tools")
+from gate_rules import check_structure, fmt, whitelist  # noqa: E402
+
+LIM = json.load(open("/opt/tools/gate_limits.json"))
+REALIZED = re.compile(r"\.(eq_def|eq_\d+|eq_unfold|induct|induct_unfolding|mutual_induct|fun_cases|fun_cases_unfolding"
+                      r"|congr_simp|congr_eq_\d+|splitter|match_\d+\.(eq_\d+|splitter|congr_eq_\d+))$")
+EV_HEADER = re.compile(r"^\s*--\s*evidence:\s*(same|negation|other)\s+(\S+)(?:\s+(\S+))?\s*$", re.M)
+
+
+def pool_index():
+    idx = open("/workspace/INDEX.md").read() if os.path.exists("/workspace/INDEX.md") else ""
+    return set(re.findall(r"^## (P\d{4}) \[", idx, re.M)), dict(re.findall(r"^## (P\d{4}) \[([\w-]+)\]", idx, re.M))
+
+
+def evidence(pid, path):
+    if not os.path.isfile(path):
+        print(f"{path}: not found"); return 1
+    text = open(path, errors="replace").read()
+    m = EV_HEADER.search(text)
+    if not m or (m.group(1) in ("same", "negation") and not m.group(3)):
+        print("Missing header line: `-- evidence: same <decl> <target>`, `-- evidence: negation <decl> <target>` or "
+              "`-- evidence: other <decl>`"); return 2
+    merged, status = pool_index()
+    v = whitelist(pid, path, text, merged | {pid}, status, evidence=True)
+    if v:
+        print("Whitelist violations:"); print("\n".join(f"  - {x}" for x in fmt(v))); return 2
+    mod_file = f"/workspace/Pool/{pid}/EvLocalCheck.lean"
+    shutil.copyfile(path, mod_file)
+    try:
+        r = subprocess.run(["lake", "build", f"Pool.{pid}.EvLocalCheck"], capture_output=True, text=True)
+        if r.returncode != 0:
+            print("Does NOT compile:"); print((r.stdout + r.stderr)[-4000:]); return 3
+        kind, decl, target = m.group(1), m.group(2), m.group(3) or "-"
+        r = subprocess.run(["lake", "env", "lean", "--run", "/check/TrustedCheck.lean", "--evidence",
+                            f"Pool.{pid}.EvLocalCheck", kind, decl, target, f"Pool.{pid}"], capture_output=True, text=True)
+        j = next((json.loads(x) for x in r.stdout.splitlines() if x.startswith('{"') and '"evidence"' in x), None)
+        if not j:
+            print("checker failed:", (r.stdout + r.stderr)[-1500:]); return 4
+        want = {"same": "same", "negation": "negation", "other": "mentions"}[kind]
+        bad = sorted(set(j.get("axioms") or []) - set(LIM["allowed_axioms"]))
+        problems = ([] if j.get("found") else [f"{decl} not found"]) + \
+                   ([f"{decl} is a {j.get('kind')}, not a theorem"] if j.get("found") and j.get("kind") != "theorem" else []) + \
+                   ([f"depends on {', '.join(bad)}"] if bad else []) + \
+                   ([f"relation is {j.get('relation')}, expected {want}"] if j.get("relation") != want else [])
+        print(json.dumps(j, indent=1)[:3000])
+        print("VALID evidence" if not problems else "NOT valid: " + "; ".join(problems))
+        return 0 if not problems else 5
+    finally:
+        for f in (mod_file,):
+            if os.path.exists(f):
+                os.remove(f)
+
+
+def main(a):
+    if len(a) == 3 and a[0] == "--evidence" and re.match(r"^P\d{4}$", a[1].upper()):
+        return evidence(a[1].upper(), a[2])
+    if len(a) != 1 or not re.match(r"^P\d{4}$", a[0].upper()):
+        print(__doc__); return 1
+    pid = a[0].upper()
+    d = f"/workspace/Pool/{pid}"
+    merged, status = pool_index()
+    v, info = check_structure(pid, d, merged, status, LIM)
+    if v:
+        print("Structure / whitelist violations (nothing built):")
+        print("\n".join(f"  - {x}" for x in fmt(v))); return 2
+    mods = info["modules"]
+    if not mods:
+        print("OK (no Lean modules: a note PR)."); return 0
+    r = subprocess.run(["lake", "build", "Pool"] + mods, capture_output=True, text=True)
+    out = r.stdout + r.stderr
+    if r.returncode != 0:
+        print("Build FAILED:"); print("\n".join(l for l in out.splitlines() if "error" in l)[-6000:]); return 3
+    bad = []
+    for m in mods:
+        r = subprocess.run(["lake", "env", "lean", "--run", "/check/TrustedCheck.lean", "--replay", m],
+                           capture_output=True, text=True)
+        js = [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]
+        if not any(j.get("ok") for j in js):
+            bad.append(f"{m}: kernel replay failed: {(js[0].get('error') if js else r.stderr[-500:])}")
+    r = subprocess.run(["lake", "env", "lean", "--run", "/check/TrustedCheck.lean", "--inventory"] + mods + ["--", "Pool"],
+                       capture_output=True, text=True)
+    allowed = set(LIM["allowed_axioms"])
+    ns = (f"Pool.{pid}.", f"_private.Pool.{pid}.")
+    n = 0
+    for l in r.stdout.splitlines():
+        try:
+            c = json.loads(l)
+        except ValueError:
+            continue
+        if "const" not in c:
+            continue
+        n += 1
+        if not c["const"].startswith(ns) and not (REALIZED.search(c["const"]) and not c["const"].startswith(f"Pool.{pid}.")):
+            bad.append(f"{c['const']}: not in the namespace Pool.{pid}")
+        if c.get("kind") in ("axiom", "opaque"):
+            bad.append(f"{c['const']}: {c['kind']} declarations are not allowed")
+        extra = sorted(set(c.get("axioms") or []) - allowed)
+        if extra:
+            bad.append(f"{c['const']}: depends on {', '.join(extra)}")
+    if bad:
+        print("Check FAILED:"); print("\n".join(f"  - {x}" for x in bad)); return 4
+    print(f"OK: builds, kernel replay passed, {n} constants checked. (Peers still review what the statements mean.)")
+    return 0
+
+
+sys.exit(main(sys.argv[1:]))

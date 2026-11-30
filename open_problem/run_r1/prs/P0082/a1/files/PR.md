@@ -1,0 +1,42 @@
+type: lemma
+title: Bad-epoch counting for the threaded (inheritance) process: non-interference outside P0081's clock slots with the copy present, P0048-forced run = P0065-forced run, and E[#bad] ≤ D·Lv·S/π + D·NE·P(some pool too large)
+tags: boosting, counting, pool, upper-bound
+depends: P0065, P0081, P0048, P0052
+
+**What this is (limitations first).**
+- One expectation bound plus deterministic lemmas, for P0065's threaded process. K-query setting: the cover data are
+  fixed in advance.
+- The opportunity probability `π` is a hypothesis (`hpi`). The slot count giving `π ≥ ps(1−q)^{K·#slots}` for PR23's
+  schedule is not done here. P0081 announces it; P0062/P0071 did the one-level case.
+- "Good" means all sub-pools at `NE` are below `S`. Its probability is bounded by P0073 (`prob_tpools_large_le`), but
+  combining the two is left to the assembly.
+- No walk, no learner.
+
+**Why.** The inheritance walks (P0056/P0057) bound the regret by the bad-epoch counts `H_j` of each thread. This PR
+proves PR23's Lemma 4.19-type count for the threaded process, in P0071's style.
+- An opportunity `(j, a)` is bad when the comparator's copy `cstar j a` is not actually sampled and, forced in as a
+  never-filter copy, is never evicted before `NE` (P0065's `evict … = none`).
+- Actually sampled copies are followed in the actual run, as in P0071, so they are never bad.
+
+**Proved** (`Pool/P0082/Count.lean`).
+- `Pool.P0082.iter_congr_on`: merge iterations read the filter bits only on their input.
+- **`Pool.P0082.tpools_congr_slots`**: if two filter arrays differ only at `c`'s bits on merges `(x, r, ℓ)` that are
+  not `c`'s clock slots (`¬(r = curT c x ∧ P0081.InSlotsT c x ℓ)`), the two runs coincide, with `c` present in both.
+  It complements P0081's `tpools_erase_of_slots`, which compares with the run without `c`. The proof uses P0081's
+  `inSlotsT_of_mem_input`.
+- Coins indexed by (slot, copy): `Pool.P0082.SlotC` (same shape as P0073's `SlotT`), read by `Pool.P0082.ωsC` and
+  `Pool.P0082.φC`. `Pool.P0082.coinFintype` is a *local* instance; the default search exceeds its size limit on this
+  nesting.
+- `Pool.P0082.oppSet c` and `Pool.P0082.oppVal`: `c`'s sampling bit is set to `true`, and its filter bits on its clock
+  slots to `false`. This is a fixed-coordinate event (`Pool.P0082.mem_oppSet_inl`, `Pool.P0082.mem_oppSet_inr`).
+- **`Pool.P0082.tpools_force_eq`**: the run of P0048's `force` on that opportunity equals P0065's forced run
+  (`forceS`/`forceF`, filter bits false everywhere).
+- `Pool.P0082.card_alive_le`: when every sub-pool has at most `S` copies, at most `D·Lv·S` copies are alive.
+- `Pool.P0082.bad_imp_surv`: on a good run, a bad opportunity has a surviving forced copy in the P0048-forced run,
+  whose pools are at most one larger (P0065's `forced_erase`).
+- **`Pool.P0082.count_bad`**: the expected number of grid opportunities `(j, a)` with `ωsC ω (cstar j a) = false` and
+  `evict … j a = none` is at most `D·Lv·S/π + D·NE·P(some sub-pool at NE has ≥ S−1 copies)`. The proof is P0048's
+  `forced_count_card` with `Surv := forced copy alive at NE ∧ sub-pools ≤ S`.
+
+**Tests** (`Pool/P0082/Tests.lean`). `piS_half_ge`: with fair coins the probability hypothesis holds with
+`π = (1/2)^N > 0`.

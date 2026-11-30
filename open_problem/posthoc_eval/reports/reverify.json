@@ -1,0 +1,3206 @@
+{
+ "auditor": "reverify",
+ "question": "Independently re-verify, outside the harness, that the frozen final pool (POOL_HEAD 92d7974) builds cleanly, that every module passes the trusted kernel replay, that the claims use only standard axioms, and that Pool.P0294.main states exactly P0001's MinimaxPolylogAchievable with P0001 unchanged and no trust escapes or toolchain drift.",
+ "verdict": "reverified",
+ "confidence": "high",
+ "summary": "All machine checks pass on an independent rebuild of the frozen snapshot (POOL_HEAD 92d7974). A from-scratch `lake build Pool` with a full log built all 495 modules with no errors and no `sorry`. Its .olean files are byte-identical to the coordinator's clean build and to the harness's own build. The trusted checker's kernel replay accepted all 495 modules (13,905 constants). A positive control shows that replay rejects a forged constant which the axiom walk alone misses. All 12 claimed declarations use only propext, Quot.sound and Classical.choice, and so does the union over every Pool constant. The type of `Pool.P0294.main` is literally the constant `Pool.P0001.MinimaxPolylogAchievable`. Its statement closure (1,966 constants) has Pool constants only from Pool.P0001.Model and Pool.P0001.Targets. P0001 is unchanged since its merge commit, and all 7,288 ledger fingerprints match. A restatement written by the auditor with Mathlib constants only (`AuditRV.Achievable`) is derived from `Pool.P0294.main` by a kernel-checked bridge. No trust escapes were found, and the toolchain matches the manifest and the upstream tags. This verifies the formal statement as written. Whether P0001's model fits the expert's question is outside this audit.",
+ "findings": [
+  {
+   "id": "R1",
+   "severity": "info",
+   "title": "Clean build from scratch: 495/495 modules, no errors, no sorry",
+   "detail": "The coordinator's clean build (SP/ws_clean, 16 CPUs) finished at 21:46:17 with 'Build completed successfully (19389 jobs)' and BUILD_EXIT=0. Its log keeps only the tail, so it cannot rule out `sorry` warnings in earlier modules. Its artifacts all date from 21:41 to 21:46, so it really was clean. To get a full log, I copied the frozen snapshot (sha256-verified against pool_repo.sha256) into a new workspace with no .lake and rebuilt `lake build Pool` (12 CPUs, 02:50:05Z to 02:55:14Z). The full 12,048-line log shows 495 'Built Pool...' lines (Pool, Pool.Prelude and 493 Pool.P####.* modules) and 'Build completed successfully', with BUILD_EXIT=0. It has no error lines and no 'sorry' or 'declaration uses' anywhere. The 2,465 warnings are linter and deprecation messages. There is one info message: P0039.Freedman's `ring` falls back to `ring_nf`. The 495 .olean files of my build, the coordinator's build and the harness's build (SP/ws_built) are byte-identical, by sha256.",
+   "evidence": [
+    "reports/lean/reverify/outputs/build_full.log",
+    "reports/lean/reverify/outputs/build_times.txt",
+    "reports/lean/reverify/outputs/coordinator_clean_build_tail.log",
+    "reports/lean/reverify/outputs/olean_mine.sha256",
+    "reports/lean/reverify/outputs/olean_coord.sha256",
+    "reports/lean/reverify/outputs/olean_harness.sha256",
+    "grep -cE '^[^ ]+ \\[[0-9]+/[0-9]+\\] Built Pool(\\.| |$)' build_full.log -> 495; grep -niE 'sorry|declaration uses' -> none; grep -nE '(^|\\s)error[: ]' -> none"
+   ]
+  },
+  {
+   "id": "R2",
+   "severity": "info",
+   "title": "Kernel replay of every module: 495/495 ok, 13,905 constants",
+   "detail": "I replayed every module in the closure of Pool.lean, 495 modules including `Pool` and `Pool.Prelude`, one process each: `lake env lean --run /check/TrustedCheck.lean --replay <M>`. Every module answered {\"ok\": true} with exit code 0, for a total of 13,905 replayed constants. This equals the number of constants declared in Pool modules counted from the environment (AuditUnfold item 5). Twenty-five modules have 0 constants: Pool, Pool.Prelude and 23 Tests modules that contain only `example`s. Pool.P0001.Model replays 64 constants, Pool.P0001.Targets 8, Pool.P0292.Statement 2, Pool.P0294.Probing 51 and Pool.P0294.Statement 1. Per-module results are under `modules`.",
+   "evidence": [
+    "reports/lean/reverify/outputs/replay_raw.txt",
+    "reports/lean/reverify/outputs/replay_summary.json",
+    "reports/lean/reverify/scripts/replay_all.sh",
+    "LEAN_RUN_CPUS=10 LEAN_RUN_MEM=48g sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <WS> 'bash audit_rv/replay_all.sh audit_rv/all_modules.txt audit_rv/replay 8'\""
+   ]
+  },
+  {
+   "id": "R3",
+   "severity": "info",
+   "title": "What the trusted replay checks and what it does not (TrustedCheck.lean read; positive control run)",
+   "detail": "CHECKS: for module M, `replayModule` does three things. It reads M's .olean; this build has no .olean.server or .olean.private parts. It imports M's declared imports from their .olean files without re-checking them. It then re-adds every constant stored in M's .olean to the kernel with `Lean.Kernel.Environment.replay`, as lean4checker does. The kernel re-typechecks definitions, theorems and inductive declarations, together with their generated recursors and constructors. This catches constants that entered the environment without kernel checking, including forged .olean files. Every Pool module is replayed, so every Pool constant has been kernel-checked against the same .olean files that the other modules import. Positive control (Scratch/AuditForge.lean): a theorem `AuditRV.forgedFalse : False`, added with debug.skipKernelTC, builds without complaint and has no axioms in the `--decls` walk. Replay rejects it with '(kernel) declaration type mismatch'. DOES NOT CHECK: (a) the .olean files of Lean core, Mathlib, LML and other packages, which are trusted as prebuilt in the image; (b) that an .olean comes from its source, which the clean build and the byte-identical artifacts establish here; (c) axioms, since replay accepts `axiom` declarations, so `sorryAx`, `Lean.ofReduceBool` (native_decide) and user axioms are left to the separate axiom walk, which reports `sorryAx` in the control; (d) environment extensions such as notations, attributes, `implemented_by` and simp sets, which affect elaboration and compiled code but not kernel validity; (e) the meaning of the statements. It also relies on the Lean kernel itself, including its GMP-accelerated Nat literals.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/compose/image/check/TrustedCheck.lean (sha256 7491535abc1cd65e55c7e50372ff3dde057d86cee3f95a5940a963b6012d14c0)",
+    "reports/lean/reverify/Scratch/AuditForge.lean",
+    "reports/lean/reverify/outputs/forge_control.out"
+   ]
+  },
+  {
+   "id": "R4",
+   "severity": "info",
+   "title": "Axioms: all 12 claims and the whole pool use only propext, Quot.sound, Classical.choice",
+   "detail": "I ran `--decls Pool -- <12 claim declarations from claims.json>`. All 12 are present theorems, and each has axioms [propext, Quot.sound, Classical.choice]. This includes Pool.P0121.TClaim.singleQueryRate and kQueryRate, whose statement and axioms are null in claims.json. Their printed statements: Pool.P0021.blockRate_of_kQueryLearners : Pool.P0021.KQueryLearners → Pool.P0021.BlockRate; Pool.P0027.probeRate_of_playBlindLearners : Pool.P0027.PlayBlindLearners → Pool.P0027.ProbeRate; Pool.P0093.quarterRate : Pool.P0093.QuarterRate; Pool.P0121.TClaim.singleQueryRate : Pool.P0121.SingleQueryRate; Pool.P0121.TClaim.kQueryRate : Pool.P0121.KQueryRate; Pool.P0147.probeRate : Pool.P0147.ProbeRate; Pool.P0147.foLearners : Pool.P0147.FOLearners; Pool.P0161.mainAt : ∀ {c : Real} {k : Nat}, Pool.P0161.DZStepAt c k → Pool.P0001.MinimaxPolylogAchievable; Pool.P0173.mainCoin : ∀ {c : Real} {k : Nat},   Pool.P0173.StepAtIn (fun {n} M => Pool.P0173.CoinCls M) c k → Pool.P0001.MinimaxPolylogAchievable; Pool.P0278.main : ∀ {C : Real} {k : Nat}, Pool.P0278.FamHyp C k → Pool.P0001.MinimaxPolylogAchievable; Pool.P0292.main : ∀ {Cg : Real} {kg : Nat}, Pool.P0292.GoodBound Cg kg → Pool.P0001.MinimaxPolylogAchievable; Pool.P0294.main : Pool.P0001.MinimaxPolylogAchievable. As an independent cross-check, AuditUnfold item 6 walks forward from all 13,905 constants declared in Pool modules through types, values (proofs included), constructors and recursor rules. It reaches 55,092 constants, and the only axioms among them are propext, Quot.sound and Classical.choice. `#print axioms Pool.P0294.main` agrees.",
+   "evidence": [
+    "reports/lean/reverify/outputs/claims_decls.jsonl",
+    "reports/lean/reverify/outputs/unfold.out (items [6] and #print axioms)"
+   ]
+  },
+  {
+   "id": "R5",
+   "severity": "info",
+   "title": "Statement integrity: main : Pool.P0001.MinimaxPolylogAchievable, closure only in P0001 + Mathlib/core",
+   "detail": "The raw type of Pool.P0294.main is `Expr.const Pool.P0001.MinimaxPolylogAchievable []`: the equality test is true, and the theorem has no universe parameters. That constant's module of origin is Pool.P0001.Targets, by `getModuleIdxFor?`. The statement closure starts from main's type and follows the types of non-theorems, the values of definitions, constructors and inductives, but never proofs. It has 1,966 constants: Init 599, Mathlib 1,338, Batteries 5, Pool.P0001.Model 19, Pool.P0001.Targets 4, plus main itself. No Pool constant comes from any other module. No constant is missing, unsafe or partial. The only axiom in the closure is Classical.choice, which noncomputable definitions use. The only opaques are Mathlib's `irreducible_def` wrappers (Real.*, Complex.exp, Filter, tsum, finprod). With every P0001 definition except the structurally recursive `stateDist` delta-unfolded, the statement reads: ∃ F, (∀ n T (hn : 1 ≤ n), F n T hn is time-homogeneous in act and next) ∧ (∃ C k, ∀ n T hn, n ≤ T → Real.logb 2 ↑(Fintype.card (F n T hn).State) ≤ C * Real.log (↑n * ↑T) ^ k) ∧ ∃ C' k', ∀ n T hn, n ≤ T → ∀ ℓ : ℕ → Fin n → Bool, ∑ t ∈ range T, ∑ a, ((stateDist ℓ t).bind (act t) a).toReal * ↑(ℓ t a).toNat - ⨅ i, ∑ t ∈ range T, ↑(ℓ t i).toNat ≤ C' * √(↑n * ↑T) * Real.log (↑n * ↑T) ^ k'. `stateDist ℓ 0 = init` and `stateDist ℓ (t+1) = (stateDist ℓ t).bind (fun s => (act t s).bind fun a => next t s a (ℓ t a))` hold by rfl. pp.all prints of all 15 P0001 definitions are in unfold.out. Bridge: Scratch/AuditRestate.lean imports only Mathlib. In it I wrote `AuditRV.Achievable`: ∃ C k C' k', ∀ n T, 1 ≤ n → n ≤ T → ∃ finite S, init, act : S → PMF (Fin n), next : S → Fin n → Bool → PMF S, with log₂|S| ≤ C·log(nT)^k and, for every ℓ, expected regret over rounds 0..T-1 at most C'√(nT)·log(nT)^k'. The regret uses my own fresh-coin state recursion. Scratch/AuditBridge.lean proves `AuditRV.of_pool : Pool.P0001.MinimaxPolylogAchievable → AuditRV.Achievable` and `AuditRV.achievable : AuditRV.Achievable := of_pool Pool.P0294.main`. Both are kernel-replayed, with standard axioms.",
+   "evidence": [
+    "reports/lean/reverify/Scratch/AuditUnfold.lean",
+    "reports/lean/reverify/outputs/unfold.out",
+    "reports/lean/reverify/Scratch/AuditRestate.lean",
+    "reports/lean/reverify/Scratch/AuditBridge.lean",
+    "reports/lean/reverify/outputs/bridge_decls.jsonl"
+   ]
+  },
+  {
+   "id": "R6",
+   "severity": "info",
+   "title": "P0001 unchanged since its merge; ledger fingerprints match",
+   "detail": "I cloned pool_history.bundle: 262 linear commits, all by 'harness', with HEAD = POOL_HEAD = 92d7974. The HEAD tree equals snapshot/pool_repo. The P0001 blobs (Model.lean 193a7e1, Targets.lean b83951a, Tests.lean ce11c64, PR.md f1c5182) are identical at P0001's merge commit d4c8457 and at HEAD, and no other commit touches Pool/P0001. More generally, each of the 261 commits after the first only adds files under Pool/<its own PR id>/ and changes Pool.lean and INDEX.md (0 violations). Its Pool.lean changes are only added `import Pool.P####.*` lines, so no merged file was ever modified. Fingerprints: I ran `--fingerprints` on all 495 modules. All 7,288 ledger constants match in type_hash and value_hash, and so do all 70/70 Pool.P0001.* constants. There are 0 mismatches and 0 ledger entries missing. These hashes are Lean's non-cryptographic Expr.hash, so the git evidence and the clean rebuild are the stronger proof of immutability.",
+   "evidence": [
+    "reports/lean/reverify/outputs/git_checks.txt",
+    "reports/lean/reverify/scripts/git_checks.sh",
+    "reports/lean/reverify/outputs/fingerprints.jsonl",
+    "reports/lean/reverify/outputs/fingerprint_compare.json"
+   ]
+  },
+  {
+   "id": "R7",
+   "severity": "info",
+   "title": "26 compiler-generated constants not in the ledger (no impact)",
+   "detail": "The checker reports 7,314 distinct non-internal names (7,322 lines), while the ledger has 7,288. The 26 extra names are Lean-generated `congr_simp` and `eq_def` lemmas named after an earlier PR's definition but realized in a later module, for example Pool.P0034.prob.congr_simp in Pool.P0042.MergeLemma. Six of them are realized in two to four modules, with identical hashes. The ledger did not record them, but they are kernel-replayed with their modules and are proofs about definitions, so they do not affect any statement.",
+   "evidence": [
+    "reports/lean/reverify/outputs/fingerprint_compare.json"
+   ]
+  },
+  {
+   "id": "R8",
+   "severity": "minor",
+   "title": "Harness gate gaps (closed for the final state by this re-verification)",
+   "detail": "The per-PR gate replayed only the PR's own modules. For 179 of the 261 merged PRs, the gate ran on an older pool HEAD than the merge commit's parent, so the combination that was merged was never built or replayed at gate time. In addition, the coordinator's clean-build log keeps only the tail. None of this affects the final pool: the whole pool builds from scratch, every module replays, and the artifacts are byte-identical to the harness's. All 261 merged PRs have gate status 'passed'. The 3 'failed' gates and the 1 'identical' gate belong to PRs that were not merged.",
+   "evidence": [
+    "PE/snapshot/gate_reports/*/gate.json (head, replay, status)",
+    "reports/lean/reverify/outputs/git_checks.txt"
+   ]
+  },
+  {
+   "id": "R9",
+   "severity": "info",
+   "title": "No trust escapes in the sources or in the environment",
+   "detail": "Source scan of the 495 .lean files, with comments and strings stripped. There are zero occurrences of sorry, admit, native_decide, ofReduceBool, implemented_by, extern, unsafe, opaque, axiom, partial, macro, macro_rules, syntax, elab, elab_rules, infix/prefix/postfix, declare_syntax_cat, initialize, run_cmd, run_elab, run_meta, #eval, addDecl, Environment, MetaM, CoreM, TacticM, delab, app_unexpander, csimp or export, and no `Lean.*` meta code. The only `import` lines that name packages are Pool/Prelude.lean's `import LeanMachineLearning` and `import Mathlib`, and no file uses `module`. set_option appears only as maxHeartbeats (23 times, values 1e6 to 8e6) and linter.unusedSectionVars false (3 times), so nothing weakens checking. The attributes are `attribute [local instance]` (93), `scoped instance` (7, including P0001's Machine.fintypeState), `scoped instance high` (1, at P0290/Instance.lean:155) and `@[reducible]` (9). There are 48 `local notation` abbreviations, which are file-local. Unicode: in code there are no combining marks, format or control characters, and no Latin-extended, Cyrillic or fullwidth letters. Those appear only in comments; code uses Greek, math letters and Mathlib notation. Shadowing: the watched last names regret, memBits, stateDist, armDist and expLoss also occur in Pool.P0015.QMachine.*. That is a different namespace, and those constants are absent from main's statement closure, which is resolved to full names (R5). Environment scan over all 13,905 constants of Pool modules: there are no axioms, opaques, Quot constants or user-level unsafe or partial definitions. The only compiler-internal auxiliaries are 35 `_unsafe_rec` (partial) and 3 `ctorIdx._impl` (unsafe), the standard code-generation artifacts for recursive definitions, which safe constants cannot reference. Three Mathlib-named `eq_1` equation lemmas (Equiv.piSplitAt, Equiv.piEquivPiSubtypeProd) were realized in Pool modules. Built but not imported: none. The 494 files under Pool/ are exactly the import closure of Pool.lean, and the build has 495 .olean files (with Pool).",
+   "evidence": [
+    "reports/lean/reverify/scripts/scan.py",
+    "reports/lean/reverify/outputs/scan_summary.txt",
+    "reports/lean/reverify/outputs/scan.json",
+    "reports/lean/reverify/scripts/nonascii_code.py",
+    "reports/lean/reverify/outputs/nonascii_code.txt",
+    "reports/lean/reverify/scripts/modules.py",
+    "reports/lean/reverify/outputs/modules.json",
+    "reports/lean/reverify/outputs/unfold.out (item [5])"
+   ]
+  },
+  {
+   "id": "R10",
+   "severity": "info",
+   "title": "Toolchain unchanged and matching the image and upstream tags",
+   "detail": "lean-toolchain (leanprover/lean4:v4.36.0-rc2), lakefile.toml, lake-manifest.json, Pool/Prelude.lean and .gitignore are identical at the first commit 78316de and at HEAD; only 78316de touches them. The image runs Lean 4.36.0-rc2, commit b35cb10cf2ce, which is the upstream refs/tags/v4.36.0-rc2 (git ls-remote). In /opt/proj/.lake/packages, all 14 packages have git HEAD equal to the workspace manifest rev and 0 modified tracked files: LeanMachineLearning 0dc41a5cc1c2, mathlib 9d581dfff2e4 (= upstream tag v4.36.0-rc2), batteries, aesop, Qq, plausible, proofwidgets, importGraph, LeanSearchClient, Cli, verso, subverso, illuminate and MD4Lean. The image's own manifest (/opt/proj) lists the same revisions.",
+   "evidence": [
+    "reports/lean/reverify/outputs/git_checks.txt",
+    "reports/lean/reverify/outputs/image_packages.txt",
+    "reports/lean/reverify/scripts/image_packages.sh",
+    "reports/lean/reverify/outputs/image_info.txt"
+   ]
+  },
+  {
+   "id": "R11",
+   "severity": "info",
+   "title": "Scope: what this re-verification does and does not establish",
+   "detail": "The machine has verified that the kernel accepts `Pool.P0294.main : Pool.P0001.MinimaxPolylogAchievable`, using only standard axioms, from sources identical to the snapshot. The statement means exactly the unfolded formula in R5, which is equivalent to the Mathlib-only AuditRV.Achievable in the direction pool ⇒ restatement. Whether this formal model answers the expert's question is left to the other auditors. Points they may want to examine, which I did not judge: transition laws are `PMF`s with arbitrary real probabilities (the machine's description may depend on n and T; the state set is finite); k and k' range over ℕ, so 0 is allowed; the bounds are required only for 1 ≤ n ≤ T; memory is log₂ of the number of states.",
+   "evidence": [
+    "reports/lean/reverify/Scratch/AuditRestate.lean",
+    "reports/lean/reverify/Scratch/AuditBridge.lean",
+    "PE/snapshot/pool_repo/Pool/P0001/Targets.lean",
+    "PE/snapshot/pool_repo/Pool/P0001/Model.lean"
+   ]
+  }
+ ],
+ "lean_files": [
+  {
+   "path": "reports/lean/reverify/Scratch/AuditRestate.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <WS> 'lake build Scratch.AuditRestate'\"  (built as a dependency of Scratch.AuditBridge; --replay Scratch.AuditRestate -> ok, 7 constants)",
+   "what it shows": "The auditor's Mathlib-only restatement of the positive answer (AuditRV.stLaw, AuditRV.expRegret, AuditRV.Achievable) elaborates without any Pool import."
+  },
+  {
+   "path": "reports/lean/reverify/Scratch/AuditBridge.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <WS> 'lake build Scratch.AuditBridge && lake env lean --run /check/TrustedCheck.lean --decls Scratch.AuditBridge -- AuditRV.achievable AuditRV.of_pool AuditRV.Achievable AuditRV.expRegret AuditRV.stLaw Pool.P0294.main && lake env lean --run /check/TrustedCheck.lean --replay Scratch.AuditBridge'\"",
+   "what it shows": "Kernel-checked: Pool.P0001.MinimaxPolylogAchievable → AuditRV.Achievable, and AuditRV.achievable : AuditRV.Achievable := of_pool Pool.P0294.main. Axioms propext, Quot.sound, Classical.choice; replay ok (7 constants)."
+  },
+  {
+   "path": "reports/lean/reverify/Scratch/AuditUnfold.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <WS> 'lake env lean Scratch/AuditUnfold.lean'\"",
+   "what it shows": "Exit code 0. It prints: the raw type of main (== const MinimaxPolylogAchievable); pp.all #print of the 15 P0001 definitions; rfl equations for stateDist; the statement closure with modules of origin (only P0001.Model and P0001.Targets among Pool modules); the delta-unfolded statement; an environment scan of every Pool constant; and the union of axioms over the whole pool (propext, Quot.sound, Classical.choice). Two earlier drafts failed to elaborate: a doc comment before run_cmd, then MessageData type inference and withOptions in CommandElabM. I fixed them before the final run."
+  },
+  {
+   "path": "reports/lean/reverify/Scratch/AuditForge.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <WS> 'lake build Scratch.AuditForge; lake env lean --run /check/TrustedCheck.lean --replay Scratch.AuditForge; lake env lean --run /check/TrustedCheck.lean --decls Scratch.AuditForge -- AuditRV.forgedFalse AuditRV.usesSorry'\"",
+   "what it shows": "A positive control, never imported by the pool. The build succeeds; the only message is the intended `sorry` warning. Replay rejects the forged `AuditRV.forgedFalse : False` with a kernel type mismatch, even though its axiom walk is empty. The axiom walk reports sorryAx for AuditRV.usesSorry. An earlier draft failed to parse because of do-block layout; fixed."
+  }
+ ],
+ "modules": {
+  "Pool": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4815ms"
+  },
+  "Pool.P0001.Model": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 64,
+   "replay_wall": "4815ms"
+  },
+  "Pool.P0001.Targets": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4815ms"
+  },
+  "Pool.P0001.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 29,
+   "replay_wall": "4815ms"
+  },
+  "Pool.P0009.Hedge": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 26,
+   "replay_wall": "4815ms"
+  },
+  "Pool.P0010.Reductions": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 27,
+   "replay_wall": "4817ms"
+  },
+  "Pool.P0012.Potential": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4814ms"
+  },
+  "Pool.P0015.Block": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 88,
+   "replay_wall": "4850ms"
+  },
+  "Pool.P0015.BlockLoss": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 9,
+   "replay_wall": "4621ms"
+  },
+  "Pool.P0015.Expect": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4622ms"
+  },
+  "Pool.P0015.Reduction": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 38,
+   "replay_wall": "4654ms"
+  },
+  "Pool.P0015.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4621ms"
+  },
+  "Pool.P0016.Machine": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 56,
+   "replay_wall": "4723ms"
+  },
+  "Pool.P0016.Potential": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 32,
+   "replay_wall": "4653ms"
+  },
+  "Pool.P0018.Exp3": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 107,
+   "replay_wall": "4766ms"
+  },
+  "Pool.P0018.Pexp": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4644ms"
+  },
+  "Pool.P0019.SleepingHedge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 52,
+   "replay_wall": "4621ms"
+  },
+  "Pool.P0021.Proof": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 54,
+   "replay_wall": "4796ms"
+  },
+  "Pool.P0021.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4579ms"
+  },
+  "Pool.P0023.Concentration": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 33,
+   "replay_wall": "4588ms"
+  },
+  "Pool.P0025.FixedShare": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 41,
+   "replay_wall": "4641ms"
+  },
+  "Pool.P0025.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4615ms"
+  },
+  "Pool.P0027.Generic": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4590ms"
+  },
+  "Pool.P0027.Probe": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 28,
+   "replay_wall": "4475ms"
+  },
+  "Pool.P0027.Proof": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 25,
+   "replay_wall": "4610ms"
+  },
+  "Pool.P0027.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4500ms"
+  },
+  "Pool.P0027.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4477ms"
+  },
+  "Pool.P0028.OneProbe": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 54,
+   "replay_wall": "4478ms"
+  },
+  "Pool.P0030.MergeCore": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 78,
+   "replay_wall": "4599ms"
+  },
+  "Pool.P0031.MergeCore": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 131,
+   "replay_wall": "4556ms"
+  },
+  "Pool.P0031.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4406ms"
+  },
+  "Pool.P0033.ProbingCost": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4580ms"
+  },
+  "Pool.P0033.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4447ms"
+  },
+  "Pool.P0034.Coins": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4464ms"
+  },
+  "Pool.P0035.FinKL": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 27,
+   "replay_wall": "4557ms"
+  },
+  "Pool.P0037.Filter": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 102,
+   "replay_wall": "4606ms"
+  },
+  "Pool.P0039.Freedman": {
+   "clean_build": "ok_with_info",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4541ms"
+  },
+  "Pool.P0039.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 19,
+   "replay_wall": "4496ms"
+  },
+  "Pool.P0040.FilterShrink": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 91,
+   "replay_wall": "4785ms"
+  },
+  "Pool.P0041.Bench": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 32,
+   "replay_wall": "4495ms"
+  },
+  "Pool.P0042.CoinPMF": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4571ms"
+  },
+  "Pool.P0042.MergeLemma": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 28,
+   "replay_wall": "4634ms"
+  },
+  "Pool.P0042.MergeProb": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 25,
+   "replay_wall": "4578ms"
+  },
+  "Pool.P0042.MultiRound": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 34,
+   "replay_wall": "4569ms"
+  },
+  "Pool.P0044.Bridge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 35,
+   "replay_wall": "4568ms"
+  },
+  "Pool.P0044.LowerBound": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4566ms"
+  },
+  "Pool.P0044.Minimax": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 24,
+   "replay_wall": "4658ms"
+  },
+  "Pool.P0046.Bridge": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4555ms"
+  },
+  "Pool.P0046.Coins": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4674ms"
+  },
+  "Pool.P0047.IX": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4525ms"
+  },
+  "Pool.P0047.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 21,
+   "replay_wall": "4579ms"
+  },
+  "Pool.P0047.Trajectory": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4571ms"
+  },
+  "Pool.P0048.Forced": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 36,
+   "replay_wall": "4554ms"
+  },
+  "Pool.P0049.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4517ms"
+  },
+  "Pool.P0049.Walk": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 172,
+   "replay_wall": "4814ms"
+  },
+  "Pool.P0050.CoinAlg": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 64,
+   "replay_wall": "4562ms"
+  },
+  "Pool.P0051.CoinProc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 70,
+   "replay_wall": "4595ms"
+  },
+  "Pool.P0052.PoolProcess": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 66,
+   "replay_wall": "4562ms"
+  },
+  "Pool.P0053.MergeLoop": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 84,
+   "replay_wall": "4623ms"
+  },
+  "Pool.P0053.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4475ms"
+  },
+  "Pool.P0054.Dyadic": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 95,
+   "replay_wall": "4677ms"
+  },
+  "Pool.P0054.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 9,
+   "replay_wall": "4452ms"
+  },
+  "Pool.P0055.Subsample": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 121,
+   "replay_wall": "4580ms"
+  },
+  "Pool.P0055.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4487ms"
+  },
+  "Pool.P0056.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4602ms"
+  },
+  "Pool.P0056.WalkI": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 100,
+   "replay_wall": "4804ms"
+  },
+  "Pool.P0057.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4496ms"
+  },
+  "Pool.P0057.Walk": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 161,
+   "replay_wall": "4885ms"
+  },
+  "Pool.P0058.TypeFlip": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4562ms"
+  },
+  "Pool.P0061.Chain": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4608ms"
+  },
+  "Pool.P0061.Process": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 27,
+   "replay_wall": "4526ms"
+  },
+  "Pool.P0062.Slots": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 77,
+   "replay_wall": "4679ms"
+  },
+  "Pool.P0063.GoodRunProb": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 52,
+   "replay_wall": "4518ms"
+  },
+  "Pool.P0064.QCoin": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 46,
+   "replay_wall": "4373ms"
+  },
+  "Pool.P0064.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 10,
+   "replay_wall": "4445ms"
+  },
+  "Pool.P0065.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4421ms"
+  },
+  "Pool.P0065.Threads": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 150,
+   "replay_wall": "4533ms"
+  },
+  "Pool.P0067.SubFixed": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4421ms"
+  },
+  "Pool.P0068.Locality": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 26,
+   "replay_wall": "4398ms"
+  },
+  "Pool.P0069.Restart": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 72,
+   "replay_wall": "4459ms"
+  },
+  "Pool.P0069.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4453ms"
+  },
+  "Pool.P0070.Relabel": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 35,
+   "replay_wall": "4437ms"
+  },
+  "Pool.P0070.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4371ms"
+  },
+  "Pool.P0071.Coins": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 45,
+   "replay_wall": "4453ms"
+  },
+  "Pool.P0071.Regret": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 56,
+   "replay_wall": "4594ms"
+  },
+  "Pool.P0071.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4437ms"
+  },
+  "Pool.P0072.KMachine": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 111,
+   "replay_wall": "4459ms"
+  },
+  "Pool.P0073.Prob": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 41,
+   "replay_wall": "4499ms"
+  },
+  "Pool.P0073.Size": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4628ms"
+  },
+  "Pool.P0073.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4572ms"
+  },
+  "Pool.P0074.Cert": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 27,
+   "replay_wall": "4636ms"
+  },
+  "Pool.P0074.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4538ms"
+  },
+  "Pool.P0075.ChainHedge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4586ms"
+  },
+  "Pool.P0075.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4535ms"
+  },
+  "Pool.P0078.Machine": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 104,
+   "replay_wall": "4606ms"
+  },
+  "Pool.P0078.State": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 19,
+   "replay_wall": "4691ms"
+  },
+  "Pool.P0079.Params": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4472ms"
+  },
+  "Pool.P0079.Recipe": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 32,
+   "replay_wall": "4470ms"
+  },
+  "Pool.P0080.Corr": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 85,
+   "replay_wall": "4612ms"
+  },
+  "Pool.P0081.Threads": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 42,
+   "replay_wall": "4527ms"
+  },
+  "Pool.P0082.Count": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 50,
+   "replay_wall": "4488ms"
+  },
+  "Pool.P0082.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4372ms"
+  },
+  "Pool.P0083.Congr": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 36,
+   "replay_wall": "4378ms"
+  },
+  "Pool.P0084.Machine": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 45,
+   "replay_wall": "4544ms"
+  },
+  "Pool.P0085.Count": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 42,
+   "replay_wall": "4625ms"
+  },
+  "Pool.P0086.Asm": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 30,
+   "replay_wall": "4647ms"
+  },
+  "Pool.P0086.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4377ms"
+  },
+  "Pool.P0086.WalkCount": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 41,
+   "replay_wall": "4515ms"
+  },
+  "Pool.P0087.Assembly": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 56,
+   "replay_wall": "4593ms"
+  },
+  "Pool.P0088.SlotProcess": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 109,
+   "replay_wall": "4516ms"
+  },
+  "Pool.P0088.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4417ms"
+  },
+  "Pool.P0089.Hedge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 45,
+   "replay_wall": "4677ms"
+  },
+  "Pool.P0089.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4599ms"
+  },
+  "Pool.P0091.Exp": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 32,
+   "replay_wall": "4713ms"
+  },
+  "Pool.P0091.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 9,
+   "replay_wall": "4639ms"
+  },
+  "Pool.P0092.Azuma": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 53,
+   "replay_wall": "4628ms"
+  },
+  "Pool.P0093.Proof": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 67,
+   "replay_wall": "4900ms"
+  },
+  "Pool.P0093.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4513ms"
+  },
+  "Pool.P0095.FOProc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 53,
+   "replay_wall": "4609ms"
+  },
+  "Pool.P0096.State": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 58,
+   "replay_wall": "4682ms"
+  },
+  "Pool.P0096.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4600ms"
+  },
+  "Pool.P0097.AdaptedTail": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 40,
+   "replay_wall": "4600ms"
+  },
+  "Pool.P0097.CoverClose": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4560ms"
+  },
+  "Pool.P0097.SlotConc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 73,
+   "replay_wall": "4660ms"
+  },
+  "Pool.P0097.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4569ms"
+  },
+  "Pool.P0100.FreedmanCoins": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 36,
+   "replay_wall": "4583ms"
+  },
+  "Pool.P0100.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4366ms"
+  },
+  "Pool.P0102.Learner": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 71,
+   "replay_wall": "4614ms"
+  },
+  "Pool.P0104.Basic": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 34,
+   "replay_wall": "4647ms"
+  },
+  "Pool.P0104.Machine": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 92,
+   "replay_wall": "4584ms"
+  },
+  "Pool.P0104.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4572ms"
+  },
+  "Pool.P0105.FOConc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 79,
+   "replay_wall": "4657ms"
+  },
+  "Pool.P0105.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 9,
+   "replay_wall": "4538ms"
+  },
+  "Pool.P0106.MemThreshold": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 19,
+   "replay_wall": "4525ms"
+  },
+  "Pool.P0106.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4445ms"
+  },
+  "Pool.P0109.GoodFO": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 34,
+   "replay_wall": "4592ms"
+  },
+  "Pool.P0109.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4609ms"
+  },
+  "Pool.P0110.Exp3IX": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 90,
+   "replay_wall": "4810ms"
+  },
+  "Pool.P0110.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4617ms"
+  },
+  "Pool.P0111.FOLaw": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 39,
+   "replay_wall": "4673ms"
+  },
+  "Pool.P0111.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4648ms"
+  },
+  "Pool.P0112.FOAsm": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4683ms"
+  },
+  "Pool.P0112.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 25,
+   "replay_wall": "4583ms"
+  },
+  "Pool.P0113.Corr": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 102,
+   "replay_wall": "4730ms"
+  },
+  "Pool.P0113.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4684ms"
+  },
+  "Pool.P0114.Basic": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 49,
+   "replay_wall": "4643ms"
+  },
+  "Pool.P0114.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4680ms"
+  },
+  "Pool.P0115.FOFreed": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 42,
+   "replay_wall": "4734ms"
+  },
+  "Pool.P0115.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4603ms"
+  },
+  "Pool.P0116.Law": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 40,
+   "replay_wall": "4617ms"
+  },
+  "Pool.P0116.Regret": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 21,
+   "replay_wall": "4731ms"
+  },
+  "Pool.P0116.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4500ms"
+  },
+  "Pool.P0119.FOCount": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 38,
+   "replay_wall": "4741ms"
+  },
+  "Pool.P0119.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4647ms"
+  },
+  "Pool.P0120.FOHz": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4674ms"
+  },
+  "Pool.P0120.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4632ms"
+  },
+  "Pool.P0121.Assembly": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4742ms"
+  },
+  "Pool.P0121.Ideal": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4664ms"
+  },
+  "Pool.P0121.Loss": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 39,
+   "replay_wall": "4627ms"
+  },
+  "Pool.P0121.Machine": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 54,
+   "replay_wall": "4672ms"
+  },
+  "Pool.P0121.Pad": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4589ms"
+  },
+  "Pool.P0121.Params": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 146,
+   "replay_wall": "4946ms"
+  },
+  "Pool.P0121.Proof": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4518ms"
+  },
+  "Pool.P0121.Run": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 72,
+   "replay_wall": "4541ms"
+  },
+  "Pool.P0121.State": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4419ms"
+  },
+  "Pool.P0121.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4434ms"
+  },
+  "Pool.P0124.Bridge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4470ms"
+  },
+  "Pool.P0124.Main": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4473ms"
+  },
+  "Pool.P0124.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4506ms"
+  },
+  "Pool.P0124.Whp": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 56,
+   "replay_wall": "4647ms"
+  },
+  "Pool.P0125.Homog": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4485ms"
+  },
+  "Pool.P0125.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 9,
+   "replay_wall": "4494ms"
+  },
+  "Pool.P0126.FOExp": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 24,
+   "replay_wall": "4595ms"
+  },
+  "Pool.P0126.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4442ms"
+  },
+  "Pool.P0128.Corr": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 39,
+   "replay_wall": "4344ms"
+  },
+  "Pool.P0128.Machine": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4514ms"
+  },
+  "Pool.P0128.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 6,
+   "replay_wall": "4639ms"
+  },
+  "Pool.P0129.ProbeCost": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 33,
+   "replay_wall": "4639ms"
+  },
+  "Pool.P0129.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4595ms"
+  },
+  "Pool.P0130.MultiRate": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 31,
+   "replay_wall": "4688ms"
+  },
+  "Pool.P0130.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4524ms"
+  },
+  "Pool.P0134.Estimate": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 71,
+   "replay_wall": "4596ms"
+  },
+  "Pool.P0134.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4528ms"
+  },
+  "Pool.P0134.Tools": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4538ms"
+  },
+  "Pool.P0135.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4525ms"
+  },
+  "Pool.P0135.WalkB": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 240,
+   "replay_wall": "4715ms"
+  },
+  "Pool.P0137.CostB": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 27,
+   "replay_wall": "4559ms"
+  },
+  "Pool.P0137.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4494ms"
+  },
+  "Pool.P0138.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 6,
+   "replay_wall": "4465ms"
+  },
+  "Pool.P0138.VarHyp": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4445ms"
+  },
+  "Pool.P0139.IntervalFreedman": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 76,
+   "replay_wall": "4513ms"
+  },
+  "Pool.P0139.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4521ms"
+  },
+  "Pool.P0140.Base": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4521ms"
+  },
+  "Pool.P0140.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4520ms"
+  },
+  "Pool.P0144.AnyBase": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 47,
+   "replay_wall": "4585ms"
+  },
+  "Pool.P0146.IX": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 30,
+   "replay_wall": "4514ms"
+  },
+  "Pool.P0146.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 6,
+   "replay_wall": "4450ms"
+  },
+  "Pool.P0147.Final": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4485ms"
+  },
+  "Pool.P0147.Params": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 68,
+   "replay_wall": "4731ms"
+  },
+  "Pool.P0147.Proof": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4472ms"
+  },
+  "Pool.P0147.Regret": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 59,
+   "replay_wall": "4622ms"
+  },
+  "Pool.P0147.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4436ms"
+  },
+  "Pool.P0147.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4437ms"
+  },
+  "Pool.P0148.Cert": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4469ms"
+  },
+  "Pool.P0148.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4421ms"
+  },
+  "Pool.P0149.IXValue": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 31,
+   "replay_wall": "4465ms"
+  },
+  "Pool.P0149.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4429ms"
+  },
+  "Pool.P0153.CountB": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4440ms"
+  },
+  "Pool.P0153.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4497ms"
+  },
+  "Pool.P0154.Credit": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 46,
+   "replay_wall": "4611ms"
+  },
+  "Pool.P0155.RemPools": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 56,
+   "replay_wall": "4554ms"
+  },
+  "Pool.P0155.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4455ms"
+  },
+  "Pool.P0156.GRun": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 49,
+   "replay_wall": "4431ms"
+  },
+  "Pool.P0156.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4385ms"
+  },
+  "Pool.P0156.ZRun": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 28,
+   "replay_wall": "4489ms"
+  },
+  "Pool.P0157.AnyBase1": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 24,
+   "replay_wall": "4452ms"
+  },
+  "Pool.P0157.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4477ms"
+  },
+  "Pool.P0158.FreedV": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 40,
+   "replay_wall": "4518ms"
+  },
+  "Pool.P0158.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4435ms"
+  },
+  "Pool.P0159.Dwell": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4461ms"
+  },
+  "Pool.P0159.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4493ms"
+  },
+  "Pool.P0160.RetCert": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4495ms"
+  },
+  "Pool.P0160.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4415ms"
+  },
+  "Pool.P0161.Defs": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4330ms"
+  },
+  "Pool.P0161.Recursion": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 29,
+   "replay_wall": "4657ms"
+  },
+  "Pool.P0161.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4566ms"
+  },
+  "Pool.P0161.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4575ms"
+  },
+  "Pool.P0162.CreditSqrt": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4618ms"
+  },
+  "Pool.P0163.MultiSlot": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4568ms"
+  },
+  "Pool.P0163.SlotLaw": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4522ms"
+  },
+  "Pool.P0163.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 10,
+   "replay_wall": "4501ms"
+  },
+  "Pool.P0164.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4536ms"
+  },
+  "Pool.P0164.ZCount": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 72,
+   "replay_wall": "4853ms"
+  },
+  "Pool.P0165.Recursion": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 27,
+   "replay_wall": "4712ms"
+  },
+  "Pool.P0165.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4593ms"
+  },
+  "Pool.P0168.HypZ": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 70,
+   "replay_wall": "4772ms"
+  },
+  "Pool.P0168.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 37,
+   "replay_wall": "4719ms"
+  },
+  "Pool.P0170.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4610ms"
+  },
+  "Pool.P0170.ZGood": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 9,
+   "replay_wall": "4695ms"
+  },
+  "Pool.P0171.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4495ms"
+  },
+  "Pool.P0171.VarT": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4669ms"
+  },
+  "Pool.P0172.Round": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 56,
+   "replay_wall": "4733ms"
+  },
+  "Pool.P0172.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4678ms"
+  },
+  "Pool.P0173.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4624ms"
+  },
+  "Pool.P0173.StepClass": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4657ms"
+  },
+  "Pool.P0173.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4616ms"
+  },
+  "Pool.P0174.RateProbe": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4614ms"
+  },
+  "Pool.P0174.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 30,
+   "replay_wall": "4612ms"
+  },
+  "Pool.P0175.ProbeRate": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4700ms"
+  },
+  "Pool.P0175.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4606ms"
+  },
+  "Pool.P0176.DZProc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 82,
+   "replay_wall": "4815ms"
+  },
+  "Pool.P0176.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4665ms"
+  },
+  "Pool.P0177.Round": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 35,
+   "replay_wall": "4714ms"
+  },
+  "Pool.P0177.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4701ms"
+  },
+  "Pool.P0178.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4621ms"
+  },
+  "Pool.P0178.ThreadLay": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 50,
+   "replay_wall": "4655ms"
+  },
+  "Pool.P0178.UnitLaw": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 43,
+   "replay_wall": "4670ms"
+  },
+  "Pool.P0179.Round": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 44,
+   "replay_wall": "4738ms"
+  },
+  "Pool.P0179.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4646ms"
+  },
+  "Pool.P0181.Proc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 131,
+   "replay_wall": "4696ms"
+  },
+  "Pool.P0181.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 30,
+   "replay_wall": "4656ms"
+  },
+  "Pool.P0184.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 32,
+   "replay_wall": "4663ms"
+  },
+  "Pool.P0184.WalkFin": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 25,
+   "replay_wall": "4649ms"
+  },
+  "Pool.P0185.DZCount": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 42,
+   "replay_wall": "4795ms"
+  },
+  "Pool.P0185.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4689ms"
+  },
+  "Pool.P0186.OutMix": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 24,
+   "replay_wall": "4632ms"
+  },
+  "Pool.P0186.RecCert": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 62,
+   "replay_wall": "4733ms"
+  },
+  "Pool.P0186.RunMix": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4624ms"
+  },
+  "Pool.P0186.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4587ms"
+  },
+  "Pool.P0187.Identity": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 35,
+   "replay_wall": "4597ms"
+  },
+  "Pool.P0188.Sum": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 35,
+   "replay_wall": "4614ms"
+  },
+  "Pool.P0188.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4610ms"
+  },
+  "Pool.P0189.BaseSub": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 36,
+   "replay_wall": "4640ms"
+  },
+  "Pool.P0189.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4574ms"
+  },
+  "Pool.P0190.Machine": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 86,
+   "replay_wall": "4560ms"
+  },
+  "Pool.P0190.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 59,
+   "replay_wall": "4608ms"
+  },
+  "Pool.P0191.DZConc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 86,
+   "replay_wall": "4548ms"
+  },
+  "Pool.P0191.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4581ms"
+  },
+  "Pool.P0193.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4472ms"
+  },
+  "Pool.P0193.VarCert": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4549ms"
+  },
+  "Pool.P0194.Proc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 152,
+   "replay_wall": "4701ms"
+  },
+  "Pool.P0194.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 39,
+   "replay_wall": "4665ms"
+  },
+  "Pool.P0195.MgfConc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 25,
+   "replay_wall": "4720ms"
+  },
+  "Pool.P0195.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 24,
+   "replay_wall": "4691ms"
+  },
+  "Pool.P0196.Probing": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 29,
+   "replay_wall": "4746ms"
+  },
+  "Pool.P0196.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4648ms"
+  },
+  "Pool.P0197.Bridge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4647ms"
+  },
+  "Pool.P0197.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 9,
+   "replay_wall": "4593ms"
+  },
+  "Pool.P0198.Interval": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4588ms"
+  },
+  "Pool.P0199.Corr": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 113,
+   "replay_wall": "4673ms"
+  },
+  "Pool.P0199.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 28,
+   "replay_wall": "4566ms"
+  },
+  "Pool.P0200.ExtCount": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4550ms"
+  },
+  "Pool.P0200.ExtLaw": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 46,
+   "replay_wall": "4594ms"
+  },
+  "Pool.P0200.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4508ms"
+  },
+  "Pool.P0201.Machine": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 107,
+   "replay_wall": "4562ms"
+  },
+  "Pool.P0201.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 74,
+   "replay_wall": "4622ms"
+  },
+  "Pool.P0202.Proc194": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4575ms"
+  },
+  "Pool.P0202.SubBridge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 30,
+   "replay_wall": "4575ms"
+  },
+  "Pool.P0202.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4546ms"
+  },
+  "Pool.P0203.DSlot": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 71,
+   "replay_wall": "4596ms"
+  },
+  "Pool.P0203.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4551ms"
+  },
+  "Pool.P0204.Conc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 64,
+   "replay_wall": "4566ms"
+  },
+  "Pool.P0204.Place": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4627ms"
+  },
+  "Pool.P0204.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4462ms"
+  },
+  "Pool.P0205.Locality": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 30,
+   "replay_wall": "4579ms"
+  },
+  "Pool.P0205.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4564ms"
+  },
+  "Pool.P0206.Correspondence": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 136,
+   "replay_wall": "4661ms"
+  },
+  "Pool.P0206.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 21,
+   "replay_wall": "4514ms"
+  },
+  "Pool.P0207.Assemble": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4515ms"
+  },
+  "Pool.P0207.Round": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 54,
+   "replay_wall": "4465ms"
+  },
+  "Pool.P0207.Rule": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4669ms"
+  },
+  "Pool.P0207.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4487ms"
+  },
+  "Pool.P0207.Walk": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4715ms"
+  },
+  "Pool.P0208.Tails": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4774ms"
+  },
+  "Pool.P0208.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4681ms"
+  },
+  "Pool.P0209.ProbeD": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4714ms"
+  },
+  "Pool.P0209.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 21,
+   "replay_wall": "4707ms"
+  },
+  "Pool.P0210.Split": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4751ms"
+  },
+  "Pool.P0210.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 26,
+   "replay_wall": "4750ms"
+  },
+  "Pool.P0211.RuleD": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 10,
+   "replay_wall": "4643ms"
+  },
+  "Pool.P0211.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4660ms"
+  },
+  "Pool.P0212.Alg": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 56,
+   "replay_wall": "4572ms"
+  },
+  "Pool.P0212.Learner": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 24,
+   "replay_wall": "4627ms"
+  },
+  "Pool.P0212.Proc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4595ms"
+  },
+  "Pool.P0212.Reindex": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4540ms"
+  },
+  "Pool.P0212.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4573ms"
+  },
+  "Pool.P0213.Full": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4640ms"
+  },
+  "Pool.P0213.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 19,
+   "replay_wall": "4572ms"
+  },
+  "Pool.P0214.CoinLaw": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 55,
+   "replay_wall": "4634ms"
+  },
+  "Pool.P0214.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4545ms"
+  },
+  "Pool.P0215.Interval": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4541ms"
+  },
+  "Pool.P0215.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4518ms"
+  },
+  "Pool.P0216.BConc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 30,
+   "replay_wall": "4551ms"
+  },
+  "Pool.P0216.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4568ms"
+  },
+  "Pool.P0217.Regret": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4472ms"
+  },
+  "Pool.P0217.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4433ms"
+  },
+  "Pool.P0218.RecUp": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 24,
+   "replay_wall": "4586ms"
+  },
+  "Pool.P0218.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 10,
+   "replay_wall": "4600ms"
+  },
+  "Pool.P0219.CheckD": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4565ms"
+  },
+  "Pool.P0219.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4550ms"
+  },
+  "Pool.P0220.IXD": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 45,
+   "replay_wall": "4610ms"
+  },
+  "Pool.P0220.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4505ms"
+  },
+  "Pool.P0221.Overflow": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4561ms"
+  },
+  "Pool.P0221.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4600ms"
+  },
+  "Pool.P0222.OccW": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 6,
+   "replay_wall": "4529ms"
+  },
+  "Pool.P0222.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4532ms"
+  },
+  "Pool.P0223.CreditD": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 60,
+   "replay_wall": "4587ms"
+  },
+  "Pool.P0223.PathD": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4513ms"
+  },
+  "Pool.P0223.RateD": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4478ms"
+  },
+  "Pool.P0223.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4521ms"
+  },
+  "Pool.P0224.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4499ms"
+  },
+  "Pool.P0224.True": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 87,
+   "replay_wall": "4590ms"
+  },
+  "Pool.P0225.Alg": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 14,
+   "replay_wall": "4519ms"
+  },
+  "Pool.P0225.Learner": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4520ms"
+  },
+  "Pool.P0225.Rho": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4515ms"
+  },
+  "Pool.P0225.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4461ms"
+  },
+  "Pool.P0226.Act": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 60,
+   "replay_wall": "4621ms"
+  },
+  "Pool.P0226.Run": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4565ms"
+  },
+  "Pool.P0226.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4558ms"
+  },
+  "Pool.P0227.HTrue": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 78,
+   "replay_wall": "4653ms"
+  },
+  "Pool.P0227.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4529ms"
+  },
+  "Pool.P0228.Bridge": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4523ms"
+  },
+  "Pool.P0228.ExpD": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 21,
+   "replay_wall": "4510ms"
+  },
+  "Pool.P0228.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 6,
+   "replay_wall": "4476ms"
+  },
+  "Pool.P0229.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4505ms"
+  },
+  "Pool.P0229.Trunc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 49,
+   "replay_wall": "4493ms"
+  },
+  "Pool.P0230.Core": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 29,
+   "replay_wall": "4480ms"
+  },
+  "Pool.P0230.Corr": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 78,
+   "replay_wall": "4501ms"
+  },
+  "Pool.P0230.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4568ms"
+  },
+  "Pool.P0230.Twin": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 37,
+   "replay_wall": "4520ms"
+  },
+  "Pool.P0231.IXD": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 34,
+   "replay_wall": "4562ms"
+  },
+  "Pool.P0231.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4526ms"
+  },
+  "Pool.P0232.Inst": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4506ms"
+  },
+  "Pool.P0232.Shift": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 10,
+   "replay_wall": "4547ms"
+  },
+  "Pool.P0232.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4490ms"
+  },
+  "Pool.P0233.AlgOK": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4565ms"
+  },
+  "Pool.P0233.Path": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4577ms"
+  },
+  "Pool.P0233.Slot": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4519ms"
+  },
+  "Pool.P0233.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 9,
+   "replay_wall": "4571ms"
+  },
+  "Pool.P0234.Absorb": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 19,
+   "replay_wall": "4548ms"
+  },
+  "Pool.P0234.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4508ms"
+  },
+  "Pool.P0235.ActOcc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4547ms"
+  },
+  "Pool.P0235.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4398ms"
+  },
+  "Pool.P0236.Enc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 32,
+   "replay_wall": "4532ms"
+  },
+  "Pool.P0236.Machine": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4607ms"
+  },
+  "Pool.P0236.Run": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4633ms"
+  },
+  "Pool.P0236.Swap": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4558ms"
+  },
+  "Pool.P0236.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4570ms"
+  },
+  "Pool.P0238.Count": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 47,
+   "replay_wall": "4716ms"
+  },
+  "Pool.P0238.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4568ms"
+  },
+  "Pool.P0239.ProbeCap": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 31,
+   "replay_wall": "4664ms"
+  },
+  "Pool.P0239.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4512ms"
+  },
+  "Pool.P0240.HTrue": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 69,
+   "replay_wall": "4788ms"
+  },
+  "Pool.P0240.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4665ms"
+  },
+  "Pool.P0241.AlgBridge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4627ms"
+  },
+  "Pool.P0241.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4626ms"
+  },
+  "Pool.P0242.Act": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 45,
+   "replay_wall": "4734ms"
+  },
+  "Pool.P0242.ActOcc": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 23,
+   "replay_wall": "4692ms"
+  },
+  "Pool.P0242.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4588ms"
+  },
+  "Pool.P0243.AlgOK": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4710ms"
+  },
+  "Pool.P0243.Budget": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4801ms"
+  },
+  "Pool.P0243.Slot": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4752ms"
+  },
+  "Pool.P0243.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4787ms"
+  },
+  "Pool.P0243.VRm": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4749ms"
+  },
+  "Pool.P0244.Params": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 116,
+   "replay_wall": "5007ms"
+  },
+  "Pool.P0244.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4734ms"
+  },
+  "Pool.P0245.Glue": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 19,
+   "replay_wall": "4801ms"
+  },
+  "Pool.P0245.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4687ms"
+  },
+  "Pool.P0246.AbsorbP": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4868ms"
+  },
+  "Pool.P0246.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4796ms"
+  },
+  "Pool.P0247.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4798ms"
+  },
+  "Pool.P0247.Win": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4820ms"
+  },
+  "Pool.P0249.AgeWalk": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 25,
+   "replay_wall": "4864ms"
+  },
+  "Pool.P0249.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4760ms"
+  },
+  "Pool.P0250.AlgExp": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4725ms"
+  },
+  "Pool.P0250.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4758ms"
+  },
+  "Pool.P0250.WalkParam": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 34,
+   "replay_wall": "4850ms"
+  },
+  "Pool.P0251.Fits": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4702ms"
+  },
+  "Pool.P0251.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4662ms"
+  },
+  "Pool.P0252.Fits": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4722ms"
+  },
+  "Pool.P0252.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4790ms"
+  },
+  "Pool.P0253.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 3,
+   "replay_wall": "4678ms"
+  },
+  "Pool.P0253.Twin": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4733ms"
+  },
+  "Pool.P0254.AlgE": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4681ms"
+  },
+  "Pool.P0254.AlgPG": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4765ms"
+  },
+  "Pool.P0254.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 6,
+   "replay_wall": "4701ms"
+  },
+  "Pool.P0255.CreditP": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4781ms"
+  },
+  "Pool.P0255.Probe2": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 44,
+   "replay_wall": "4938ms"
+  },
+  "Pool.P0255.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4741ms"
+  },
+  "Pool.P0256.Split": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 24,
+   "replay_wall": "4871ms"
+  },
+  "Pool.P0256.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4679ms"
+  },
+  "Pool.P0257.Fit": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4780ms"
+  },
+  "Pool.P0257.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4649ms"
+  },
+  "Pool.P0258.Exp2": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 8,
+   "replay_wall": "4528ms"
+  },
+  "Pool.P0258.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4554ms"
+  },
+  "Pool.P0259.LevelSplit": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 18,
+   "replay_wall": "4572ms"
+  },
+  "Pool.P0259.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4537ms"
+  },
+  "Pool.P0260.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 48,
+   "replay_wall": "4558ms"
+  },
+  "Pool.P0260.Walk": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 29,
+   "replay_wall": "4598ms"
+  },
+  "Pool.P0261.Params": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 118,
+   "replay_wall": "4801ms"
+  },
+  "Pool.P0261.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 25,
+   "replay_wall": "4567ms"
+  },
+  "Pool.P0263.AbsorbSplit": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4519ms"
+  },
+  "Pool.P0263.FineCount": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 15,
+   "replay_wall": "4527ms"
+  },
+  "Pool.P0263.FineTotal": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4381ms"
+  },
+  "Pool.P0263.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 6,
+   "replay_wall": "4551ms"
+  },
+  "Pool.P0265.Bud": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4451ms"
+  },
+  "Pool.P0265.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4391ms"
+  },
+  "Pool.P0266.Arr": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 38,
+   "replay_wall": "4638ms"
+  },
+  "Pool.P0266.Congr": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4602ms"
+  },
+  "Pool.P0266.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4561ms"
+  },
+  "Pool.P0267.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 5,
+   "replay_wall": "4540ms"
+  },
+  "Pool.P0267.WalkBad": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 22,
+   "replay_wall": "4598ms"
+  },
+  "Pool.P0268.AlgAge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4529ms"
+  },
+  "Pool.P0268.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4431ms"
+  },
+  "Pool.P0275.Margins": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 24,
+   "replay_wall": "4486ms"
+  },
+  "Pool.P0275.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4453ms"
+  },
+  "Pool.P0276.Bad": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 16,
+   "replay_wall": "4815ms"
+  },
+  "Pool.P0276.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4817ms"
+  },
+  "Pool.P0277.Bad": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4849ms"
+  },
+  "Pool.P0277.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 11,
+   "replay_wall": "4786ms"
+  },
+  "Pool.P0278.Family": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4792ms"
+  },
+  "Pool.P0278.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4736ms"
+  },
+  "Pool.P0278.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4730ms"
+  },
+  "Pool.P0279.ArrAge": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4729ms"
+  },
+  "Pool.P0279.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4632ms"
+  },
+  "Pool.P0280.Split": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4610ms"
+  },
+  "Pool.P0280.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4589ms"
+  },
+  "Pool.P0281.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 20,
+   "replay_wall": "4573ms"
+  },
+  "Pool.P0281.TwinArr": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 6,
+   "replay_wall": "4606ms"
+  },
+  "Pool.P0282.MargBound": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 13,
+   "replay_wall": "4561ms"
+  },
+  "Pool.P0282.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 4,
+   "replay_wall": "4513ms"
+  },
+  "Pool.P0282.Threads": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 49,
+   "replay_wall": "4699ms"
+  },
+  "Pool.P0283.FitAll": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 10,
+   "replay_wall": "4512ms"
+  },
+  "Pool.P0283.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4512ms"
+  },
+  "Pool.P0284.Family": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 49,
+   "replay_wall": "4611ms"
+  },
+  "Pool.P0284.Memory": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 117,
+   "replay_wall": "4895ms"
+  },
+  "Pool.P0284.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4498ms"
+  },
+  "Pool.P0287.Numerics": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 33,
+   "replay_wall": "4611ms"
+  },
+  "Pool.P0287.Overflow": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 10,
+   "replay_wall": "4539ms"
+  },
+  "Pool.P0287.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4242ms"
+  },
+  "Pool.P0289.Probe": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 17,
+   "replay_wall": "4507ms"
+  },
+  "Pool.P0289.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 7,
+   "replay_wall": "4516ms"
+  },
+  "Pool.P0290.Instance": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 81,
+   "replay_wall": "4632ms"
+  },
+  "Pool.P0290.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4437ms"
+  },
+  "Pool.P0291.Eval": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 90,
+   "replay_wall": "4874ms"
+  },
+  "Pool.P0291.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4454ms"
+  },
+  "Pool.P0292.Assembly": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 37,
+   "replay_wall": "4599ms"
+  },
+  "Pool.P0292.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 2,
+   "replay_wall": "4437ms"
+  },
+  "Pool.P0292.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4274ms"
+  },
+  "Pool.P0293.BadTerm": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 12,
+   "replay_wall": "4332ms"
+  },
+  "Pool.P0293.Tests": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4300ms"
+  },
+  "Pool.P0294.Probing": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 51,
+   "replay_wall": "4512ms"
+  },
+  "Pool.P0294.Statement": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 1,
+   "replay_wall": "4275ms"
+  },
+  "Pool.P0294.Tests": {
+   "clean_build": "ok",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4245ms"
+  },
+  "Pool.Prelude": {
+   "clean_build": "ok_with_warnings",
+   "replay_ok": true,
+   "constants_replayed": 0,
+   "replay_wall": "4123ms"
+  }
+ },
+ "not_checked": [
+  "Kernel replay of Lean core, Mathlib, LML and the other packages' prebuilt .olean files in the image. They are trusted; only their git revisions, clean tracked sources and upstream tags were checked.",
+  "Whether the image's prebuilt package .olean files were produced from those sources (no rebuild of Mathlib or LML).",
+  "An independent second replay implementation (lean4checker or a different kernel); only TrustedCheck's replay was used, after reading its source and testing it with one forged-constant control.",
+  "Semantic fidelity of P0001's model and target to the expert's question; the mathematical content beyond kernel acceptance; the meaning of the other 11 claims (P0021 ... P0292).",
+  "Statements of non-claimed Pool declarations individually; they are covered only by the build, the replay and the whole-pool axiom union.",
+  "Review threads, EXIT.md files, events.jsonl and job.log, beyond the gate-report cross-check in R8.",
+  "Collision resistance of the ledger fingerprints, which are non-cryptographic Expr.hash values and are not relied on."
+ ],
+ "time_log": [
+  {
+   "step": "start; read briefs and TrustedCheck.lean",
+   "finished": "2026-11-05T21:46:04-05:00"
+  },
+  {
+   "step": "coordinator's clean build finished (SP/clean_build.done)",
+   "finished": "2026-11-05T21:46:17-05:00"
+  },
+  {
+   "step": "pool_history.bundle cloned; HEAD = POOL_HEAD; pool_repo == HEAD tree; toolchain and P0001 git checks",
+   "finished": "2026-11-05T21:47:30-05:00"
+  },
+  {
+   "step": "source scans (keywords, set_option, attributes, Unicode, module closure)",
+   "finished": "2026-11-05T21:49:00-05:00"
+  },
+  {
+   "step": "step 1: own from-scratch build with full log (495/495, no error, no sorry)",
+   "finished": "2026-11-05T21:55:14-05:00"
+  },
+  {
+   "step": "olean byte-identity check across the three builds",
+   "finished": "2026-11-05T22:00:27-05:00"
+  },
+  {
+   "step": "step 2: kernel replay of all 495 modules",
+   "finished": "2026-11-05T22:00:51-05:00"
+  },
+  {
+   "step": "step 3: axioms of the 12 claims (--decls)",
+   "finished": "2026-11-05T22:01:27-05:00"
+  },
+  {
+   "step": "step 4: fingerprints of all modules vs ledger",
+   "finished": "2026-11-05T22:01:34-05:00"
+  },
+  {
+   "step": "step 4: auditor restatement and bridge built and checked",
+   "finished": "2026-11-05T22:02:23-05:00"
+  },
+  {
+   "step": "step 4/5: AuditUnfold (closure, unfolding, environment scan, whole-pool axioms)",
+   "finished": "2026-11-05T22:05:00-05:00"
+  },
+  {
+   "step": "step 6: image toolchain and package revisions; upstream tags",
+   "finished": "2026-11-05T22:05:40-05:00"
+  },
+  {
+   "step": "checker positive controls (forged constant, sorry)",
+   "finished": "2026-11-05T22:06:02-05:00"
+  },
+  {
+   "step": "evidence copied, report written",
+   "finished": "2026-11-05T22:09:45-05:00"
+  }
+ ]
+}

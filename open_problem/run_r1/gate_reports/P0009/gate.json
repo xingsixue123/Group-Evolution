@@ -1,0 +1,296 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 9775,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Hedge.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "3709c687a1b6865f1cc3a53e9cc175affc92b1410077b96bfb09fbeccf5ac739",
+ "head": "fc65e2bcf0c6e03b99c0c6982f6e8679e2d084f0",
+ "header": {
+  "challenges": [],
+  "depends": [],
+  "tags": [
+   "hedge",
+   "exp3",
+   "upper-bound",
+   "infrastructure"
+  ],
+  "title": "Hedge (exponential weights) local-norm regret inequality for nonnegative losses, with prior weights",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.weight",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Real) \u2192 Real \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0009.cum"
+   ],
+   "type_hash": "3976127961",
+   "value_hash": "1177036232"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.log_sum_weight_succ_le",
+   "external_refs": 321,
+   "kind": "theorem",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [
+    "Pool.P0009.sum_prob",
+    "Pool.P0009.weight_pos",
+    "Pool.P0009.weight",
+    "Pool.P0009.prob",
+    "Pool.P0009.sum_weight_pos",
+    "Pool.P0009.exp_neg_le_quadratic",
+    "Pool.P0009.weight_succ"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      \u2200 (c : Nat \u2192 \u03b9 \u2192 Real),\n        (\u2200 (t : Nat) (i : \u03b9), Real.instLE.le 0 (c t i)) \u2192\n          \u2200 (t : Nat),\n            Real.instLE.le (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q \u03b7 c (instHAdd.hAdd t 1) j))\n              (instHAdd.hAdd\n                (instHSub.hSub (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q \u03b7 c t j))\n                  (instHMul.hMul \u03b7 (Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob q \u03b7 c t j) (c t j))))\n                (instHMul.hMul (instHDiv.hDiv (instHPow.hPow \u03b7 2) 2)\n                  (Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob q \u03b7 c t j) (instHPow.hPow (c t j) 2))))",
+   "stmt_deps": [
+    "Pool.P0009.weight",
+    "Pool.P0009.prob"
+   ],
+   "type_hash": "1403522368",
+   "value_hash": "787071308"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.weight_succ",
+   "external_refs": 121,
+   "kind": "theorem",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [
+    "Pool.P0009.weight",
+    "Pool.P0009.cum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} {q : \u03b9 \u2192 Real} {\u03b7 : Real} (c : Nat \u2192 \u03b9 \u2192 Real) (t : Nat) (i : \u03b9),\n  Eq (Pool.P0009.weight q \u03b7 c (instHAdd.hAdd t 1) i)\n    (instHMul.hMul (Pool.P0009.weight q \u03b7 c t i) (Real.exp (instHMul.hMul (Real.instNeg.neg \u03b7) (c t i))))",
+   "stmt_deps": [
+    "Pool.P0009.weight"
+   ],
+   "type_hash": "2315715671",
+   "value_hash": "1745551858"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.sum_prob",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [
+    "Pool.P0009.weight",
+    "Pool.P0009.prob",
+    "Pool.P0009.sum_weight_pos"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 (c : Nat \u2192 \u03b9 \u2192 Real) (t : Nat), Eq (Finset.univ.sum fun i => Pool.P0009.prob q \u03b7 c t i) 1",
+   "stmt_deps": [
+    "Pool.P0009.prob"
+   ],
+   "type_hash": "2973139225",
+   "value_hash": "3855646948"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.hedge_regret_uniform",
+   "external_refs": 96,
+   "kind": "theorem",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [
+    "Pool.P0009.prob",
+    "Pool.P0009.cum",
+    "Pool.P0009.hedge_regret"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {\u03b7 : Real} [Nonempty \u03b9],\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (c : Nat \u2192 \u03b9 \u2192 Real),\n      (\u2200 (t : Nat) (i : \u03b9), Real.instLE.le 0 (c t i)) \u2192\n        \u2200 (T : Nat) (i : \u03b9),\n          Real.instLE.le\n            (instHSub.hSub\n              ((Finset.range T).sum fun t =>\n                Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob (fun x => 1) \u03b7 c t j) (c t j))\n              (Pool.P0009.cum c T i))\n            (instHAdd.hAdd (instHDiv.hDiv (Real.log (Fintype.card \u03b9).cast) \u03b7)\n              (instHMul.hMul (instHDiv.hDiv \u03b7 2)\n                ((Finset.range T).sum fun t =>\n                  Finset.univ.sum fun j =>\n                    instHMul.hMul (Pool.P0009.prob (fun x => 1) \u03b7 c t j) (instHPow.hPow (c t j) 2))))",
+   "stmt_deps": [
+    "Pool.P0009.prob",
+    "Pool.P0009.cum"
+   ],
+   "type_hash": "66181502",
+   "value_hash": "3248197456"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.cum",
+   "external_refs": 5,
+   "kind": "def",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "257147969",
+   "value_hash": "2379042086"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.weight_pos",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [
+    "Pool.P0009.cum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} {q : \u03b9 \u2192 Real} {\u03b7 : Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 (c : Nat \u2192 \u03b9 \u2192 Real) (t : Nat) (i : \u03b9), Real.instLT.lt 0 (Pool.P0009.weight q \u03b7 c t i)",
+   "stmt_deps": [
+    "Pool.P0009.weight"
+   ],
+   "type_hash": "1836409079",
+   "value_hash": "1382304698"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.exp_neg_le_quadratic",
+   "external_refs": 232,
+   "kind": "theorem",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [],
+   "statement": "\u2200 {x : Real},\n  Real.instLE.le 0 x \u2192\n    Real.instLE.le (Real.exp (Real.instNeg.neg x))\n      (instHAdd.hAdd (instHSub.hSub 1 x) (instHDiv.hDiv (instHPow.hPow x 2) 2))",
+   "stmt_deps": [],
+   "type_hash": "2823140306",
+   "value_hash": "3287683590"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.hedge_regret",
+   "external_refs": 252,
+   "kind": "theorem",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [
+    "Pool.P0009.weight_pos",
+    "Pool.P0009.weight",
+    "Pool.P0009.prob",
+    "Pool.P0009.cum",
+    "Pool.P0009.log_sum_weight_succ_le"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      \u2200 (c : Nat \u2192 \u03b9 \u2192 Real),\n        (\u2200 (t : Nat) (i : \u03b9), Real.instLE.le 0 (c t i)) \u2192\n          \u2200 (T : Nat) (i : \u03b9),\n            Real.instLE.le\n              (instHSub.hSub\n                ((Finset.range T).sum fun t =>\n                  Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob q \u03b7 c t j) (c t j))\n                (Pool.P0009.cum c T i))\n              (instHAdd.hAdd (instHDiv.hDiv (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q i))) \u03b7)\n                (instHMul.hMul (instHDiv.hDiv \u03b7 2)\n                  ((Finset.range T).sum fun t =>\n                    Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob q \u03b7 c t j) (instHPow.hPow (c t j) 2))))",
+   "stmt_deps": [
+    "Pool.P0009.prob",
+    "Pool.P0009.cum"
+   ],
+   "type_hash": "2973066158",
+   "value_hash": "3589358441"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.prob",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Real \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0009.weight"
+   ],
+   "type_hash": "3512184020",
+   "value_hash": "1739063180"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.prob_nonneg",
+   "external_refs": 31,
+   "kind": "theorem",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [
+    "Pool.P0009.weight_pos",
+    "Pool.P0009.weight",
+    "Pool.P0009.sum_weight_pos"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 (c : Nat \u2192 \u03b9 \u2192 Real) (t : Nat) (i : \u03b9), Real.instLE.le 0 (Pool.P0009.prob q \u03b7 c t i)",
+   "stmt_deps": [
+    "Pool.P0009.prob"
+   ],
+   "type_hash": "309874577",
+   "value_hash": "2898222225"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0009.sum_weight_pos",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0009.Hedge",
+   "proof_deps": [
+    "Pool.P0009.weight_pos",
+    "Pool.P0009.weight"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 (c : Nat \u2192 \u03b9 \u2192 Real) (t : Nat), Real.instLT.lt 0 (Finset.univ.sum fun j => Pool.P0009.weight q \u03b7 c t j)",
+   "stmt_deps": [
+    "Pool.P0009.weight"
+   ],
+   "type_hash": "3102437450",
+   "value_hash": "1556753227"
+  }
+ ],
+ "lines": 152,
+ "modules": [
+  "Pool.P0009.Hedge"
+ ],
+ "pr": "P0009",
+ "replay": {
+  "Pool.P0009.Hedge": {
+   "constants": 26,
+   "ok": true,
+   "replay": "Pool.P0009.Hedge"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793756551.7261655,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 23.3,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0009-submit-d57e45/ws"
+}

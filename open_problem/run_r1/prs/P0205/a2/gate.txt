@@ -1,0 +1,100 @@
+=== Gate report for P0205 (pool HEAD 9d80913814; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Locality.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (20; statements printed without notations; axioms walked):
+  [theorem] Pool.P0205.sA_congr_s   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {P : Pool.P0194.ParD n ι} (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC P) {ωs ωs' : ι → Bool} {φ φ' : Nat → Nat → Nat → Fin P.K → ι → Bool} (u : Nat),
+        Pool.P0205.AgreeS' ωs ωs' φ φ' u → Eq (Pool.P0194.sA P ℓ ω ωs φ u) (Pool.P0194.sA P ℓ ω ωs' φ' u)
+  [theorem] Pool.P0205.AgreeS'.mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {P : Pool.P0194.ParD n ι} {ωs ωs' : ι → Bool}
+        {φ φ' : Nat → Nat → Nat → Fin P.K → ι → Bool} {u v : Nat},
+        Pool.P0205.AgreeS' ωs ωs' φ φ' u → instLENat.le v u → Pool.P0205.AgreeS' ωs ωs' φ φ' v
+  [theorem] Pool.P0205.pool_congr_s   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {P : Pool.P0194.ParD n ι} (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC P) {ωs ωs' : ι → Bool} {φ φ' : Nat → Nat → Nat → Fin P.K → ι → Bool} {u : Nat},
+        Pool.P0205.AgreeS ωs ωs' φ φ' u → Eq (Pool.P0194.pool P ℓ ω ωs φ u) (Pool.P0194.pool P ℓ ω ωs' φ' u)
+  [def] Pool.P0205.ext   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (A : Pool.P0050.CoinAlg n) → {T : Nat} → Prod A.Y A.Z → (Fin T → Prod A.Y A.Z) → Nat → Prod A.Y A.Z
+  [theorem] Pool.P0205.sp_congr_s   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {P : Pool.P0194.ParD n ι} (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC P) {ωs ωs' : ι → Bool} {φ φ' : Nat → Nat → Nat → Fin P.K → ι → Bool} {u : Nat},
+        Pool.P0205.AgreeS ωs ωs' φ φ' u →
+          (∀ (c : ι), Eq (P.E c) u → Eq (ωs c) (ωs' c)) → Eq (Pool.P0194.sp P ℓ ω ωs φ u) (Pool.P0194.sp P ℓ ω ωs' φ' u)
+  [theorem] Pool.P0205.gRun_congr_ωs   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) {σ : Type u_2}
+        (upd : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Prod (ι → Real) σ) (aux0 : σ) {ωs ωs' : ι → Bool}
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) (a : Nat),
+        (∀ (c : ι), instLTNat.lt (E c) a → Eq (ωs c) (ωs' c)) →
+          Eq (Pool.P0156.gRun E thr0 θ R K D Lv Bt lev upd aux0 ωs φ a)
+            (Pool.P0156.gRun E thr0 θ R K D Lv Bt lev upd aux0 ωs' φ a)
+  [theorem] Pool.P0205.play_congr_s   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {P : Pool.P0194.ParD n ι} (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC P) {ωs ωs' : ι → Bool} {φ φ' : Nat → Nat → Nat → Fin P.K → ι → Bool} {u : Nat},
+        Pool.P0205.AgreeS' ωs ωs' φ φ' u → Eq (Pool.P0194.play P ℓ ω ωs φ u) (Pool.P0194.play P ℓ ω ωs' φ' u)
+  [theorem] Pool.P0205.startPools_congr_ωs   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (D Lv : Nat) (Bt : Nat → Nat)
+        {ωs ωs' : ι → Bool} (a : Nat) (P : Nat → Nat → Finset ι),
+        (∀ (c : ι), Eq (E c) a → Eq (ωs c) (ωs' c)) →
+          Eq (Pool.P0065.startPools E thr0 D Lv Bt ωs a P) (Pool.P0065.startPools E thr0 D Lv Bt ωs' a P)
+  [def] Pool.P0205.AgreeS'   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              {P : Pool.P0194.ParD n ι} →
+                (ι → Bool) →
+                  (ι → Bool) → (Nat → Nat → Nat → Fin P.K → ι → Bool) → (Nat → Nat → Nat → Fin P.K → ι → Bool) → Nat → Prop
+  [theorem] Pool.P0205.occAtS_congr_s   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {P : Pool.P0194.ParD n ι} (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC P) {ωs ωs' : ι → Bool} {φ φ' : Nat → Nat → Nat → Fin P.K → ι → Bool} {u : Nat},
+        Pool.P0205.AgreeS' ωs ωs' φ φ' u →
+          ∀ (s : (j : Fin P.D) × Fin (P.sl j)), Eq (Pool.P0194.occAtS P ℓ ω ωs φ u s) (Pool.P0194.occAtS P ℓ ω ωs' φ' u s)
+  [theorem] Pool.P0205.sum_expLoss_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0050.CoinAlg n) (ℓ : Pool.P0001.LossSeq n) (ω₀ : Prod A.Y A.Z) (T : Nat),
+        Eq ((Finset.range T).sum fun t => A.toMachine.expLoss ℓ t)
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (A.W ω)
+              ((Finset.range T).sum fun t =>
+                (ℓ t (A.act t (A.run ℓ (Pool.P0205.ext A ω₀ ω) t) (Pool.P0205.ext A ω₀ ω t).fst)).toNat.cast))
+  [theorem] Pool.P0205.AgreeS.mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {P : Pool.P0194.ParD n ι} {ωs ωs' : ι → Bool}
+        {φ φ' : Nat → Nat → Nat → Fin P.K → ι → Bool} {u v : Nat},
+        Pool.P0205.AgreeS ωs ωs' φ φ' u → instLENat.le v u → Pool.P0205.AgreeS ωs ωs' φ φ' v
+  [theorem] Pool.P0205.sum_W_restrict   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0050.CoinAlg n) (k : Nat) (F : (Fin k → Prod A.Y A.Z) → Real) (T : Nat) (h : instLENat.le k T),
+        Eq (Finset.univ.sum fun ω => instHMul.hMul (A.W ω) (F fun i => ω (Fin.castLE h i)))
+          (Finset.univ.sum fun ω => instHMul.hMul (A.W ω) (F ω))
+  [def] Pool.P0205.AgreeS   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              {P : Pool.P0194.ParD n ι} →
+                (ι → Bool) →
+                  (ι → Bool) → (Nat → Nat → Nat → Fin P.K → ι → Bool) → (Nat → Nat → Nat → Fin P.K → ι → Bool) → Nat → Prop
+  [theorem] Pool.P0205.algCh_congr_s   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {P : Pool.P0194.ParD n ι} (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC P) {ωs ωs' : ι → Bool} {φ φ' : Nat → Nat → Nat → Fin P.K → ι → Bool} {u : Nat},
+        Pool.P0205.AgreeS' ωs ωs' φ φ' u → Eq (Pool.P0194.algCh P ℓ ω ωs φ u) (Pool.P0194.algCh P ℓ ω ωs' φ' u)
+  [theorem] Pool.P0205.active_congr_s   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {P : Pool.P0194.ParD n ι} (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0194.RC P) {ωs ωs' : ι → Bool} {φ φ' : Nat → Nat → Nat → Fin P.K → ι → Bool} {u : Nat},
+        Pool.P0205.AgreeS' ωs ωs' φ φ' u → Eq (Pool.P0194.active P ℓ ω ωs φ u) (Pool.P0194.active P ℓ ω ωs' φ' u)
+  [theorem] Pool.P0205.run_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0050.CoinAlg n) (ℓ : Pool.P0001.LossSeq n) {ω ω' : Nat → Prod A.Y A.Z} (t : Nat),
+        (∀ (j : Nat), instLTNat.lt j t → Eq (ω j) (ω' j)) → Eq (A.run ℓ ω t) (A.run ℓ ω' t)
+  [theorem] Pool.P0205.Tests.agreeS_not_enough   axioms: propext, Quot.sound, Classical.choice
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (φ : Nat → Nat → Nat → Fin Pool.P0194.Tests.par.K → Fin 1 → Bool),
+        And (Pool.P0205.AgreeS (fun x => Bool.true) (fun x => Bool.false) φ φ 0)
+          (Ne (Pool.P0194.play Pool.P0194.Tests.par ℓ Pool.P0205.Tests.ωS (fun x => Bool.true) φ 0)
+            (Pool.P0194.play Pool.P0194.Tests.par ℓ Pool.P0205.Tests.ωS (fun x => Bool.false) φ 0))
+  [def] Pool.P0205.Tests.ωS   axioms: propext, Quot.sound, Classical.choice
+      Nat → Pool.P0194.RC Pool.P0194.Tests.par
+  [theorem] Pool.P0205.Tests.filter_irrelevant   axioms: propext, Quot.sound, Classical.choice
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (ωs : Fin 1 → Bool) (φ φ' : Nat → Nat → Nat → Fin Pool.P0194.Tests.par.K → Fin 1 → Bool),
+        Eq (Pool.P0194.play Pool.P0194.Tests.par ℓ Pool.P0205.Tests.ωS ωs φ 0)
+          (Pool.P0194.play Pool.P0194.Tests.par ℓ Pool.P0205.Tests.ωS ωs φ' 0)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

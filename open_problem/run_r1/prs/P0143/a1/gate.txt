@@ -1,0 +1,89 @@
+=== Gate report for P0143 (pool HEAD c5fdc442b0; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Anytime.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (21; statements printed without notations; axioms walked):
+  [theorem] Pool.P0143.log_bounds   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat},
+        instLENat.le 2 n →
+          instLENat.le n T →
+            And
+              (Real.instLE.le (instHAdd.hAdd (Nat.log 2 T).cast 1) (instHMul.hMul 3 (Real.log (instHMul.hMul n.cast T.cast))))
+              (Real.instLE.le (Real.logb 2 (instHAdd.hAdd T.cast 1))
+                (instHMul.hMul 3 (Real.log (instHMul.hMul n.cast T.cast))))
+  [theorem] Pool.P0143.concaveOn_profile   axioms: propext, Quot.sound, Classical.choice
+      ∀ {a b : Real},
+        Real.instLE.le 0 a →
+          Real.instLE.le 0 b →
+            ConcaveOn Real (Set.Ici 0) fun x =>
+              instHAdd.hAdd (instHMul.hMul a (instHPow.hPow x (2 / 3))) (instHMul.hMul b x.sqrt)
+  [theorem] Pool.P0143.expLoss_padZ_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) {m t : Nat},
+        instLENat.le m t → Eq (M.expLoss (Pool.P0143.padZ ℓ m) t) 0
+  [theorem] Pool.P0143.anytimeRate   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0143.AnytimeRate
+  [theorem] Pool.P0143.dblM_isHomogeneous   axioms: propext, Quot.sound, Classical.choice
+      ∀ (F : Pool.P0001.Family) (n T : Nat) (hn : instLENat.le 1 n), (Pool.P0143.dblM F n T hn).IsHomogeneous
+  [def] Pool.P0143.dblM   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0001.Family → (n : Nat) → Nat → instLENat.le 1 n → Pool.P0001.Machine n
+  [theorem] Pool.P0143.dblM_regret   axioms: propext, Quot.sound, Classical.choice
+      ∀ (F : Pool.P0001.Family) {C' : Real} {k' : Nat},
+        Pool.P0001.RegretBound F (Pool.P0143.rateR C' k') →
+          ∀ {n T : Nat} (hn : instLENat.le 1 n),
+            instLENat.le n T →
+              ∀ (ℓ : Pool.P0001.LossSeq n) {m : Nat},
+                instLENat.le m T →
+                  Real.instLE.le (Pool.P0001.regret (Pool.P0143.dblM F n T hn) ℓ m)
+                    (instHMul.hMul
+                      (instHMul.hMul (instHMul.hMul 3 (instHAdd.hAdd (Real.instMax.max C' 0) 1))
+                        (instHAdd.hAdd (instHMul.hMul (instHPow.hPow n.cast (1 / 3)) (instHPow.hPow m.cast (2 / 3)))
+                          (instHMul.hMul n.cast m.cast.sqrt)))
+                      (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) (instHAdd.hAdd k' 1)))
+  [theorem] Pool.P0143.constMachine_isHomogeneous   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (a : Fin n), (Pool.P0001.constMachine a).IsHomogeneous
+  [def] Pool.P0143.rateR   axioms: propext, Quot.sound, Classical.choice
+      Real → Nat → Nat → Nat → Real
+  [theorem] Pool.P0143.regret_Sub_le_concave   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (A : Pool.P0001.Machine n),
+        A.IsHomogeneous →
+          ∀ {γ : Real} (hγ : Real.instLT.lt 0 γ) (h1 : Real.instLE.le γ 1) (ℓ : Pool.P0001.LossSeq n) (T : Nat)
+            {f : Real → Real},
+            ConcaveOn Real (Set.Ici 0) f →
+              (∀ (ℓ' : Pool.P0001.LossSeq n) (m : Nat),
+                  instLENat.le m T → Real.instLE.le (Pool.P0001.regret A ℓ' m) (f m.cast)) →
+                Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub A γ ⋯ h1) ℓ T)
+                  (instHDiv.hDiv (f (instHMul.hMul γ T.cast)) γ)
+  [theorem] Pool.P0143.anytimeRate_of_blockRate   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0021.BlockRate → Pool.P0143.AnytimeRate
+  [theorem] Pool.P0143.cumLoss_padZ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (ℓ : Pool.P0001.LossSeq n) {m T : Nat},
+        instLENat.le m T → ∀ (i : Fin n), Eq (Pool.P0001.cumLoss (Pool.P0143.padZ ℓ m) T i) (Pool.P0001.cumLoss ℓ m i)
+  [def] Pool.P0143.epM   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0001.Family → (n : Nat) → instLENat.le 1 n → Nat → Pool.P0001.Machine n
+  [theorem] Pool.P0143.dblM_memBits   axioms: propext, Quot.sound, Classical.choice
+      ∀ (F : Pool.P0001.Family) {C : Real} {k : Nat},
+        Pool.P0001.MemoryBound F C k →
+          ∀ {n T : Nat} (hn : instLENat.le 1 n),
+            instLENat.le n T →
+              Real.instLE.le (Pool.P0143.dblM F n T hn).memBits
+                (instHMul.hMul (instHAdd.hAdd (Real.instMax.max C 0) 6)
+                  (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) (instHAdd.hAdd k 1)))
+  [def] Pool.P0143.padZ   axioms: none
+      {n : Nat} → Pool.P0001.LossSeq n → Nat → Pool.P0001.LossSeq n
+  [theorem] Pool.P0143.expLoss_padZ_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) {m t : Nat},
+        instLTNat.lt t m → Eq (M.expLoss (Pool.P0143.padZ ℓ m) t) (M.expLoss ℓ t)
+  [theorem] Pool.P0143.regret_prefix_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) {T : Nat} {r : Real},
+        (∀ (ℓ : Pool.P0001.LossSeq n), Real.instLE.le (Pool.P0001.regret M ℓ T) r) →
+          ∀ (ℓ : Pool.P0001.LossSeq n) {m : Nat}, instLENat.le m T → Real.instLE.le (Pool.P0001.regret M ℓ m) r
+  [theorem] Pool.P0143.one_le_log   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat}, instLENat.le 2 n → instLENat.le 2 T → Real.instLE.le 1 (Real.log (instHMul.hMul n.cast T.cast))
+  [theorem] Pool.P0143.regret_padZ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) {m T : Nat},
+        instLENat.le m T → Eq (Pool.P0001.regret M ℓ m) (Pool.P0001.regret M (Pool.P0143.padZ ℓ m) T)
+  [theorem] Pool.P0143.regret_one   axioms: propext, Quot.sound, Classical.choice
+      ∀ (M : Pool.P0001.Machine 1) (ℓ : Pool.P0001.LossSeq 1) (T : Nat), Eq (Pool.P0001.regret M ℓ T) 0
+  [def] Pool.P0143.AnytimeRate   axioms: propext, Quot.sound, Classical.choice
+      Prop
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

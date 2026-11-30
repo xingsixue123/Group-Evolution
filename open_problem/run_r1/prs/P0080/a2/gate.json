@@ -1,0 +1,1394 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 32232,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Corr.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "25dbc1ed30f05b6650dc86f406befff1598d7c6c4e0b6ce13bbd2d8fa2398ab0",
+ "head": "96a17fc041c9ee5b6f67d1d1622b40033cb80f0e",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0072",
+   "P0068",
+   "P0061",
+   "P0052",
+   "P0009"
+  ],
+  "tags": [
+   "machine",
+   "pool",
+   "correspondence",
+   "upper-bound"
+  ],
+  "title": "The K-query machine (P0072) runs P0052's process (P0045 C7, part c): on every coin path where no cap binds, its state at every round has P0061's start pools, true losses since entry and in-epoch counts, and (nonempty start pool) the sum over an epoch of Hedge's per-state expected loss equals P0061's hedgeLoss over the start pool",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.xE",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE : Nat} \u2192 Nat \u2192 [NeZero n] \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 Nat \u2192 Pool.P0072.Cp n NE \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "3304229318",
+   "value_hash": "3530979945"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0080.capM_eq",
+   "external_refs": 18,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Cp",
+    "Pool.P0072.capM"
+   ],
+   "statement": "\u2200 {n NE M : Nat} [NeZero n] {X : Finset (Pool.P0072.Cp n NE)}, instLENat.le X.card M \u2192 Eq (Pool.P0072.capM X) X",
+   "stmt_deps": [
+    "Pool.P0072.Cp",
+    "Pool.P0072.capM"
+   ],
+   "type_hash": "3249631718",
+   "value_hash": "2633886746"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0080.\u03c6X",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE : Nat} \u2192\n  Nat \u2192 {Lv : Nat} \u2192 (K' : Nat) \u2192 (Nat \u2192 Pool.P0072.Coin n NE Lv K') \u2192 Nat \u2192 Nat \u2192 Fin K' \u2192 Pool.P0072.Cp n NE \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0072.Coin",
+    "Pool.P0072.Cp",
+    "Pool.P0072.\u03c6M"
+   ],
+   "type_hash": "2181584450",
+   "value_hash": "2632428966"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv.lv",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.Inv"
+   ],
+   "statement": "\u2200 {n NE B Lv : Nat} [inst : NeZero n] {\u2113 : Pool.P0001.LossSeq n} {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)} {a t : Nat}\n  {x : Pool.P0072.Raw n NE B Lv}, Pool.P0080.Inv \u2113 P a t x \u2192 Eq x.fst (Pool.P0080.finL P)",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0080.finL",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "1926598828",
+   "value_hash": "1690881744"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv.ep",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.Inv"
+   ],
+   "statement": "\u2200 {n NE B Lv : Nat} [inst : NeZero n] {\u2113 : Pool.P0001.LossSeq n} {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)} {a t : Nat}\n  {x : Pool.P0072.Raw n NE B Lv},\n  Pool.P0080.Inv \u2113 P a t x \u2192\n    \u2200 (c : Pool.P0072.Cp n NE), SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192 instLENat.le (Pool.P0072.Ep c) a",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "3659387764",
+   "value_hash": "2365612112"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.inv_endEpoch",
+   "external_refs": 194,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Sq",
+    "Pool.P0072.toN",
+    "Pool.P0080.endEpoch_D",
+    "Pool.P0080.SP",
+    "Pool.P0080.newAtM_eq",
+    "Pool.P0072.Raw",
+    "Pool.P0072.Coin",
+    "Pool.P0080.finL",
+    "Pool.P0052.pools_zero_level",
+    "Pool.P0080.Inv.mk",
+    "Pool.P0072.St",
+    "Pool.P0072.endEpoch",
+    "Pool.P0068.mergeUpTo_congr_bp",
+    "Pool.P0061.inP_mergeUpTo",
+    "Pool.P0080.Inv.D",
+    "Pool.P0072.addBits",
+    "Pool.P0080.bitR",
+    "Pool.P0080.\u03c6X",
+    "Pool.P0080.inv_addBits",
+    "Pool.P0052.newAt",
+    "Pool.P0072.Cp",
+    "Pool.P0080.stage_inP",
+    "Pool.P0080.endEpoch_cnt",
+    "Pool.P0080.toN_finL",
+    "Pool.P0072.pool",
+    "Pool.P0072.capM",
+    "Pool.P0068.bp",
+    "Pool.P0080.Ctrue",
+    "Pool.P0080.\u03c9sX",
+    "Pool.P0072.Cdat",
+    "Pool.P0001.LossSeq",
+    "Pool.P0068.bp_mono",
+    "Pool.P0080.mem_pool_finL",
+    "Pool.P0072.Ep",
+    "Pool.P0072.mergedLv",
+    "Pool.P0068.AgreeOn.mono",
+    "Pool.P0080.Inv.lv",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0061.InP",
+    "Pool.P0052.stage",
+    "Pool.P0072.newAtM",
+    "Pool.P0080.Inv.ep",
+    "Pool.P0052.pools",
+    "Pool.P0052.mergeUpTo",
+    "Pool.P0072.Good",
+    "Pool.P0068.AgreeOn.mono_set",
+    "Pool.P0080.Inv",
+    "Pool.P0015.qobs",
+    "Pool.P0072.qlist",
+    "Pool.P0080.mergeUpTo_congr_\u03c6",
+    "Pool.P0072.\u03c6M",
+    "Pool.P0080.capM_eq",
+    "Pool.P0080.agree_Cdat"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u03b8 : Real) (R K' : Nat) (lev : Nat \u2192 Nat) (\u2113 : Pool.P0001.LossSeq n)\n  (s0 : Fin n \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0072.Coin n NE Lv K') (a t : Nat) (x : Pool.P0072.St n NE B Lv M),\n  instLTNat.lt 0 B \u2192\n    Eq t (instHAdd.hAdd (instHMul.hMul a B) (instHSub.hSub B 1)) \u2192\n      instLENat.le (instHAdd.hAdd t 1) (instHMul.hMul NE B) \u2192\n        Pool.P0080.Inv \u2113 (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 a) a t x.val \u2192\n          (\u2200 (j : Nat),\n              instLTNat.lt Lv j \u2192\n                Eq (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 a j) Finset.instEmptyCollection.emptyCollection) \u2192\n            (\u2200 (j : Nat),\n                instLTNat.lt Lv j \u2192\n                  Eq (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 (instHAdd.hAdd a 1) j)\n                    Finset.instEmptyCollection.emptyCollection) \u2192\n              (\u2200 (j : Nat), instLENat.le (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 (instHAdd.hAdd a 1) j).card M) \u2192\n                Pool.P0080.Inv \u2113 (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 (instHAdd.hAdd a 1)) (instHAdd.hAdd a 1)\n                  (instHAdd.hAdd t 1)\n                  (Pool.P0072.endEpoch \u03b8 R K' lev\n                    (Pool.P0072.addBits (Pool.P0072.Sq Lv M) x.val\n                      (Pool.P0015.qobs\n                        { fst := \u27e80, \u22ef\u27e9, snd := Pool.P0072.qlist (Pool.P0072.Sq Lv M) (Pool.P0072.pool x.val.fst) }\n                        (\u2113 t)))\n                    (\u03c9 t).fst (\u03c9 t).snd a)",
+   "stmt_deps": [
+    "Pool.P0072.Sq",
+    "Pool.P0080.SP",
+    "Pool.P0072.Raw",
+    "Pool.P0072.Coin",
+    "Pool.P0072.St",
+    "Pool.P0072.endEpoch",
+    "Pool.P0072.addBits",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Good",
+    "Pool.P0080.Inv",
+    "Pool.P0015.qobs",
+    "Pool.P0072.qlist"
+   ],
+   "type_hash": "3924719875",
+   "value_hash": "524220588"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv.rec",
+   "external_refs": 31,
+   "kind": "recursor",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE B Lv : Nat} \u2192\n  [inst : NeZero n] \u2192\n    {\u2113 : Pool.P0001.LossSeq n} \u2192\n      {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)} \u2192\n        {a t : Nat} \u2192\n          {x : Pool.P0072.Raw n NE B Lv} \u2192\n            {motive : Pool.P0080.Inv \u2113 P a t x \u2192 Sort u} \u2192\n              ((lv : Eq x.fst (Pool.P0080.finL P)) \u2192\n                  (D :\n                      \u2200 (c g : Pool.P0072.Cp n NE),\n                        SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n                          SetLike.instMembership.mem (Pool.P0072.pool x.fst) g \u2192\n                            Eq (x.snd.fst c g).val\n                              ((Finset.Ico (instHMul.hMul (Nat.instMax.max (Pool.P0072.Ep c) (Pool.P0072.Ep g)) B)\n                                    t).sum\n                                fun u => Pool.P0080.bitR \u2113 u c)) \u2192\n                    (cnt :\n                        \u2200 (c : Pool.P0072.Cp n NE),\n                          SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n                            Eq (x.snd.snd c).val\n                              ((Finset.Ico (instHMul.hMul a B) t).sum fun u => Pool.P0080.bitR \u2113 u c)) \u2192\n                      (ep :\n                          \u2200 (c : Pool.P0072.Cp n NE),\n                            SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192 instLENat.le (Pool.P0072.Ep c) a) \u2192\n                        motive \u22ef) \u2192\n                (t : Pool.P0080.Inv \u2113 P a t x) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0080.finL",
+    "Pool.P0080.Inv.mk",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "2808535674",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.mergeUpTo_congr_\u03c6",
+   "external_refs": 39,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0042.iter",
+    "Pool.P0072.Cp",
+    "Pool.P0072.Ep",
+    "Pool.P0052.mergeUpTo",
+    "Pool.P0052.mergeOne"
+   ],
+   "statement": "\u2200 {n NE : Nat} [NeZero n] (\u03b8 : Real) (R K' : Nat) (C : Pool.P0072.Cp n NE \u2192 Nat \u2192 Real)\n  {\u03c6 \u03c6' : Nat \u2192 Nat \u2192 Fin K' \u2192 Pool.P0072.Cp n NE \u2192 Bool} (a : Nat),\n  Eq (\u03c6 a) (\u03c6' a) \u2192\n    \u2200 (m : Nat) (P : Nat \u2192 Finset (Pool.P0072.Cp n NE)),\n      Eq (Pool.P0052.mergeUpTo Pool.P0072.Ep C \u03b8 R K' \u03c6 a m P) (Pool.P0052.mergeUpTo Pool.P0072.Ep C \u03b8 R K' \u03c6' a m P)",
+   "stmt_deps": [
+    "Pool.P0072.Cp",
+    "Pool.P0072.Ep",
+    "Pool.P0052.mergeUpTo"
+   ],
+   "type_hash": "3240844534",
+   "value_hash": "1013216168"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0080.toN_finL",
+   "external_refs": 76,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.toN",
+    "Pool.P0080.finL",
+    "Pool.P0072.Cp"
+   ],
+   "statement": "\u2200 {n NE Lv : Nat} [NeZero n] {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)},\n  (\u2200 (\u2113 : Nat), instLTNat.lt Lv \u2113 \u2192 Eq (P \u2113) Finset.instEmptyCollection.emptyCollection) \u2192\n    Eq (Pool.P0072.toN (Pool.P0080.finL P)) P",
+   "stmt_deps": [
+    "Pool.P0072.toN",
+    "Pool.P0080.finL",
+    "Pool.P0072.Cp"
+   ],
+   "type_hash": "3010708674",
+   "value_hash": "3937739060"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.sum_bitR_le",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.bitR_le"
+   ],
+   "statement": "\u2200 {n NE : Nat} [inst : NeZero n] (\u2113 : Pool.P0001.LossSeq n) (c : Pool.P0072.Cp n NE) (p q : Nat),\n  instLENat.le ((Finset.Ico p q).sum fun u => Pool.P0080.bitR \u2113 u c) (instHSub.hSub q p)",
+   "stmt_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "1020989151",
+   "value_hash": "1260935334"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.mem_pool_iff",
+   "external_refs": 34,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool"
+   ],
+   "statement": "\u2200 {n NE Lv : Nat} [NeZero n] {L : Fin (instHAdd.hAdd Lv 1) \u2192 Finset (Pool.P0072.Cp n NE)} {c : Pool.P0072.Cp n NE},\n  Iff (SetLike.instMembership.mem (Pool.P0072.pool L) c) (Exists fun \u2113 => SetLike.instMembership.mem (L \u2113) c)",
+   "stmt_deps": [
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool"
+   ],
+   "type_hash": "1509638011",
+   "value_hash": "3157957838"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv.mk",
+   "external_refs": 31,
+   "kind": "constructor",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "\u2200 {n NE B Lv : Nat} [inst : NeZero n] {\u2113 : Pool.P0001.LossSeq n} {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)} {a t : Nat}\n  {x : Pool.P0072.Raw n NE B Lv},\n  Eq x.fst (Pool.P0080.finL P) \u2192\n    (\u2200 (c g : Pool.P0072.Cp n NE),\n        SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n          SetLike.instMembership.mem (Pool.P0072.pool x.fst) g \u2192\n            Eq (x.snd.fst c g).val\n              ((Finset.Ico (instHMul.hMul (Nat.instMax.max (Pool.P0072.Ep c) (Pool.P0072.Ep g)) B) t).sum fun u =>\n                Pool.P0080.bitR \u2113 u c)) \u2192\n      (\u2200 (c : Pool.P0072.Cp n NE),\n          SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n            Eq (x.snd.snd c).val ((Finset.Ico (instHMul.hMul a B) t).sum fun u => Pool.P0080.bitR \u2113 u c)) \u2192\n        (\u2200 (c : Pool.P0072.Cp n NE),\n            SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192 instLENat.le (Pool.P0072.Ep c) a) \u2192\n          Pool.P0080.Inv \u2113 P a t x",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0080.finL",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "1438908935",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.NoCap",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE : Nat} \u2192\n  Nat \u2192\n    {Lv : Nat} \u2192\n      Nat \u2192\n        [NeZero n] \u2192\n          Real \u2192\n            Nat \u2192\n              (K' : Nat) \u2192\n                (Nat \u2192 Nat) \u2192 Pool.P0001.LossSeq n \u2192 (Fin n \u2192 Bool) \u2192 (Nat \u2192 Pool.P0072.Coin n NE Lv K') \u2192 Nat \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0080.SP",
+    "Pool.P0072.Coin",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "843638528",
+   "value_hash": "109114217"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.inv_run",
+   "external_refs": 241,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.good_endEpoch",
+    "Pool.P0072.Sq",
+    "Pool.P0072.stepR",
+    "Pool.P0080.Inv.congr_simp",
+    "Pool.P0080.runN",
+    "Pool.P0080.SP",
+    "Pool.P0072.Raw",
+    "Pool.P0072.Coin",
+    "Pool.P0072.St",
+    "Pool.P0072.endEpoch",
+    "Pool.P0072.addBits",
+    "Pool.P0080.runN_succ",
+    "Pool.P0080.NoCap",
+    "Pool.P0080.inv_addBits",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.inv_init",
+    "Pool.P0072.good_addBits",
+    "Pool.P0080.div_mod_succ",
+    "Pool.P0080.inv_endEpoch",
+    "Pool.P0072.Good",
+    "Pool.P0080.Inv",
+    "Pool.P0015.qobs",
+    "Pool.P0072.qlist"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u03b8 : Real) (R K' : Nat) (lev : Nat \u2192 Nat) (\u2113 : Pool.P0001.LossSeq n)\n  (s0 : Fin n \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0072.Coin n NE Lv K'),\n  instLTNat.lt 0 B \u2192\n    \u2200 (t : Nat),\n      instLENat.le t (instHMul.hMul NE B) \u2192\n        Pool.P0080.NoCap B M \u03b8 R K' lev \u2113 s0 \u03c9 (instHDiv.hDiv t B) \u2192\n          Pool.P0080.Inv \u2113 (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 (instHDiv.hDiv t B)) (instHDiv.hDiv t B) t\n            (Pool.P0080.runN \u03b8 R K' lev \u2113 s0 \u03c9 t).val",
+   "stmt_deps": [
+    "Pool.P0080.runN",
+    "Pool.P0080.SP",
+    "Pool.P0072.Raw",
+    "Pool.P0072.Coin",
+    "Pool.P0080.NoCap",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Good",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "1881170326",
+   "value_hash": "1991794557"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.inv_init",
+   "external_refs": 156,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0080.SP",
+    "Pool.P0072.Coin",
+    "Pool.P0080.finL",
+    "Pool.P0080.Inv.mk",
+    "Pool.P0080.bitR",
+    "Pool.P0080.\u03c6X",
+    "Pool.P0052.newAt",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0072.capM",
+    "Pool.P0080.Ctrue",
+    "Pool.P0080.\u03c9sX",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.armOf",
+    "Pool.P0072.initRaw",
+    "Pool.P0072.Ep",
+    "Pool.P0080.mem_pool_iff",
+    "Pool.P0072.newAtM",
+    "Pool.P0052.pools",
+    "Pool.P0080.capM_eq"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u03b8 : Real) (R K' : Nat) (lev : Nat \u2192 Nat) (\u2113 : Pool.P0001.LossSeq n)\n  (s0 : Fin n \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0072.Coin n NE Lv K'),\n  (\u2200 (j : Nat), instLENat.le (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 0 j).card M) \u2192\n    Pool.P0080.Inv \u2113 (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 0) 0 0 (Pool.P0072.initRaw s0)",
+   "stmt_deps": [
+    "Pool.P0080.SP",
+    "Pool.P0072.Coin",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.initRaw",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "2350737596",
+   "value_hash": "2746742326"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0080.bitR_le",
+   "external_refs": 26,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.armOf"
+   ],
+   "statement": "\u2200 {n NE : Nat} [inst : NeZero n] (\u2113 : Pool.P0001.LossSeq n) (u : Nat) (c : Pool.P0072.Cp n NE),\n  instLENat.le (Pool.P0080.bitR \u2113 u c) 1",
+   "stmt_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "1318273895",
+   "value_hash": "1566227210"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.endEpoch_D",
+   "external_refs": 44,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.endEpoch",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0072.capM",
+    "Pool.P0072.mergedLv",
+    "Pool.P0072.newAtM"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u03b8 : Real) (R K' : Nat) (lev : Nat \u2192 Nat) (x : Pool.P0072.Raw n NE B Lv)\n  (s : Fin n \u2192 Bool) (filt : Prod (Fin (instHAdd.hAdd Lv 1)) (Prod (Fin K') (Pool.P0072.Cp n NE)) \u2192 Bool) (a : Nat)\n  (c g : Pool.P0072.Cp n NE),\n  Eq ((Pool.P0072.endEpoch \u03b8 R K' lev x s filt a).snd.fst c g)\n    (ite\n      (And (SetLike.instMembership.mem (Pool.P0072.pool (Pool.P0072.endEpoch \u03b8 R K' lev x s filt a).fst) c)\n        (And (SetLike.instMembership.mem (Pool.P0072.pool (Pool.P0072.endEpoch \u03b8 R K' lev x s filt a).fst) g)\n          (And (Not (SetLike.instMembership.mem (Pool.P0072.newAtM s (instHAdd.hAdd a 1)) c))\n            (Not (SetLike.instMembership.mem (Pool.P0072.newAtM s (instHAdd.hAdd a 1)) g)))))\n      (x.snd.fst c g) 0)",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.endEpoch",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0072.newAtM"
+   ],
+   "type_hash": "1771386701",
+   "value_hash": "315224520"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.runN_succ",
+   "external_refs": 18,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.stepR",
+    "Pool.P0080.runN",
+    "Pool.P0072.Coin",
+    "Pool.P0072.St",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.runK"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u03b8 : Real) (R K' : Nat) (lev : Nat \u2192 Nat) (\u2113 : Pool.P0001.LossSeq n)\n  (s0 : Fin n \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0072.Coin n NE Lv K') (t : Nat),\n  Eq (Pool.P0080.runN \u03b8 R K' lev \u2113 s0 \u03c9 (instHAdd.hAdd t 1))\n    (Pool.P0072.stepR \u03b8 R K' lev \u2113 t (Pool.P0080.runN \u03b8 R K' lev \u2113 s0 \u03c9 t) (\u03c9 t))",
+   "stmt_deps": [
+    "Pool.P0072.stepR",
+    "Pool.P0080.runN",
+    "Pool.P0072.Coin",
+    "Pool.P0072.St",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "1356818666",
+   "value_hash": "3705574399"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv.cnt",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.Inv"
+   ],
+   "statement": "\u2200 {n NE B Lv : Nat} [inst : NeZero n] {\u2113 : Pool.P0001.LossSeq n} {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)} {a t : Nat}\n  {x : Pool.P0072.Raw n NE B Lv},\n  Pool.P0080.Inv \u2113 P a t x \u2192\n    \u2200 (c : Pool.P0072.Cp n NE),\n      SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n        Eq (x.snd.snd c).val ((Finset.Ico (instHMul.hMul a B) t).sum fun u => Pool.P0080.bitR \u2113 u c)",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "3162035315",
+   "value_hash": "1403464895"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0080.\u03c9sX",
+   "external_refs": 22,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE : Nat} \u2192\n  Nat \u2192\n    {Lv : Nat} \u2192\n      [NeZero n] \u2192 (K' : Nat) \u2192 (Fin n \u2192 Bool) \u2192 (Nat \u2192 Pool.P0072.Coin n NE Lv K') \u2192 Pool.P0072.Cp n NE \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0072.Coin",
+    "Pool.P0072.Cp",
+    "Pool.P0072.armOf",
+    "Pool.P0072.Ep"
+   ],
+   "type_hash": "1532267659",
+   "value_hash": "4195282019"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0080.sadd_val",
+   "external_refs": 91,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.sadd"
+   ],
+   "statement": "\u2200 {m : Nat} (x : Fin (instHAdd.hAdd m 1)) (b : Nat),\n  instLENat.le (instHAdd.hAdd x.val b) m \u2192 Eq (Pool.P0072.sadd x b).val (instHAdd.hAdd x.val b)",
+   "stmt_deps": [
+    "Pool.P0072.sadd"
+   ],
+   "type_hash": "3056127982",
+   "value_hash": "2029471995"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.SP",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE : Nat} \u2192\n  Nat \u2192\n    {Lv : Nat} \u2192\n      [NeZero n] \u2192\n        Real \u2192\n          Nat \u2192\n            (K' : Nat) \u2192\n              (Nat \u2192 Nat) \u2192\n                Pool.P0001.LossSeq n \u2192\n                  (Fin n \u2192 Bool) \u2192 (Nat \u2192 Pool.P0072.Coin n NE Lv K') \u2192 Nat \u2192 Nat \u2192 Finset (Pool.P0072.Cp n NE)",
+   "stmt_deps": [
+    "Pool.P0072.Coin",
+    "Pool.P0080.\u03c6X",
+    "Pool.P0072.Cp",
+    "Pool.P0061.startPool",
+    "Pool.P0080.Ctrue",
+    "Pool.P0080.\u03c9sX",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep"
+   ],
+   "type_hash": "242743287",
+   "value_hash": "40314452"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Ctrue_sub",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0080.Ctrue",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n NE B : Nat} [inst : NeZero n] (\u2113 : Pool.P0001.LossSeq n) (c : Pool.P0072.Cp n NE) {x y : Nat},\n  instLENat.le x y \u2192\n    Eq (instHSub.hSub (Pool.P0080.Ctrue B \u2113 c y) (Pool.P0080.Ctrue B \u2113 c x))\n      ((Finset.Ico (instHMul.hMul x B) (instHMul.hMul y B)).sum fun u => (Pool.P0080.bitR \u2113 u c).cast)",
+   "stmt_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0080.Ctrue",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "916822243",
+   "value_hash": "907192556"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv.casesOn",
+   "external_refs": 31,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE B Lv : Nat} \u2192\n  [inst : NeZero n] \u2192\n    {\u2113 : Pool.P0001.LossSeq n} \u2192\n      {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)} \u2192\n        {a t : Nat} \u2192\n          {x : Pool.P0072.Raw n NE B Lv} \u2192\n            {motive : Pool.P0080.Inv \u2113 P a t x \u2192 Sort u} \u2192\n              (t_1 : Pool.P0080.Inv \u2113 P a t x) \u2192\n                ((lv : Eq x.fst (Pool.P0080.finL P)) \u2192\n                    (D :\n                        \u2200 (c g : Pool.P0072.Cp n NE),\n                          SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n                            SetLike.instMembership.mem (Pool.P0072.pool x.fst) g \u2192\n                              Eq (x.snd.fst c g).val\n                                ((Finset.Ico (instHMul.hMul (Nat.instMax.max (Pool.P0072.Ep c) (Pool.P0072.Ep g)) B)\n                                      t).sum\n                                  fun u => Pool.P0080.bitR \u2113 u c)) \u2192\n                      (cnt :\n                          \u2200 (c : Pool.P0072.Cp n NE),\n                            SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n                              Eq (x.snd.snd c).val\n                                ((Finset.Ico (instHMul.hMul a B) t).sum fun u => Pool.P0080.bitR \u2113 u c)) \u2192\n                        (ep :\n                            \u2200 (c : Pool.P0072.Cp n NE),\n                              SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192 instLENat.le (Pool.P0072.Ep c) a) \u2192\n                          motive \u22ef) \u2192\n                  motive t_1",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0080.finL",
+    "Pool.P0080.Inv.mk",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "2315965217",
+   "value_hash": "998772955"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.inv_addBits",
+   "external_refs": 136,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Sq",
+    "Pool.P0080.sum_bitR_le",
+    "Pool.P0072.bitOf",
+    "Pool.P0080.sadd_val",
+    "Pool.P0072.Raw",
+    "Pool.P0080.Inv.mk",
+    "Pool.P0072.sadd",
+    "Pool.P0072.St",
+    "Pool.P0080.bitOf_qobs",
+    "Pool.P0080.Inv.D",
+    "Pool.P0072.addBits",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.armOf",
+    "Pool.P0072.Ep",
+    "Pool.P0080.Inv.lv",
+    "Pool.P0080.Inv.ep",
+    "Pool.P0080.Inv.cnt",
+    "Pool.P0072.Good",
+    "Pool.P0072.card_pool_le",
+    "Pool.P0080.Inv",
+    "Pool.P0015.qobs",
+    "Pool.P0080.bitR_le",
+    "Pool.P0072.qlist"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u2113 : Pool.P0001.LossSeq n) (P : Nat \u2192 Finset (Pool.P0072.Cp n NE)) (a t : Nat)\n  (x : Pool.P0072.St n NE B Lv M),\n  Pool.P0080.Inv \u2113 P a t x.val \u2192\n    instLENat.le (instHMul.hMul a B) t \u2192\n      instLTNat.lt t (instHAdd.hAdd (instHMul.hMul a B) B) \u2192\n        instLENat.le (instHAdd.hAdd t 1) (instHMul.hMul NE B) \u2192\n          Pool.P0080.Inv \u2113 P a (instHAdd.hAdd t 1)\n            (Pool.P0072.addBits (Pool.P0072.Sq Lv M) x.val\n              (Pool.P0015.qobs\n                { fst := \u27e80, \u22ef\u27e9, snd := Pool.P0072.qlist (Pool.P0072.Sq Lv M) (Pool.P0072.pool x.val.fst) } (\u2113 t)))",
+   "stmt_deps": [
+    "Pool.P0072.Sq",
+    "Pool.P0072.Raw",
+    "Pool.P0072.St",
+    "Pool.P0072.addBits",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Good",
+    "Pool.P0080.Inv",
+    "Pool.P0015.qobs",
+    "Pool.P0072.qlist"
+   ],
+   "type_hash": "2344522273",
+   "value_hash": "270801270"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.sum_hedgeAt_epoch",
+   "external_refs": 187,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0080.runN",
+    "Pool.P0080.SP",
+    "Pool.P0072.Raw",
+    "Pool.P0072.Coin",
+    "Pool.P0080.finL",
+    "Pool.P0080.hedgeAt_eq",
+    "Pool.P0080.NoCap",
+    "Pool.P0072.Cp",
+    "Pool.P0009.prob",
+    "Pool.P0072.pool",
+    "Pool.P0080.inv_run",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.hedgeAt",
+    "Pool.P0080.Inv.lv",
+    "Pool.P0061.hedgeLoss",
+    "Pool.P0080.xE",
+    "Pool.P0072.Good",
+    "Pool.P0080.Inv"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u03b8 : Real) (R K' : Nat) (lev : Nat \u2192 Nat) (\u03b7 : Real) (\u2113 : Pool.P0001.LossSeq n)\n  (s0 : Fin n \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0072.Coin n NE Lv K'),\n  instLTNat.lt 0 B \u2192\n    \u2200 (a : Nat),\n      instLENat.le (instHMul.hMul (instHAdd.hAdd a 1) B) (instHMul.hMul NE B) \u2192\n        Pool.P0080.NoCap B M \u03b8 R K' lev \u2113 s0 \u03c9 a \u2192\n          (Pool.P0072.pool (Pool.P0080.finL (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 a))).Nonempty \u2192\n            Eq\n              ((Finset.range B).sum fun r =>\n                Pool.P0072.hedgeAt \u03b7 \u2113 (instHAdd.hAdd (instHMul.hMul a B) r)\n                  (Pool.P0080.runN \u03b8 R K' lev \u2113 s0 \u03c9 (instHAdd.hAdd (instHMul.hMul a B) r)))\n              (Pool.P0061.hedgeLoss (Pool.P0072.pool (Pool.P0080.finL (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 a))) \u03b7 B\n                (Pool.P0080.xE B \u2113 a))",
+   "stmt_deps": [
+    "Pool.P0080.runN",
+    "Pool.P0080.SP",
+    "Pool.P0072.Coin",
+    "Pool.P0080.finL",
+    "Pool.P0080.NoCap",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.hedgeAt",
+    "Pool.P0061.hedgeLoss",
+    "Pool.P0080.xE"
+   ],
+   "type_hash": "3035076933",
+   "value_hash": "476347318"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.mem_pool_finL",
+   "external_refs": 85,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0080.finL",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0061.InP",
+    "Pool.P0080.mem_pool_iff"
+   ],
+   "statement": "\u2200 {n NE Lv : Nat} [NeZero n] {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)},\n  (\u2200 (j : Nat), instLTNat.lt Lv j \u2192 Eq (P j) Finset.instEmptyCollection.emptyCollection) \u2192\n    \u2200 {c : Pool.P0072.Cp n NE},\n      Iff (SetLike.instMembership.mem (Pool.P0072.pool (Pool.P0080.finL P)) c) (Pool.P0061.InP P c)",
+   "stmt_deps": [
+    "Pool.P0080.finL",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0061.InP"
+   ],
+   "type_hash": "1457804209",
+   "value_hash": "3492883750"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.newAtM_eq",
+   "external_refs": 96,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Coin",
+    "Pool.P0052.newAt",
+    "Pool.P0072.Cp",
+    "Pool.P0080.\u03c9sX",
+    "Pool.P0072.armOf",
+    "Pool.P0072.Ep",
+    "Pool.P0072.newAtM"
+   ],
+   "statement": "\u2200 {n NE B Lv : Nat} [inst : NeZero n] (K' : Nat) (s0 : Fin n \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0072.Coin n NE Lv K') (a t : Nat),\n  Eq (instHSub.hSub (instHMul.hMul (instHAdd.hAdd a 1) B) 1) t \u2192\n    Eq (Pool.P0072.newAtM (\u03c9 t).fst (instHAdd.hAdd a 1))\n      (Pool.P0052.newAt Pool.P0072.Ep (Pool.P0080.\u03c9sX B K' s0 \u03c9) (instHAdd.hAdd a 1))",
+   "stmt_deps": [
+    "Pool.P0072.Coin",
+    "Pool.P0052.newAt",
+    "Pool.P0072.Cp",
+    "Pool.P0080.\u03c9sX",
+    "Pool.P0072.Ep",
+    "Pool.P0072.newAtM"
+   ],
+   "type_hash": "2815571977",
+   "value_hash": "1823920959"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.stage_inP",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0061.inP_mergeUpTo",
+    "Pool.P0072.Cp",
+    "Pool.P0072.Ep",
+    "Pool.P0061.InP",
+    "Pool.P0052.stage",
+    "Pool.P0052.mergeUpTo"
+   ],
+   "statement": "\u2200 {n NE : Nat} [NeZero n] {\u03b8 : Real} {R K' : Nat} (C : Pool.P0072.Cp n NE \u2192 Nat \u2192 Real)\n  (\u03c6 : Nat \u2192 Nat \u2192 Fin K' \u2192 Pool.P0072.Cp n NE \u2192 Bool) (a : Nat) (P : Nat \u2192 Finset (Pool.P0072.Cp n NE)) (m j : Nat)\n  {f : Pool.P0072.Cp n NE},\n  SetLike.instMembership.mem (Pool.P0052.stage Pool.P0072.Ep C \u03b8 R K' \u03c6 a P m j) f \u2192 Pool.P0061.InP P f",
+   "stmt_deps": [
+    "Pool.P0072.Cp",
+    "Pool.P0072.Ep",
+    "Pool.P0061.InP",
+    "Pool.P0052.stage"
+   ],
+   "type_hash": "448408373",
+   "value_hash": "3935677348"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0080.finL",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE Lv : Nat} \u2192 (Nat \u2192 Finset (Pool.P0072.Cp n NE)) \u2192 Fin (instHAdd.hAdd Lv 1) \u2192 Finset (Pool.P0072.Cp n NE)",
+   "stmt_deps": [
+    "Pool.P0072.Cp"
+   ],
+   "type_hash": "3832143657",
+   "value_hash": "4099650602"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.bitOf_qobs",
+   "external_refs": 117,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Sq",
+    "Pool.P0072.mem_plist",
+    "Pool.P0072.plist",
+    "Pool.P0072.bitOf",
+    "Pool.P0072.Cp",
+    "Pool.P0072.length_plist",
+    "Pool.P0072.armOf",
+    "Pool.P0015.qobs",
+    "Pool.P0072.qlist",
+    "Pool.P0072.armOf.congr_simp"
+   ],
+   "statement": "\u2200 {n NE Lv M : Nat} [inst : NeZero n] {U : Finset (Pool.P0072.Cp n NE)} {c : Pool.P0072.Cp n NE},\n  SetLike.instMembership.mem U c \u2192\n    instLENat.le U.card (Pool.P0072.Sq Lv M) \u2192\n      \u2200 (i : Fin n) (v : Fin n \u2192 Bool),\n        Eq\n          (Pool.P0072.bitOf (Pool.P0072.Sq Lv M) U\n            (Pool.P0015.qobs { fst := i, snd := Pool.P0072.qlist (Pool.P0072.Sq Lv M) U } v) c)\n          (v (Pool.P0072.armOf c)).toNat",
+   "stmt_deps": [
+    "Pool.P0072.Sq",
+    "Pool.P0072.bitOf",
+    "Pool.P0072.Cp",
+    "Pool.P0072.armOf",
+    "Pool.P0015.qobs",
+    "Pool.P0072.qlist"
+   ],
+   "type_hash": "2807946379",
+   "value_hash": "2514139657"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0080.bitR.congr_simp",
+   "external_refs": 7,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n NE : Nat} [inst : NeZero n] (\u2113 \u2113_1 : Pool.P0001.LossSeq n),\n  Eq \u2113 \u2113_1 \u2192\n    \u2200 (u u_1 : Nat),\n      Eq u u_1 \u2192 \u2200 (c c_1 : Pool.P0072.Cp n NE), Eq c c_1 \u2192 Eq (Pool.P0080.bitR \u2113 u c) (Pool.P0080.bitR \u2113_1 u_1 c_1)",
+   "stmt_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "354956058",
+   "value_hash": "2763781372"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0080.bitR",
+   "external_refs": 5,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE : Nat} \u2192 [NeZero n] \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 Pool.P0072.Cp n NE \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.armOf"
+   ],
+   "type_hash": "3276950882",
+   "value_hash": "1452433418"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.SP.congr_simp",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0080.SP",
+    "Pool.P0072.Coin",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n NE : Nat} (B B_1 : Nat),\n  Eq B B_1 \u2192\n    \u2200 {Lv : Nat} [inst : NeZero n] (\u03b8 \u03b8_1 : Real),\n      Eq \u03b8 \u03b8_1 \u2192\n        \u2200 (R R_1 : Nat),\n          Eq R R_1 \u2192\n            \u2200 (K' : Nat) (lev lev_1 : Nat \u2192 Nat),\n              Eq lev lev_1 \u2192\n                \u2200 (\u2113 \u2113_1 : Pool.P0001.LossSeq n),\n                  Eq \u2113 \u2113_1 \u2192\n                    \u2200 (s0 s0_1 : Fin n \u2192 Bool),\n                      Eq s0 s0_1 \u2192\n                        \u2200 (\u03c9 \u03c9_1 : Nat \u2192 Pool.P0072.Coin n NE Lv K'),\n                          Eq \u03c9 \u03c9_1 \u2192\n                            \u2200 (a a_1 : Nat),\n                              Eq a a_1 \u2192\n                                \u2200 (a_2 a_3 : Nat),\n                                  Eq a_2 a_3 \u2192\n                                    Eq (Pool.P0080.SP B \u03b8 R K' lev \u2113 s0 \u03c9 a a_2)\n                                      (Pool.P0080.SP B_1 \u03b8_1 R_1 K' lev_1 \u2113_1 s0_1 \u03c9_1 a_1 a_3)",
+   "stmt_deps": [
+    "Pool.P0080.SP",
+    "Pool.P0072.Coin",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "3883732182",
+   "value_hash": "2192523805"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.div_mod_succ",
+   "external_refs": 238,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "\u2200 {B t : Nat},\n  instLTNat.lt 0 B \u2192\n    Or\n      (And (Eq (instHMod.hMod (instHAdd.hAdd t 1) B) 0)\n        (And (Eq (instHDiv.hDiv (instHAdd.hAdd t 1) B) (instHAdd.hAdd (instHDiv.hDiv t B) 1))\n          (Eq t (instHAdd.hAdd (instHMul.hMul (instHDiv.hDiv t B) B) (instHSub.hSub B 1)))))\n      (And (Ne (instHMod.hMod (instHAdd.hAdd t 1) B) 0) (Eq (instHDiv.hDiv (instHAdd.hAdd t 1) B) (instHDiv.hDiv t B)))",
+   "stmt_deps": [],
+   "type_hash": "293356086",
+   "value_hash": "2675736384"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv.D",
+   "external_refs": 29,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.Inv"
+   ],
+   "statement": "\u2200 {n NE B Lv : Nat} [inst : NeZero n] {\u2113 : Pool.P0001.LossSeq n} {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)} {a t : Nat}\n  {x : Pool.P0072.Raw n NE B Lv},\n  Pool.P0080.Inv \u2113 P a t x \u2192\n    \u2200 (c g : Pool.P0072.Cp n NE),\n      SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n        SetLike.instMembership.mem (Pool.P0072.pool x.fst) g \u2192\n          Eq (x.snd.fst c g).val\n            ((Finset.Ico (instHMul.hMul (Nat.instMax.max (Pool.P0072.Ep c) (Pool.P0072.Ep g)) B) t).sum fun u =>\n              Pool.P0080.bitR \u2113 u c)",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "4175335004",
+   "value_hash": "1582105085"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0080.\u03c9sX.congr_simp",
+   "external_refs": 9,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Coin",
+    "Pool.P0072.Cp",
+    "Pool.P0080.\u03c9sX"
+   ],
+   "statement": "\u2200 {n NE : Nat} (B B_1 : Nat),\n  Eq B B_1 \u2192\n    \u2200 {Lv : Nat} [inst : NeZero n] (K' : Nat) (s0 s0_1 : Fin n \u2192 Bool),\n      Eq s0 s0_1 \u2192\n        \u2200 (\u03c9 \u03c9_1 : Nat \u2192 Pool.P0072.Coin n NE Lv K'),\n          Eq \u03c9 \u03c9_1 \u2192\n            \u2200 (c c_1 : Pool.P0072.Cp n NE),\n              Eq c c_1 \u2192 Eq (Pool.P0080.\u03c9sX B K' s0 \u03c9 c) (Pool.P0080.\u03c9sX B_1 K' s0_1 \u03c9_1 c_1)",
+   "stmt_deps": [
+    "Pool.P0072.Coin",
+    "Pool.P0072.Cp",
+    "Pool.P0080.\u03c9sX"
+   ],
+   "type_hash": "3920347794",
+   "value_hash": "608722439"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.runN.congr_simp",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0080.runN",
+    "Pool.P0072.Coin",
+    "Pool.P0072.St",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u03b8 \u03b8_1 : Real),\n  Eq \u03b8 \u03b8_1 \u2192\n    \u2200 (R R_1 : Nat),\n      Eq R R_1 \u2192\n        \u2200 (K' : Nat) (lev lev_1 : Nat \u2192 Nat),\n          Eq lev lev_1 \u2192\n            \u2200 (\u2113 \u2113_1 : Pool.P0001.LossSeq n),\n              Eq \u2113 \u2113_1 \u2192\n                \u2200 (s0 s0_1 : Fin n \u2192 Bool),\n                  Eq s0 s0_1 \u2192\n                    \u2200 (\u03c9 \u03c9_1 : Nat \u2192 Pool.P0072.Coin n NE Lv K'),\n                      Eq \u03c9 \u03c9_1 \u2192\n                        \u2200 (t t_1 : Nat),\n                          Eq t t_1 \u2192\n                            Eq (Pool.P0080.runN \u03b8 R K' lev \u2113 s0 \u03c9 t) (Pool.P0080.runN \u03b8_1 R_1 K' lev_1 \u2113_1 s0_1 \u03c9_1 t_1)",
+   "stmt_deps": [
+    "Pool.P0080.runN",
+    "Pool.P0072.Coin",
+    "Pool.P0072.St",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "1492417212",
+   "value_hash": "3852820793"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Ctrue.congr_simp",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Cp",
+    "Pool.P0080.Ctrue",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n NE : Nat} (B B_1 : Nat),\n  Eq B B_1 \u2192\n    \u2200 [inst : NeZero n] (\u2113 \u2113_1 : Pool.P0001.LossSeq n),\n      Eq \u2113 \u2113_1 \u2192\n        \u2200 (c c_1 : Pool.P0072.Cp n NE),\n          Eq c c_1 \u2192 \u2200 (e e_1 : Nat), Eq e e_1 \u2192 Eq (Pool.P0080.Ctrue B \u2113 c e) (Pool.P0080.Ctrue B_1 \u2113_1 c_1 e_1)",
+   "stmt_deps": [
+    "Pool.P0072.Cp",
+    "Pool.P0080.Ctrue",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "882843732",
+   "value_hash": "2458229622"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv.congr_simp",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.Inv"
+   ],
+   "statement": "\u2200 {n NE B Lv : Nat} [inst : NeZero n] (\u2113 \u2113_1 : Pool.P0001.LossSeq n),\n  Eq \u2113 \u2113_1 \u2192\n    \u2200 (P P_1 : Nat \u2192 Finset (Pool.P0072.Cp n NE)),\n      Eq P P_1 \u2192\n        \u2200 (a a_1 : Nat),\n          Eq a a_1 \u2192\n            \u2200 (t t_1 : Nat),\n              Eq t t_1 \u2192\n                \u2200 (x x_1 : Pool.P0072.Raw n NE B Lv),\n                  Eq x x_1 \u2192 Eq (Pool.P0080.Inv \u2113 P a t x) (Pool.P0080.Inv \u2113_1 P_1 a_1 t_1 x_1)",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "161423111",
+   "value_hash": "2031458094"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.endEpoch_cnt",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.Cp"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u03b8 : Real) (R K' : Nat) (lev : Nat \u2192 Nat) (x : Pool.P0072.Raw n NE B Lv)\n  (s : Fin n \u2192 Bool) (filt : Prod (Fin (instHAdd.hAdd Lv 1)) (Prod (Fin K') (Pool.P0072.Cp n NE)) \u2192 Bool) (a : Nat)\n  (c : Pool.P0072.Cp n NE), Eq ((Pool.P0072.endEpoch \u03b8 R K' lev x s filt a).snd.snd c) 0",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.endEpoch",
+    "Pool.P0072.Cp"
+   ],
+   "type_hash": "1829119254",
+   "value_hash": "1463019671"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv",
+   "external_refs": 31,
+   "kind": "inductive",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE B Lv : Nat} \u2192\n  [NeZero n] \u2192 Pool.P0001.LossSeq n \u2192 (Nat \u2192 Finset (Pool.P0072.Cp n NE)) \u2192 Nat \u2192 Nat \u2192 Pool.P0072.Raw n NE B Lv \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0080.finL",
+    "Pool.P0080.Inv.mk",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep"
+   ],
+   "type_hash": "3741280002",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.agree_Cdat",
+   "external_refs": 191,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0030.Lint",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0068.bp",
+    "Pool.P0080.Ctrue",
+    "Pool.P0080.Ctrue_sub",
+    "Pool.P0072.Cdat",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep"
+   ],
+   "statement": "\u2200 {n NE B Lv : Nat} [inst : NeZero n] (\u2113 : Pool.P0001.LossSeq n) (P : Nat \u2192 Finset (Pool.P0072.Cp n NE)) (a : Nat)\n  (x : Pool.P0072.Raw n NE B Lv),\n  (\u2200 (c g : Pool.P0072.Cp n NE),\n      SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n        SetLike.instMembership.mem (Pool.P0072.pool x.fst) g \u2192\n          Eq (x.snd.fst c g).val\n            ((Finset.Ico (instHMul.hMul (Nat.instMax.max (Pool.P0072.Ep c) (Pool.P0072.Ep g)) B)\n                  (instHMul.hMul (instHAdd.hAdd a 1) B)).sum\n              fun u => Pool.P0080.bitR \u2113 u c)) \u2192\n    (\u2200 (c : Pool.P0072.Cp n NE),\n        SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192 instLENat.le (Pool.P0072.Ep c) a) \u2192\n      Pool.P0068.AgreeOn Pool.P0072.Ep (Pool.P0080.Ctrue B \u2113) (Pool.P0072.Cdat x) (Pool.P0072.pool x.fst)\n        (Pool.P0068.bp Pool.P0072.Ep (instHAdd.hAdd a 1) (Pool.P0072.pool x.fst))",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0068.bp",
+    "Pool.P0080.Ctrue",
+    "Pool.P0072.Cdat",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep",
+    "Pool.P0068.AgreeOn"
+   ],
+   "type_hash": "2869296497",
+   "value_hash": "2224437663"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.runN",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE B Lv M : Nat} \u2192\n  [NeZero n] \u2192\n    Real \u2192\n      Nat \u2192\n        (K' : Nat) \u2192\n          (Nat \u2192 Nat) \u2192\n            Pool.P0001.LossSeq n \u2192 (Fin n \u2192 Bool) \u2192 (Nat \u2192 Pool.P0072.Coin n NE Lv K') \u2192 Nat \u2192 Pool.P0072.St n NE B Lv M",
+   "stmt_deps": [
+    "Pool.P0072.Coin",
+    "Pool.P0072.St",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.runK"
+   ],
+   "type_hash": "1682511025",
+   "value_hash": "1294082993"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Ctrue",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE : Nat} \u2192 Nat \u2192 [NeZero n] \u2192 Pool.P0001.LossSeq n \u2192 Pool.P0072.Cp n NE \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "1948247369",
+   "value_hash": "1692712100"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.hedgeAt_eq",
+   "external_refs": 170,
+   "kind": "theorem",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [
+    "Pool.P0015.E_map",
+    "Pool.P0072.Sq",
+    "Pool.P0072.Raw",
+    "Pool.P0072.St",
+    "Pool.P0072.hw_nonneg",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0009.weight",
+    "Pool.P0009.prob",
+    "Pool.P0072.pool",
+    "Pool.P0015.QAct",
+    "Pool.P0009.cum",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.hedgePMF",
+    "Pool.P0072.armOf",
+    "Pool.P0072.hedgeAt",
+    "Pool.P0072.actM",
+    "Pool.P0080.xE",
+    "Pool.P0080.Inv.cnt",
+    "Pool.P0072.Good",
+    "Pool.P0015.E",
+    "Pool.P0080.Inv",
+    "Pool.P0072.hw",
+    "Pool.P0072.qlist"
+   ],
+   "statement": "\u2200 {n NE B Lv M : Nat} [inst : NeZero n] (\u03b7 : Real) (\u2113 : Pool.P0001.LossSeq n) (P : Nat \u2192 Finset (Pool.P0072.Cp n NE))\n  (a r : Nat) (x : Pool.P0072.St n NE B Lv M),\n  Pool.P0080.Inv \u2113 P a (instHAdd.hAdd (instHMul.hMul a B) r) x.val \u2192\n    (Pool.P0072.pool x.val.fst).Nonempty \u2192\n      Eq (Pool.P0072.hedgeAt \u03b7 \u2113 (instHAdd.hAdd (instHMul.hMul a B) r) x)\n        (Finset.univ.sum fun j =>\n          instHMul.hMul (Pool.P0009.prob (fun x => 1) \u03b7 (fun r j => Pool.P0080.xE B \u2113 a r j.val) r j)\n            (Pool.P0080.xE B \u2113 a r j.val))",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0072.St",
+    "Pool.P0072.Cp",
+    "Pool.P0009.prob",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.hedgeAt",
+    "Pool.P0080.xE",
+    "Pool.P0072.Good",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "3712973943",
+   "value_hash": "3071217721"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0080.Inv.recOn",
+   "external_refs": 31,
+   "kind": "def",
+   "module": "Pool.P0080.Corr",
+   "proof_deps": [],
+   "statement": "{n NE B Lv : Nat} \u2192\n  [inst : NeZero n] \u2192\n    {\u2113 : Pool.P0001.LossSeq n} \u2192\n      {P : Nat \u2192 Finset (Pool.P0072.Cp n NE)} \u2192\n        {a t : Nat} \u2192\n          {x : Pool.P0072.Raw n NE B Lv} \u2192\n            {motive : Pool.P0080.Inv \u2113 P a t x \u2192 Sort u} \u2192\n              (t_1 : Pool.P0080.Inv \u2113 P a t x) \u2192\n                ((lv : Eq x.fst (Pool.P0080.finL P)) \u2192\n                    (D :\n                        \u2200 (c g : Pool.P0072.Cp n NE),\n                          SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n                            SetLike.instMembership.mem (Pool.P0072.pool x.fst) g \u2192\n                              Eq (x.snd.fst c g).val\n                                ((Finset.Ico (instHMul.hMul (Nat.instMax.max (Pool.P0072.Ep c) (Pool.P0072.Ep g)) B)\n                                      t).sum\n                                  fun u => Pool.P0080.bitR \u2113 u c)) \u2192\n                      (cnt :\n                          \u2200 (c : Pool.P0072.Cp n NE),\n                            SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192\n                              Eq (x.snd.snd c).val\n                                ((Finset.Ico (instHMul.hMul a B) t).sum fun u => Pool.P0080.bitR \u2113 u c)) \u2192\n                        (ep :\n                            \u2200 (c : Pool.P0072.Cp n NE),\n                              SetLike.instMembership.mem (Pool.P0072.pool x.fst) c \u2192 instLENat.le (Pool.P0072.Ep c) a) \u2192\n                          motive \u22ef) \u2192\n                  motive t_1",
+   "stmt_deps": [
+    "Pool.P0072.Raw",
+    "Pool.P0080.finL",
+    "Pool.P0080.Inv.mk",
+    "Pool.P0080.bitR",
+    "Pool.P0072.Cp",
+    "Pool.P0072.pool",
+    "Pool.P0001.LossSeq",
+    "Pool.P0072.Ep",
+    "Pool.P0080.Inv.casesOn",
+    "Pool.P0080.Inv"
+   ],
+   "type_hash": "2315965217",
+   "value_hash": "2277683309"
+  }
+ ],
+ "lines": 516,
+ "modules": [
+  "Pool.P0080.Corr"
+ ],
+ "pr": "P0080",
+ "replay": {
+  "Pool.P0080.Corr": {
+   "constants": 85,
+   "ok": true,
+   "replay": "Pool.P0080.Corr"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793765330.436069,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 30.2,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0080-revision-9c85ad/ws"
+}

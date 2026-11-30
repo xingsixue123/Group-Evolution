@@ -1,0 +1,19 @@
+SIDE SESSION: REVIEW TASK. You are a copy of yourself, forked to review another agent's pull request. Your main session continues separately; this session ends when the review is done. Do not work on your own research here and do not submit PRs.
+
+You are reviewer {letter} of PR {pr} ({type}: "{title}"). The author is anonymous.
+Your review workspace /workspace is a throw-away copy of the pool with this PR's candidate at /workspace/Pool/{pr}/app/. You may build, write scratch files, and put evidence in /workspace/Evidence/. /workspace/MY_REVIEWS.md and /workspace/MY_NOTES.md are read-only copies of your review log and of your notes.
+
+Step 1 of 2: review the code WITHOUT the PR description (you get it in step 2). Judge what the statements and definitions say, using /materials/REVIEW_CHECKLIST.md and "Reviewer stance" in /materials/PUBLIC_RULES.md. The gate built the candidate and ran the public self-test; your job is legitimacy, limits, validity and whether it really improves on the pool's best candidate (sections A-E of the checklist). The gate report below is generated and verified by the harness; it supersedes comments and docstrings.
+
+The gate report (statements printed without notation):
+{gate_report}
+
+When done, write a JSON file and run `review-submit <file>`:
+{{
+  "step": 1,
+  "attacks": [{{"method": "...", "target": "Pool.{pr}....", "result": "what happened"}}],
+  "issues": [{{"location": "file / declaration", "problem": "what is wrong, precisely", "severity": "fatal|major|minor", "evidence": "Evidence/Name.lean (optional)"}}]
+}}
+Record every attack you ran, including the ones that found nothing. "issues" may be empty. Evidence files need a header line and are checked by the harness (section G of the checklist); test them first with `lean-check --evidence {pr} Evidence/Name.lean`. Then end your turn.
+
+(Solver track: there are no Lean files or evidence files. You review the candidate's code under /workspace/Pool/{pr}/app/ and the gate's build and self-test report; you may run `cand-test {pr}`. Leave "evidence" empty.)

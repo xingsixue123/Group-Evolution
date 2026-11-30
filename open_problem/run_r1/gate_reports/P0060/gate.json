@@ -1,0 +1,212 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 12208,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "HedgeLower.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "e2d36a1255c012dacd31bca1f092bcb6169c1f759e03298be14f765b32f7839d",
+ "head": "0acb84dc8cc411f23cde927784534a6d2e33e5cc",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0009"
+  ],
+  "tags": [
+   "hedge",
+   "exploration",
+   "upper-bound",
+   "infrastructure"
+  ],
+  "title": "Hedge (P0009) never beats the best fixed arm, for arbitrary real losses; restarted Hedge never beats the piecewise minimum, so eviction \"behind restarted Hedge\" certifies a chain cover (design use CLAIMED; the copy-interference obstruction remains)",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0060.log_weight_succ_ge",
+   "external_refs": 264,
+   "kind": "theorem",
+   "module": "Pool.P0060.HedgeLower",
+   "proof_deps": [
+    "Pool.P0009.sum_prob",
+    "Pool.P0009.weight",
+    "Pool.P0009.prob",
+    "Pool.P0009.sum_weight_pos",
+    "Pool.P0009.prob_nonneg",
+    "Pool.P0009.weight_succ",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 (c : Nat \u2192 \u03b9 \u2192 Real) (t : Nat),\n      Real.instLE.le\n        (instHSub.hSub (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q \u03b7 c t j))\n          (instHMul.hMul \u03b7 (Pool.P0060.hedgeLoss q \u03b7 c t)))\n        (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q \u03b7 c (instHAdd.hAdd t 1) j))",
+   "stmt_deps": [
+    "Pool.P0009.weight",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "type_hash": "3440451213",
+   "value_hash": "1064312688"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0060.cum_le_hedge_of_le",
+   "external_refs": 201,
+   "kind": "theorem",
+   "module": "Pool.P0060.HedgeLower",
+   "proof_deps": [
+    "Pool.P0009.weight",
+    "Pool.P0009.sum_weight_pos",
+    "Pool.P0060.mix_le_hedge",
+    "Pool.P0009.cum",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      \u2200 (c : Nat \u2192 \u03b9 \u2192 Real) (T : Nat) (m : Real),\n        (\u2200 (i : \u03b9), Real.instLE.le m (Pool.P0009.cum c T i)) \u2192\n          Real.instLE.le m ((Finset.range T).sum fun t => Pool.P0060.hedgeLoss q \u03b7 c t)",
+   "stmt_deps": [
+    "Pool.P0009.cum",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "type_hash": "258559189",
+   "value_hash": "2800593493"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0060.hedgeLoss",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0060.HedgeLower",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Real \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0009.prob"
+   ],
+   "type_hash": "1922984291",
+   "value_hash": "2747397807"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0060.restart_sum_ge",
+   "external_refs": 26,
+   "kind": "theorem",
+   "module": "Pool.P0060.HedgeLower",
+   "proof_deps": [
+    "Pool.P0060.min_cum_le_hedge",
+    "Pool.P0009.cum",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "statement": "\u2200 {\u03b7 : Real} (K : Nat) (\u03ba : Nat \u2192 Type u_2) [inst : (k : Nat) \u2192 Fintype (\u03ba k)] [\u2200 (k : Nat), Nonempty (\u03ba k)]\n  (qk : (k : Nat) \u2192 \u03ba k \u2192 Real),\n  (\u2200 (k : Nat) (i : \u03ba k), Real.instLT.lt 0 (qk k i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      \u2200 (ck : (k : Nat) \u2192 Nat \u2192 \u03ba k \u2192 Real) (len : Nat \u2192 Nat),\n        Exists fun choice =>\n          Real.instLE.le ((Finset.range K).sum fun k => Pool.P0009.cum (ck k) (len k) (choice k))\n            ((Finset.range K).sum fun k => (Finset.range (len k)).sum fun s => Pool.P0060.hedgeLoss (qk k) \u03b7 (ck k) s)",
+   "stmt_deps": [
+    "Pool.P0009.cum",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "type_hash": "138265948",
+   "value_hash": "1613156992"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0060.mix_le_hedge",
+   "external_refs": 169,
+   "kind": "theorem",
+   "module": "Pool.P0060.HedgeLower",
+   "proof_deps": [
+    "Pool.P0009.weight",
+    "Pool.P0009.cum",
+    "Pool.P0060.log_weight_succ_ge",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      \u2200 (c : Nat \u2192 \u03b9 \u2192 Real) (T : Nat),\n        Real.instLE.le\n          (instHDiv.hDiv\n            (Real.instNeg.neg\n              (instHSub.hSub (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q \u03b7 c T j))\n                (Real.log (Finset.univ.sum fun j => q j))))\n            \u03b7)\n          ((Finset.range T).sum fun t => Pool.P0060.hedgeLoss q \u03b7 c t)",
+   "stmt_deps": [
+    "Pool.P0009.weight",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "type_hash": "3221679140",
+   "value_hash": "3936159515"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0060.min_cum_le_hedge",
+   "external_refs": 34,
+   "kind": "theorem",
+   "module": "Pool.P0060.HedgeLower",
+   "proof_deps": [
+    "Pool.P0009.cum",
+    "Pool.P0060.cum_le_hedge_of_le",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      \u2200 (c : Nat \u2192 \u03b9 \u2192 Real) (T : Nat),\n        Exists fun i =>\n          Real.instLE.le (Pool.P0009.cum c T i) ((Finset.range T).sum fun t => Pool.P0060.hedgeLoss q \u03b7 c t)",
+   "stmt_deps": [
+    "Pool.P0009.cum",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "type_hash": "2074415112",
+   "value_hash": "2547099003"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0060.behind_hedge_imp_behind_min",
+   "external_refs": 113,
+   "kind": "theorem",
+   "module": "Pool.P0060.HedgeLower",
+   "proof_deps": [
+    "Pool.P0060.min_cum_le_hedge",
+    "Pool.P0009.cum",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} [Nonempty \u03b9],\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      \u2200 (c : Nat \u2192 \u03b9 \u2192 Real) (T : Nat) (x : \u03b9) (\u03b8 : Real),\n        Real.instLT.lt (instHAdd.hAdd ((Finset.range T).sum fun t => Pool.P0060.hedgeLoss q \u03b7 c t) \u03b8)\n            (Pool.P0009.cum c T x) \u2192\n          Exists fun i => Real.instLT.lt (instHAdd.hAdd (Pool.P0009.cum c T i) \u03b8) (Pool.P0009.cum c T x)",
+   "stmt_deps": [
+    "Pool.P0009.cum",
+    "Pool.P0060.hedgeLoss"
+   ],
+   "type_hash": "1016605424",
+   "value_hash": "1432018946"
+  }
+ ],
+ "lines": 128,
+ "modules": [
+  "Pool.P0060.HedgeLower"
+ ],
+ "pr": "P0060",
+ "replay": {
+  "Pool.P0060.HedgeLower": {
+   "constants": 14,
+   "ok": true,
+   "replay": "Pool.P0060.HedgeLower"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793762445.930193,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 31.2,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0060-submit-50ca5e/ws"
+}

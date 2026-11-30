@@ -1,0 +1,926 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 35439,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Tests.lean",
+  "Trunc.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "19c9ee70a0d9cf2d66a2e58d47ac92076b2c4b494ce793d6b1346ebabad6197a",
+ "head": "be6da42ee725b9480360ed3e65a5fc9ba67cd8e1",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0186",
+   "P0184",
+   "P0168",
+   "P0156"
+  ],
+  "tags": [
+   "assembly",
+   "walk",
+   "certificate",
+   "horizon",
+   "upper-bound"
+  ],
+  "title": "P0186's per-run walk bound with a LENGTH-DEPENDENT htrue width \u03a8(s'\u2212s) and horizon-restricted INTERVAL hypotheses (learner/IX/tail/htrue inequalities only on intervals inside [0,T), the form P0208/P0212/P0216/P0220/P0224 provide; two process facts, hinc after T and haux, still at every round): same conclusion \u03a3_{u<T}(Atrue \u2212 g \u2212 V) \u2264 T\u00b7a\u2080 + \u03a3_j Bt_{j\u22121}\u00b7nBad_{j\u22121}\u00b7a_j + nBad_{D\u22121}\u00b7c, with \u03a8(record length) charged per record instead of a horizon constant; generic for any P0156 gRun, no P0194 instance",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.Tests.sum_range_example",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0229.Tests",
+   "proof_deps": [
+    "Pool.P0229.sum_range_tr"
+   ],
+   "statement": "\u2200 (f : Nat \u2192 Real), Eq ((Finset.range 4).sum fun u => Pool.P0229.tr 4 f u) ((Finset.range 4).sum fun u => f u)",
+   "stmt_deps": [
+    "Pool.P0229.tr"
+   ],
+   "type_hash": "2883178611",
+   "value_hash": "2428238887"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.Tests.unrestricted_fails",
+   "external_refs": 83,
+   "kind": "theorem",
+   "module": "Pool.P0229.Tests",
+   "proof_deps": [
+    "Pool.P0229.Tests.A1"
+   ],
+   "statement": "Not\n  (\u2200 (s s' : Nat),\n    instLENat.le s s' \u2192\n      Real.instLE.le ((Finset.Ico s s').sum fun u => Pool.P0229.Tests.A1 u) ((Finset.Ico s s').sum fun u => 0))",
+   "stmt_deps": [
+    "Pool.P0229.Tests.A1"
+   ],
+   "type_hash": "3692781192",
+   "value_hash": "306011401"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.Tests.truncated_holds",
+   "external_refs": 39,
+   "kind": "theorem",
+   "module": "Pool.P0229.Tests",
+   "proof_deps": [
+    "Pool.P0229.Tests.A1",
+    "Pool.P0229.tr_ineq",
+    "Pool.P0229.Tests.restricted_holds"
+   ],
+   "statement": "\u2200 (s s' : Nat),\n  instLENat.le s s' \u2192\n    Real.instLE.le ((Finset.Ico s s').sum fun u => Pool.P0229.tr 1 Pool.P0229.Tests.A1 u)\n      (instHAdd.hAdd ((Finset.Ico s s').sum fun u => Pool.P0229.tr 1 (fun x => 0) u)\n        ((fun x => 0) (instHSub.hSub s' s)))",
+   "stmt_deps": [
+    "Pool.P0229.Tests.A1",
+    "Pool.P0229.tr"
+   ],
+   "type_hash": "3042233697",
+   "value_hash": "2813732308"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.Tests.run_bound_tr_example",
+   "external_refs": 237,
+   "kind": "theorem",
+   "module": "Pool.P0229.Tests",
+   "proof_deps": [
+    "Pool.P0186.RetAt",
+    "Pool.P0186.Tests.aux_zero",
+    "Pool.P0186.Tests.E2",
+    "Pool.P0186.Tests.upd0",
+    "Pool.P0156.gChat",
+    "Pool.P0105.sum_Ico_incrOf",
+    "Pool.P0186.recAux",
+    "Pool.P0229.ActHypT.mk",
+    "Pool.P0229.run_bound_mix_tr",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0168.fChat",
+    "Pool.P0186.aRet_spec",
+    "Pool.P0168.retT",
+    "Pool.P0156.gRun",
+    "Pool.P0186.recD",
+    "Pool.P0186.Tests.hB1",
+    "Pool.P0105.incrOf",
+    "Pool.P0186.aRet",
+    "Pool.P0186.PresAct",
+    "Pool.P0186.Tests.cstar2",
+    "Pool.P0186.Tests.gChat_zero'",
+    "Pool.P0186.Coup"
+   ],
+   "statement": "\u2200 (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin 1 \u2192 Fin 2 \u2192 Bool),\n  Real.instLE.le\n    ((Finset.range 2).sum fun u => instHSub.hSub (instHSub.hSub ((fun x => 1) u) ((fun x => 0) u)) ((fun x => 0) u))\n    (instHAdd.hAdd\n      (instHAdd.hAdd (instHMul.hMul (Nat.cast 2) ((fun x => 1) 0))\n        ((Finset.Ico 1 1).sum fun j =>\n          instHMul.hMul\n            (instHMul.hMul ((fun x => 1) (instHSub.hSub j 1)).cast\n              (Pool.P0135.nBadB 2 (fun x => 1)\n                  (fun \u03c4 r =>\n                    Pool.P0186.outMix Pool.P0186.Tests.E2 (fun x => 0) 0 1 1 1 2 (fun x => 1) (fun x x_1 => 0)\n                      Pool.P0186.Tests.upd0 Finset.instEmptyCollection.emptyCollection (fun x => Pool.P0186.Tests.upd0)\n                      (fun x => Finset.instEmptyCollection.emptyCollection) (instHSub.hSub 1 1) 2 (fun x => Bool.true) \u03c6\n                      (Pool.P0186.Tests.cstar2 r \u03c4))\n                  (instHSub.hSub j 1)).cast)\n            ((fun x => 1) j)))\n      (instHMul.hMul\n        (Pool.P0135.nBadB 2 (fun x => 1)\n            (fun \u03c4 r =>\n              Pool.P0186.outMix Pool.P0186.Tests.E2 (fun x => 0) 0 1 1 1 2 (fun x => 1) (fun x x_1 => 0)\n                Pool.P0186.Tests.upd0 Finset.instEmptyCollection.emptyCollection (fun x => Pool.P0186.Tests.upd0)\n                (fun x => Finset.instEmptyCollection.emptyCollection) (instHSub.hSub 1 1) 2 (fun x => Bool.true) \u03c6\n                (Pool.P0186.Tests.cstar2 r \u03c4))\n            (instHSub.hSub 1 1)).cast\n        0))",
+   "stmt_deps": [
+    "Pool.P0135.nBadB",
+    "Pool.P0186.Tests.E2",
+    "Pool.P0186.Tests.upd0",
+    "Pool.P0186.outMix",
+    "Pool.P0186.Tests.cstar2"
+   ],
+   "type_hash": "682504324",
+   "value_hash": "3278078849"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.Tests.A1",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0229.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2570800247",
+   "value_hash": "109142528"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.Tests.restricted_holds",
+   "external_refs": 43,
+   "kind": "theorem",
+   "module": "Pool.P0229.Tests",
+   "proof_deps": [
+    "Pool.P0229.Tests.A1"
+   ],
+   "statement": "\u2200 (s s' : Nat),\n  instLENat.le s s' \u2192\n    instLENat.le s' 1 \u2192\n      Real.instLE.le ((Finset.Ico s s').sum fun u => Pool.P0229.Tests.A1 u) ((Finset.Ico s s').sum fun u => 0)",
+   "stmt_deps": [
+    "Pool.P0229.Tests.A1"
+   ],
+   "type_hash": "3346683466",
+   "value_hash": "232396454"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.Tests.sum_tr_example",
+   "external_refs": 68,
+   "kind": "theorem",
+   "module": "Pool.P0229.Tests",
+   "proof_deps": [
+    "Pool.P0229.tr",
+    "Pool.P0229.sum_tr"
+   ],
+   "statement": "Eq ((Finset.Ico 0 5).sum fun u => Pool.P0229.tr 3 (fun x => 1) u) 3",
+   "stmt_deps": [
+    "Pool.P0229.tr"
+   ],
+   "type_hash": "355227313",
+   "value_hash": "4167185195"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.sum_tr",
+   "external_refs": 29,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.tr",
+    "Pool.P0229.filter_Ico_lt"
+   ],
+   "statement": "\u2200 (T : Nat) (f : Nat \u2192 Real) (s s' : Nat),\n  Eq ((Finset.Ico s s').sum fun u => Pool.P0229.tr T f u) ((Finset.Ico s (instMinNat.min s' T)).sum fun u => f u)",
+   "stmt_deps": [
+    "Pool.P0229.tr"
+   ],
+   "type_hash": "1159764753",
+   "value_hash": "1653386296"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.presAct_mono",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0186.PresA",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0156.gRun",
+    "Pool.P0186.PresAct"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {f : \u03b9} {s s' m : Nat},\n  instLENat.le m s' \u2192\n    Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n      Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s m",
+   "stmt_deps": [
+    "Pool.P0186.PresAct"
+   ],
+   "type_hash": "2434093413",
+   "value_hash": "3717153152"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT",
+   "external_refs": 33,
+   "kind": "inductive",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      (\u03b9 \u2192 Nat) \u2192\n        (\u03b9 \u2192 Nat) \u2192\n          Real \u2192\n            Nat \u2192\n              (K : Nat) \u2192\n                Nat \u2192\n                  Nat \u2192\n                    (Nat \u2192 Nat) \u2192\n                      (Nat \u2192 Nat \u2192 Nat) \u2192\n                        (Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)) \u2192\n                          Finset \u03b9 \u2192\n                            (\u03b9 \u2192 Bool) \u2192\n                              (Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192\n                                Nat \u2192\n                                  (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                                    (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                                      (Nat \u2192 Real) \u2192\n                                        (Nat \u2192 Real) \u2192\n                                          (Nat \u2192 Real) \u2192\n                                            (Nat \u2192 Real) \u2192\n                                              (Nat \u2192 Real) \u2192\n                                                (Nat \u2192 Real) \u2192\n                                                  (Nat \u2192 Real) \u2192\n                                                    Real \u2192\n                                                      Real \u2192\n                                                        (Nat \u2192 Real) \u2192 (Nat \u2192 Real) \u2192 (Nat \u2192 Real) \u2192 (Nat \u2192 Real) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0156.gChat",
+    "Pool.P0229.ActHypT.mk",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0156.gRun",
+    "Pool.P0105.incrOf",
+    "Pool.P0186.PresAct"
+   ],
+   "type_hash": "3525827442",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.hfake",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (f : \u03b9) (u : Nat),\n      instLTNat.lt u T \u2192\n        SetLike.instMembership.mem (Pool.P0156.gRun E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 u).aux f \u2192\n          Real.instLE.le (drawn u) (Pool.P0105.incrOf (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6) u f)",
+   "stmt_deps": [
+    "Pool.P0156.gChat",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0156.gRun",
+    "Pool.P0105.incrOf",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "2190342578",
+   "value_hash": "3562365802"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.sum_trI",
+   "external_refs": 29,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.trI",
+    "Pool.P0229.filter_Ico_lt"
+   ],
+   "statement": "\u2200 {\u03ba : Type u_1} (T : Nat) (f : Nat \u2192 \u03ba \u2192 Real) (x : \u03ba) (s s' : Nat),\n  Eq ((Finset.Ico s s').sum fun u => Pool.P0229.trI T f u x) ((Finset.Ico s (instMinNat.min s' T)).sum fun u => f u x)",
+   "stmt_deps": [
+    "Pool.P0229.trI"
+   ],
+   "type_hash": "2913182038",
+   "value_hash": "917167451"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.hDr",
+   "external_refs": 22,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (s s' : Nat),\n      instLENat.le s s' \u2192\n        instLENat.le s' T \u2192\n          Real.instLE.le ((Finset.Ico s s').sum fun u => drawn u)\n            (instHAdd.hAdd ((Finset.Ico s s').sum fun u => bpol u) (WD (instHSub.hSub s' s)))",
+   "stmt_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "454191120",
+   "value_hash": "3528731392"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.hlo",
+   "external_refs": 22,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (f : \u03b9) (s s' : Nat),\n      instLENat.le s s' \u2192\n        instLENat.le s' T \u2192\n          Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n            Real.instLE.le ((Finset.Ico s s').sum fun u => \u2113 u f)\n              (instHAdd.hAdd\n                ((Finset.Ico s s').sum fun u =>\n                  Pool.P0105.incrOf (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6) u f)\n                (W (instHSub.hSub s' s)))",
+   "stmt_deps": [
+    "Pool.P0156.gChat",
+    "Pool.P0105.incrOf",
+    "Pool.P0186.PresAct",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "1517835769",
+   "value_hash": "4280490762"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.hLB",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (s s' : Nat),\n      instLENat.le s s' \u2192\n        instLENat.le s' T \u2192\n          Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n            (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cB u) \u03b1) ((Finset.Ico s s').sum fun u => V u))",
+   "stmt_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "4105209396",
+   "value_hash": "2977199124"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.actHyp_tr",
+   "external_refs": 234,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT.hIX",
+    "Pool.P0229.ActHypT.hLB",
+    "Pool.P0229.ActHypT.haux",
+    "Pool.P0229.tr",
+    "Pool.P0156.gChat",
+    "Pool.P0229.ActHypT.hDr",
+    "Pool.P0229.ActHypT.hL",
+    "Pool.P0229.sum_trI",
+    "Pool.P0229.ActHypT.hBh",
+    "Pool.P0186.ActHyp.mk",
+    "Pool.P0229.presAct_mono",
+    "Pool.P0229.trI",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0229.tr_ineq",
+    "Pool.P0156.gRun",
+    "Pool.P0229.ActHypT.hlo",
+    "Pool.P0229.ActHypT.hfake",
+    "Pool.P0105.incrOf",
+    "Pool.P0229.sum_tr",
+    "Pool.P0186.PresAct",
+    "Pool.P0229.ActHypT",
+    "Pool.P0229.ActHypT.hIXB"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    Real.instLE.le 0 \u03b1 \u2192\n      Real.instLE.le 0 \u0393 \u2192\n        Real.instLE.le 0 (W 0) \u2192\n          Monotone W \u2192\n            Real.instLE.le 0 (WD 0) \u2192\n              Monotone WD \u2192\n                Real.instLE.le 0 (WB 0) \u2192\n                  Monotone WB \u2192\n                    (\u2200 (u : Nat) (f : \u03b9),\n                        instLENat.le T u \u2192\n                          Real.instLE.le 0\n                            (Pool.P0105.incrOf (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6) u f)) \u2192\n                      Pool.P0186.ActHyp E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 (Pool.P0229.trI T \u2113)\n                        (Pool.P0229.trI T cI) (Pool.P0229.tr T A) (Pool.P0229.tr T A) (Pool.P0229.tr T V)\n                        (Pool.P0229.tr T cB) (Pool.P0229.tr T drawn) (Pool.P0229.tr T bpol) (Pool.P0229.tr T Bhat) \u03b1 \u0393 0\n                        W WD WB",
+   "stmt_deps": [
+    "Pool.P0186.ActHyp",
+    "Pool.P0229.tr",
+    "Pool.P0156.gChat",
+    "Pool.P0229.trI",
+    "Pool.P0105.incrOf",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "1375884575",
+   "value_hash": "3288790243"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.trI",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [],
+   "statement": "{\u03ba : Type u_1} \u2192 Nat \u2192 (Nat \u2192 \u03ba \u2192 Real) \u2192 Nat \u2192 \u03ba \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1558595913",
+   "value_hash": "3050723313"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.htrue_tr",
+   "external_refs": 30,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.tr_ineq",
+    "Pool.P0229.ActHypT.htrue",
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    Real.instLE.le 0 (\u03a8 0) \u2192\n      Monotone \u03a8 \u2192\n        \u2200 {s s' : Nat},\n          instLENat.le s s' \u2192\n            Real.instLE.le ((Finset.Ico s s').sum fun u => Pool.P0229.tr T Atrue u)\n              (instHAdd.hAdd ((Finset.Ico s s').sum fun u => Pool.P0229.tr T A u) (\u03a8 (instHSub.hSub s' s)))",
+   "stmt_deps": [
+    "Pool.P0229.tr",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "3604918571",
+   "value_hash": "334768881"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.tr",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [],
+   "statement": "Nat \u2192 (Nat \u2192 Real) \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2826420075",
+   "value_hash": "3800467477"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.mk",
+   "external_refs": 33,
+   "kind": "constructor",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  (\u2200 (f : \u03b9) (s s' : Nat),\n      instLENat.le s s' \u2192\n        instLENat.le s' T \u2192\n          Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n            Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n              (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cI u f) \u03b1)\n                ((Finset.Ico s s').sum fun u => V u))) \u2192\n    (\u2200 (f : \u03b9) (s s' : Nat),\n        instLENat.le s s' \u2192\n          instLENat.le s' T \u2192\n            Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n              Real.instLE.le ((Finset.Ico s s').sum fun u => cI u f)\n                (instHAdd.hAdd ((Finset.Ico s s').sum fun u => \u2113 u f) \u0393)) \u2192\n      (\u2200 (f : \u03b9) (s s' : Nat),\n          instLENat.le s s' \u2192\n            instLENat.le s' T \u2192\n              Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                Real.instLE.le ((Finset.Ico s s').sum fun u => \u2113 u f)\n                  (instHAdd.hAdd\n                    ((Finset.Ico s s').sum fun u =>\n                      Pool.P0105.incrOf (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6) u f)\n                    (W (instHSub.hSub s' s)))) \u2192\n        (\u2200 (s s' : Nat),\n            instLENat.le s s' \u2192\n              instLENat.le s' T \u2192\n                Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                  (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cB u) \u03b1)\n                    ((Finset.Ico s s').sum fun u => V u))) \u2192\n          (\u2200 (s s' : Nat),\n              instLENat.le s s' \u2192\n                instLENat.le s' T \u2192\n                  Real.instLE.le ((Finset.Ico s s').sum fun u => cB u)\n                    (instHAdd.hAdd ((Finset.Ico s s').sum fun u => drawn u) \u0393)) \u2192\n            (\u2200 (s s' : Nat),\n                instLENat.le s s' \u2192\n                  instLENat.le s' T \u2192\n                    Real.instLE.le ((Finset.Ico s s').sum fun u => drawn u)\n                      (instHAdd.hAdd ((Finset.Ico s s').sum fun u => bpol u) (WD (instHSub.hSub s' s)))) \u2192\n              (\u2200 (s s' : Nat),\n                  instLENat.le s s' \u2192\n                    instLENat.le s' T \u2192\n                      Real.instLE.le ((Finset.Ico s s').sum fun u => bpol u)\n                        (instHAdd.hAdd ((Finset.Ico s s').sum fun u => Bhat u) (WB (instHSub.hSub s' s)))) \u2192\n                (\u2200 (s s' : Nat),\n                    instLENat.le s s' \u2192\n                      instLENat.le s' T \u2192\n                        Real.instLE.le ((Finset.Ico s s').sum fun u => Atrue u)\n                          (instHAdd.hAdd ((Finset.Ico s s').sum fun u => A u) (\u03a8 (instHSub.hSub s' s)))) \u2192\n                  (\u2200 (f : \u03b9) (u : Nat),\n                      instLTNat.lt u T \u2192\n                        SetLike.instMembership.mem (Pool.P0156.gRun E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 u).aux f \u2192\n                          Real.instLE.le (drawn u)\n                            (Pool.P0105.incrOf (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6) u f)) \u2192\n                    (\u2200 (u : Nat),\n                        Finset.instPartialOrder.le (Pool.P0156.gRun E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 u).aux\n                          (Pool.P0156.gRun E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 (instHAdd.hAdd u 1)).aux) \u2192\n                      Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393\n                        \u03a8 W WD WB",
+   "stmt_deps": [
+    "Pool.P0156.gChat",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0156.gRun",
+    "Pool.P0105.incrOf",
+    "Pool.P0186.PresAct",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "574324390",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.sum_range_tr",
+   "external_refs": 28,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.tr"
+   ],
+   "statement": "\u2200 (T : Nat) (f : Nat \u2192 Real), Eq ((Finset.range T).sum fun u => Pool.P0229.tr T f u) ((Finset.range T).sum fun u => f u)",
+   "stmt_deps": [
+    "Pool.P0229.tr"
+   ],
+   "type_hash": "1559188909",
+   "value_hash": "1847569400"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.casesOn",
+   "external_refs": 33,
+   "kind": "def",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [inst : LinearOrder \u03b9] \u2192\n    [inst_1 : Fintype \u03b9] \u2192\n      {E thr0 : \u03b9 \u2192 Nat} \u2192\n        {\u03b8 : Real} \u2192\n          {R K D Lv : Nat} \u2192\n            {Bt : Nat \u2192 Nat} \u2192\n              {lev : Nat \u2192 Nat \u2192 Nat} \u2192\n                {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} \u2192\n                  {aux0 : Finset \u03b9} \u2192\n                    {\u03c9s : \u03b9 \u2192 Bool} \u2192\n                      {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} \u2192\n                        {T : Nat} \u2192\n                          {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real} \u2192\n                            {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} \u2192\n                              {\u03b1 \u0393 : Real} \u2192\n                                {\u03a8 W WD WB : Nat \u2192 Real} \u2192\n                                  {motive :\n                                      Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB\n                                          drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n                                        Sort u} \u2192\n                                    (t :\n                                        Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB\n                                          drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB) \u2192\n                                      ((hL :\n                                            \u2200 (f : \u03b9) (s s' : Nat),\n                                              instLENat.le s s' \u2192\n                                                instLENat.le s' T \u2192\n                                                  Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                                                    Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                                                      (instHAdd.hAdd\n                                                        (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cI u f) \u03b1)\n                                                        ((Finset.Ico s s').sum fun u => V u))) \u2192\n                                          (hIX :\n                                              \u2200 (f : \u03b9) (s s' : Nat),\n                                                instLENat.le s s' \u2192\n                                                  instLENat.le s' T \u2192\n                                                    Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                                                      Real.instLE.le ((Finset.Ico s s').sum fun u => cI u f)\n                                                        (instHAdd.hAdd ((Finset.Ico s s').sum fun u => \u2113 u f) \u0393)) \u2192\n                                            (hlo :\n                                                \u2200 (f : \u03b9) (s s' : Nat),\n                                                  instLENat.le s s' \u2192\n                                                    instLENat.le s' T \u2192\n                                                      Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                                                        Real.instLE.le ((Finset.Ico s s').sum fun u => \u2113 u f)\n                                                          (instHAdd.hAdd\n                                                            ((Finset.Ico s s').sum fun u =>\n                                                              Pool.P0105.incrOf\n                                                                (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s\n                                                                  \u03c6)\n                                                                u f)\n                                                            (W (instHSub.hSub s' s)))) \u2192\n                                              (hLB :\n                                                  \u2200 (s s' : Nat),\n                                                    instLENat.le s s' \u2192\n                                                      instLENat.le s' T \u2192\n                                         ",
+   "stmt_deps": [
+    "Pool.P0156.gChat",
+    "Pool.P0229.ActHypT.mk",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0156.gRun",
+    "Pool.P0105.incrOf",
+    "Pool.P0186.PresAct",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "2120004748",
+   "value_hash": "1434121843"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.run_bound_mix_tr",
+   "external_refs": 134,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0186.RetAt",
+    "Pool.P0186.ActHyp",
+    "Pool.P0135.nBadB",
+    "Pool.P0229.tr",
+    "Pool.P0229.retAt_le",
+    "Pool.P0156.gChat",
+    "Pool.P0229.htrue_tr",
+    "Pool.P0065.curT",
+    "Pool.P0065.BtHyp",
+    "Pool.P0186.recAux",
+    "Pool.P0229.actHyp_tr",
+    "Pool.P0229.trI",
+    "Pool.P0186.recD",
+    "Pool.P0105.incrOf",
+    "Pool.P0229.run_bound_mix_len",
+    "Pool.P0186.outMix",
+    "Pool.P0229.ActHypT",
+    "Pool.P0186.Coup"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool}\n  {U : \u03b9 \u2192 Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {A0 : \u03b9 \u2192 Finset \u03b9}\n  {T : Nat},\n  Pool.P0065.BtHyp D Bt \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        Nat.instDvd.dvd (Bt 0) T \u2192\n          \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9),\n            (\u2200 (j a : Nat), instLTNat.lt j D \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (E (cstar j a)) a) \u2192\n              (\u2200 (j a : Nat),\n                  instLTNat.lt j D \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (thr0 (cstar j a)) j) \u2192\n                (\u2200 (j a : Nat),\n                    instLTNat.lt j D \u2192\n                      Nat.instDvd.dvd (Bt j) a \u2192\n                        instLTNat.lt a T \u2192\n                          Eq (\u03c9s (cstar j a)) Bool.false \u2192\n                            Pool.P0186.Coup E thr0 \u03b8 R K D Lv Bt lev upd aux0 U A0 \u03c9s \u03c6 (cstar j a)) \u2192\n                  \u2200 (\u2113 cI : Nat \u2192 \u03b9 \u2192 Real) (g : Nat \u2192 Real),\n                    (\u2200 (j a u : Nat),\n                        instLTNat.lt j D \u2192\n                          Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 instLTNat.lt u T \u2192 Eq (\u2113 u (cstar j a)) (g u)) \u2192\n                      \u2200 (A Atrue V cB drawn bpol Bhat : Nat \u2192 Real) {\u03b1 \u0393 Bep : Real} (\u03a8 W WD WB : Nat \u2192 Real)\n                        (\u039b : Nat \u2192 Nat \u2192 Real),\n                        Real.instLE.le 0 \u03b1 \u2192\n                          Real.instLE.le 0 \u0393 \u2192\n                            Real.instLE.le 0 (\u03a8 0) \u2192\n                              Monotone \u03a8 \u2192\n                                (\u2200 (n : Nat), Real.instLE.le 0 (W n)) \u2192\n                                  Monotone W \u2192\n                                    Real.instLE.le 0 (WD 0) \u2192\n                                      Monotone WD \u2192\n                                        Real.instLE.le 0 (WB 0) \u2192\n                                          Monotone WB \u2192\n                                            Real.instLE.le 0 \u03b8 \u2192\n                                              instLENat.le 1 R \u2192\n                                                Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue\n                                                    V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n                                                  (\u2200 (u : Nat) (f : \u03b9),\n                                                      instLENat.le T u \u2192\n                                                        Real.instLE.le 0\n                                                          (Pool.P0105.incrOf\n                                                            (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6) u\n                                                            f)) \u2192\n                                                    (\u2200 (j a : Nat),\n                                                        instLTNat.lt j D \u2192\n                                                          Nat.instDvd.dvd (Bt j) a \u2192\n                                                            instLTNat.lt a T \u2192 \u2200 (e : Nat), instLENat.le a e \u2192 \u22ef) \u2192\n                                                      (\u2200 (j a : Nat),\n                                                          instLTNat.lt j D \u2192\n                                                            Nat.instDvd.dvd (Bt j) a \u2192\n                                                              instLTNat.lt a T \u2192 \u2200 (e : Nat), \u22ef) \u2192\n                                                        (\u2200 (u : Nat),\n                                                            instLTNat.lt u T \u2192\n                                                              Real.instLE.le\n                                                                (instHSub.hSub ",
+   "stmt_deps": [
+    "Pool.P0186.RetAt",
+    "Pool.P0135.nBadB",
+    "Pool.P0156.gChat",
+    "Pool.P0065.curT",
+    "Pool.P0065.BtHyp",
+    "Pool.P0186.recAux",
+    "Pool.P0186.recD",
+    "Pool.P0105.incrOf",
+    "Pool.P0186.outMix",
+    "Pool.P0229.ActHypT",
+    "Pool.P0186.Coup"
+   ],
+   "type_hash": "1862497878",
+   "value_hash": "1073110725"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.hIX",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (f : \u03b9) (s s' : Nat),\n      instLENat.le s s' \u2192\n        instLENat.le s' T \u2192\n          Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n            Real.instLE.le ((Finset.Ico s s').sum fun u => cI u f)\n              (instHAdd.hAdd ((Finset.Ico s s').sum fun u => \u2113 u f) \u0393)",
+   "stmt_deps": [
+    "Pool.P0186.PresAct",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "4107385296",
+   "value_hash": "451264520"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.hBh",
+   "external_refs": 22,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (s s' : Nat),\n      instLENat.le s s' \u2192\n        instLENat.le s' T \u2192\n          Real.instLE.le ((Finset.Ico s s').sum fun u => bpol u)\n            (instHAdd.hAdd ((Finset.Ico s s').sum fun u => Bhat u) (WB (instHSub.hSub s' s)))",
+   "stmt_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "2852786530",
+   "value_hash": "2834418198"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.recOn",
+   "external_refs": 33,
+   "kind": "def",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [inst : LinearOrder \u03b9] \u2192\n    [inst_1 : Fintype \u03b9] \u2192\n      {E thr0 : \u03b9 \u2192 Nat} \u2192\n        {\u03b8 : Real} \u2192\n          {R K D Lv : Nat} \u2192\n            {Bt : Nat \u2192 Nat} \u2192\n              {lev : Nat \u2192 Nat \u2192 Nat} \u2192\n                {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} \u2192\n                  {aux0 : Finset \u03b9} \u2192\n                    {\u03c9s : \u03b9 \u2192 Bool} \u2192\n                      {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} \u2192\n                        {T : Nat} \u2192\n                          {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real} \u2192\n                            {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} \u2192\n                              {\u03b1 \u0393 : Real} \u2192\n                                {\u03a8 W WD WB : Nat \u2192 Real} \u2192\n                                  {motive :\n                                      Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB\n                                          drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n                                        Sort u} \u2192\n                                    (t :\n                                        Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB\n                                          drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB) \u2192\n                                      ((hL :\n                                            \u2200 (f : \u03b9) (s s' : Nat),\n                                              instLENat.le s s' \u2192\n                                                instLENat.le s' T \u2192\n                                                  Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                                                    Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                                                      (instHAdd.hAdd\n                                                        (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cI u f) \u03b1)\n                                                        ((Finset.Ico s s').sum fun u => V u))) \u2192\n                                          (hIX :\n                                              \u2200 (f : \u03b9) (s s' : Nat),\n                                                instLENat.le s s' \u2192\n                                                  instLENat.le s' T \u2192\n                                                    Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                                                      Real.instLE.le ((Finset.Ico s s').sum fun u => cI u f)\n                                                        (instHAdd.hAdd ((Finset.Ico s s').sum fun u => \u2113 u f) \u0393)) \u2192\n                                            (hlo :\n                                                \u2200 (f : \u03b9) (s s' : Nat),\n                                                  instLENat.le s s' \u2192\n                                                    instLENat.le s' T \u2192\n                                                      Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                                                        Real.instLE.le ((Finset.Ico s s').sum fun u => \u2113 u f)\n                                                          (instHAdd.hAdd\n                                                            ((Finset.Ico s s').sum fun u =>\n                                                              Pool.P0105.incrOf\n                                                                (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s\n                                                                  \u03c6)\n                                                                u f)\n                                                            (W (instHSub.hSub s' s)))) \u2192\n                                              (hLB :\n                                                  \u2200 (s s' : Nat),\n                                                    instLENat.le s s' \u2192\n                                                      instLENat.le s' T \u2192\n                                         ",
+   "stmt_deps": [
+    "Pool.P0156.gChat",
+    "Pool.P0229.ActHypT.casesOn",
+    "Pool.P0229.ActHypT.mk",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0156.gRun",
+    "Pool.P0105.incrOf",
+    "Pool.P0186.PresAct",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "2120004748",
+   "value_hash": "153889092"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.rec",
+   "external_refs": 33,
+   "kind": "recursor",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [inst : LinearOrder \u03b9] \u2192\n    [inst_1 : Fintype \u03b9] \u2192\n      {E thr0 : \u03b9 \u2192 Nat} \u2192\n        {\u03b8 : Real} \u2192\n          {R K D Lv : Nat} \u2192\n            {Bt : Nat \u2192 Nat} \u2192\n              {lev : Nat \u2192 Nat \u2192 Nat} \u2192\n                {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} \u2192\n                  {aux0 : Finset \u03b9} \u2192\n                    {\u03c9s : \u03b9 \u2192 Bool} \u2192\n                      {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} \u2192\n                        {T : Nat} \u2192\n                          {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real} \u2192\n                            {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} \u2192\n                              {\u03b1 \u0393 : Real} \u2192\n                                {\u03a8 W WD WB : Nat \u2192 Real} \u2192\n                                  {motive :\n                                      Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB\n                                          drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n                                        Sort u} \u2192\n                                    ((hL :\n                                          \u2200 (f : \u03b9) (s s' : Nat),\n                                            instLENat.le s s' \u2192\n                                              instLENat.le s' T \u2192\n                                                Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                                                  Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                                                    (instHAdd.hAdd\n                                                      (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cI u f) \u03b1)\n                                                      ((Finset.Ico s s').sum fun u => V u))) \u2192\n                                        (hIX :\n                                            \u2200 (f : \u03b9) (s s' : Nat),\n                                              instLENat.le s s' \u2192\n                                                instLENat.le s' T \u2192\n                                                  Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                                                    Real.instLE.le ((Finset.Ico s s').sum fun u => cI u f)\n                                                      (instHAdd.hAdd ((Finset.Ico s s').sum fun u => \u2113 u f) \u0393)) \u2192\n                                          (hlo :\n                                              \u2200 (f : \u03b9) (s s' : Nat),\n                                                instLENat.le s s' \u2192\n                                                  instLENat.le s' T \u2192\n                                                    Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n                                                      Real.instLE.le ((Finset.Ico s s').sum fun u => \u2113 u f)\n                                                        (instHAdd.hAdd\n                                                          ((Finset.Ico s s').sum fun u =>\n                                                            Pool.P0105.incrOf\n                                                              (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6)\n                                                              u f)\n                                                          (W (instHSub.hSub s' s)))) \u2192\n                                            (hLB :\n                                                \u2200 (s s' : Nat),\n                                                  instLENat.le s s' \u2192\n                                                    instLENat.le s' T \u2192\n                                                      Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                                                        (instHAdd.hAdd\n                                                          (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cB u) \u03b1)\n                                                          ((Finset.Ico s s').sum fun u => V u))) \u2192\n               ",
+   "stmt_deps": [
+    "Pool.P0156.gChat",
+    "Pool.P0229.ActHypT.mk",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0156.gRun",
+    "Pool.P0105.incrOf",
+    "Pool.P0186.PresAct",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "747599443",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.run_bound_mix_len",
+   "external_refs": 294,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0186.RetAt",
+    "Pool.P0065.BtHyp.last",
+    "Pool.P0135.Out.casesOn",
+    "Pool.P0135.len",
+    "Pool.P0186.ActHyp",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.theWalkB_spec",
+    "Pool.P0186.cov_cert_mix",
+    "Pool.P0135.bevLe",
+    "Pool.P0135.Pos.grid",
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.Out.cov",
+    "Pool.P0065.curT",
+    "Pool.P0065.BtHyp",
+    "Pool.P0186.recAux",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0135.potB",
+    "Pool.P0135.Out.rec",
+    "Pool.P0135.RecB.lvl",
+    "Pool.P0135.RecOKB.cov",
+    "Pool.P0186.walkB_grid_free",
+    "Pool.P0186.bev_cert_mix",
+    "Pool.P0186.recD",
+    "Pool.P0184.freeBad",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.RecOKB",
+    "Pool.P0135.IsBevEnd",
+    "Pool.P0135.counted",
+    "Pool.P0135.RecOKB.bev",
+    "Pool.P0135.RecOKB.bad",
+    "Pool.P0105.incrOf",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0186.outMix",
+    "Pool.P0065.BtHyp.hD",
+    "Pool.P0135.HypB",
+    "Pool.P0135.RecOKB.lt",
+    "Pool.P0135.RecB.free",
+    "Pool.P0186.hypB_outMix_grid",
+    "Pool.P0135.RecOKB.grid",
+    "Pool.P0184.walk_sum_fin",
+    "Pool.P0135.RecOKB.le",
+    "Pool.P0186.Coup"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool}\n  {U : \u03b9 \u2192 Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {A0 : \u03b9 \u2192 Finset \u03b9}\n  {T : Nat},\n  Pool.P0065.BtHyp D Bt \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        Nat.instDvd.dvd (Bt 0) T \u2192\n          \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9),\n            (\u2200 (j a : Nat), instLTNat.lt j D \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (E (cstar j a)) a) \u2192\n              (\u2200 (j a : Nat),\n                  instLTNat.lt j D \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (thr0 (cstar j a)) j) \u2192\n                (\u2200 (j a : Nat),\n                    instLTNat.lt j D \u2192\n                      Nat.instDvd.dvd (Bt j) a \u2192\n                        instLTNat.lt a T \u2192\n                          Eq (\u03c9s (cstar j a)) Bool.false \u2192\n                            Pool.P0186.Coup E thr0 \u03b8 R K D Lv Bt lev upd aux0 U A0 \u03c9s \u03c6 (cstar j a)) \u2192\n                  \u2200 (\u2113 cI : Nat \u2192 \u03b9 \u2192 Real) (g : Nat \u2192 Real),\n                    (\u2200 (j a u : Nat),\n                        instLTNat.lt j D \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (\u2113 u (cstar j a)) (g u)) \u2192\n                      \u2200 (A Atrue V cB drawn bpol Bhat : Nat \u2192 Real) {\u03b1 \u0393 Bep : Real} (\u03a8 W WD WB : Nat \u2192 Real)\n                        (\u039b : Nat \u2192 Nat \u2192 Real),\n                        Real.instLE.le 0 \u03b1 \u2192\n                          Real.instLE.le 0 \u0393 \u2192\n                            (\u2200 (n : Nat), Real.instLE.le 0 (W n)) \u2192\n                              Monotone W \u2192\n                                Real.instLE.le 0 \u03b8 \u2192\n                                  instLENat.le 1 R \u2192\n                                    Pool.P0186.ActHyp E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 \u2113 cI A A V cB drawn bpol\n                                        Bhat \u03b1 \u0393 0 W WD WB \u2192\n                                      (\u2200 (s s' : Nat),\n                                          instLENat.le s s' \u2192\n                                            Real.instLE.le ((Finset.Ico s s').sum fun u => Atrue u)\n                                              (instHAdd.hAdd ((Finset.Ico s s').sum fun u => A u)\n                                                (\u03a8 (instHSub.hSub s' s)))) \u2192\n                                        (\u2200 (j a : Nat),\n                                            instLTNat.lt j D \u2192\n                                              Nat.instDvd.dvd (Bt j) a \u2192\n                                                instLTNat.lt a T \u2192\n                                                  \u2200 (e : Nat),\n                                                    instLENat.le a e \u2192\n                                                      instLENat.le e T \u2192\n                                                        (\u2200 (u : Nat), instLTNat.lt a u \u2192 instLTNat.lt u e \u2192 Not \u22ef) \u2192\n                                                          Real.instLE.le\n                                                            ((Finset.Ico a e).sum fun u =>\n                                                              Pool.P0105.incrOf \u22ef u (cstar j a))\n                                                            (instHAdd.hAdd\n                                                              ((Finset.Ico a e).sum fun u => \u2113 u (cstar j a))\n                                                              (W (instHSub.hSub e a)))) \u2192\n                                          (\u2200 (j a : Nat),\n                                              instLTNat.lt j D \u2192\n                                                Nat.instDvd.dvd (Bt j) a \u2192\n                                                  instLTNat.lt a T \u2192\n                                                    \u2200 (e : Nat),\n                                                      Pool.P",
+   "stmt_deps": [
+    "Pool.P0186.RetAt",
+    "Pool.P0186.ActHyp",
+    "Pool.P0135.nBadB",
+    "Pool.P0065.curT",
+    "Pool.P0065.BtHyp",
+    "Pool.P0186.recAux",
+    "Pool.P0186.recD",
+    "Pool.P0105.incrOf",
+    "Pool.P0186.outMix",
+    "Pool.P0186.Coup"
+   ],
+   "type_hash": "1052356000",
+   "value_hash": "3716710503"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.retAt_le",
+   "external_refs": 57,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0186.RetAt",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0168.retT",
+    "Pool.P0156.gRun",
+    "Pool.P0168.fRun",
+    "Pool.P0186.aRet"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool}\n  {U : \u03b9 \u2192 Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {A0 : \u03b9 \u2192 Finset \u03b9}\n  {T : Nat} {c : \u03b9} {e : Nat}, Pool.P0186.RetAt E thr0 \u03b8 R K D Lv Bt lev upd aux0 U A0 T \u03c9s \u03c6 c e \u2192 instLENat.le e T",
+   "stmt_deps": [
+    "Pool.P0186.RetAt"
+   ],
+   "type_hash": "224800665",
+   "value_hash": "1633186138"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.hL",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (f : \u03b9) (s s' : Nat),\n      instLENat.le s s' \u2192\n        instLENat.le s' T \u2192\n          Pool.P0186.PresAct E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 f s s' \u2192\n            Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n              (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cI u f) \u03b1)\n                ((Finset.Ico s s').sum fun u => V u))",
+   "stmt_deps": [
+    "Pool.P0186.PresAct",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "1164201882",
+   "value_hash": "72265806"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.tr_ineq",
+   "external_refs": 199,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.tr",
+    "Pool.P0229.sum_tr"
+   ],
+   "statement": "\u2200 {T : Nat} (P : Nat \u2192 Nat \u2192 Prop),\n  (\u2200 (s s' m : Nat), instLENat.le s m \u2192 instLENat.le m s' \u2192 P s s' \u2192 P s m) \u2192\n    \u2200 (a b w : Nat \u2192 Real),\n      Real.instLE.le 0 (w 0) \u2192\n        Monotone w \u2192\n          (\u2200 (s s' : Nat),\n              instLENat.le s s' \u2192\n                instLENat.le s' T \u2192\n                  P s s' \u2192\n                    Real.instLE.le ((Finset.Ico s s').sum fun u => a u)\n                      (instHAdd.hAdd ((Finset.Ico s s').sum fun u => b u) (w (instHSub.hSub s' s)))) \u2192\n            \u2200 {s s' : Nat},\n              instLENat.le s s' \u2192\n                P s s' \u2192\n                  Real.instLE.le ((Finset.Ico s s').sum fun u => Pool.P0229.tr T a u)\n                    (instHAdd.hAdd ((Finset.Ico s s').sum fun u => Pool.P0229.tr T b u) (w (instHSub.hSub s' s)))",
+   "stmt_deps": [
+    "Pool.P0229.tr"
+   ],
+   "type_hash": "1206964294",
+   "value_hash": "3147982915"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.hIXB",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (s s' : Nat),\n      instLENat.le s s' \u2192\n        instLENat.le s' T \u2192\n          Real.instLE.le ((Finset.Ico s s').sum fun u => cB u)\n            (instHAdd.hAdd ((Finset.Ico s s').sum fun u => drawn u) \u0393)",
+   "stmt_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "2730586647",
+   "value_hash": "4185399618"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.haux",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (u : Nat),\n      Finset.instPartialOrder.le (Pool.P0156.gRun E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 u).aux\n        (Pool.P0156.gRun E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 (instHAdd.hAdd u 1)).aux",
+   "stmt_deps": [
+    "Pool.P0156.GSt.aux",
+    "Pool.P0156.gRun",
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "1855748569",
+   "value_hash": "1210302965"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.filter_Ico_lt",
+   "external_refs": 105,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [],
+   "statement": "\u2200 (T s s' : Nat), Eq (Finset.filter (fun x => instLTNat.lt x T) (Finset.Ico s s')) (Finset.Ico s (instMinNat.min s' T))",
+   "stmt_deps": [],
+   "type_hash": "1695117732",
+   "value_hash": "3078059166"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0229.ActHypT.htrue",
+   "external_refs": 22,
+   "kind": "theorem",
+   "module": "Pool.P0229.Trunc",
+   "proof_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {T : Nat} {\u2113 cI : Nat \u2192 \u03b9 \u2192 Real}\n  {A Atrue V cB drawn bpol Bhat : Nat \u2192 Real} {\u03b1 \u0393 : Real} {\u03a8 W WD WB : Nat \u2192 Real},\n  Pool.P0229.ActHypT E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 T \u2113 cI A Atrue V cB drawn bpol Bhat \u03b1 \u0393 \u03a8 W WD WB \u2192\n    \u2200 (s s' : Nat),\n      instLENat.le s s' \u2192\n        instLENat.le s' T \u2192\n          Real.instLE.le ((Finset.Ico s s').sum fun u => Atrue u)\n            (instHAdd.hAdd ((Finset.Ico s s').sum fun u => A u) (\u03a8 (instHSub.hSub s' s)))",
+   "stmt_deps": [
+    "Pool.P0229.ActHypT"
+   ],
+   "type_hash": "3309895859",
+   "value_hash": "4144788343"
+  }
+ ],
+ "lines": 469,
+ "modules": [
+  "Pool.P0229.Tests",
+  "Pool.P0229.Trunc"
+ ],
+ "pr": "P0229",
+ "replay": {
+  "Pool.P0229.Tests": {
+   "constants": 12,
+   "ok": true,
+   "replay": "Pool.P0229.Tests"
+  },
+  "Pool.P0229.Trunc": {
+   "constants": 49,
+   "ok": true,
+   "replay": "Pool.P0229.Trunc"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793908294.936724,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 33.7,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0229-merge-d26055/ws"
+}

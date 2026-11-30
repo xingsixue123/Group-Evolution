@@ -1,0 +1,57 @@
+=== Gate report for P0157 (pool HEAD 0417e042e0; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: AnyBase1.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (8; statements printed without notations; axioms walked):
+  [theorem] Pool.P0157.sub_anyM_regret_le_r   axioms: propext, Quot.sound, Classical.choice
+      ∀ (F : Pool.P0001.Family) (r : Real → Real → Real),
+        (∀ {n m : Real}, Real.instLE.le 0 n → Real.instLE.le 0 m → Real.instLE.le 0 (r n m)) →
+          (∀ {n a b : Real}, Real.instLE.le 0 n → Real.instLE.le 0 a → Real.instLE.le a b → Real.instLE.le (r n a) (r n b)) →
+            (∀ {n : Real}, Real.instLE.le 0 n → ConcaveOn Real (Set.Ici 0) (r n)) →
+              ∀ (C' : Real) (k' : Nat),
+                (Pool.P0001.RegretBound F fun n T =>
+                    instHMul.hMul (instHMul.hMul C' (r n.cast T.cast))
+                      (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k')) →
+                  ∀ (n T : Nat) (hn : instLENat.le 1 n),
+                    instLENat.le n T →
+                      ∀ {γ : Real} (hγ : Real.instLT.lt 0 γ) (h1 : Real.instLE.le γ 1) (ℓ : Pool.P0001.LossSeq n),
+                        Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub (Pool.P0144.anyM F n T hn) γ ⋯ h1) ℓ T)
+                          (instHMul.hMul (instHDiv.hDiv 1 γ)
+                            (instHMul.hMul (instHAdd.hAdd (Nat.log 2 T).cast 1)
+                              (instHAdd.hAdd
+                                (instHMul.hMul (instHMul.hMul (Real.instMax.max C' 0) (r n.cast (instHMul.hMul γ T.cast)))
+                                  (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k'))
+                                n.cast)))
+  [theorem] Pool.P0157.subBaseRate1   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0157.SubBaseRate1
+  [def] Pool.P0157.rate1   axioms: propext, Quot.sound, Classical.choice
+      Real → Real → Real
+  [theorem] Pool.P0157.rate1_concave   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Real}, Real.instLE.le 0 n → ConcaveOn Real (Set.Ici 0) (Pool.P0157.rate1 n)
+  [theorem] Pool.P0157.rate1_mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n a b : Real},
+        Real.instLE.le 0 n →
+          Real.instLE.le 0 a → Real.instLE.le a b → Real.instLE.le (Pool.P0157.rate1 n a) (Pool.P0157.rate1 n b)
+  [def] Pool.P0157.SubBaseRate1   axioms: propext, Quot.sound, Classical.choice
+      Prop
+  [theorem] Pool.P0157.rate1_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n m : Real}, Real.instLE.le 0 n → Real.instLE.le 0 m → Real.instLE.le 0 (Pool.P0157.rate1 n m)
+  [theorem] Pool.P0157.anyM_regret_le_r   axioms: propext, Quot.sound, Classical.choice
+      ∀ (F : Pool.P0001.Family) (r : Real → Real → Real),
+        (∀ {n m : Real}, Real.instLE.le 0 n → Real.instLE.le 0 m → Real.instLE.le 0 (r n m)) →
+          (∀ {n a b : Real}, Real.instLE.le 0 n → Real.instLE.le 0 a → Real.instLE.le a b → Real.instLE.le (r n a) (r n b)) →
+            ∀ (C' : Real) (k' : Nat),
+              (Pool.P0001.RegretBound F fun n T =>
+                  instHMul.hMul (instHMul.hMul C' (r n.cast T.cast))
+                    (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k')) →
+                ∀ (n T : Nat) (hn : instLENat.le 1 n),
+                  instLENat.le n T →
+                    ∀ (ℓ : Pool.P0001.LossSeq n) (m : Nat),
+                      instLENat.le m T →
+                        Real.instLE.le (Pool.P0001.regret (Pool.P0144.anyM F n T hn) ℓ m)
+                          (instHMul.hMul (instHAdd.hAdd (Nat.log 2 T).cast 1)
+                            (instHAdd.hAdd
+                              (instHMul.hMul (instHMul.hMul (Real.instMax.max C' 0) (r n.cast m.cast))
+                                (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k'))
+                              n.cast))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

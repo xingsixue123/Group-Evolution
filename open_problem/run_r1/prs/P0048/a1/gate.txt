@@ -1,0 +1,135 @@
+=== Gate report for P0048 (pool HEAD 60fe118b64; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Forced.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (25; statements printed without notations; axioms walked):
+  [theorem] Pool.P0048.sum_ind_mul   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → Real) (x : ι) (c : Bool) (g : (ι → Bool) → Real),
+        (∀ (ω : ι → Bool) (b : Bool), Eq (g (Function.update ω x b)) (g ω)) →
+          Eq (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0048.wtv p ω) (instHMul.hMul (ite (Eq (ω x) c) 1 0) (g ω)))
+            (instHMul.hMul (Pool.P0048.cw (p x) c) (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0048.wtv p ω) (g ω)))
+  [def] Pool.P0048.wtv   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → (ι → Bool) → Real
+  [theorem] Pool.P0048.forced_count_card   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : Type u_2} [inst_2 : Fintype α] (p : ι → Real),
+        (∀ (x : ι), Real.instLE.le 0 (p x)) →
+          (∀ (x : ι), Real.instLE.le (p x) 1) →
+            ∀ (S : α → Finset ι) (v : α → ι → Bool) (Surv : α → (ι → Bool) → Prop)
+              [inst_3 : (a : α) → (ω : ι → Bool) → Decidable (Surv a ω)] (P π : Real),
+              Real.instLT.lt 0 π →
+                (∀ (a : α), Real.instLE.le π (Pool.P0048.piS p (S a) (v a))) →
+                  (∀ (ω : ι → Bool),
+                      Real.instLE.le
+                        (Finset.filter (fun a => And (Pool.P0048.EvS (S a) (v a) ω) (Surv a ω)) Finset.univ).card.cast P) →
+                    Real.instLE.le
+                      (Finset.univ.sum fun ω =>
+                        instHMul.hMul (Pool.P0048.wtv p ω)
+                          (Finset.filter (fun a => Surv a (Pool.P0048.force (S a) (v a) ω)) Finset.univ).card.cast)
+                      (instHDiv.hDiv P π)
+  [theorem] Pool.P0048.wt_eq_wtv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] (q : Real) (ω : ι → Bool),
+        Eq (Pool.P0034.wt q ω) (Pool.P0048.wtv (fun x => q) ω)
+  [theorem] Pool.P0048.wtv_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [DecidableEq ι] {p : ι → Real},
+        (∀ (x : ι), Real.instLE.le 0 (p x)) →
+          (∀ (x : ι), Real.instLE.le (p x) 1) → ∀ (ω : ι → Bool), Real.instLE.le 0 (Pool.P0048.wtv p ω)
+  [theorem] Pool.P0048.forced_count_uniform   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (q : Real),
+        Real.instLE.le 0 q →
+          Real.instLE.le q 1 →
+            ∀ (Surv : ι → (ι → Bool) → Prop) [inst_2 : (a : ι) → (ω : ι → Bool) → Decidable (Surv a ω)] (P : Real),
+              (∀ (ω : ι → Bool),
+                  Real.instLE.le (Finset.filter (fun a => And (Eq (ω a) Bool.true) (Surv a ω)) Finset.univ).card.cast P) →
+                Real.instLE.le
+                  (instHMul.hMul q
+                    (Finset.univ.sum fun ω =>
+                      instHMul.hMul (Pool.P0034.wt q ω)
+                        (Finset.filter (fun a => Surv a (Function.update ω a Bool.true)) Finset.univ).card.cast))
+                  P
+  [def] Pool.P0048.EvS   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → Finset ι → (ι → Bool) → (ι → Bool) → Prop
+  [theorem] Pool.P0048.force_eq_self   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [Fintype ι] [inst : DecidableEq ι] {S : Finset ι} {v ω : ι → Bool},
+        Pool.P0048.EvS S v ω → Eq (Pool.P0048.force S v ω) ω
+  [theorem] Pool.P0048.sum_wtv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → Real),
+        Eq (Finset.univ.sum fun ω => Pool.P0048.wtv p ω) 1
+  [theorem] Pool.P0048.forced_count   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] {α : Type u_2} [inst_2 : Fintype α] (p : ι → Real),
+        (∀ (x : ι), Real.instLE.le 0 (p x)) →
+          (∀ (x : ι), Real.instLE.le (p x) 1) →
+            ∀ (S : α → Finset ι) (v : α → ι → Bool) (Surv : α → (ι → Bool) → Prop)
+              [inst_3 : (a : α) → (ω : ι → Bool) → Decidable (Surv a ω)] (P : Real),
+              (∀ (ω : ι → Bool),
+                  Real.instLE.le
+                    (Finset.filter (fun a => And (Pool.P0048.EvS (S a) (v a) ω) (Surv a ω)) Finset.univ).card.cast P) →
+                Real.instLE.le
+                  (Finset.univ.sum fun a =>
+                    instHMul.hMul (Pool.P0048.piS p (S a) (v a))
+                      (Finset.univ.sum fun ω =>
+                        instHMul.hMul (Pool.P0048.wtv p ω) (ite (Surv a (Pool.P0048.force (S a) (v a) ω)) 1 0)))
+                  P
+  [theorem] Pool.P0048.lastSurvivor_cap   axioms: propext, Quot.sound, Classical.choice
+      ∀ (m : Nat) (ω : Fin m → Bool),
+        Real.instLE.le
+          (Finset.filter
+                (fun a =>
+                  And (Eq (ω a) Bool.true) (And (Eq (ω a) Bool.true) (∀ (b : Fin m), instLTFin.lt a b → Eq (ω b) Bool.false)))
+                Finset.univ).card.cast
+          1
+  [theorem] Pool.P0048.wtv_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → Real) (x : ι) (ω : ι → Bool),
+        Eq (Pool.P0048.wtv p ω) (instHMul.hMul (Pool.P0048.cw (p x) (ω x)) (Pool.P0048.rest p x ω))
+  [theorem] Pool.P0048.lastSurvivor_count   axioms: propext, Quot.sound, Classical.choice
+      ∀ (m : Nat) (q : Real),
+        Real.instLE.le 0 q →
+          Real.instLE.le q 1 →
+            Real.instLE.le
+              (instHMul.hMul q
+                (Finset.univ.sum fun ω =>
+                  instHMul.hMul (Pool.P0034.wt q ω)
+                    (Finset.filter
+                          (fun a =>
+                            And (Eq (Function.update ω a Bool.true a) Bool.true)
+                              (∀ (b : Fin m), instLTFin.lt a b → Eq (Function.update ω a Bool.true b) Bool.false))
+                          Finset.univ).card.cast))
+              1
+  [theorem] Pool.P0048.cw_add   axioms: propext, Quot.sound, Classical.choice
+      ∀ (q : Real) (b : Bool), Eq (instHAdd.hAdd (Pool.P0048.cw q b) (Pool.P0048.cw q b.not)) 1
+  [def] Pool.P0048.cw   axioms: propext, Quot.sound, Classical.choice
+      Real → Bool → Real
+  [theorem] Pool.P0048.sum_event_force   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → Real) (S : Finset ι) (v : ι → Bool)
+        (g : (ι → Bool) → Real),
+        Eq
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (Pool.P0048.wtv p ω) (instHMul.hMul (ite (Pool.P0048.EvS S v ω) 1 0) (g (Pool.P0048.force S v ω))))
+          (instHMul.hMul (Pool.P0048.piS p S v)
+            (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0048.wtv p ω) (g (Pool.P0048.force S v ω))))
+  [def] Pool.P0048.force   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [DecidableEq ι] → Finset ι → (ι → Bool) → (ι → Bool) → ι → Bool
+  [def] Pool.P0048.flip   axioms: propext, Quot.sound
+      {ι : Type u_1} → [DecidableEq ι] → ι → Equiv (ι → Bool) (ι → Bool)
+  [theorem] Pool.P0048.force_insert   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [Fintype ι] [inst : DecidableEq ι] {x : ι} {S : Finset ι},
+        Not (SetLike.instMembership.mem S x) →
+          ∀ (v ω : ι → Bool),
+            Eq (Pool.P0048.force (Finset.instInsert.insert x S) v ω) (Function.update (Pool.P0048.force S v ω) x (v x))
+  [def] Pool.P0048.piS   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Real) → Finset ι → (ι → Bool) → Real
+  [theorem] Pool.P0048.evS_update_of_not_mem   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [Fintype ι] [inst : DecidableEq ι] {x : ι} {S : Finset ι},
+        Not (SetLike.instMembership.mem S x) →
+          ∀ (v ω : ι → Bool) (b : Bool), Iff (Pool.P0048.EvS S v (Function.update ω x b)) (Pool.P0048.EvS S v ω)
+  [def] Pool.P0048.rest   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [Fintype ι] → [DecidableEq ι] → (ι → Real) → ι → (ι → Bool) → Real
+  [theorem] Pool.P0048.cw_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {q : Real}, Real.instLE.le 0 q → Real.instLE.le q 1 → ∀ (b : Bool), Real.instLE.le 0 (Pool.P0048.cw q b)
+  [theorem] Pool.P0048.rest_update   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → Real) (x : ι) (ω : ι → Bool) (b : Bool),
+        Eq (Pool.P0048.rest p x (Function.update ω x b)) (Pool.P0048.rest p x ω)
+  [theorem] Pool.P0048.force_update_of_mem   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [Fintype ι] [inst : DecidableEq ι] {x : ι} {S : Finset ι},
+        SetLike.instMembership.mem S x →
+          ∀ (v ω : ι → Bool) (b : Bool), Eq (Pool.P0048.force S v (Function.update ω x b)) (Pool.P0048.force S v ω)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

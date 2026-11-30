@@ -1,0 +1,380 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.freedman_delta",
+  "external_refs": 85,
+  "kind": "theorem",
+  "module": "Pool.P0039.Freedman",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0039.freedman",
+   "Pool.P0001.LossSeq",
+   "Pool.P0023.probGe"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (Z V v : Nat \u2192 M.State \u2192 Real) (c \u03ba \u03b4 : Real)\n  {T : Nat},\n  Real.instLT.lt 0 \u03ba \u2192\n    Real.instLT.lt 0 \u03b4 \u2192\n      (\u2200 (s : M.State),\n          Ne (PMF.instFunLike.coe M.init s) 0 \u2192 Real.instLE.le (instHSub.hSub (Z 0 s) (instHMul.hMul \u03ba (V 0 s))) c) \u2192\n        (\u2200 (t : Nat),\n            instLTNat.lt t T \u2192\n              \u2200 (s : M.State),\n                Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192\n                  \u2200 (a : Fin n) (s' : M.State),\n                    Ne (PMF.instFunLike.coe (M.act t s) a) 0 \u2192\n                      Ne (PMF.instFunLike.coe (M.next t s a (\u2113 t a)) s') 0 \u2192\n                        Real.instLE.le (instHMul.hMul \u03ba (instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s))) 1) \u2192\n          (\u2200 (t : Nat),\n              instLTNat.lt t T \u2192\n                \u2200 (s : M.State),\n                  Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192\n                    \u2200 (a : Fin n) (s' : M.State),\n                      Ne (PMF.instFunLike.coe (M.act t s) a) 0 \u2192\n                        Ne (PMF.instFunLike.coe (M.next t s a (\u2113 t a)) s') 0 \u2192\n                          Real.instLE.le (v t s) (instHSub.hSub (V (instHAdd.hAdd t 1) s') (V t s))) \u2192\n            (\u2200 (t : Nat),\n                instLTNat.lt t T \u2192\n                  \u2200 (s : M.State),\n                    Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192\n                      Real.instLE.le\n                        (Pool.P0012.stepExp M \u2113 t s fun s' => instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s)) 0) \u2192\n              (\u2200 (t : Nat),\n                  instLTNat.lt t T \u2192\n                    \u2200 (s : M.State),\n                      Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192\n                        Real.instLE.le\n                          (Pool.P0012.stepExp M \u2113 t s fun s' =>\n                            instHPow.hPow (instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s)) 2)\n                          (v t s)) \u2192\n                Real.instLE.le\n                  (Pool.P0023.probGe M \u2113 T (fun s => instHSub.hSub (Z T s) (instHMul.hMul \u03ba (V T s)))\n                    (instHAdd.hAdd c (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 \u03b4)) \u03ba)))\n                  \u03b4",
+  "stmt_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0023.probGe"
+  ],
+  "type_hash": "2881649952",
+  "value_hash": "2699556187"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.freedman",
+  "external_refs": 319,
+  "kind": "theorem",
+  "module": "Pool.P0039.Freedman",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0023.probGe_le_expect_exp",
+   "Pool.P0001.Machine.next",
+   "Pool.P0023.stepExp_eq_sum_pair",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0023.sum_pair_prob",
+   "Pool.P0001.LossSeq",
+   "Pool.P0023.sum_exp_le",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0023.expect_exp_le",
+   "Pool.P0023.probGe"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (Z V v : Nat \u2192 M.State \u2192 Real) (c \u03ba x : Real)\n  {T : Nat},\n  Real.instLT.lt 0 \u03ba \u2192\n    (\u2200 (s : M.State),\n        Ne (PMF.instFunLike.coe M.init s) 0 \u2192 Real.instLE.le (instHSub.hSub (Z 0 s) (instHMul.hMul \u03ba (V 0 s))) c) \u2192\n      (\u2200 (t : Nat),\n          instLTNat.lt t T \u2192\n            \u2200 (s : M.State),\n              Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192\n                \u2200 (a : Fin n) (s' : M.State),\n                  Ne (PMF.instFunLike.coe (M.act t s) a) 0 \u2192\n                    Ne (PMF.instFunLike.coe (M.next t s a (\u2113 t a)) s') 0 \u2192\n                      Real.instLE.le (instHMul.hMul \u03ba (instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s))) 1) \u2192\n        (\u2200 (t : Nat),\n            instLTNat.lt t T \u2192\n              \u2200 (s : M.State),\n                Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192\n                  \u2200 (a : Fin n) (s' : M.State),\n                    Ne (PMF.instFunLike.coe (M.act t s) a) 0 \u2192\n                      Ne (PMF.instFunLike.coe (M.next t s a (\u2113 t a)) s') 0 \u2192\n                        Real.instLE.le (v t s) (instHSub.hSub (V (instHAdd.hAdd t 1) s') (V t s))) \u2192\n          (\u2200 (t : Nat),\n              instLTNat.lt t T \u2192\n                \u2200 (s : M.State),\n                  Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192\n                    Real.instLE.le\n                      (Pool.P0012.stepExp M \u2113 t s fun s' => instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s)) 0) \u2192\n            (\u2200 (t : Nat),\n                instLTNat.lt t T \u2192\n                  \u2200 (s : M.State),\n                    Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192\n                      Real.instLE.le\n                        (Pool.P0012.stepExp M \u2113 t s fun s' =>\n                          instHPow.hPow (instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s)) 2)\n                        (v t s)) \u2192\n              Real.instLE.le\n                (Pool.P0023.probGe M \u2113 T (fun s => instHSub.hSub (Z T s) (instHMul.hMul \u03ba (V T s)))\n                  (instHAdd.hAdd c (instHDiv.hDiv x \u03ba)))\n                (Real.exp (Real.instNeg.neg x))",
+  "stmt_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0023.probGe"
+  ],
+  "type_hash": "2836034217",
+  "value_hash": "4124998068"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.coin12_toReal",
+  "external_refs": 90,
+  "kind": "theorem",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [
+   "Pool.P0039.coin12"
+  ],
+  "statement": "\u2200 (i : Fin 3), Eq (PMF.instFunLike.coe Pool.P0039.coin12 i).toReal (ite (Eq i 0) 0 (1 / 2))",
+  "stmt_deps": [
+   "Pool.P0039.coin12"
+  ],
+  "type_hash": "1460460653",
+  "value_hash": "3811891027"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.stepExp_walk",
+  "external_refs": 176,
+  "kind": "theorem",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0039.toFin",
+   "Pool.P0039.coin12_toReal",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0039.coin12",
+   "Pool.P0039.ofFin",
+   "Pool.P0039.walkMachine"
+  ],
+  "statement": "\u2200 (\u2113 : Pool.P0001.LossSeq 1) (t : Nat) (s : Pool.P0039.walkMachine.State) (f : Pool.P0039.walkMachine.State \u2192 Real),\n  Eq (Pool.P0012.stepExp Pool.P0039.walkMachine \u2113 t s f)\n    (ite (Eq (Pool.P0039.toFin s) 0) (instHDiv.hDiv (instHAdd.hAdd (f (Pool.P0039.ofFin 1)) (f (Pool.P0039.ofFin 2))) 2)\n      (f s))",
+  "stmt_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0039.toFin",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0039.ofFin",
+   "Pool.P0039.walkMachine"
+  ],
+  "type_hash": "1733758221",
+  "value_hash": "966834736"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.Zw",
+  "external_refs": 4,
+  "kind": "def",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [],
+  "statement": "Nat \u2192 Pool.P0039.walkMachine.State \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0039.toFin",
+   "Pool.P0039.val",
+   "Pool.P0001.Machine.State",
+   "Pool.P0039.walkMachine"
+  ],
+  "type_hash": "2643511636",
+  "value_hash": "2538395190"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.coin12",
+  "external_refs": 67,
+  "kind": "def",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [],
+  "statement": "PMF (Fin 3)",
+  "stmt_deps": [],
+  "type_hash": "1746909666",
+  "value_hash": "3450136748"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.init_ne_zero",
+  "external_refs": 28,
+  "kind": "theorem",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [
+   "Pool.P0039.toFin",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0039.walkMachine"
+  ],
+  "statement": "\u2200 (s : Pool.P0039.walkMachine.State),\n  Ne (PMF.instFunLike.coe Pool.P0039.walkMachine.init s) 0 \u2192 Eq (Pool.P0039.toFin s) 0",
+  "stmt_deps": [
+   "Pool.P0039.toFin",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0039.walkMachine"
+  ],
+  "type_hash": "200019504",
+  "value_hash": "1084902788"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.val",
+  "external_refs": 21,
+  "kind": "def",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [],
+  "statement": "Fin 3 \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "2045788720",
+  "value_hash": "1203393654"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.toFin_ofFin",
+  "external_refs": 6,
+  "kind": "theorem",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [
+   "Pool.P0039.toFin",
+   "Pool.P0039.ofFin"
+  ],
+  "statement": "\u2200 (i : Fin 3), Eq (Pool.P0039.toFin (Pool.P0039.ofFin i)) i",
+  "stmt_deps": [
+   "Pool.P0039.toFin",
+   "Pool.P0039.ofFin"
+  ],
+  "type_hash": "2294468600",
+  "value_hash": "4119667809"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.toFin",
+  "external_refs": 4,
+  "kind": "def",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [],
+  "statement": "Pool.P0039.walkMachine.State \u2192 Fin 3",
+  "stmt_deps": [
+   "Pool.P0001.Machine.State",
+   "Pool.P0039.walkMachine"
+  ],
+  "type_hash": "3604931604",
+  "value_hash": "792260757"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.val_cases",
+  "external_refs": 101,
+  "kind": "theorem",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [
+   "Pool.P0039.val"
+  ],
+  "statement": "\u2200 (i : Fin 3),\n  Or (And (Eq i 0) (Eq (Pool.P0039.val i) 0))\n    (Or (And (Eq i 1) (Eq (Pool.P0039.val i) 1)) (And (Eq i 2) (Eq (Pool.P0039.val i) (-1))))",
+  "stmt_deps": [
+   "Pool.P0039.val"
+  ],
+  "type_hash": "3617345659",
+  "value_hash": "4182631711"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.ofFin",
+  "external_refs": 4,
+  "kind": "def",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [],
+  "statement": "Fin 3 \u2192 Pool.P0039.walkMachine.State",
+  "stmt_deps": [
+   "Pool.P0001.Machine.State",
+   "Pool.P0039.walkMachine"
+  ],
+  "type_hash": "2379788899",
+  "value_hash": "1501814631"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.freedman_nonvacuous",
+  "external_refs": 243,
+  "kind": "theorem",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0039.toFin",
+   "Pool.P0001.Machine.act",
+   "Pool.P0039.stepExp_walk",
+   "Pool.P0001.Machine.next",
+   "Pool.P0039.val",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0039.Zw",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0039.freedman",
+   "Pool.P0039.val_cases",
+   "Pool.P0039.init_ne_zero",
+   "Pool.P0001.LossSeq",
+   "Pool.P0039.ofFin",
+   "Pool.P0039.next_support",
+   "Pool.P0039.walkMachine"
+  ],
+  "statement": "\u2200 (\u2113 : Pool.P0001.LossSeq 1) (T : Nat) (x : Real),\n  Real.instLE.le\n    (Pool.P0023.probGe Pool.P0039.walkMachine \u2113 T\n      (fun s => instHSub.hSub (Pool.P0039.Zw T s) (instHMul.hMul (1 / 2) T.cast))\n      (instHAdd.hAdd 0 (instHDiv.hDiv x (1 / 2))))\n    (Real.exp (Real.instNeg.neg x))",
+  "stmt_deps": [
+   "Pool.P0001.Machine.State",
+   "Pool.P0039.Zw",
+   "Pool.P0001.LossSeq",
+   "Pool.P0039.walkMachine",
+   "Pool.P0023.probGe"
+  ],
+  "type_hash": "4109973324",
+  "value_hash": "1697013613"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.walkMachine",
+  "external_refs": 18,
+  "kind": "def",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [],
+  "statement": "Pool.P0001.Machine 1",
+  "stmt_deps": [
+   "Pool.P0001.Machine.mk",
+   "Pool.P0001.Machine",
+   "Pool.P0039.coin12"
+  ],
+  "type_hash": "4126321866",
+  "value_hash": "2226334123"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0039.next_support",
+  "external_refs": 86,
+  "kind": "theorem",
+  "module": "Pool.P0039.Tests",
+  "proof_deps": [
+   "Pool.P0039.toFin",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.State",
+   "Pool.P0039.coin12",
+   "Pool.P0039.walkMachine"
+  ],
+  "statement": "\u2200 (t : Nat) (s s' : Pool.P0039.walkMachine.State) (a : Fin 1) (b : Bool),\n  Ne (PMF.instFunLike.coe (Pool.P0039.walkMachine.next t s a b) s') 0 \u2192\n    Or (And (Eq (Pool.P0039.toFin s) 0) (Ne (Pool.P0039.toFin s') 0)) (And (Ne (Pool.P0039.toFin s) 0) (Eq s' s))",
+  "stmt_deps": [
+   "Pool.P0039.toFin",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.State",
+   "Pool.P0039.walkMachine"
+  ],
+  "type_hash": "1316434721",
+  "value_hash": "3766455683"
+ }
+]

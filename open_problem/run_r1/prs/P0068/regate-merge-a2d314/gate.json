@@ -1,0 +1,423 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 14217,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Locality.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "7809b018c0e454b23b0833538ac56debb9a337301977481a4617c85048e8735b",
+ "head": "42a3793404de8c54e06934c9b3065700c07256f1",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0030",
+   "P0042",
+   "P0052"
+  ],
+  "tags": [
+   "infrastructure",
+   "pool",
+   "machine",
+   "merge"
+  ],
+  "title": "Cover locality (P0045 C7, part a): P0030 covers, P0042 merge iterations and P0052's sub-pool process are determined by the interval losses of each merge input's copies between that input's breakpoints; the O(|pool|\u00b2)-number machine encoding is NOT done here",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.pieceSum_congr",
+   "external_refs": 47,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.Lint",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} {t : Nat} {C C' : \u03b9 \u2192 Nat \u2192 Real} {F : Finset \u03b9} {S : Set Nat},\n  (\u2200 (g : \u03b9), SetLike.instMembership.mem F g \u2192 Set.instMembership.mem S (E g)) \u2192\n    Set.instMembership.mem S t \u2192\n      Pool.P0068.AgreeOn E C C' F S \u2192\n        \u2200 (ch : List \u03b9) (a : Nat),\n          Pool.P0030.ChainOK E t ch a \u2192\n            Set.instMembership.mem S a \u2192\n              (\u2200 (f : \u03b9), List.instMembership.mem ch f \u2192 SetLike.instMembership.mem F f) \u2192\n                Eq (Pool.P0030.pieceSum E C t ch a) (Pool.P0030.pieceSum E C' t ch a)",
+   "stmt_deps": [
+    "Pool.P0030.ChainOK",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0030.pieceSum"
+   ],
+   "type_hash": "1182591937",
+   "value_hash": "1446777659"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.bp",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 Finset \u03b9 \u2192 Set Nat",
+   "stmt_deps": [],
+   "type_hash": "1862565955",
+   "value_hash": "3162426400"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0068.chainOK_le",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0030.ChainOK"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} {t : Nat} (ch : List \u03b9) (a : Nat),\n  Pool.P0030.ChainOK E t ch a \u2192 instLENat.le a t",
+   "stmt_deps": [
+    "Pool.P0030.ChainOK"
+   ],
+   "type_hash": "689829011",
+   "value_hash": "1518318538"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.AgreeOn.mono",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0068.AgreeOn"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} {C C' : \u03b9 \u2192 Nat \u2192 Real} {Q Q' : Finset \u03b9} {S : Set Nat},\n  Pool.P0068.AgreeOn E C C' Q S \u2192 Finset.instPartialOrder.le Q' Q \u2192 Pool.P0068.AgreeOn E C C' Q' S",
+   "stmt_deps": [
+    "Pool.P0068.AgreeOn"
+   ],
+   "type_hash": "851402206",
+   "value_hash": "96982500"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.covered_congr",
+   "external_refs": 31,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0030.Covered",
+    "Pool.P0030.ChainOK",
+    "Pool.P0068.pieceSum_congr",
+    "Pool.P0030.Lint",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0068.chainOK_le",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} {t : Nat} (\u03b8 : Real) {C C' : \u03b9 \u2192 Nat \u2192 Real} {F : Finset \u03b9} {j : \u03b9}\n  {len : Nat} {S : Set Nat},\n  (\u2200 (g : \u03b9), SetLike.instMembership.mem F g \u2192 Set.instMembership.mem S (E g)) \u2192\n    Set.instMembership.mem S (E j) \u2192\n      Set.instMembership.mem S t \u2192\n        Pool.P0068.AgreeOn E C C' F S \u2192\n          (instLENat.le (E j) t \u2192 Eq (Pool.P0030.Lint C j (E j) t) (Pool.P0030.Lint C' j (E j) t)) \u2192\n            Iff (Pool.P0030.Covered E C t \u03b8 F j len) (Pool.P0030.Covered E C' t \u03b8 F j len)",
+   "stmt_deps": [
+    "Pool.P0030.Covered",
+    "Pool.P0030.Lint",
+    "Pool.P0068.AgreeOn"
+   ],
+   "type_hash": "1810559160",
+   "value_hash": "1043141855"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.AgreeOn.mono_set",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0068.AgreeOn"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} {C C' : \u03b9 \u2192 Nat \u2192 Real} {Q : Finset \u03b9} {S S' : Set Nat},\n  Pool.P0068.AgreeOn E C C' Q S \u2192 Set.instLE.le S' S \u2192 Pool.P0068.AgreeOn E C C' Q S'",
+   "stmt_deps": [
+    "Pool.P0068.AgreeOn"
+   ],
+   "type_hash": "1417032526",
+   "value_hash": "927158425"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.filterRound_congr",
+   "external_refs": 38,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0068.covered_congr",
+    "Pool.P0030.Covered",
+    "Pool.P0068.bp",
+    "Pool.P0068.AgreeOn.mono",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0030.filterRound"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} {t : Nat} (\u03b8 : Real) {C C' : \u03b9 \u2192 Nat \u2192 Real} {Q F : Finset \u03b9}\n  {len : Nat},\n  Finset.instPartialOrder.le F Q \u2192\n    Pool.P0068.AgreeOn E C C' Q (Pool.P0068.bp E t Q) \u2192\n      Eq (Pool.P0030.filterRound E C t \u03b8 Q F len) (Pool.P0030.filterRound E C' t \u03b8 Q F len)",
+   "stmt_deps": [
+    "Pool.P0068.bp",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0030.filterRound"
+   ],
+   "type_hash": "3225564661",
+   "value_hash": "1503341752"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.bp_mono",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0068.bp"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} {t : Nat} {Q Q' : Finset \u03b9},\n  Finset.instPartialOrder.le Q' Q \u2192 Set.instLE.le (Pool.P0068.bp E t Q') (Pool.P0068.bp E t Q)",
+   "stmt_deps": [
+    "Pool.P0068.bp"
+   ],
+   "type_hash": "3626684367",
+   "value_hash": "3045440681"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.AgreeOn",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Set Nat \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0030.Lint"
+   ],
+   "type_hash": "2998992445",
+   "value_hash": "1765177452"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.iter_congr",
+   "external_refs": 30,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0068.mstep_congr",
+    "Pool.P0042.iter",
+    "Pool.P0068.bp",
+    "Pool.P0068.bp_mono",
+    "Pool.P0068.AgreeOn.mono",
+    "Pool.P0042.mstep_sub",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0068.AgreeOn.mono_set",
+    "Pool.P0042.iter_sub"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} {t : Nat} (\u03b8 : Real) [Fintype \u03b9] {C C' : \u03b9 \u2192 Nat \u2192 Real} (L : Nat)\n  (Q : Finset \u03b9),\n  Pool.P0068.AgreeOn E C C' Q (Pool.P0068.bp E t Q) \u2192\n    \u2200 (K : Nat) (\u03c6 : Fin K \u2192 \u03b9 \u2192 Bool),\n      Eq (Pool.P0042.iter (Pool.P0042.mstep E C t \u03b8 L) Q K \u03c6) (Pool.P0042.iter (Pool.P0042.mstep E C' t \u03b8 L) Q K \u03c6)",
+   "stmt_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0042.iter",
+    "Pool.P0068.bp",
+    "Pool.P0068.AgreeOn"
+   ],
+   "type_hash": "216978727",
+   "value_hash": "4150020205"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.mstep_congr",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0068.filterRound_congr",
+    "Pool.P0068.bp",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0034.Fof"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} {t : Nat} (\u03b8 : Real) [Fintype \u03b9] {C C' : \u03b9 \u2192 Nat \u2192 Real} (L : Nat)\n  {Q : Finset \u03b9} (y : \u03b9 \u2192 Bool),\n  Pool.P0068.AgreeOn E C C' Q (Pool.P0068.bp E t Q) \u2192\n    Eq (Pool.P0042.mstep E C t \u03b8 L Q y) (Pool.P0042.mstep E C' t \u03b8 L Q y)",
+   "stmt_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0068.bp",
+    "Pool.P0068.AgreeOn"
+   ],
+   "type_hash": "1099658658",
+   "value_hash": "2989881296"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.pools_sinceEntry",
+   "external_refs": 86,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0068.pools_congr",
+    "Pool.P0068.sinceEntry"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} (\u03b8 : Real) [inst_1 : Fintype \u03b9] (C : \u03b9 \u2192 Nat \u2192 Real) (R K : Nat)\n  (lev : Nat \u2192 Nat) (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (a : Nat),\n  Eq (Pool.P0052.pools E C \u03b8 R K lev \u03c9s \u03c6 a) (Pool.P0052.pools E (Pool.P0068.sinceEntry C) \u03b8 R K lev \u03c9s \u03c6 a)",
+   "stmt_deps": [
+    "Pool.P0068.sinceEntry",
+    "Pool.P0052.pools"
+   ],
+   "type_hash": "880734714",
+   "value_hash": "2874370938"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.mergeUpTo_congr_bp",
+   "external_refs": 80,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0068.iter_congr",
+    "Pool.P0042.iter",
+    "Pool.P0068.bp",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0052.stage",
+    "Pool.P0052.mergeUpTo",
+    "Pool.P0052.mergeOne"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} (\u03b8 : Real) [Fintype \u03b9] {C C' : \u03b9 \u2192 Nat \u2192 Real} (R K : Nat)\n  (\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (a : Nat) (P : Nat \u2192 Finset \u03b9) (m : Nat),\n  (\u2200 (m' : Nat),\n      instLENat.le m' m \u2192\n        Pool.P0068.AgreeOn E C C'\n          (Finset.instUnion.union (Pool.P0052.stage E C \u03b8 R K \u03c6 a P m' (instHAdd.hAdd m' 1))\n            (Pool.P0052.stage E C \u03b8 R K \u03c6 a P m' m'))\n          (Pool.P0068.bp E (instHAdd.hAdd a 1)\n            (Finset.instUnion.union (Pool.P0052.stage E C \u03b8 R K \u03c6 a P m' (instHAdd.hAdd m' 1))\n              (Pool.P0052.stage E C \u03b8 R K \u03c6 a P m' m')))) \u2192\n    Eq (Pool.P0052.mergeUpTo E C \u03b8 R K \u03c6 a m P) (Pool.P0052.mergeUpTo E C' \u03b8 R K \u03c6 a m P)",
+   "stmt_deps": [
+    "Pool.P0068.bp",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0052.stage",
+    "Pool.P0052.mergeUpTo"
+   ],
+   "type_hash": "3010982066",
+   "value_hash": "2128918796"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.pools_congr",
+   "external_refs": 23,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0068.bp",
+    "Pool.P0052.beforeMerge",
+    "Pool.P0068.pools_congr_bp"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} (\u03b8 : Real) [inst_1 : Fintype \u03b9] {C C' : \u03b9 \u2192 Nat \u2192 Real},\n  (\u2200 (c : \u03b9) (e\u2081 e\u2082 : Nat),\n      instLENat.le (E c) e\u2081 \u2192 instLENat.le e\u2081 e\u2082 \u2192 Eq (Pool.P0030.Lint C c e\u2081 e\u2082) (Pool.P0030.Lint C' c e\u2081 e\u2082)) \u2192\n    \u2200 (R K : Nat) (lev : Nat \u2192 Nat) (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (a : Nat),\n      Eq (Pool.P0052.pools E C \u03b8 R K lev \u03c9s \u03c6 a) (Pool.P0052.pools E C' \u03b8 R K lev \u03c9s \u03c6 a)",
+   "stmt_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0052.pools"
+   ],
+   "type_hash": "3362787137",
+   "value_hash": "683844329"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.pools_congr_bp",
+   "external_refs": 26,
+   "kind": "theorem",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [
+    "Pool.P0068.mergeUpTo_congr_bp",
+    "Pool.P0052.newAt",
+    "Pool.P0068.bp",
+    "Pool.P0052.beforeMerge",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0052.stage",
+    "Pool.P0052.beforeMerge_eq_stage",
+    "Pool.P0052.pools",
+    "Pool.P0052.mergeUpTo"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] {E : \u03b9 \u2192 Nat} (\u03b8 : Real) [inst_1 : Fintype \u03b9] {C C' : \u03b9 \u2192 Nat \u2192 Real}\n  (R K : Nat) (lev : Nat \u2192 Nat) (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n  (\u2200 (a \u2113 : Nat),\n      instLENat.le \u2113 (lev a) \u2192\n        Pool.P0068.AgreeOn E C C'\n          (Finset.instUnion.union (Pool.P0052.beforeMerge E C \u03b8 R K lev \u03c9s \u03c6 a \u2113 (instHAdd.hAdd \u2113 1))\n            (Pool.P0052.beforeMerge E C \u03b8 R K lev \u03c9s \u03c6 a \u2113 \u2113))\n          (Pool.P0068.bp E (instHAdd.hAdd a 1)\n            (Finset.instUnion.union (Pool.P0052.beforeMerge E C \u03b8 R K lev \u03c9s \u03c6 a \u2113 (instHAdd.hAdd \u2113 1))\n              (Pool.P0052.beforeMerge E C \u03b8 R K lev \u03c9s \u03c6 a \u2113 \u2113)))) \u2192\n    \u2200 (a : Nat), Eq (Pool.P0052.pools E C \u03b8 R K lev \u03c9s \u03c6 a) (Pool.P0052.pools E C' \u03b8 R K lev \u03c9s \u03c6 a)",
+   "stmt_deps": [
+    "Pool.P0068.bp",
+    "Pool.P0052.beforeMerge",
+    "Pool.P0068.AgreeOn",
+    "Pool.P0052.pools"
+   ],
+   "type_hash": "304778658",
+   "value_hash": "626248167"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0068.sinceEntry",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0068.Locality",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 {E : \u03b9 \u2192 Nat} \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 \u03b9 \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "873563409",
+   "value_hash": "171928045"
+  }
+ ],
+ "lines": 188,
+ "modules": [
+  "Pool.P0068.Locality"
+ ],
+ "pr": "P0068",
+ "replay": {
+  "Pool.P0068.Locality": {
+   "constants": 26,
+   "ok": true,
+   "replay": "Pool.P0068.Locality"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793763966.5178788,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 27.8,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0068-merge-4e60aa/ws"
+}

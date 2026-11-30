@@ -1,0 +1,121 @@
+=== Gate report for P0179 (pool HEAD aa61721504; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Round.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (19; statements printed without notations; axioms walked):
+  [def] Pool.P0179.pt   axioms: propext, Quot.sound, Classical.choice
+      {α : Type u_1} → [Fintype α] → [DecidableEq α] → Nat → α → (α → Real) → α → Real
+  [theorem] Pool.P0179.sum_pt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        instLTNat.lt 0 N →
+          (∀ (i : α), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 → Eq (Finset.univ.sum fun i => Pool.P0179.pt N b p i) 1
+  [theorem] Pool.P0179.pt_b_bounds   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        instLTNat.lt 0 N →
+          (∀ (i : α), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              And
+                (Eq (instHSub.hSub (Pool.P0179.pt N b p b) (p b))
+                  ((Finset.univ.erase b).sum fun i => instHSub.hSub (p i) (Pool.P0179.pt N b p i)))
+                (And (Real.instLE.le 0 (instHSub.hSub (Pool.P0179.pt N b p b) (p b)))
+                  (Real.instLE.le (instHSub.hSub (Pool.P0179.pt N b p b) (p b))
+                    (instHDiv.hDiv (instHSub.hSub (Fintype.card α) 1).cast N.cast)))
+  [theorem] Pool.P0179.played_loss_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        instLTNat.lt 0 N →
+          (∀ (i : α), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : α → Real),
+                (∀ (i : α), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : α), Real.instLE.le (ℓ i) 1) →
+                    Real.instLE.le
+                      (abs
+                        (instHSub.hSub (Finset.univ.sum fun i => instHMul.hMul (Pool.P0179.pt N b p i) (ℓ i))
+                          (Finset.univ.sum fun i => instHMul.hMul (p i) (ℓ i))))
+                      (instHDiv.hDiv (instHSub.hSub (Fintype.card α) 1).cast N.cast)
+  [theorem] Pool.P0179.sum_cnt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        (∀ (i : α), Real.instLE.le 0 (p i)) →
+          Eq (Finset.univ.sum fun i => p i) 1 → Eq (Finset.univ.sum fun i => Pool.P0179.cnt N b p i) N
+  [theorem] Pool.P0179.pt_le_of_ne   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        instLTNat.lt 0 N →
+          (∀ (i : α), Real.instLE.le 0 (p i)) →
+            ∀ {i : α},
+              Ne i b →
+                And (Real.instLE.le (Pool.P0179.pt N b p i) (p i))
+                  (Real.instLT.lt (p i) (instHAdd.hAdd (Pool.P0179.pt N b p i) (instHDiv.hDiv 1 N.cast)))
+  [theorem] Pool.P0179.sum_floor_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        (∀ (i : α), Real.instLE.le 0 (p i)) →
+          Eq (Finset.univ.sum fun i => p i) 1 →
+            instLENat.le ((Finset.univ.erase b).sum fun j => Nat.floor (instHMul.hMul (p j) N.cast)) N
+  [theorem] Pool.P0179.prob_draw   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        instLTNat.lt 0 N →
+          ∀ (hp0 : ∀ (i : α), Real.instLE.le 0 (p i)) (hp1 : Eq (Finset.univ.sum fun i => p i) 1) (i : α),
+            Eq (instHDiv.hDiv (Finset.filter (fun k => Eq (Pool.P0179.draw hp0 hp1 k) i) Finset.univ).card.cast N.cast)
+              (Pool.P0179.pt N b p i)
+  [theorem] Pool.P0179.second_moment_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        instLTNat.lt 0 N →
+          (∀ (i : α), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : α → Real),
+                (∀ (i : α), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : α), Real.instLE.le (ℓ i) 1) →
+                    ∀ {γ : Real},
+                      Real.instLT.lt 0 γ →
+                        Real.instLE.le
+                          (Finset.univ.sum fun i =>
+                            instHMul.hMul (instHMul.hMul (p i) (instHPow.hPow (ℓ i) 2))
+                              (instHDiv.hDiv (Pool.P0179.pt N b p i)
+                                (instHPow.hPow (instHAdd.hAdd (Pool.P0179.pt N b p i) γ) 2)))
+                          (instHMul.hMul (Fintype.card α).cast (instHAdd.hAdd 1 (instHDiv.hDiv 1 (instHMul.hMul N.cast γ))))
+  [theorem] Pool.P0179.p_le_pt_add   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        instLTNat.lt 0 N →
+          (∀ (i : α), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (i : α), Real.instLE.le (p i) (instHAdd.hAdd (Pool.P0179.pt N b p i) (instHDiv.hDiv 1 N.cast))
+  [theorem] Pool.P0179.pt_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real} (i : α),
+        Real.instLE.le 0 (Pool.P0179.pt N b p i)
+  [theorem] Pool.P0179.card_draw_fiber   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real}
+        (hp0 : ∀ (i : α), Real.instLE.le 0 (p i)) (hp1 : Eq (Finset.univ.sum fun i => p i) 1) (i : α),
+        Eq (Finset.filter (fun k => Eq (Pool.P0179.draw hp0 hp1 k) i) Finset.univ).card (Pool.P0179.cnt N b p i)
+  [def] Pool.P0179.cnt   axioms: propext, Quot.sound, Classical.choice
+      {α : Type u_1} → [Fintype α] → [DecidableEq α] → Nat → α → (α → Real) → α → Nat
+  [theorem] Pool.P0179.ix_bias_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : DecidableEq α] {N : Nat} {b : α} {p : α → Real},
+        instLTNat.lt 0 N →
+          (∀ (i : α), Real.instLE.le 0 (p i)) →
+            Eq (Finset.univ.sum fun i => p i) 1 →
+              ∀ (ℓ : α → Real),
+                (∀ (i : α), Real.instLE.le 0 (ℓ i)) →
+                  (∀ (i : α), Real.instLE.le (ℓ i) 1) →
+                    ∀ {γ : Real},
+                      Real.instLT.lt 0 γ →
+                        Real.instLE.le
+                          (Finset.univ.sum fun i =>
+                            instHMul.hMul (instHMul.hMul (p i) (ℓ i))
+                              (instHDiv.hDiv γ (instHAdd.hAdd (Pool.P0179.pt N b p i) γ)))
+                          (instHMul.hMul (Fintype.card α).cast (instHAdd.hAdd γ (instHDiv.hDiv 1 N.cast)))
+  [def] Pool.P0179.draw   axioms: propext, Quot.sound, Classical.choice
+      {α : Type u_1} →
+        [inst : Fintype α] →
+          [DecidableEq α] →
+            {N : Nat} →
+              {b : α} → {p : α → Real} → (∀ (i : α), Real.instLE.le 0 (p i)) → Eq (Finset.univ.sum fun i => p i) 1 → Fin N → α
+  [def] Pool.P0179.Tests.pB   axioms: propext, Quot.sound, Classical.choice
+      Fin 2 → Real
+  [theorem] Pool.P0179.Tests.cnt_moves   axioms: propext, Quot.sound, Classical.choice
+      And (Eq (Pool.P0179.pt 3 0 Pool.P0179.Tests.pB 0) (2 / 3))
+        (Ne (Pool.P0179.pt 3 0 Pool.P0179.Tests.pB 0) (Pool.P0179.Tests.pB 0))
+  [theorem] Pool.P0179.Tests.cnt_exact   axioms: propext, Quot.sound, Classical.choice
+      And (Eq (Pool.P0179.cnt 3 0 Pool.P0179.Tests.pA 1) 2) (Eq (Pool.P0179.cnt 3 0 Pool.P0179.Tests.pA 0) 1)
+  [def] Pool.P0179.Tests.pA   axioms: propext, Quot.sound, Classical.choice
+      Fin 2 → Real
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

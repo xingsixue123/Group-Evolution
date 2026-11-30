@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""pool-update: copy the latest pool (merged PRs, INDEX.md, prebuilt outputs) into /workspace.
+Adds and overwrites pool files only; your own drafts (Scratch/, unsubmitted Pool/<id>/ directories, NOTES.md) are not
+touched. Run it when you are not in the middle of a build."""
+import sys
+sys.path.insert(0, "/opt/tools")
+from _broker import request, show  # noqa: E402
+if len(sys.argv) > 1:
+    print(__doc__); sys.exit(1)
+sys.exit(show(request("pool_update", wait_s=1800)))

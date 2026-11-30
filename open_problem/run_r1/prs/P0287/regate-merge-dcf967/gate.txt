@@ -1,0 +1,135 @@
+=== Gate report for P0287 (pool HEAD 7870da7a05; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Numerics.lean, Overflow.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (19; statements printed without notations; axioms walked):
+  [theorem] Pool.P0287.two_pow_le_exp   axioms: propext, Quot.sound, Classical.choice
+      ∀ (a : Nat),
+        Real.instLE.le (instHPow.hPow 2 (instHMul.hMul 40 (instHPow.hPow a 2)))
+          (Real.exp (instHMul.hMul 32 (instHPow.hPow a.cast 2)))
+  [theorem] Pool.P0287.two_pow40_le   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le (instHPow.hPow 2 40) (Real.exp 32)
+  [theorem] Pool.P0287.logT_le_Lam   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n], instLENat.le 1 n → instLENat.le (instHAdd.hAdd (Nat.log 2 T) 1) (Pool.P0261.Lam n T)
+  [theorem] Pool.P0287.T_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n], instLENat.le 1 n → instLTNat.lt T (instHPow.hPow 2 (Pool.P0261.Lam n T))
+  [theorem] Pool.P0287.ovfB_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n],
+        instLENat.le 1 n →
+          instLENat.le 1 T →
+            Real.instLE.le
+              (instHAdd.hAdd
+                (instHMul.hMul (instHMul.hMul T.cast (Pool.P0261.Dn T).cast)
+                  (Real.exp (instHSub.hSub (instHSub.hSub (Real.exp 1) 1) (instHAdd.hAdd (Pool.P0261.s0 n T).cast 1))))
+                (instHMul.hMul
+                  (instHMul.hMul
+                    (instHMul.hMul (instHMul.hMul T.cast (Pool.P0261.Dn T).cast) (instHAdd.hAdd (Pool.P0261.Ld T).cast 1))
+                    (Pool.P0261.Kf n T).cast)
+                  (Pool.P0042.delta (Fintype.card (Pool.P0261.CpG n T)) (Pool.P0261.qf n T) (Pool.P0261.Rc T)
+                    (Pool.P0261.kk n T) (Pool.P0261.M0 n T).cast)))
+              (instHDiv.hDiv 1 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2))
+  [theorem] Pool.P0287.one_le_Lam   axioms: propext, Quot.sound
+      ∀ (n T : Nat) [NeZero n], instLENat.le 1 (Pool.P0261.Lam n T)
+  [theorem] Pool.P0287.nT_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n], instLTNat.lt (instHMul.hMul n T) (instHPow.hPow 2 (Pool.P0261.Lam n T))
+  [theorem] Pool.P0287.W_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (N R a : Nat),
+        instLENat.le 1 a →
+          instLENat.le N (instHPow.hPow 2 (instHMul.hMul 2 a)) →
+            instLENat.le R (instHAdd.hAdd a 1) →
+              instLENat.le
+                (instHAdd.hAdd
+                  (instHAdd.hAdd (instHMul.hMul (instHMul.hMul (instHAdd.hAdd N 1) R) N)
+                    ((Finset.range R).sum fun m => instHPow.hPow N m))
+                  1)
+                (instHPow.hPow 2 (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 (instHPow.hPow a 2)) (instHMul.hMul 3 a)) 3))
+  [theorem] Pool.P0287.card_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n],
+        instLENat.le 1 n →
+          instLENat.le (Fintype.card (Pool.P0261.CpG n T)) (instHPow.hPow 2 (instHMul.hMul 2 (Pool.P0261.Lam n T)))
+  [theorem] Pool.P0287.delta_le_W   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n],
+        instLENat.le 1 n →
+          Real.instLE.le
+            (Pool.P0042.delta (Fintype.card (Pool.P0261.CpG n T)) (Pool.P0261.qf n T) (Pool.P0261.Rc T) (Pool.P0261.kk n T)
+              (Pool.P0261.M0 n T).cast)
+            (instHMul.hMul
+              (instHAdd.hAdd
+                  (instHAdd.hAdd
+                    (instHMul.hMul (instHMul.hMul (instHAdd.hAdd (Fintype.card (Pool.P0261.CpG n T)) 1) (Pool.P0261.Rc T))
+                      (Fintype.card (Pool.P0261.CpG n T)))
+                    ((Finset.range (Pool.P0261.Rc T)).sum fun m => instHPow.hPow (Fintype.card (Pool.P0261.CpG n T)) m))
+                  1).cast
+              (Real.exp (Real.instNeg.neg (instHMul.hMul 32 (instHPow.hPow (Pool.P0261.Lam n T).cast 2)))))
+  [theorem] Pool.P0287.part1_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n],
+        instLENat.le 1 n →
+          Real.instLE.le
+            (instHMul.hMul (instHMul.hMul T.cast (Pool.P0261.Dn T).cast)
+              (Real.exp (instHSub.hSub (instHSub.hSub (Real.exp 1) 1) (instHAdd.hAdd (Pool.P0261.s0 n T).cast 1))))
+            (instHDiv.hDiv 1 (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2)))
+  [theorem] Pool.P0287.hlevLt_Tp   axioms: propext, Quot.sound, Classical.choice
+      ∀ (T a : Nat),
+        instLTNat.lt a (Pool.P0284.Tp T) →
+          ∀ (r : Nat),
+            instLTNat.lt r (Pool.P0261.Dn (Pool.P0284.Tp T)) →
+              instLENat.le (Pool.P0085.levTh (Pool.P0261.Ld (Pool.P0284.Tp T)) (Pool.P0261.Bt (Pool.P0284.Tp T)) r a)
+                (Pool.P0261.Ld (Pool.P0284.Tp T))
+  [theorem] Pool.P0287.instNeZeroNatNCpGTpQF   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n), NeZero (Pool.P0287.QF n T q A).N
+  [theorem] Pool.P0287.one_le_inv_xmin   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n] (q : Real),
+        Real.instLT.lt 0 q →
+          Real.instLE.le 1 (instHDiv.hDiv 1 (instHDiv.hDiv 1 (Pool.P0261.θc n (Pool.P0284.Tp T) (Pool.P0284.Kq q)).cast))
+  [theorem] Pool.P0287.ovf_famM   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        instLENat.le 1 n →
+          Real.instLT.lt 0 q →
+            Real.instLE.le q (1 / 32) →
+              ∀ (ℓ : Pool.P0001.LossSeq n) (rc₀ : Pool.P0194.RC (Pool.P0284.famM n T q A).P),
+                Real.instLE.le
+                  (Finset.univ.sum fun arr =>
+                    instHMul.hMul
+                      (Pool.P0048.wtv (Pool.P0091.pC (Pool.P0284.famM n T q A).ps (Pool.P0284.famM n T q A).q) arr)
+                      (Pool.P0217.ovf (Pool.P0284.famM n T q A) (Pool.P0284.Tp T) ℓ rc₀ arr))
+                  (instHDiv.hDiv 1 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2))
+  [theorem] Pool.P0287.xmin_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n] (q : Real),
+        Real.instLT.lt 0 q → Real.instLT.lt 0 (instHDiv.hDiv 1 (Pool.P0261.θc n (Pool.P0284.Tp T) (Pool.P0284.Kq q)).cast)
+  [theorem] Pool.P0287.Tp_mul_ovf_famM   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        instLENat.le 1 n →
+          Real.instLT.lt 0 q →
+            Real.instLE.le q (1 / 32) →
+              ∀ (ℓ : Pool.P0001.LossSeq n) (rc₀ : Pool.P0194.RC (Pool.P0284.famM n T q A).P),
+                Real.instLE.le
+                  (instHMul.hMul (Pool.P0284.Tp T).cast
+                    (Finset.univ.sum fun arr =>
+                      instHMul.hMul
+                        (Pool.P0048.wtv (Pool.P0091.pC (Pool.P0284.famM n T q A).ps (Pool.P0284.famM n T q A).q) arr)
+                        (Pool.P0217.ovf (Pool.P0284.famM n T q A) (Pool.P0284.Tp T) ℓ rc₀ arr)))
+                  (instHDiv.hDiv 1 (instHAdd.hAdd (Pool.P0284.Tp T).cast 1))
+  [theorem] Pool.P0287.notFitAll_famM   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        instLENat.le 1 n →
+          Real.instLT.lt 0 q →
+            Real.instLE.le q (1 / 32) →
+              ∀ (ℓ : Pool.P0001.LossSeq n) (rc₀ : Pool.P0194.RC (Pool.P0287.QF n T q A)),
+                Real.instLE.le
+                  (Finset.univ.sum fun ω2 =>
+                    instHMul.hMul
+                      (Pool.P0048.wtv (Pool.P0091.pC (instHDiv.hDiv 1 n.cast) (Pool.P0261.qf n (Pool.P0284.Tp T))) ω2)
+                      (Finset.univ.sum fun rc =>
+                        instHMul.hMul (Pool.P0202.pw (Pool.P0194.wR (Pool.P0287.QF n T q A)) rc)
+                          (ite
+                            (Pool.P0257.FitAll (Pool.P0287.QF n T q A) (Pool.P0284.Tp T) ℓ rc₀
+                              (Pool.P0082.ωsC (Pool.P0287.QF n T q A).E (Pool.P0284.Tp T) (Pool.P0287.QF n T q A).D
+                                (Pool.P0261.Ld (Pool.P0284.Tp T)) (Pool.P0287.QF n T q A).K ω2)
+                              (Pool.P0082.φC (Pool.P0284.Tp T) (Pool.P0287.QF n T q A).D (Pool.P0261.Ld (Pool.P0284.Tp T))
+                                (Pool.P0287.QF n T q A).K ω2)
+                              rc)
+                            0 1)))
+                  (instHDiv.hDiv 1 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2))
+  [def] Pool.P0287.QF   axioms: propext, Quot.sound, Classical.choice
+      (n T : Nat) → [inst : NeZero n] → Real → Pool.P0050.CoinAlg n → Pool.P0194.ParD n (Pool.P0261.CpG n (Pool.P0284.Tp T))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

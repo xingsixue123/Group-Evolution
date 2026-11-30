@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""review-submit <file.json>: submit your part of a review task (blind review, rebuttal, reply or final vote).
+The task's prompt gives the exact JSON format. The harness checks it at once; if something is missing it says what,
+and you fix the file and submit again. A rebuttal that revises the PR waits for the gate (can take a while: use a
+long Bash timeout, e.g. 3600000 ms)."""
+import json, sys
+sys.path.insert(0, "/opt/tools")
+from _broker import request, show  # noqa: E402
+if len(sys.argv) != 2:
+    print(__doc__); sys.exit(1)
+try:
+    payload = json.load(open(sys.argv[1]))
+except (OSError, ValueError) as e:
+    print(f"ERROR: cannot read {sys.argv[1]} as JSON: {e}"); sys.exit(1)
+sys.exit(show(request("review_submit", wait_s=5400, payload=payload)))

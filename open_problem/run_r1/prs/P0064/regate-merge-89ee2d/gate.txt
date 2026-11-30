@@ -1,0 +1,86 @@
+=== Gate report for P0064 (pool HEAD db85f53744; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, QCoin.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (29; statements printed without notations; axioms walked):
+  [theorem] Pool.P0064.expLoss_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (A : Pool.P0064.QCoinAlg n K) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq (A.toQ.expLoss ℓ t)
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (A.W ω) (Pool.P0015.E (A.play t (A.runFin ℓ t ω)) fun i => (ℓ t i).toNat.cast))
+  [def] Pool.P0064.QCoinAlg.dS   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0064.QCoinAlg n K) → DecidableEq self.S
+  [def] Pool.P0064.QCoinAlg.bits   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (A : Pool.P0064.QCoinAlg n K) → Pool.P0001.LossSeq n → Nat → A.S → Fin K → Bool
+  [def] Pool.P0064.QCoinAlg.Z   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → Pool.P0064.QCoinAlg n K → Type
+  [def] Pool.P0064.QCoinAlg.query   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0064.QCoinAlg n K) → Nat → self.S → Fin K → Fin n
+  [theorem] Pool.P0064.regret_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (A : Pool.P0064.QCoinAlg n K) (ℓ : Pool.P0001.LossSeq n) (T : Nat),
+        Eq (A.toQ.regret ℓ T)
+          (instHSub.hSub
+            ((Finset.range T).sum fun t =>
+              Finset.univ.sum fun ω =>
+                instHMul.hMul (A.W ω) (Pool.P0015.E (A.play t (A.runFin ℓ t ω)) fun i => (ℓ t i).toNat.cast))
+            (Pool.P0001.bestLoss ℓ T))
+  [def] Pool.P0064.QCoinAlg.play   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0064.QCoinAlg n K) → Nat → self.S → PMF (Fin n)
+  [theorem] Pool.P0064.W_snoc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (A : Pool.P0064.QCoinAlg n K) {t : Nat} (ω : Fin t → A.Z) (z : A.Z),
+        Eq (A.W (Fin.snoc ω z)) (instHMul.hMul (A.W ω) (PMF.instFunLike.coe A.ν z).toReal)
+  [theorem] Pool.P0064.E_pure'   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (a : α) (f : α → Real), Eq (Pool.P0015.E (PMF.pure a) f) (f a)
+  [def] Pool.P0064.QCoinAlg.fZ   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0064.QCoinAlg n K) → Fintype self.Z
+  [def] Pool.P0064.QCoinAlg.upd   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0064.QCoinAlg n K) → Nat → self.S → (Fin K → Bool) → self.Z → self.S
+  [theorem] Pool.P0064.memBits_toQ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (A : Pool.P0064.QCoinAlg n K), Eq A.toQ.memBits (Real.logb 2 (Fintype.card A.S).cast)
+  [def] Pool.P0064.QCoinAlg.toQ   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → Pool.P0064.QCoinAlg n K → Pool.P0015.QMachine n K
+  [def] Pool.P0064.QCoinAlg.runFin   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (A : Pool.P0064.QCoinAlg n K) → Pool.P0001.LossSeq n → (t : Nat) → (Fin t → A.Z) → A.S
+  [theorem] Pool.P0064.sum_split   axioms: propext, Quot.sound, Classical.choice
+      ∀ {X : Type} [inst : Fintype X] {t : Nat} (f : (Fin (instHAdd.hAdd t 1) → X) → Real),
+        Eq (Finset.univ.sum fun ω => f ω) (Finset.univ.sum fun x => Finset.univ.sum fun ω' => f (Fin.snoc ω' x))
+  [def] Pool.P0064.QCoinAlg.S   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → Pool.P0064.QCoinAlg n K → Type
+  [theorem] Pool.P0064.sum_W   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (A : Pool.P0064.QCoinAlg n K) (t : Nat), Eq (Finset.univ.sum fun ω => A.W ω) 1
+  [constructor] Pool.P0064.QCoinAlg.mk   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} →
+        (S : Type) →
+          [fS : Fintype S] →
+            [dS : DecidableEq S] →
+              (Z : Type) →
+                [fZ : Fintype Z] →
+                  PMF Z →
+                    S →
+                      (Nat → S → PMF (Fin n)) →
+                        (Nat → S → Fin K → Fin n) → (Nat → S → (Fin K → Bool) → Z → S) → Pool.P0064.QCoinAlg n K
+  [def] Pool.P0064.QCoinAlg.W   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (A : Pool.P0064.QCoinAlg n K) → {t : Nat} → (Fin t → A.Z) → Real
+  [inductive] Pool.P0064.QCoinAlg   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Type 1
+  [def] Pool.P0064.QCoinAlg.ν   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0064.QCoinAlg n K) → PMF self.Z
+  [def] Pool.P0064.QCoinAlg.fS   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0064.QCoinAlg n K) → Fintype self.S
+  [theorem] Pool.P0064.E_map'   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] (μ : PMF α) (g : α → β) (f : β → Real),
+        Eq (Pool.P0015.E (PMF.map g μ) f) (Pool.P0015.E μ fun a => f (g a))
+  [def] Pool.P0064.QCoinAlg.s0   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0064.QCoinAlg n K) → self.S
+  [theorem] Pool.P0064.E_stateDist   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (A : Pool.P0064.QCoinAlg n K) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (f : A.toQ.State → Real),
+        Eq (Pool.P0015.E (A.toQ.stateDist ℓ t) f) (Finset.univ.sum fun ω => instHMul.hMul (A.W ω) (f (A.runFin ℓ t ω)))
+  [def] Pool.P0064.Tests.ctr   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0064.QCoinAlg 2 1
+  [def] Pool.P0064.Tests.ℓ0   axioms: propext
+      Pool.P0001.LossSeq 2
+  [theorem] Pool.P0064.Tests.W_ctr   axioms: propext, Quot.sound, Classical.choice
+      ∀ (ω : Fin 2 → Bool), Eq (Pool.P0064.Tests.ctr.W ω) (1 / 4)
+  [theorem] Pool.P0064.Tests.expLoss_ctr_two   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0064.Tests.ctr.toQ.expLoss Pool.P0064.Tests.ℓ0 2) (1 / 2)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

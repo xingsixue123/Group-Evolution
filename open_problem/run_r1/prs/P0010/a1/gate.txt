@@ -1,0 +1,93 @@
+=== Gate report for P0010 (pool HEAD fc65e2bcf0; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Reductions.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (17; statements printed without notations; axioms walked):
+  [theorem] Pool.P0010.lowerBound_mono_arms   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n n₀ : Nat},
+        instLTNat.lt 0 n₀ →
+          instLENat.le n₀ n →
+            ∀ (B R : Real) (T : Nat),
+              (∀ (M : Pool.P0001.Machine n₀),
+                  Real.instLE.le M.memBits B → Exists fun ℓ => Real.instLE.le R (Pool.P0001.regret M ℓ T)) →
+                ∀ (M : Pool.P0001.Machine n),
+                  Real.instLE.le M.memBits B → Exists fun ℓ => Real.instLE.le R (Pool.P0001.regret M ℓ T)
+  [def] Pool.P0010.restrictArm   axioms: none
+      {n n₀ : Nat} → instLTNat.lt 0 n₀ → Fin n → Fin n₀
+  [theorem] Pool.P0010.exists_regret_ge_of_average   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] (w : ι → Real),
+        (∀ (i : ι), Real.instLE.le 0 (w i)) →
+          Eq (Finset.univ.sum fun i => w i) 1 →
+            ∀ (ℓ : ι → Pool.P0001.LossSeq n) (M : Pool.P0001.Machine n) (T : Nat) (R : Real),
+              Real.instLE.le R (Finset.univ.sum fun i => instHMul.hMul (w i) (Pool.P0001.regret M (ℓ i) T)) →
+                Exists fun i => And (Real.instLT.lt 0 (w i)) (Real.instLE.le R (Pool.P0001.regret M (ℓ i) T))
+  [theorem] Pool.P0010.mass_mul_cond   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α β : Type} [inst : Fintype α] [Fintype β] [inst_2 : DecidableEq β] (p : PMF α) (r : α → β) (b : β) (a : α),
+        Eq (instHMul.hMul (PMF.instFunLike.coe (PMF.map r p) b) (PMF.instFunLike.coe (Pool.P0010.cond p r b) a))
+          (ite (Eq (r a) b) (PMF.instFunLike.coe p a) 0)
+  [def] Pool.P0010.padLoss   axioms: none
+      {n n₀ : Nat} → Pool.P0001.LossSeq n₀ → Pool.P0001.LossSeq n
+  [theorem] Pool.P0010.bestLoss_padLoss   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n n₀ : Nat},
+        instLTNat.lt 0 n₀ →
+          instLENat.le n₀ n →
+            ∀ (ℓ₀ : Pool.P0001.LossSeq n₀) (T : Nat),
+              Eq (Pool.P0001.bestLoss (Pool.P0010.padLoss ℓ₀) T) (Pool.P0001.bestLoss ℓ₀ T)
+  [theorem] Pool.P0010.restrictMachine_armDist   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n n₀ : Nat} (h0 : instLTNat.lt 0 n₀) (M : Pool.P0001.Machine n) (ℓ₀ : Pool.P0001.LossSeq n₀) (t : Nat),
+        Eq ((Pool.P0010.restrictMachine h0 M).armDist ℓ₀ t)
+          (PMF.map (Pool.P0010.restrictArm h0) (M.armDist (Pool.P0010.padLoss ℓ₀) t))
+  [theorem] Pool.P0010.polylogPenaltyAt_of_fewer_arms   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Real},
+        Real.instLT.lt 0 α →
+          Real.instLE.le α 1 →
+            (∀ (C : Real) (k : Nat),
+                Exists fun δ =>
+                  And (Real.instLT.lt 0 δ)
+                    (Exists fun T₀ =>
+                      ∀ (T : Nat),
+                        instLENat.le T₀ T →
+                          Exists fun n₀ =>
+                            And (instLTNat.lt 0 n₀)
+                              (And (instLENat.le n₀ (Nat.floor (instHPow.hPow T.cast α)))
+                                (∀ (M : Pool.P0001.Machine n₀),
+                                  Real.instLE.le M.memBits
+                                      (instHMul.hMul C
+                                        (instHPow.hPow
+                                          (Real.log (instHMul.hMul (Nat.floor (instHPow.hPow T.cast α)).cast T.cast)) k)) →
+                                    Exists fun ℓ =>
+                                      Real.instLE.le
+                                        (instHMul.hMul (instHPow.hPow T.cast δ)
+                                          (instHMul.hMul (Nat.floor (instHPow.hPow T.cast α)).cast T.cast).sqrt)
+                                        (Pool.P0001.regret M ℓ T))))) →
+              Pool.P0001.PolylogPenaltyAt α
+  [theorem] Pool.P0010.map_apply_fin   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α β : Type} [inst : Fintype α] [Fintype β] [inst_2 : DecidableEq β] (p : PMF α) (r : α → β) (b : β),
+        Eq (PMF.instFunLike.coe (PMF.map r p) b) (Finset.univ.sum fun a => ite (Eq (r a) b) (PMF.instFunLike.coe p a) 0)
+  [theorem] Pool.P0010.restrictMachine_isHomogeneous   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n n₀ : Nat} (h0 : instLTNat.lt 0 n₀) (M : Pool.P0001.Machine n),
+        M.IsHomogeneous → (Pool.P0010.restrictMachine h0 M).IsHomogeneous
+  [def] Pool.P0010.restrictMachine   axioms: propext, Quot.sound, Classical.choice
+      {n n₀ : Nat} → instLTNat.lt 0 n₀ → Pool.P0001.Machine n → Pool.P0001.Machine n₀
+  [theorem] Pool.P0010.memBits_restrictMachine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n n₀ : Nat} (h0 : instLTNat.lt 0 n₀) (M : Pool.P0001.Machine n),
+        Eq (Pool.P0010.restrictMachine h0 M).memBits M.memBits
+  [theorem] Pool.P0010.regret_restrictMachine_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n n₀ : Nat} (h0 : instLTNat.lt 0 n₀),
+        instLENat.le n₀ n →
+          ∀ (M : Pool.P0001.Machine n) (ℓ₀ : Pool.P0001.LossSeq n₀) (T : Nat),
+            Real.instLE.le (Pool.P0001.regret (Pool.P0010.restrictMachine h0 M) ℓ₀ T)
+              (Pool.P0001.regret M (Pool.P0010.padLoss ℓ₀) T)
+  [theorem] Pool.P0010.bind_map_cond   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α β γ : Type} [inst : Fintype α] [Fintype β] [inst_2 : DecidableEq β] (p : PMF α) (r : α → β) (f : β → α → PMF γ)
+        (g : α → PMF γ),
+        (∀ (a : α), Eq (f (r a) a) (g a)) → Eq ((PMF.map r p).bind fun b => (Pool.P0010.cond p r b).bind (f b)) (p.bind g)
+  [theorem] Pool.P0010.restrictMachine_stateDist   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n n₀ : Nat} (h0 : instLTNat.lt 0 n₀) (M : Pool.P0001.Machine n) (ℓ₀ : Pool.P0001.LossSeq n₀) (t : Nat),
+        Eq ((Pool.P0010.restrictMachine h0 M).stateDist ℓ₀ t) (M.stateDist (Pool.P0010.padLoss ℓ₀) t)
+  [def] Pool.P0010.cond   axioms: propext, Quot.sound, Classical.choice
+      {α β : Type} → [Fintype α] → [DecidableEq β] → PMF α → (α → β) → β → PMF α
+  [theorem] Pool.P0010.restrictMachine_expLoss_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n n₀ : Nat} (h0 : instLTNat.lt 0 n₀) (M : Pool.P0001.Machine n) (ℓ₀ : Pool.P0001.LossSeq n₀) (t : Nat),
+        Real.instLE.le ((Pool.P0010.restrictMachine h0 M).expLoss ℓ₀ t) (M.expLoss (Pool.P0010.padLoss ℓ₀) t)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

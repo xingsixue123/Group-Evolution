@@ -1,0 +1,316 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 18832,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "ProbingCost.lean",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "8698d92f65255ab4eb6d367b6b27fad0dd988567e7df8da855eacf0c61ae046f",
+ "head": "b9fbea1d21e498f6dd5236964c1953d46d25aaf0",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0024"
+  ],
+  "tags": [
+   "exploration",
+   "probing",
+   "infrastructure",
+   "upper-bound"
+  ],
+  "title": "Adaptive probe rates: summation by parts for non-increasing rates, and a running-maximum probing-cost bound (exponential profile)",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.expRate",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [],
+   "statement": "Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2478058063",
+   "value_hash": "2943791066"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.expRate_antitone",
+   "external_refs": 151,
+   "kind": "theorem",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [
+    "Pool.P0033.expRate"
+   ],
+   "statement": "\u2200 {A \u03b7 \u03b8 : Real}, Real.instLE.le 0 A \u2192 Real.instLE.le 0 \u03b7 \u2192 Antitone (Pool.P0033.expRate A \u03b7 \u03b8)",
+   "stmt_deps": [
+    "Pool.P0033.expRate"
+   ],
+   "type_hash": "1876054227",
+   "value_hash": "3417148034"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.expPot",
+   "external_refs": 21,
+   "kind": "def",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [],
+   "statement": "Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2368884328",
+   "value_hash": "2800860016"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.sum_rate_mul_incr_le_runningMax",
+   "external_refs": 152,
+   "kind": "theorem",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [
+    "Pool.P0033.abel_nonpos"
+   ],
+   "statement": "\u2200 (\u03c6 : Real \u2192 Real),\n  (\u2200 (u : Real), Real.instLE.le 0 (\u03c6 u)) \u2192\n    Antitone \u03c6 \u2192\n      \u2200 (G M : Nat \u2192 Real),\n        (\u2200 (t : Nat), Real.instLE.le (G t) (M t)) \u2192\n          Monotone M \u2192\n            Eq (M 0) (G 0) \u2192\n              \u2200 (N : Nat),\n                Real.instLE.le\n                  ((Finset.range N).sum fun t => instHMul.hMul (\u03c6 (M t)) (instHSub.hSub (G (instHAdd.hAdd t 1)) (G t)))\n                  ((Finset.range N).sum fun t => instHMul.hMul (\u03c6 (M t)) (instHSub.hSub (M (instHAdd.hAdd t 1)) (M t)))",
+   "stmt_deps": [],
+   "type_hash": "1026043580",
+   "value_hash": "331313520"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.probing_cost_le_of_nonneg",
+   "external_refs": 178,
+   "kind": "theorem",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [
+    "Pool.P0033.expRate",
+    "Pool.P0033.probing_cost_le"
+   ],
+   "statement": "\u2200 {A \u03b7 \u03b8 c : Real},\n  Real.instLE.le 0 A \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      Real.instLE.le 0 \u03b8 \u2192\n        \u2200 (G M : Nat \u2192 Real),\n          (\u2200 (t : Nat), Real.instLE.le (G t) (M t)) \u2192\n            Monotone M \u2192\n              Eq (M 0) (G 0) \u2192\n                Real.instLE.le 0 (M 0) \u2192\n                  (\u2200 (t : Nat), Real.instLE.le (M (instHAdd.hAdd t 1)) (instHAdd.hAdd (M t) c)) \u2192\n                    \u2200 (N : Nat),\n                      Real.instLE.le\n                        ((Finset.range N).sum fun t =>\n                          instHMul.hMul (Pool.P0033.expRate A \u03b7 \u03b8 (M t)) (instHSub.hSub (G (instHAdd.hAdd t 1)) (G t)))\n                        (instHMul.hMul (instHMul.hMul A (Real.exp (instHMul.hMul \u03b7 c)))\n                          (instHAdd.hAdd \u03b8 (instHDiv.hDiv 1 \u03b7)))",
+   "stmt_deps": [
+    "Pool.P0033.expRate"
+   ],
+   "type_hash": "447557292",
+   "value_hash": "235142802"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.abel_le",
+   "external_refs": 152,
+   "kind": "theorem",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [],
+   "statement": "\u2200 (r x : Nat \u2192 Real),\n  (\u2200 (t : Nat), Real.instLE.le (r (instHAdd.hAdd t 1)) (r t)) \u2192\n    Eq (x 0) 0 \u2192\n      (\u2200 (t : Nat), Real.instLE.le (x t) 0) \u2192\n        \u2200 (N : Nat),\n          Real.instLE.le\n            ((Finset.range (instHAdd.hAdd N 1)).sum fun t =>\n              instHMul.hMul (r t) (instHSub.hSub (x (instHAdd.hAdd t 1)) (x t)))\n            (instHMul.hMul (r N) (x (instHAdd.hAdd N 1)))",
+   "stmt_deps": [],
+   "type_hash": "2459848661",
+   "value_hash": "2553219437"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.expRate_mul_le_expPot",
+   "external_refs": 273,
+   "kind": "theorem",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [
+    "Pool.P0033.expRate",
+    "Pool.P0033.expPot"
+   ],
+   "statement": "\u2200 {A \u03b7 \u03b8 c : Real},\n  Real.instLE.le 0 A \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      \u2200 {a b : Real},\n        Real.instLE.le a b \u2192\n          Real.instLE.le b (instHAdd.hAdd a c) \u2192\n            Real.instLE.le (instHMul.hMul (Pool.P0033.expRate A \u03b7 \u03b8 a) (instHSub.hSub b a))\n              (instHSub.hSub (Pool.P0033.expPot A \u03b7 \u03b8 c b) (Pool.P0033.expPot A \u03b7 \u03b8 c a))",
+   "stmt_deps": [
+    "Pool.P0033.expRate",
+    "Pool.P0033.expPot"
+   ],
+   "type_hash": "1786781072",
+   "value_hash": "1231823355"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.expRate_nonneg",
+   "external_refs": 26,
+   "kind": "theorem",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [],
+   "statement": "\u2200 {A \u03b7 \u03b8 : Real}, Real.instLE.le 0 A \u2192 \u2200 (u : Real), Real.instLE.le 0 (Pool.P0033.expRate A \u03b7 \u03b8 u)",
+   "stmt_deps": [
+    "Pool.P0033.expRate"
+   ],
+   "type_hash": "3930724033",
+   "value_hash": "3657085466"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.sum_rate_mul_runningMax_incr_le",
+   "external_refs": 136,
+   "kind": "theorem",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [],
+   "statement": "\u2200 (\u03c6 \u03a8 : Real \u2192 Real) (M : Nat \u2192 Real),\n  (\u2200 (t : Nat),\n      Real.instLE.le (instHMul.hMul (\u03c6 (M t)) (instHSub.hSub (M (instHAdd.hAdd t 1)) (M t)))\n        (instHSub.hSub (\u03a8 (M (instHAdd.hAdd t 1))) (\u03a8 (M t)))) \u2192\n    \u2200 (N : Nat),\n      Real.instLE.le\n        ((Finset.range N).sum fun t => instHMul.hMul (\u03c6 (M t)) (instHSub.hSub (M (instHAdd.hAdd t 1)) (M t)))\n        (instHSub.hSub (\u03a8 (M N)) (\u03a8 (M 0)))",
+   "stmt_deps": [],
+   "type_hash": "2302134234",
+   "value_hash": "764810830"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.probing_cost_le",
+   "external_refs": 224,
+   "kind": "theorem",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [
+    "Pool.P0033.expRate",
+    "Pool.P0033.expRate_mul_le_expPot",
+    "Pool.P0033.sum_rate_mul_runningMax_incr_le",
+    "Pool.P0033.expRate_antitone",
+    "Pool.P0033.expPot",
+    "Pool.P0033.sum_rate_mul_incr_le_runningMax",
+    "Pool.P0033.expRate_nonneg"
+   ],
+   "statement": "\u2200 {A \u03b7 \u03b8 c : Real},\n  Real.instLE.le 0 A \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      \u2200 (G M : Nat \u2192 Real),\n        (\u2200 (t : Nat), Real.instLE.le (G t) (M t)) \u2192\n          Monotone M \u2192\n            Eq (M 0) (G 0) \u2192\n              (\u2200 (t : Nat), Real.instLE.le (M (instHAdd.hAdd t 1)) (instHAdd.hAdd (M t) c)) \u2192\n                \u2200 (N : Nat),\n                  Real.instLE.le\n                    ((Finset.range N).sum fun t =>\n                      instHMul.hMul (Pool.P0033.expRate A \u03b7 \u03b8 (M t)) (instHSub.hSub (G (instHAdd.hAdd t 1)) (G t)))\n                    (instHMul.hMul (instHMul.hMul A (Real.exp (instHMul.hMul \u03b7 c)))\n                      (instHAdd.hAdd (instHSub.hSub (Real.instMin.min (M N) \u03b8) (Real.instMin.min (M 0) \u03b8))\n                        (instHDiv.hDiv 1 \u03b7)))",
+   "stmt_deps": [
+    "Pool.P0033.expRate"
+   ],
+   "type_hash": "2061044065",
+   "value_hash": "2050734393"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.abel_nonpos",
+   "external_refs": 40,
+   "kind": "theorem",
+   "module": "Pool.P0033.ProbingCost",
+   "proof_deps": [
+    "Pool.P0033.abel_le"
+   ],
+   "statement": "\u2200 (r x : Nat \u2192 Real),\n  (\u2200 (t : Nat), Real.instLE.le 0 (r t)) \u2192\n    (\u2200 (t : Nat), Real.instLE.le (r (instHAdd.hAdd t 1)) (r t)) \u2192\n      Eq (x 0) 0 \u2192\n        (\u2200 (t : Nat), Real.instLE.le (x t) 0) \u2192\n          \u2200 (N : Nat),\n            Real.instLE.le\n              ((Finset.range N).sum fun t => instHMul.hMul (r t) (instHSub.hSub (x (instHAdd.hAdd t 1)) (x t))) 0",
+   "stmt_deps": [],
+   "type_hash": "831176863",
+   "value_hash": "2833272454"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.abel_fails_without_nonpos",
+   "external_refs": 146,
+   "kind": "theorem",
+   "module": "Pool.P0033.Tests",
+   "proof_deps": [],
+   "statement": "Not\n  (\u2200 (r x : Nat \u2192 Real),\n    (\u2200 (t : Nat), Real.instLE.le 0 (r t)) \u2192\n      (\u2200 (t : Nat), Real.instLE.le (r (instHAdd.hAdd t 1)) (r t)) \u2192\n        Eq (x 0) 0 \u2192\n          Real.instLE.le\n            ((Finset.range 1).sum fun t => instHMul.hMul (r t) (instHSub.hSub (x (instHAdd.hAdd t 1)) (x t))) 0)",
+   "stmt_deps": [],
+   "type_hash": "1336789630",
+   "value_hash": "3080885161"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.probing_cost_instance",
+   "external_refs": 170,
+   "kind": "theorem",
+   "module": "Pool.P0033.Tests",
+   "proof_deps": [
+    "Pool.P0033.expRate",
+    "Pool.P0033.probing_cost_le"
+   ],
+   "statement": "\u2200 (N : Nat),\n  Real.instLE.le\n    ((Finset.range N).sum fun t =>\n      instHMul.hMul (Pool.P0033.expRate 1 1 0 t.cast) (instHSub.hSub (instHAdd.hAdd t 1).cast t.cast))\n    (Real.exp 1)",
+   "stmt_deps": [
+    "Pool.P0033.expRate"
+   ],
+   "type_hash": "2434613020",
+   "value_hash": "1332101160"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0033.abel_fails_without_antitone",
+   "external_refs": 151,
+   "kind": "theorem",
+   "module": "Pool.P0033.Tests",
+   "proof_deps": [],
+   "statement": "Not\n  (\u2200 (r x : Nat \u2192 Real),\n    (\u2200 (t : Nat), Real.instLE.le 0 (r t)) \u2192\n      Eq (x 0) 0 \u2192\n        (\u2200 (t : Nat), Real.instLE.le (x t) 0) \u2192\n          Real.instLE.le\n            ((Finset.range 2).sum fun t => instHMul.hMul (r t) (instHSub.hSub (x (instHAdd.hAdd t 1)) (x t))) 0)",
+   "stmt_deps": [],
+   "type_hash": "2205437589",
+   "value_hash": "2347719525"
+  }
+ ],
+ "lines": 271,
+ "modules": [
+  "Pool.P0033.ProbingCost",
+  "Pool.P0033.Tests"
+ ],
+ "pr": "P0033",
+ "replay": {
+  "Pool.P0033.ProbingCost": {
+   "constants": 11,
+   "ok": true,
+   "replay": "Pool.P0033.ProbingCost"
+  },
+  "Pool.P0033.Tests": {
+   "constants": 3,
+   "ok": true,
+   "replay": "Pool.P0033.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793759842.9134743,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 35.5,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0033-revision-b66851/ws"
+}

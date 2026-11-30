@@ -1,0 +1,287 @@
+=== Gate report for P0031 (pool HEAD 2ec0e30c92; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: MergeCore.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (63; statements printed without notations; axioms walked):
+  [def] Pool.P0031.pivot   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [inst : LinearOrder ι] →
+          (c : ι → Nat → Real) →
+            (E : ι → Nat) →
+              (t : Nat) →
+                (μ : Real) →
+                  (s : Nat) → (F : Finset ι) → (st : Pool.P0031.St ι) → (Pool.P0031.cand c E t μ s F st).Nonempty → ι
+  [theorem] Pool.P0031.chainLoss_map_piv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [LinearOrder ι] (c : ι → Nat → Real) (E : ι → Nat) (t : Nat) (piv : List ι),
+        Eq (Pool.P0031.chainLoss c t (List.map (fun p => { fst := p, snd := E p }) piv)) (Pool.P0031.pivChain c E t piv)
+  [theorem] Pool.P0031.Inv.pivF   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι}
+        {st : Pool.P0031.St ι},
+        Pool.P0031.Inv c E t μ F Q st → ∀ (p : ι), List.instMembership.mem st.piv p → SetLike.instMembership.mem F p
+  [theorem] Pool.P0031.card_next_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s s' : Nat} {F : Finset ι}
+        {st : Pool.P0031.St ι},
+        Pool.P0031.Good st →
+          instLENat.le s' (Finset.instSDiff.sdiff st.W (Pool.P0031.R c E t μ s st)).card →
+            (Pool.P0031.cand c E t μ s F st).Nonempty →
+              instLENat.le st.W.card
+                (instHAdd.hAdd
+                  (instHAdd.hAdd (instHAdd.hAdd (Pool.P0031.next c E t μ s F st).W.card (Pool.P0031.R c E t μ s st).card) s')
+                  s)
+  [theorem] Pool.P0031.run_W_subset   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s : Nat} {F : Finset ι}
+        (Q : Finset ι) (k : Nat), Finset.instPartialOrder.le (Pool.P0031.run Q k).W Q
+  [def] Pool.P0031.St.piv   axioms: propext, Quot.sound
+      {ι : Type} → Pool.P0031.St ι → List ι
+  [theorem] Pool.P0031.E_le_of_key_lt   axioms: propext, Quot.sound
+      ∀ {ι : Type} [inst : LinearOrder ι] {E : ι → Nat} {i j : ι},
+        (Prod.Lex.instLT Nat ι).lt (Pool.P0031.key E i) (Pool.P0031.key E j) → instLENat.le (E i) (E j)
+  [theorem] Pool.P0031.next_W_subset   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s : Nat} {F : Finset ι}
+        (st : Pool.P0031.St ι), Finset.instPartialOrder.le (Pool.P0031.next c E t μ s F st).W st.W
+  [theorem] Pool.P0031.Inv.before   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι}
+        {st : Pool.P0031.St ι},
+        Pool.P0031.Inv c E t μ F Q st →
+          ∀ (i : ι),
+            SetLike.instMembership.mem st.W i →
+              ∀ (p : ι),
+                Option.instMembership.mem st.piv.head? p →
+                  (Prod.Lex.instLT Nat ι).lt (Pool.P0031.key E i) (Pool.P0031.key E p)
+  [inductive] Pool.P0031.Inv   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [LinearOrder ι] → (ι → Nat → Real) → (ι → Nat) → Nat → Real → Finset ι → Finset ι → Pool.P0031.St ι → Prop
+  [theorem] Pool.P0031.L_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [LinearOrder ι] (c : ι → Nat → Real),
+        (∀ (i : ι) (e : Nat), Real.instLE.le 0 (c i e)) → ∀ (i : ι) (a b : Nat), Real.instLE.le 0 (Pool.P0031.L c i a b)
+  [theorem] Pool.P0031.card_evicted_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s s' : Nat}
+        {F Q : Finset ι},
+        (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+          (∀ (i : ι) (e : Nat), Real.instLE.le 0 (c i e)) →
+            (∀ (i : ι) (e : Nat), Real.instLE.le (c i e) 1) →
+              ∀ (a ρ : Nat),
+                Real.instLE.le t.cast (instHMul.hMul μ (instHPow.hPow 2 ρ)) →
+                  instLENat.le (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul ρ (instHAdd.hAdd (instHAdd.hAdd a s') s)) a) s)
+                      Q.card →
+                    (∀ (k : Nat), instLENat.le k ρ → Pool.P0031.Good (Pool.P0031.run Q k)) →
+                      instLENat.le (instHSub.hSub a F.card) (Pool.P0031.evicted c E t μ Q F).card
+  [def] Pool.P0031.evicted   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [LinearOrder ι] → (ι → Nat → Real) → (ι → Nat) → Nat → Real → Finset ι → Finset ι → Finset ι
+  [def] Pool.P0031.top   axioms: none
+      {ι : Type} → (ι → Nat) → Nat → List ι → Nat
+  [theorem] Pool.P0031.next_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s : Nat} {F Q : Finset ι},
+        (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+          ∀ {st : Pool.P0031.St ι},
+            Pool.P0031.Inv c E t μ F Q st →
+              (Pool.P0031.cand c E t μ s F st).Nonempty → Pool.P0031.Inv c E t μ F Q (Pool.P0031.next c E t μ s F st)
+  [theorem] Pool.P0031.L_add   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [LinearOrder ι] (c : ι → Nat → Real) {i : ι} {a b d : Nat},
+        instLENat.le a b →
+          instLENat.le b d → Eq (instHAdd.hAdd (Pool.P0031.L c i a b) (Pool.P0031.L c i b d)) (Pool.P0031.L c i a d)
+  [def] Pool.P0031.Admissible   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → (ι → Nat) → Nat → Finset ι → ι → List (Prod ι Nat) → Prop
+  [theorem] Pool.P0031.top_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι},
+        (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+          ∀ {st : Pool.P0031.St ι}, Pool.P0031.Inv c E t μ F Q st → instLENat.le (Pool.P0031.top E t st.piv) t
+  [theorem] Pool.P0031.Inv.pivQ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι}
+        {st : Pool.P0031.St ι},
+        Pool.P0031.Inv c E t μ F Q st → ∀ (p : ι), List.instMembership.mem st.piv p → SetLike.instMembership.mem Q p
+  [def] Pool.P0031.R   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [LinearOrder ι] → (ι → Nat → Real) → (ι → Nat) → Nat → Real → Nat → Pool.P0031.St ι → Finset ι
+  [def] Pool.P0031.St.W   axioms: propext, Quot.sound
+      {ι : Type} → Pool.P0031.St ι → Finset ι
+  [theorem] Pool.P0031.cand_nonempty_of_good   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s s' : Nat} {F : Finset ι}
+        {st : Pool.P0031.St ι},
+        Pool.P0031.Good st →
+          instLENat.le s' (Finset.instSDiff.sdiff st.W (Pool.P0031.R c E t μ s st)).card →
+            (Pool.P0031.cand c E t μ s F st).Nonempty
+  [def] Pool.P0031.chainLoss   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → (ι → Nat → Real) → Nat → List (Prod ι Nat) → Real
+  [theorem] Pool.P0031.Inv.sub   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι}
+        {st : Pool.P0031.St ι}, Pool.P0031.Inv c E t μ F Q st → Finset.instPartialOrder.le st.W Q
+  [theorem] Pool.P0031.coveredBy_of_mem_D   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι},
+        (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+          ∀ {st : Pool.P0031.St ι},
+            Pool.P0031.Inv c E t μ F Q st →
+              ∀ {i j : ι},
+                SetLike.instMembership.mem st.W i →
+                  SetLike.instMembership.mem (Pool.P0031.D c E t μ st i) j →
+                    SetLike.instMembership.mem F j → Pool.P0031.CoveredBy c E t μ F i
+  [theorem] Pool.P0031.pivot_max   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] (c : ι → Nat → Real) (E : ι → Nat) (t : Nat) (μ : Real) (s : Nat) (F : Finset ι)
+        (st : Pool.P0031.St ι) (h : (Pool.P0031.cand c E t μ s F st).Nonempty) (x : ι),
+        SetLike.instMembership.mem (Pool.P0031.cand c E t μ s F st) x →
+          (Prod.Lex.instLE Nat ι).le (Pool.P0031.key E x) (Pool.P0031.key E (Pool.P0031.pivot c E t μ s F st h))
+  [theorem] Pool.P0031.card_sdiff_R_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s : Nat} {F Q : Finset ι},
+        (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+          (∀ (i : ι) (e : Nat), Real.instLE.le 0 (c i e)) →
+            (∀ (i : ι) (e : Nat), Real.instLE.le (c i e) 1) →
+              ∀ {st : Pool.P0031.St ι},
+                Pool.P0031.Inv c E t μ F Q st →
+                  Real.instLE.le t.cast (instHMul.hMul μ (instHPow.hPow 2 st.piv.length)) →
+                    instLENat.le (Finset.instSDiff.sdiff st.W (Pool.P0031.R c E t μ s st)).card s
+  [def] Pool.P0031.L   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → (ι → Nat → Real) → ι → Nat → Nat → Real
+  [theorem] Pool.P0031.key_injective   axioms: Quot.sound
+      ∀ {ι : Type} (E : ι → Nat), Function.Injective (Pool.P0031.key E)
+  [constructor] Pool.P0031.Inv.mk   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι}
+        {st : Pool.P0031.St ι},
+        Finset.instPartialOrder.le st.W Q →
+          (∀ (p : ι), List.instMembership.mem st.piv p → SetLike.instMembership.mem F p) →
+            (∀ (p : ι), List.instMembership.mem st.piv p → SetLike.instMembership.mem Q p) →
+              List.IsChain (fun a b => (Prod.Lex.instLT Nat ι).lt (Pool.P0031.key E a) (Pool.P0031.key E b)) st.piv →
+                (∀ (i : ι),
+                    SetLike.instMembership.mem st.W i →
+                      ∀ (p : ι),
+                        Option.instMembership.mem st.piv.head? p →
+                          (Prod.Lex.instLT Nat ι).lt (Pool.P0031.key E i) (Pool.P0031.key E p)) →
+                  (∀ (i : ι),
+                      SetLike.instMembership.mem st.W i →
+                        Real.instLE.le
+                          (instHAdd.hAdd (Pool.P0031.pivChain c E t st.piv)
+                            (instHMul.hMul μ (instHSub.hSub (instHPow.hPow 2 st.piv.length) 1)))
+                          (Pool.P0031.L c i (Pool.P0031.top E t st.piv) t)) →
+                    Pool.P0031.Inv c E t μ F Q st
+  [theorem] Pool.P0031.card_D_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s : Nat}
+        {st : Pool.P0031.St ι} {j : ι},
+        SetLike.instMembership.mem st.W j →
+          Not (SetLike.instMembership.mem (Pool.P0031.R c E t μ s st) j) → instLTNat.lt (Pool.P0031.D c E t μ st j).card s
+  [theorem] Pool.P0031.E_le_of_key_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {E : ι → Nat} {i j : ι},
+        (Prod.Lex.instLE Nat ι).le (Pool.P0031.key E i) (Pool.P0031.key E j) → instLENat.le (E i) (E j)
+  [theorem] Pool.P0031.run_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s : Nat} {F : Finset ι}
+        (Q : Finset ι) (k : Nat), Eq (Pool.P0031.run Q (instHAdd.hAdd k 1)) (Pool.P0031.next c E t μ s F (Pool.P0031.run Q k))
+  [def] Pool.P0031.Good   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] →
+          {c : ι → Nat → Real} →
+            {E : ι → Nat} → {t : Nat} → {μ : Real} → {s s' : Nat} → {F : Finset ι} → Pool.P0031.St ι → Prop
+  [def] Pool.P0031.D   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [LinearOrder ι] → (ι → Nat → Real) → (ι → Nat) → Nat → Real → Pool.P0031.St ι → ι → Finset ι
+  [theorem] Pool.P0031.E_le_top   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι},
+        (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+          ∀ {st : Pool.P0031.St ι},
+            Pool.P0031.Inv c E t μ F Q st →
+              ∀ {i : ι}, SetLike.instMembership.mem st.W i → instLENat.le (E i) (Pool.P0031.top E t st.piv)
+  [def] Pool.P0031.run   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] →
+          {c : ι → Nat → Real} →
+            {E : ι → Nat} → {t : Nat} → {μ : Real} → {s : Nat} → {F : Finset ι} → Finset ι → Nat → Pool.P0031.St ι
+  [theorem] Pool.P0031.Inv.bound   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι}
+        {st : Pool.P0031.St ι},
+        Pool.P0031.Inv c E t μ F Q st →
+          ∀ (i : ι),
+            SetLike.instMembership.mem st.W i →
+              Real.instLE.le
+                (instHAdd.hAdd (Pool.P0031.pivChain c E t st.piv)
+                  (instHMul.hMul μ (instHSub.hSub (instHPow.hPow 2 st.piv.length) 1)))
+                (Pool.P0031.L c i (Pool.P0031.top E t st.piv) t)
+  [theorem] Pool.P0031.L_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [LinearOrder ι] (c : ι → Nat → Real),
+        (∀ (i : ι) (e : Nat), Real.instLE.le (c i e) 1) →
+          ∀ (i : ι) (a b : Nat), Real.instLE.le (Pool.P0031.L c i a b) (instHSub.hSub b a).cast
+  [def] Pool.P0031.CoveredBy   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → (ι → Nat → Real) → (ι → Nat) → Nat → Real → Finset ι → ι → Prop
+  [def] Pool.P0031.slack   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → Real → Pool.P0031.St ι → Real
+  [theorem] Pool.P0031.Inv.sorted   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F Q : Finset ι}
+        {st : Pool.P0031.St ι},
+        Pool.P0031.Inv c E t μ F Q st →
+          List.IsChain (fun a b => (Prod.Lex.instLT Nat ι).lt (Pool.P0031.key E a) (Pool.P0031.key E b)) st.piv
+  [def] Pool.P0031.cand   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [LinearOrder ι] → (ι → Nat → Real) → (ι → Nat) → Nat → Real → Nat → Finset ι → Pool.P0031.St ι → Finset ι
+  [def] Pool.P0031.key   axioms: Quot.sound
+      {ι : Type} → (ι → Nat) → ι → Lex (Prod Nat ι)
+  [theorem] Pool.P0031.pivot_mem   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] (c : ι → Nat → Real) (E : ι → Nat) (t : Nat) (μ : Real) (s : Nat) (F : Finset ι)
+        (st : Pool.P0031.St ι) (h : (Pool.P0031.cand c E t μ s F st).Nonempty),
+        SetLike.instMembership.mem (Pool.P0031.cand c E t μ s F st) (Pool.P0031.pivot c E t μ s F st h)
+  [theorem] Pool.P0031.next_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s : Nat} {F : Finset ι}
+        {st : Pool.P0031.St ι} (h : (Pool.P0031.cand c E t μ s F st).Nonempty),
+        Eq (Pool.P0031.next c E t μ s F st)
+          {
+            W :=
+              Finset.instSDiff.sdiff st.W
+                (Finset.instUnion.union
+                  (Finset.instUnion.union (Pool.P0031.R c E t μ s st)
+                    (Pool.P0031.O c E t μ s st (Pool.P0031.pivot c E t μ s F st h)))
+                  (Pool.P0031.D c E t μ st (Pool.P0031.pivot c E t μ s F st h))),
+            piv := List.cons (Pool.P0031.pivot c E t μ s F st h) st.piv }
+  [def] Pool.P0031.nextStart   axioms: none
+      {ι : Type} → Nat → List (Prod ι Nat) → Nat
+  [def] Pool.P0031.pivChain   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → (ι → Nat → Real) → (ι → Nat) → Nat → List ι → Real
+  [inductive] Pool.P0031.St   axioms: propext, Quot.sound
+      Type → Type
+  [theorem] Pool.P0031.isChain_map_piv   axioms: propext, Quot.sound
+      ∀ {ι : Type} [inst : LinearOrder ι] {E : ι → Nat} {piv : List ι},
+        List.IsChain (fun a b => (Prod.Lex.instLT Nat ι).lt (Pool.P0031.key E a) (Pool.P0031.key E b)) piv →
+          List.IsChain (fun x y => instLENat.le x.snd y.snd) (List.map (fun p => { fst := p, snd := E p }) piv)
+  [theorem] Pool.P0031.R_run_subset   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s : Nat} {F : Finset ι}
+        (Q : Finset ι) (k : Nat), Finset.instPartialOrder.le (Pool.P0031.R c E t μ s (Pool.P0031.run Q k)) Q
+  [theorem] Pool.P0031.card_O_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s s' : Nat} {F : Finset ι}
+        {st : Pool.P0031.St ι},
+        Pool.P0031.Good st →
+          instLENat.le s' (Finset.instSDiff.sdiff st.W (Pool.P0031.R c E t μ s st)).card →
+            ∀ (h : (Pool.P0031.cand c E t μ s F st).Nonempty),
+              instLENat.le (Pool.P0031.O c E t μ s st (Pool.P0031.pivot c E t μ s F st h)).card s'
+  [theorem] Pool.P0031.inv_init   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {F : Finset ι}
+        (Q : Finset ι), Pool.P0031.Inv c E t μ F Q { W := Q, piv := List.nil }
+  [theorem] Pool.P0031.exists_level_covered   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] {c : ι → Nat → Real} {E : ι → Nat} {t : Nat} {μ : Real} {s s' : Nat}
+        {F Q : Finset ι},
+        (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+          (∀ (i : ι) (e : Nat), Real.instLE.le 0 (c i e)) →
+            (∀ (i : ι) (e : Nat), Real.instLE.le (c i e) 1) →
+              ∀ (a ρ : Nat),
+                Real.instLE.le t.cast (instHMul.hMul μ (instHPow.hPow 2 ρ)) →
+                  instLENat.le (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul ρ (instHAdd.hAdd (instHAdd.hAdd a s') s)) a) s)
+                      Q.card →
+                    (∀ (k : Nat), instLENat.le k ρ → Pool.P0031.Good (Pool.P0031.run Q k)) →
+                      Exists fun k =>
+                        And (instLENat.le k ρ)
+                          (And (instLENat.le a (Pool.P0031.R c E t μ s (Pool.P0031.run Q k)).card)
+                            (∀ (i : ι),
+                              SetLike.instMembership.mem (Pool.P0031.R c E t μ s (Pool.P0031.run Q k)) i →
+                                Pool.P0031.CoveredBy c E t μ F i))
+  [def] Pool.P0031.O   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [LinearOrder ι] → (ι → Nat → Real) → (ι → Nat) → Nat → Real → Nat → Pool.P0031.St ι → ι → Finset ι
+  [constructor] Pool.P0031.St.mk   axioms: propext, Quot.sound
+      {ι : Type} → Finset ι → List ι → Pool.P0031.St ι
+  [def] Pool.P0031.next   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] → (ι → Nat → Real) → (ι → Nat) → Nat → Real → Nat → Finset ι → Pool.P0031.St ι → Pool.P0031.St ι
+  [def] Pool.P0031.testGood   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Real
+  [theorem] Pool.P0031.test_not_covered   axioms: propext, Quot.sound, Classical.choice
+      Not (Pool.P0031.CoveredBy Pool.P0031.testBad Pool.P0031.testE 3 (1 / 2) (Finset.instSingleton.singleton 0) 1)
+  [theorem] Pool.P0031.test_covered   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0031.CoveredBy Pool.P0031.testGood Pool.P0031.testE 3 1 (Finset.instSingleton.singleton 0) 1
+  [def] Pool.P0031.testBad   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Real
+  [theorem] Pool.P0031.chainLoss_const   axioms: propext, Quot.sound, Classical.choice
+      ∀ (c : Nat → Nat → Real) (t f : Nat) (ch : List (Prod Nat Nat)) (a : Nat),
+        Eq (Option.map Prod.snd ch.head?) (Option.some a) →
+          (∀ (x : Prod Nat Nat), List.instMembership.mem ch x → And (Eq x.fst f) (instLENat.le x.snd t)) →
+            List.IsChain (fun x y => instLENat.le x.snd y.snd) ch → Eq (Pool.P0031.chainLoss c t ch) (Pool.P0031.L c f a t)
+  [def] Pool.P0031.testE   axioms: none
+      Nat → Nat
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

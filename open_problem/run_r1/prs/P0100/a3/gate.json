@@ -1,0 +1,432 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 25172,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "FreedmanCoins.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "1afacc81b8ab38b7e4e99c62332b60d852ece58cb52ed46ac9d879fff883cb7b",
+ "head": "8389a48c429ef17c30b8a76ffcfa57b3a5d1f4b1",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0092",
+   "P0064",
+   "P0016",
+   "P0023"
+  ],
+  "tags": [
+   "concentration",
+   "infrastructure",
+   "coins",
+   "upper-bound"
+  ],
+  "title": "Freedman (variance-adaptive) bound for adapted sums of i.i.d. coins in P0064/P0092's coin representation: P(runSum \u2212 \u03ba\u00b7runV \u2265 x/\u03ba) \u2264 e^{\u2212x}, hypotheses only on positive-weight prefixes; importance-weighted estimates with probe rate r: underestimation \u2264 2\u221a(T log(1/\u03b4)/r) when r\u00b7log(1/\u03b4) \u2264 T, overestimation the same when log(1/\u03b4) \u2264 r\u00b7T (vs (1/r)\u221aT from range-based Azuma)",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.runV",
+   "external_refs": 18,
+   "kind": "def",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) \u2192 (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2292574107",
+   "value_hash": "1371775760"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.runV_const",
+   "external_refs": 90,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0100.runV"
+   ],
+   "statement": "\u2200 {Z : Type} (v : Real) (t : Nat) (\u03c9 : Fin t \u2192 Z), Eq (Pool.P0100.runV (fun x x_1 => v) t \u03c9) (instHMul.hMul t.cast v)",
+   "stmt_deps": [
+    "Pool.P0100.runV"
+   ],
+   "type_hash": "1785986109",
+   "value_hash": "2423818938"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.iw_over_tuned",
+   "external_refs": 327,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0100.iwErr",
+    "Pool.P0100.iw_over",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern"
+   ],
+   "statement": "\u2200 {r : Real} (hr0 : Real.instLT.lt 0 r) (hr1 : Real.instLE.le r 1) (c : Nat \u2192 Real),\n  (\u2200 (s : Nat), And (Real.instLE.le 0 (c s)) (Real.instLE.le (c s) 1)) \u2192\n    \u2200 (T : Nat) {\u03b4 : Real},\n      Real.instLT.lt 0 \u03b4 \u2192\n        Real.instLT.lt \u03b4 1 \u2192\n          Real.instLE.le (Real.log (instHDiv.hDiv 1 \u03b4)) (instHMul.hMul r T.cast) \u2192\n            Real.instLE.le\n              (Pool.P0092.probGe (Pool.P0016.bern r \u22ef hr1) T\n                (Pool.P0092.runSum (fun s \u03c9 => Real.instNeg.neg (Pool.P0100.iwErr r c s \u03c9)) T)\n                (instHMul.hMul 2 (instHDiv.hDiv (instHMul.hMul T.cast (Real.log (instHDiv.hDiv 1 \u03b4))) r).sqrt))\n              \u03b4",
+   "stmt_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0100.iwErr",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern"
+   ],
+   "type_hash": "649881210",
+   "value_hash": "674760200"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.freedman_coins",
+   "external_refs": 215,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0092.runSum",
+    "Pool.P0092.wgt_nonneg",
+    "Pool.P0100.expSum_freedman_le",
+    "Pool.P0092.probGe",
+    "Pool.P0100.runV"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real)\n  (vD : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) {\u03ba : Real},\n  Real.instLT.lt 0 \u03ba \u2192\n    \u2200 {T : Nat},\n      (\u2200 (s : Nat),\n          instLTNat.lt s T \u2192\n            \u2200 (\u03c9 : Fin s \u2192 Z) (z : Z),\n              Ne (Pool.P0092.wgt \u03bd \u03c9) 0 \u2192\n                Ne (PMF.instFunLike.coe \u03bd z) 0 \u2192 Real.instLE.le (instHMul.hMul \u03ba (D s (Fin.snoc \u03c9 z))) 1) \u2192\n        (\u2200 (s : Nat),\n            instLTNat.lt s T \u2192\n              \u2200 (\u03c9 : Fin s \u2192 Z),\n                Ne (Pool.P0092.wgt \u03bd \u03c9) 0 \u2192\n                  Real.instLE.le\n                    (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z))) 0) \u2192\n          (\u2200 (s : Nat),\n              instLTNat.lt s T \u2192\n                \u2200 (\u03c9 : Fin s \u2192 Z),\n                  Ne (Pool.P0092.wgt \u03bd \u03c9) 0 \u2192\n                    Real.instLE.le\n                      (Finset.univ.sum fun z =>\n                        instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (instHPow.hPow (D s (Fin.snoc \u03c9 z)) 2))\n                      (vD s \u03c9)) \u2192\n            \u2200 (x : Real),\n              Real.instLE.le\n                (Pool.P0092.probGe \u03bd T\n                  (fun \u03c9 => instHSub.hSub (Pool.P0092.runSum D T \u03c9) (instHMul.hMul \u03ba (Pool.P0100.runV vD T \u03c9)))\n                  (instHDiv.hDiv x \u03ba))\n                (Real.exp (Real.instNeg.neg x))",
+   "stmt_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0092.runSum",
+    "Pool.P0092.probGe",
+    "Pool.P0100.runV"
+   ],
+   "type_hash": "2604937809",
+   "value_hash": "2015409647"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.expSum_freedman_le",
+   "external_refs": 289,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0092.runSum",
+    "Pool.P0092.wgt_nonneg",
+    "Pool.P0023.sum_exp_le",
+    "Pool.P0092.sum_toReal_one",
+    "Pool.P0064.sum_split",
+    "Pool.P0092.wgt_snoc",
+    "Pool.P0100.runV"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real)\n  (vD : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) {\u03ba : Real} {T : Nat},\n  (\u2200 (s : Nat),\n      instLTNat.lt s T \u2192\n        \u2200 (\u03c9 : Fin s \u2192 Z) (z : Z),\n          Ne (Pool.P0092.wgt \u03bd \u03c9) 0 \u2192\n            Ne (PMF.instFunLike.coe \u03bd z) 0 \u2192 Real.instLE.le (instHMul.hMul \u03ba (D s (Fin.snoc \u03c9 z))) 1) \u2192\n    (\u2200 (s : Nat),\n        instLTNat.lt s T \u2192\n          \u2200 (\u03c9 : Fin s \u2192 Z),\n            Ne (Pool.P0092.wgt \u03bd \u03c9) 0 \u2192\n              Real.instLE.le\n                (instHMul.hMul \u03ba\n                  (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z))))\n                0) \u2192\n      (\u2200 (s : Nat),\n          instLTNat.lt s T \u2192\n            \u2200 (\u03c9 : Fin s \u2192 Z),\n              Ne (Pool.P0092.wgt \u03bd \u03c9) 0 \u2192\n                Real.instLE.le\n                  (Finset.univ.sum fun z =>\n                    instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (instHPow.hPow (D s (Fin.snoc \u03c9 z)) 2))\n                  (vD s \u03c9)) \u2192\n        \u2200 (t : Nat),\n          instLENat.le t T \u2192\n            Real.instLE.le\n              (Finset.univ.sum fun \u03c9 =>\n                instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9)\n                  (Real.exp\n                    (instHSub.hSub (instHMul.hMul \u03ba (Pool.P0092.runSum D t \u03c9))\n                      (instHMul.hMul (instHPow.hPow \u03ba 2) (Pool.P0100.runV vD t \u03c9)))))\n              1",
+   "stmt_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0092.runSum",
+    "Pool.P0100.runV"
+   ],
+   "type_hash": "2768491911",
+   "value_hash": "4218024356"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.freedman_coins_delta",
+   "external_refs": 95,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0100.freedman_coins",
+    "Pool.P0092.runSum",
+    "Pool.P0092.probGe",
+    "Pool.P0100.runV"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real)\n  (vD : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) {\u03ba : Real},\n  Real.instLT.lt 0 \u03ba \u2192\n    \u2200 {T : Nat},\n      (\u2200 (s : Nat),\n          instLTNat.lt s T \u2192\n            \u2200 (\u03c9 : Fin s \u2192 Z) (z : Z),\n              Ne (Pool.P0092.wgt \u03bd \u03c9) 0 \u2192\n                Ne (PMF.instFunLike.coe \u03bd z) 0 \u2192 Real.instLE.le (instHMul.hMul \u03ba (D s (Fin.snoc \u03c9 z))) 1) \u2192\n        (\u2200 (s : Nat),\n            instLTNat.lt s T \u2192\n              \u2200 (\u03c9 : Fin s \u2192 Z),\n                Ne (Pool.P0092.wgt \u03bd \u03c9) 0 \u2192\n                  Real.instLE.le\n                    (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z))) 0) \u2192\n          (\u2200 (s : Nat),\n              instLTNat.lt s T \u2192\n                \u2200 (\u03c9 : Fin s \u2192 Z),\n                  Ne (Pool.P0092.wgt \u03bd \u03c9) 0 \u2192\n                    Real.instLE.le\n                      (Finset.univ.sum fun z =>\n                        instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (instHPow.hPow (D s (Fin.snoc \u03c9 z)) 2))\n                      (vD s \u03c9)) \u2192\n            \u2200 {\u03b4 : Real},\n              Real.instLT.lt 0 \u03b4 \u2192\n                Real.instLE.le\n                  (Pool.P0092.probGe \u03bd T\n                    (fun \u03c9 => instHSub.hSub (Pool.P0092.runSum D T \u03c9) (instHMul.hMul \u03ba (Pool.P0100.runV vD T \u03c9)))\n                    (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 \u03b4)) \u03ba))\n                  \u03b4",
+   "stmt_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0092.runSum",
+    "Pool.P0092.probGe",
+    "Pool.P0100.runV"
+   ],
+   "type_hash": "3254090510",
+   "value_hash": "3799298411"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.iw_under",
+   "external_refs": 234,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0100.freedman_coins_delta",
+    "Pool.P0100.iwErr_mean",
+    "Pool.P0100.iwErr_sq",
+    "Pool.P0092.runSum",
+    "Pool.P0100.iwErr",
+    "Pool.P0092.probGe_mono",
+    "Pool.P0100.runV_const",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern",
+    "Pool.P0100.runV"
+   ],
+   "statement": "\u2200 {r : Real} (hr0 : Real.instLT.lt 0 r) (hr1 : Real.instLE.le r 1) (c : Nat \u2192 Real) {\u03ba : Real},\n  Real.instLT.lt 0 \u03ba \u2192\n    Real.instLE.le \u03ba 1 \u2192\n      (\u2200 (s : Nat), And (Real.instLE.le 0 (c s)) (Real.instLE.le (c s) 1)) \u2192\n        \u2200 (T : Nat) {\u03b4 : Real},\n          Real.instLT.lt 0 \u03b4 \u2192\n            Real.instLE.le\n              (Pool.P0092.probGe (Pool.P0016.bern r \u22ef hr1) T (Pool.P0092.runSum (Pool.P0100.iwErr r c) T)\n                (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul \u03ba T.cast) r)\n                  (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 \u03b4)) \u03ba)))\n              \u03b4",
+   "stmt_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0100.iwErr",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern"
+   ],
+   "type_hash": "1117609426",
+   "value_hash": "1117629877"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.iwErr",
+   "external_refs": 23,
+   "kind": "def",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [],
+   "statement": "Real \u2192 (Nat \u2192 Real) \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Bool) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "733612355",
+   "value_hash": "2426875419"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.iw_over",
+   "external_refs": 271,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0100.freedman_coins_delta",
+    "Pool.P0100.iwErr_mean",
+    "Pool.P0100.iwErr_sq",
+    "Pool.P0092.runSum",
+    "Pool.P0100.iwErr",
+    "Pool.P0092.probGe_mono",
+    "Pool.P0100.runV_const",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern",
+    "Pool.P0100.runV"
+   ],
+   "statement": "\u2200 {r : Real} (hr0 : Real.instLT.lt 0 r) (hr1 : Real.instLE.le r 1) (c : Nat \u2192 Real) {\u03ba : Real},\n  Real.instLT.lt 0 \u03ba \u2192\n    Real.instLE.le \u03ba r \u2192\n      (\u2200 (s : Nat), And (Real.instLE.le 0 (c s)) (Real.instLE.le (c s) 1)) \u2192\n        \u2200 (T : Nat) {\u03b4 : Real},\n          Real.instLT.lt 0 \u03b4 \u2192\n            Real.instLE.le\n              (Pool.P0092.probGe (Pool.P0016.bern r \u22ef hr1) T\n                (Pool.P0092.runSum (fun s \u03c9 => Real.instNeg.neg (Pool.P0100.iwErr r c s \u03c9)) T)\n                (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul \u03ba T.cast) r)\n                  (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 \u03b4)) \u03ba)))\n              \u03b4",
+   "stmt_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0100.iwErr",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern"
+   ],
+   "type_hash": "861502115",
+   "value_hash": "910286695"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.iw_under_tuned",
+   "external_refs": 232,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0100.iw_under",
+    "Pool.P0092.runSum",
+    "Pool.P0100.iwErr",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern"
+   ],
+   "statement": "\u2200 {r : Real} (hr0 : Real.instLT.lt 0 r) (hr1 : Real.instLE.le r 1) (c : Nat \u2192 Real),\n  (\u2200 (s : Nat), And (Real.instLE.le 0 (c s)) (Real.instLE.le (c s) 1)) \u2192\n    \u2200 (T : Nat) {\u03b4 : Real},\n      Real.instLT.lt 0 \u03b4 \u2192\n        Real.instLT.lt \u03b4 1 \u2192\n          Real.instLE.le (instHMul.hMul r (Real.log (instHDiv.hDiv 1 \u03b4))) T.cast \u2192\n            Real.instLE.le\n              (Pool.P0092.probGe (Pool.P0016.bern r \u22ef hr1) T (Pool.P0092.runSum (Pool.P0100.iwErr r c) T)\n                (instHMul.hMul 2 (instHDiv.hDiv (instHMul.hMul T.cast (Real.log (instHDiv.hDiv 1 \u03b4))) r).sqrt))\n              \u03b4",
+   "stmt_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0100.iwErr",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern"
+   ],
+   "type_hash": "3636754438",
+   "value_hash": "1641639685"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.iwErr_mean",
+   "external_refs": 213,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0100.iwErr",
+    "Pool.P0016.bern_toReal",
+    "Pool.P0016.bern"
+   ],
+   "statement": "\u2200 {r : Real} (hr0 : Real.instLT.lt 0 r) (hr1 : Real.instLE.le r 1) (c : Nat \u2192 Real) (s : Nat) (\u03c9 : Fin s \u2192 Bool),\n  Eq\n    (Finset.univ.sum fun z =>\n      instHMul.hMul (PMF.instFunLike.coe (Pool.P0016.bern r \u22ef hr1) z).toReal (Pool.P0100.iwErr r c s (Fin.snoc \u03c9 z)))\n    0",
+   "stmt_deps": [
+    "Pool.P0100.iwErr",
+    "Pool.P0016.bern"
+   ],
+   "type_hash": "4075820760",
+   "value_hash": "2340274780"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.iwErr_sq",
+   "external_refs": 293,
+   "kind": "theorem",
+   "module": "Pool.P0100.FreedmanCoins",
+   "proof_deps": [
+    "Pool.P0100.iwErr",
+    "Pool.P0016.bern_toReal",
+    "Pool.P0016.bern"
+   ],
+   "statement": "\u2200 {r : Real} (hr0 : Real.instLT.lt 0 r) (hr1 : Real.instLE.le r 1) (c : Nat \u2192 Real) (s : Nat) (\u03c9 : Fin s \u2192 Bool),\n  And (Real.instLE.le 0 (c s)) (Real.instLE.le (c s) 1) \u2192\n    Real.instLE.le\n      (Finset.univ.sum fun z =>\n        instHMul.hMul (PMF.instFunLike.coe (Pool.P0016.bern r \u22ef hr1) z).toReal\n          (instHPow.hPow (Pool.P0100.iwErr r c s (Fin.snoc \u03c9 z)) 2))\n      (instHDiv.hDiv 1 r)",
+   "stmt_deps": [
+    "Pool.P0100.iwErr",
+    "Pool.P0016.bern"
+   ],
+   "type_hash": "1387701775",
+   "value_hash": "1214558257"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.runSum_one",
+   "external_refs": 77,
+   "kind": "theorem",
+   "module": "Pool.P0100.Tests",
+   "proof_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0100.one"
+   ],
+   "statement": "\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Bool), Eq (Pool.P0092.runSum Pool.P0100.one t \u03c9) t.cast",
+   "stmt_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0100.one"
+   ],
+   "type_hash": "2355860058",
+   "value_hash": "1066074284"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.neg_control",
+   "external_refs": 154,
+   "kind": "theorem",
+   "module": "Pool.P0100.Tests",
+   "proof_deps": [
+    "Pool.P0092.wgt",
+    "Pool.P0092.sum_wgt",
+    "Pool.P0100.runSum_one",
+    "Pool.P0092.runSum",
+    "Pool.P0092.sum_toReal_one",
+    "Pool.P0100.one",
+    "Pool.P0100.runV_const",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern",
+    "Pool.P0100.runV"
+   ],
+   "statement": "And\n  (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Bool) (z : Bool),\n    Real.instLE.le (instHMul.hMul (1 / 2) (Pool.P0100.one s (Fin.snoc \u03c9 z))) 1)\n  (And\n    (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Bool),\n      Real.instLE.le\n        (Finset.univ.sum fun z =>\n          instHMul.hMul (PMF.instFunLike.coe (Pool.P0016.bern (1 / 2) \u22ef \u22ef) z).toReal\n            (instHPow.hPow (Pool.P0100.one s (Fin.snoc \u03c9 z)) 2))\n        ((fun x x_1 => 1) s \u03c9))\n    (And\n      (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Bool),\n        Real.instLT.lt 0\n          (Finset.univ.sum fun z =>\n            instHMul.hMul (PMF.instFunLike.coe (Pool.P0016.bern (1 / 2) \u22ef \u22ef) z).toReal\n              (Pool.P0100.one s (Fin.snoc \u03c9 z))))\n      (And\n        (Eq\n          (Pool.P0092.probGe (Pool.P0016.bern (1 / 2) \u22ef \u22ef) 4\n            (fun \u03c9 =>\n              instHSub.hSub (Pool.P0092.runSum Pool.P0100.one 4 \u03c9)\n                (instHMul.hMul (1 / 2) (Pool.P0100.runV (fun x x_1 => 1) 4 \u03c9)))\n            (instHDiv.hDiv 1 (1 / 2)))\n          1)\n        (Real.instLT.lt (Real.exp (-1)) 1))))",
+   "stmt_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0100.one",
+    "Pool.P0092.probGe",
+    "Pool.P0016.bern",
+    "Pool.P0100.runV"
+   ],
+   "type_hash": "1890546353",
+   "value_hash": "362834901"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0100.one",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0100.Tests",
+   "proof_deps": [],
+   "statement": "(s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Bool) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1312936358",
+   "value_hash": "4118726968"
+  }
+ ],
+ "lines": 363,
+ "modules": [
+  "Pool.P0100.FreedmanCoins",
+  "Pool.P0100.Tests"
+ ],
+ "pr": "P0100",
+ "replay": {
+  "Pool.P0100.FreedmanCoins": {
+   "constants": 36,
+   "ok": true,
+   "replay": "Pool.P0100.FreedmanCoins"
+  },
+  "Pool.P0100.Tests": {
+   "constants": 4,
+   "ok": true,
+   "replay": "Pool.P0100.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793768801.7163134,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 33.6,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0100-revision-e7e5ea/ws"
+}

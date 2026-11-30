@@ -1,0 +1,491 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 30813,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Hedge.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "ee227668db6b57687b95ee57ed096800323839559d6cc47e2fe1517d4a845c26",
+ "head": "066d76c8939cbab268eeab53f6529ca78a96b25b",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0019",
+   "P0054"
+  ],
+  "tags": [
+   "hedge",
+   "sleeping-experts",
+   "boosting",
+   "upper-bound"
+  ],
+  "title": "Normaliser-perturbed sleeping-experts Hedge (finite-precision model; normaliser perturbed by e^{\u03c1_t}, |\u03c1_t| \u2264 \u03b4): regret \u2264 (log(Q/q)+2\u03b4T)/\u03b7 + (\u03b7/2)\u03a3var; dyadic interval regret; and the dyadic-specialist learner is within (2L+1)(log|Spec|+2\u03b4T)/\u03b7 + (\u03b7/2)\u00b7len of every copy on every interval of its presence (P0086's learner hypothesis)",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.sum_pprob",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0089.pw_pos",
+    "Pool.P0019.awakeMass_pos_of_awake",
+    "Pool.P0089.pw",
+    "Pool.P0089.pprob",
+    "Pool.P0019.awakeMass"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real}\n  {\u03c1 : Nat \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 (t : Nat) {i : \u03b9}, Eq (aw t i) Bool.true \u2192 Eq (Finset.univ.sum fun j => Pool.P0089.pprob q \u03b7 aw c \u03c1 t j) 1",
+   "stmt_deps": [
+    "Pool.P0089.pprob"
+   ],
+   "type_hash": "4135437617",
+   "value_hash": "1940398876"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.pw_pos",
+   "external_refs": 53,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0019.awakeMass_pos_of_awake",
+    "Pool.P0019.expMass_pos_of_awake",
+    "Pool.P0089.pw",
+    "Pool.P0019.awakeMass",
+    "Pool.P0019.expMass"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real}\n  {\u03c1 : Nat \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192 \u2200 (t : Nat) (i : \u03b9), Real.instLT.lt 0 (Pool.P0089.pw q \u03b7 aw c \u03c1 t i)",
+   "stmt_deps": [
+    "Pool.P0089.pw"
+   ],
+   "type_hash": "2589305870",
+   "value_hash": "739049831"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.hedge_interval_hyp",
+   "external_refs": 441,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0054.dec_dy",
+    "Pool.P0054.Dy",
+    "Pool.P0089.pert_regret_interval_le",
+    "Pool.P0089.Spec",
+    "Pool.P0089.palgVar",
+    "Pool.P0089.specLoss",
+    "Pool.P0089.pw",
+    "Pool.P0089.pprob",
+    "Pool.P0089.sum_pprob",
+    "Pool.P0019.awakeMass",
+    "Pool.P0089.pprob_nonneg",
+    "Pool.P0089.palgLoss",
+    "Pool.P0089.specAw",
+    "Pool.P0054.dec"
+   ],
+   "statement": "\u2200 {\u03b9\u2080 : Type u_1} [inst : Fintype \u03b9\u2080] {L : Nat} (present : Nat \u2192 \u03b9\u2080 \u2192 Prop) (cu : Nat \u2192 \u03b9\u2080 \u2192 Real),\n  (\u2200 (t : Nat) (f : \u03b9\u2080), Real.instLE.le 0 (cu t f)) \u2192\n    (\u2200 (t : Nat) (f : \u03b9\u2080), Real.instLE.le (cu t f) 1) \u2192\n      \u2200 {\u03b7 : Real},\n        Real.instLT.lt 0 \u03b7 \u2192\n          \u2200 {\u03b4 : Real},\n            Real.instLE.le 0 \u03b4 \u2192\n              \u2200 (\u03c1 : Nat \u2192 Real),\n                (\u2200 (t : Nat), Real.instLE.le (abs (\u03c1 t)) \u03b4) \u2192\n                  \u2200 (T : Nat),\n                    instLENat.le T (instHPow.hPow 2 L) \u2192\n                      \u2200 [Nonempty (Pool.P0089.Spec \u03b9\u2080 L)] (f : \u03b9\u2080) (s s' : Nat),\n                        instLENat.le s s' \u2192\n                          (\u2200 (u : Nat), instLENat.le s u \u2192 instLTNat.lt u s' \u2192 present u f) \u2192\n                            have A := fun u =>\n                              ite (instLTNat.lt u T)\n                                (Pool.P0089.palgLoss (fun x => 1) \u03b7 (Pool.P0089.specAw present) (Pool.P0089.specLoss cu)\n                                  \u03c1 u)\n                                0;\n                            Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                              (instHAdd.hAdd\n                                (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f)\n                                  (instHDiv.hDiv\n                                    (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1)\n                                      (instHAdd.hAdd (Real.log (Fintype.card (Pool.P0089.Spec \u03b9\u2080 L)).cast)\n                                        (instHMul.hMul (instHMul.hMul 2 \u03b4) T.cast)))\n                                    \u03b7))\n                                (instHMul.hMul (instHDiv.hDiv \u03b7 2) (instHSub.hSub s' s).cast))",
+   "stmt_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0089.palgLoss",
+    "Pool.P0089.specAw"
+   ],
+   "type_hash": "1846202118",
+   "value_hash": "2762040449"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.specLoss",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [],
+   "statement": "{\u03b9\u2080 : Type u_1} \u2192 {L : Nat} \u2192 (Nat \u2192 \u03b9\u2080 \u2192 Real) \u2192 Nat \u2192 Pool.P0089.Spec \u03b9\u2080 L \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0089.Spec"
+   ],
+   "type_hash": "2681649806",
+   "value_hash": "3752640708"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.pprob_nonneg",
+   "external_refs": 44,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0089.pw_pos",
+    "Pool.P0019.awakeMass_pos_of_awake",
+    "Pool.P0089.pw",
+    "Pool.P0089.pprob",
+    "Pool.P0019.awakeMass"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real}\n  {\u03c1 : Nat \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192 \u2200 (t : Nat) (i : \u03b9), Real.instLE.le 0 (Pool.P0089.pprob q \u03b7 aw c \u03c1 t i)",
+   "stmt_deps": [
+    "Pool.P0089.pprob"
+   ],
+   "type_hash": "15777191",
+   "value_hash": "351040799"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.palgLoss",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Real \u2192 (Nat \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 (Nat \u2192 Real) \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0089.pprob"
+   ],
+   "type_hash": "20019520",
+   "value_hash": "1510668143"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.log_pw_succ_ge",
+   "external_refs": 340,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0089.pw_pos",
+    "Pool.P0019.awakeMass_pos_of_awake",
+    "Pool.P0019.expMass_pos_of_awake",
+    "Pool.P0089.pw",
+    "Pool.P0089.pprob",
+    "Pool.P0089.sum_pprob",
+    "Pool.P0019.awakeMass",
+    "Pool.P0009.exp_neg_le_quadratic",
+    "Pool.P0019.expMass"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real}\n  {\u03c1 : Nat \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      (\u2200 (t : Nat) (i : \u03b9), Real.instLE.le 0 (c t i)) \u2192\n        \u2200 (t : Nat) (i : \u03b9),\n          Eq (aw t i) Bool.true \u2192\n            Real.instLE.le\n              (instHAdd.hAdd\n                (instHSub.hSub\n                  (instHSub.hSub\n                    (instHAdd.hAdd (Real.log (Pool.P0089.pw q \u03b7 aw c \u03c1 t i))\n                      (instHMul.hMul \u03b7\n                        (Finset.univ.sum fun j => instHMul.hMul (Pool.P0089.pprob q \u03b7 aw c \u03c1 t j) (c t j))))\n                    (instHMul.hMul (instHDiv.hDiv (instHPow.hPow \u03b7 2) 2)\n                      (Finset.univ.sum fun j =>\n                        instHMul.hMul (Pool.P0089.pprob q \u03b7 aw c \u03c1 t j) (instHPow.hPow (c t j) 2))))\n                  (instHMul.hMul \u03b7 (c t i)))\n                (\u03c1 t))\n              (Real.log (Pool.P0089.pw q \u03b7 aw c \u03c1 (instHAdd.hAdd t 1) i))",
+   "stmt_deps": [
+    "Pool.P0089.pw",
+    "Pool.P0089.pprob"
+   ],
+   "type_hash": "3858759646",
+   "value_hash": "2117588838"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.card_awake_copy_le",
+   "external_refs": 60,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0089.specAw",
+    "Pool.P0089.specAw_start_eq"
+   ],
+   "statement": "\u2200 {\u03b9\u2080 : Type u_1} [inst : Fintype \u03b9\u2080] {L : Nat} (present : Nat \u2192 \u03b9\u2080 \u2192 Prop) (t : Nat) (f : \u03b9\u2080)\n  [inst_1 : DecidableEq \u03b9\u2080],\n  instLENat.le\n    (Finset.filter (fun s => And (Eq s.fst f) (Eq (Pool.P0089.specAw present t s) Bool.true)) Finset.univ).card\n    (instHAdd.hAdd L 1)",
+   "stmt_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0089.specAw"
+   ],
+   "type_hash": "802329696",
+   "value_hash": "2726581118"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.pert_sleeping_hedge_regret",
+   "external_refs": 297,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0089.pw_pos",
+    "Pool.P0089.pw",
+    "Pool.P0089.pprob",
+    "Pool.P0019.awakeMass",
+    "Pool.P0089.log_pw_succ_ge",
+    "Pool.P0089.sum_pw_succ_le",
+    "Pool.P0019.expMass"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real}\n  {\u03c1 : Nat \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      (\u2200 (t : Nat) (i : \u03b9), Real.instLE.le 0 (c t i)) \u2192\n        \u2200 {\u03b4 : Real},\n          Real.instLE.le 0 \u03b4 \u2192\n            (\u2200 (t : Nat), Real.instLE.le (abs (\u03c1 t)) \u03b4) \u2192\n              \u2200 (T : Nat) (i : \u03b9),\n                Real.instLE.le\n                  ((Finset.range T).sum fun t =>\n                    ite (Eq (aw t i) Bool.true)\n                      (instHSub.hSub (Finset.univ.sum fun j => instHMul.hMul (Pool.P0089.pprob q \u03b7 aw c \u03c1 t j) (c t j))\n                        (c t i))\n                      0)\n                  (instHAdd.hAdd\n                    (instHDiv.hDiv\n                      (instHAdd.hAdd (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q i)))\n                        (instHMul.hMul (instHMul.hMul 2 \u03b4) T.cast))\n                      \u03b7)\n                    (instHMul.hMul (instHDiv.hDiv \u03b7 2)\n                      ((Finset.range T).sum fun t =>\n                        ite (Eq (aw t i) Bool.true)\n                          (Finset.univ.sum fun j =>\n                            instHMul.hMul (Pool.P0089.pprob q \u03b7 aw c \u03c1 t j) (instHPow.hPow (c t j) 2))\n                          0)))",
+   "stmt_deps": [
+    "Pool.P0089.pprob"
+   ],
+   "type_hash": "3888304989",
+   "value_hash": "3106566710"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.pw_zero",
+   "external_refs": 45,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0019.sw",
+    "Pool.P0089.pw",
+    "Pool.P0019.awakeMass",
+    "Pool.P0019.expMass"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} (t : Nat),\n  Eq (Pool.P0089.pw q \u03b7 aw c (fun x => 0) t) (Pool.P0019.sw q \u03b7 aw c t)",
+   "stmt_deps": [
+    "Pool.P0019.sw",
+    "Pool.P0089.pw"
+   ],
+   "type_hash": "3321746575",
+   "value_hash": "876954575"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.palgVar",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Real \u2192 (Nat \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 (Nat \u2192 Real) \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0089.pprob"
+   ],
+   "type_hash": "20019520",
+   "value_hash": "585626500"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.pert_regret_interval_le",
+   "external_refs": 332,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0054.dec_dy",
+    "Pool.P0054.Dy",
+    "Pool.P0054.sum_range_ite_eq",
+    "Pool.P0089.palgVar",
+    "Pool.P0089.pert_sleeping_hedge_regret",
+    "Pool.P0054.dec_len",
+    "Pool.P0054.dec_sum",
+    "Pool.P0089.pprob",
+    "Pool.P0089.palgLoss",
+    "Pool.P0054.dec",
+    "Pool.P0054.ps"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real}\n  {\u03c1 : Nat \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      (\u2200 (t : Nat) (i : \u03b9), Real.instLE.le 0 (c t i)) \u2192\n        \u2200 {\u03b4 : Real},\n          Real.instLE.le 0 \u03b4 \u2192\n            (\u2200 (t : Nat), Real.instLE.le (abs (\u03c1 t)) \u03b4) \u2192\n              \u2200 (T L u v : Nat),\n                instLENat.le u v \u2192\n                  instLENat.le v (instHPow.hPow 2 L) \u2192\n                    instLENat.le v T \u2192\n                      \u2200 (spec : Prod Nat Nat \u2192 \u03b9) (g : Nat \u2192 Real),\n                        (\u2200 (p : Prod Nat Nat),\n                            List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                              \u2200 (t : Nat),\n                                instLTNat.lt t T \u2192\n                                  Iff (Eq (aw t (spec p)) Bool.true)\n                                    (And (instLENat.le p.fst t)\n                                      (instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))) \u2192\n                          (\u2200 (p : Prod Nat Nat),\n                              List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                                \u2200 (t : Nat),\n                                  instLENat.le p.fst t \u2192\n                                    instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) \u2192\n                                      Eq (c t (spec p)) (g t)) \u2192\n                            \u2200 {\u039b : Real},\n                              Real.instLE.le 0 \u039b \u2192\n                                (\u2200 (p : Prod Nat Nat),\n                                    List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                                      Real.instLE.le\n                                        (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q (spec p)))) \u039b) \u2192\n                                  Real.instLE.le\n                                    ((Finset.Ico u v).sum fun t =>\n                                      instHSub.hSub (Pool.P0089.palgLoss q \u03b7 aw c \u03c1 t) (g t))\n                                    (instHAdd.hAdd\n                                      (instHDiv.hDiv\n                                        (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1)\n                                          (instHAdd.hAdd \u039b (instHMul.hMul (instHMul.hMul 2 \u03b4) T.cast)))\n                                        \u03b7)\n                                      (instHMul.hMul (instHDiv.hDiv \u03b7 2)\n                                        ((Finset.Ico u v).sum fun t => Pool.P0089.palgVar q \u03b7 aw c \u03c1 t)))",
+   "stmt_deps": [
+    "Pool.P0089.palgVar",
+    "Pool.P0089.palgLoss",
+    "Pool.P0054.dec"
+   ],
+   "type_hash": "4020455163",
+   "value_hash": "2879030730"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.specAw",
+   "external_refs": 30,
+   "kind": "def",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [],
+   "statement": "{\u03b9\u2080 : Type u_1} \u2192 {L : Nat} \u2192 (Nat \u2192 \u03b9\u2080 \u2192 Prop) \u2192 Nat \u2192 Pool.P0089.Spec \u03b9\u2080 L \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0089.Spec"
+   ],
+   "type_hash": "259849846",
+   "value_hash": "1290766411"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.specAw_start_eq",
+   "external_refs": 64,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0089.specAw"
+   ],
+   "statement": "\u2200 {\u03b9\u2080 : Type u_1} {L : Nat} (present : Nat \u2192 \u03b9\u2080 \u2192 Prop) (t : Nat) {s\u2081 s\u2082 : Pool.P0089.Spec \u03b9\u2080 L},\n  Eq (Pool.P0089.specAw present t s\u2081) Bool.true \u2192\n    Eq (Pool.P0089.specAw present t s\u2082) Bool.true \u2192 Eq s\u2081.snd.fst s\u2082.snd.fst \u2192 Eq s\u2081.snd.snd s\u2082.snd.snd",
+   "stmt_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0089.specAw"
+   ],
+   "type_hash": "3697914363",
+   "value_hash": "143312968"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.sum_pw_succ_le",
+   "external_refs": 286,
+   "kind": "theorem",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [
+    "Pool.P0089.pw_pos",
+    "Pool.P0019.awakeMass_pos_of_awake",
+    "Pool.P0019.expMass_pos_of_awake",
+    "Pool.P0089.pw",
+    "Pool.P0019.awakeMass",
+    "Pool.P0019.expMass"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real}\n  {\u03c1 : Nat \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 {\u03b4 : Real},\n      (\u2200 (t : Nat), Real.instLE.le (\u03c1 t) \u03b4) \u2192\n        Real.instLE.le 0 \u03b4 \u2192\n          \u2200 (t : Nat),\n            Real.instLE.le (Finset.univ.sum fun j => Pool.P0089.pw q \u03b7 aw c \u03c1 (instHAdd.hAdd t 1) j)\n              (instHMul.hMul (Real.exp \u03b4) (Finset.univ.sum fun j => Pool.P0089.pw q \u03b7 aw c \u03c1 t j))",
+   "stmt_deps": [
+    "Pool.P0089.pw"
+   ],
+   "type_hash": "2020481293",
+   "value_hash": "1688407294"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0089.Spec",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [],
+   "statement": "Type u_1 \u2192 Nat \u2192 Type (max u_1 0)",
+   "stmt_deps": [],
+   "type_hash": "2988487094",
+   "value_hash": "2759310059"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.pw",
+   "external_refs": 27,
+   "kind": "def",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Real \u2192 (Nat \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 (Nat \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0019.awakeMass",
+    "Pool.P0019.expMass"
+   ],
+   "type_hash": "1251456693",
+   "value_hash": "4208111042"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.pprob",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0089.Hedge",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Real \u2192 (Nat \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 (Nat \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0089.pw",
+    "Pool.P0019.awakeMass"
+   ],
+   "type_hash": "1251456693",
+   "value_hash": "3300406958"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0089.Tests.pw_zero_example",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0089.Tests",
+   "proof_deps": [
+    "Pool.P0089.pw_zero"
+   ],
+   "statement": "\u2200 (q : Fin 2 \u2192 Real) (\u03b7 : Real) (aw : Nat \u2192 Fin 2 \u2192 Bool) (c : Nat \u2192 Fin 2 \u2192 Real) (t : Nat),\n  Eq (Pool.P0089.pw q \u03b7 aw c (fun x => 0) t) (Pool.P0019.sw q \u03b7 aw c t)",
+   "stmt_deps": [
+    "Pool.P0019.sw",
+    "Pool.P0089.pw"
+   ],
+   "type_hash": "3694705603",
+   "value_hash": "2290015784"
+  }
+ ],
+ "lines": 502,
+ "modules": [
+  "Pool.P0089.Hedge",
+  "Pool.P0089.Tests"
+ ],
+ "pr": "P0089",
+ "replay": {
+  "Pool.P0089.Hedge": {
+   "constants": 45,
+   "ok": true,
+   "replay": "Pool.P0089.Hedge"
+  },
+  "Pool.P0089.Tests": {
+   "constants": 1,
+   "ok": true,
+   "replay": "Pool.P0089.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793767174.7133105,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 36.5,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0089-revision-25e8c6/ws"
+}

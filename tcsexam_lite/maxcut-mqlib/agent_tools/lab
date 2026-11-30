@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""lab: run a solver on chosen public instances on the shared test threads (see /materials/BRIEF.md, "Lab").
+
+  lab run <target> (--instances a,b,... | --first N | --all) [--seconds S] [--env KEY=VALUE ...] [--repeat K]
+  lab status [<lab id>]      your lab runs (or one of them, with its results so far)
+  lab cancel [<lab id>]      stop one of your lab runs (or all of them); the runs already done are kept
+
+<target>: a PR id (P0042 = /workspace/Pool/P0042/app), a directory under /workspace whose files are copied over the
+          task's pristine /app (e.g. /workspace/Scratch/mysolver; no symbolic links), or `champion` (the current
+          champion, for comparisons).
+--instances  public instance names (as in /app/public_reference.json; ".txt" may be left out)
+--first N    the first N public instances in the challenge order (/opt/tools/challenge_order.json)
+--all        every public instance
+--seconds S  the wall-clock limit of each run, 1..600 (default 600). The runner kills the solver at S seconds; a
+             solver with a fixed internal budget (the baseline's default is 540 s) is then killed: pass your budget
+             too, e.g. --seconds 60 --env MAXCUT_SECONDS=50.
+--env K=V    environment of the solver; only MAXCUT_* variables (at most 8)
+--repeat K   run each instance K times (K <= 5), with MAXCUT_SEED=1..K unless you set MAXCUT_SEED yourself
+
+Each run: one public instance, one hardware thread, 5 GB, no network, built over a pristine /app with `bash
+/app/build.sh` as an unprivileged user, run and validated with the task's own runner and mc_check. Challenges go
+first, but while lab runs wait 2 threads are kept for them; lab threads are shared fairly between agents; at most 120
+of your runs may wait or run at a time. A lab run may share its physical core with another run, so lab timings are
+noisier than a challenge's paired runs: compare with `lab run champion` on the same instances. The command
+returns at once. The results arrive as one message when all runs are done (in a review session: poll
+`lab status <id>`), and are written to /workspace/lab/<id>.json. Lab runs are dropped if the harness restarts and
+cancelled when the final head-to-head starts.
+"""
+import sys
+sys.path.insert(0, "/opt/tools")
+from _broker import request, show  # noqa: E402
+
+
+def usage(code=1):
+    print(__doc__)
+    return code
+
+
+def main(a):
+    if not a or a[0] in ("-h", "--help"):
+        return usage(0)
+    cmd, rest = a[0], a[1:]
+    if cmd == "status" and len(rest) <= 1:
+        return show(request("lab", action="status", lab=(rest[0] if rest else "")))
+    if cmd == "cancel" and len(rest) <= 1:
+        return show(request("lab", action="cancel", lab=(rest[0] if rest else "")))
+    if cmd != "run" or not rest or rest[0].startswith("-"):
+        return usage()
+    req = {"action": "run", "target": rest[0], "env": {}}
+    i = 1
+    while i < len(rest):
+        o = rest[i]
+        val = rest[i + 1] if i + 1 < len(rest) else None
+        if o == "--all":
+            req["all"] = True
+            i += 1
+            continue
+        if val is None:
+            print(f"{o} needs a value")
+            return usage()
+        if o == "--instances":
+            req["instances"] = [x for x in val.split(",") if x.strip()]
+        elif o == "--first":
+            req["first"] = val
+        elif o == "--seconds":
+            req["seconds"] = val
+        elif o == "--repeat":
+            req["repeat"] = val
+        elif o == "--env":
+            if "=" not in val:
+                print("--env takes KEY=VALUE")
+                return 1
+            k, v = val.split("=", 1)
+            req["env"][k] = v
+        else:
+            print(f"unknown option {o}")
+            return usage()
+        i += 2
+    return show(request("lab", wait_s=120, **req))
+
+
+sys.exit(main(sys.argv[1:]))

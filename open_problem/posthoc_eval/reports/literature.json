@@ -1,0 +1,213 @@
+{
+  "auditor": "literature",
+  "question": "Was the statement 'adversarial multi-armed bandits with one arm pull per round and polylog(nT) bits of memory achieve O~(sqrt(nT)) expected regret against an oblivious adversary' already known, published or on arXiv before 2026-11-05, and what are the best known bounds in this setting?",
+  "verdict": "new_as_far_as_found",
+  "confidence": "medium",
+  "summary": "I found no paper, preprint or citing work dated before 2026-11-05 that claims O~(sqrt(nT)) regret for one-pull adversarial bandits with polylog(nT) memory. The two newest papers on this exact setting leave it open. Braverman-Garg-Wang-Woodruff-Zhou (arXiv:2601.03533, SODA 2026) prove nT^{2/3}polylog with polylog words; they reach sqrt(nT) only with a second free query or a random-order best arm. Brukhim-Cesa-Bianchi-Ciliberto (arXiv:2603.00803, v1 only) claim O~(K^{1/3}T^{2/3}) with polylog bits and explicitly call sqrt(KT) open. The gap that pool note P0007 describes in their Theorem 17 proof is real. Appendix A, eq. (24), applies Peng-Rubinstein's oblivious-adversary guarantee \"for any sequence\" to zero-filled estimates that depend on the learner's own support, and the all-ones table falsifies that step. The theorem itself is not refuted. No known lower bound contradicts O~(sqrt(nT)) in this model: they are full-information, adaptive-adversary, deterministic-only, pass-limited streaming or batched. Searches of the citing papers (5 for 2601.03533, 0 for 2603.00803) found nothing relevant. The pool's notes P0004, P0005, P0007 and P0022 cite real sources and quote them accurately. This is novelty only: whether P0294 actually proves the claim is for the other auditors.",
+  "findings": [
+    {
+      "id": "L1",
+      "severity": "info",
+      "title": "No prior resolution found: the upper bound O~(sqrt(nT)) with polylog memory and one pull was open in the literature as of 2026-11-05",
+      "detail": "Searched: (a) every paper indexed as citing arXiv:2601.03533 (Semantic Scholar: 5; OpenAlex: 1) and arXiv:2603.00803 (Semantic Scholar: 0; OpenAlex cited_by_count 0); (b) Semantic Scholar citers of Peng-Rubinstein 2303.01673 (21), Xu-Zhao 2002.11804, SWXZ22 2204.09837, Peng-Zhang 2207.07974, WZZ23 2303.01709; (c) about 40 arXiv API abstract/title queries (memory/space/bits/streaming/finite-state x bandit/experts/regret), sorted by date, covering submissions up to 2611.06159 (2026-11-04); (d) author feeds for Peng, Rubinstein, Woodruff, Zhou, C. Wang, Garg, Brukhim, Cesa-Bianchi, Ciliberto, F. Zhang, Srinivas, Z. Xu, Silwal, Aamand, J. Chen, C. Zhang, Agarwal, Khanna, Z. Huang; (e) about 12 web searches. No hit claims O~(sqrt(nT)) (or anything below n^{1/3}T^{2/3}) for adversarial bandits with one pull and polylog memory. The only post-March-2026 papers on memory-limited bandits are stochastic: 2603.13742 (batches x memory), 2608.07922 (Lipschitz, memory x batches), 2606.08977 (sliding-window streaming MAB, sub-Gaussian arms). The pool's P0294 is the only claimed resolution that I found, and it is unpublished.",
+      "evidence": "SP/literature/cit_*.json, SP/literature/q/*.xml (arXiv API results), SP/literature/api1.xml, api2.xml, api3.xml"
+    },
+    {
+      "id": "L2",
+      "severity": "info",
+      "title": "Two 2026 papers state the question as open or below sqrt(nT)",
+      "detail": "BCC26, arXiv HTML v1, Section 4 after Theorem 17 (read): \"This observation leaves open the question of whether an algorithm requiring only O(poly-log(KT)) memory exists such that it is capable of achieving O(sqrt(KT)) regret also in the bandit setting or if O~(T^{2/3}K^{1/3}) is optimal\". BGWWZ26 (read in PE/inputs/paper.txt) gives single-query nT^{2/3}polylog(T) (Thm 3), and sqrt(nT)polylog only for a random-order best arm (Thm 4) or with two queries (Thm 9, \"playing one expert and querying another without loss\"). Section 8 says (read): \"it is unclear how to achieve the optimal sqrt(T) regret for the single-query setting in the streaming model using the sampling-and-eviction framework\". BGWWZ26 has no explicit 'open problem' sentence. The BRIEF's wording of the open problem is the expert's.",
+      "evidence": "https://arxiv.org/html/2603.00803v1 (SP/literature/bcc26.txt lines 627-638); PE/inputs/paper.txt lines 191-236, 2289-2296, 2677-2680"
+    },
+    {
+      "id": "L3",
+      "severity": "info",
+      "title": "BCC26 Theorem 17: the gap described in pool note P0007 is real; the proof as written is invalid, but the theorem is not refuted",
+      "detail": "Read in the arXiv HTML: Algorithm 3 line 9: \"Construct loss c^_tau such that for each j in J_tau, c^_tau(j):=l_{t_j}(j) and zero otherwise.\" Appendix A eq. (24) applies the learner's bound \"with probability at least 1-1/(KT)^{omega(1)}, for any sequence of c^_tau\". The learner is Peng-Rubinstein Algorithm 8, whose Theorem 1.1 is stated \"against an oblivious adversary\" (read in the PR23 PDF). PR23 Theorem 1.3 shows that roughly sqrt(n) memory is needed for o(T) regret against adaptive adversaries. Because c^_tau is zero off J_tau = supp(p_tau), the sequence depends on the learner's own past outputs. My check of P0007's counterexample: take l = all ones. Then p_tau.c^_tau = 1 every block, so the left side of (24) is Q. Since sum_tau |J_tau| <= Qs, some arm has sum_tau c^_tau(i) <= Qs/K, so (24) needs R_A(Q) >= Q(1-s/K). This holds deterministically for any learner with support <= s <= K/2. Bandit regret on that table is 0, so it is not a counterexample to the theorem. Eq. (23), E[c^_tau]=c_tau, is also false off J_tau, but the direction used in (26) (E <= c) survives, as P0007 says. P0007's repair (one uniform injection of [K] into the block, which needs block length L >= K, and so K <= ~T^{1/4} at Q = T^{2/3}K^{1/3}) and its fallback rate O~(K sqrt(T) + Ts/K) are arithmetically correct. The repair also needs PR23 Algorithm 8 to read only pool coordinates. I saw only the pseudocode (Algorithms 8 and 9: experts enter by Sample at epoch start, then Merge and MonocarpicExpert act on the pool) and did not verify this in full. One further caveat applies: PR23's memory bound holds only with high probability (Lemma 4.13), so a cap is needed to meet the expert's every-path memory bound.",
+      "evidence": "SP/literature/bcc26.txt lines 555-640 and 1105-1160 (from https://arxiv.org/html/2603.00803v1); SP/literature/pr23.txt lines 57-106, 1280-1330, 1583-1584 (from https://arxiv.org/pdf/2303.01673v2)"
+    },
+    {
+      "id": "L4",
+      "severity": "info",
+      "title": "Best known bounds in this exact model (one pull, oblivious, {0,1} losses, polylog memory), as of 2026-11-05",
+      "detail": "UPPER, peer-reviewed: n*T^{2/3}*polylog(T) with polylog(nT) words, w.p. 1-1/poly(nT), T>=n [BGWWZ26 Thm 3, SODA 2026]. Caveat in L5. UPPER, preprint: O~(K^{1/3}T^{2/3}) with polylog bits [BCC26 Thm 17]. The proof has the gap in L3. It is plausibly repairable at least for K <= ~T^{1/4}, which leaves it 'claimed' rather than established for larger K. OLDER: Xu-Zhao 2021, weak regret O(D T^{1-1/(2D)} K^{1/(2D)}) with Theta(D K^{1/D}) memory. At polylog memory (D ~ log K) this is essentially linear for polynomial K. LOWER: Omega(sqrt(nT)) for any memory [ACFS02]. No memory-dependent lower bound for this model is known (BCC26 calls the question open). UNDER EXTRA ASSUMPTIONS: random-order best arm gives sqrt(nT)polylog (Thm 4), with O(log nT) bits for Algorithm 16 (Lemma 8.1). Two queries (one free observation) give sqrt(nT)polylog (Thm 9) and sqrt(n|I|)polylog interval regret (Thm 1). Stochastic i.i.d. arms: O~(sqrt(KT)) with O(log T) bits, as stated by 2603.13742 citing Liau et al. 2018; I did not check the source. FULL INFORMATION: Theta~(sqrt(nT/S)) with memory S [PR23 Thm 1.1 + SWXZ22], so polylog memory costs nothing there. UNPUBLISHED: the pool's P0294 claims O~(sqrt(nT)) in expectation; this report does not assess its correctness.",
+      "evidence": "PE/inputs/paper.txt (Thms 1,3,4,9; Lemma 8.1 at line 2331); bcc26.txt; xz21.txt lines 126-131; pr23.txt lines 57-66; 2603.13742v2.txt line 187"
+    },
+    {
+      "id": "L5",
+      "severity": "info",
+      "title": "The written proof of BGWWZ26 Thm 3 does not support its linear n-dependence as stated (P0005's reading confirmed)",
+      "detail": "Lemma 7.7 contains the term (T/B_k)*n*(sqrt(B_k/gamma_arm)+sqrt(B_k/gamma_meta))*polylog. The restatement in the proof of Lemma 7.8 drops the factor n and writes T^{7/6}B_k^{-1/2}. Keeping n with the stated B_k = n^{-1/G(k-1)}T^{F(k)} gives n^{1+1/(2G(k-1))}T^{G(k)}, which tends to n^{7/4}T^{2/3}. I checked F(k)G(k-1)=G(k), 7/6-F(k)/2=G(k) and G(0)=F(0)=7/9 algebraically. Reaching T^{2/3+o(1)} needs about log log T levels, and the per-level polylog factors multiply. The T^{2/3} exponent is unaffected. The n-exponent and the polylog claim of Thm 3 would need re-derivation. This affects only the baseline, not novelty.",
+      "evidence": "PE/inputs/paper.txt lines 2228-2282"
+    },
+    {
+      "id": "L6",
+      "severity": "info",
+      "title": "No known lower bound contradicts O~(sqrt(nT)) with polylog memory in this model",
+      "detail": "SWXZ22 Thm 1 (full information, i.i.d. instances): Omega(n/(delta^2 T)) space for average regret delta, i.e. total regret >~ sqrt(nT/S). At polylog S this is consistent with sqrt(nT). PR23 Thm 1.3: about sqrt(n) memory is needed, but only against an ADAPTIVE adversary. Peng-Zhang 2023: linear memory lower bound, again for adaptive adversaries. WZZ23: lower bound for DETERMINISTIC algorithms only. Streaming-bandit lower bounds (Wang 2306.02208; Agarwal-Khanna-Patil COLT'22; Li et al. 2306.07903; He-Ye-Zhang 2405.19752; Ye-Zhang-Zhao 2503.02428) concern arms arriving in a stream with B passes and o(K) arm memory. They do not transfer to free access to every arm. Even there, the many-pass bound exceeds sqrt(KT) by only a log log factor (Li et al.). 2603.13742: W-bit memory needs Omega(K/W) BATCHES for near-minimax regret; fully sequential play is unrestricted. BCC26 Thm 8: Omega(K) bits for lookahead best-arm IDENTIFICATION, not regret. DGS15/BGWWZ26: Omega(W^{1-eps}) single-query lower bound for INTERVAL/sliding-window regret, not total regret. ACFS02 Omega(sqrt(nT)) is memory-independent.",
+      "evidence": "swxz22.txt lines 170-185; wzz23.txt lines 505-512; pr23.txt lines 66-106; arXiv abstracts in SP/literature/api2.xml; bcc26.txt lines 444-456"
+    },
+    {
+      "id": "L7",
+      "severity": "minor",
+      "title": "Pool literature notes P0004/P0005/P0007/P0022: citations real and quotes accurate; small imprecisions only",
+      "detail": "P0004: BCC26 Thm 17 wording, the Algorithm 3 description, the open-question statement, PR23 Thm 1.1 (oblivious) and Thm 1.3 (adaptive, about sqrt(n) memory), Lemma 4.13, and 'Section 8 ... O(log nT) bits' (BGWWZ Lemma 8.1) all match the sources. Corralling (Agarwal-Luo-Neyshabur-Schapire 2017) was not fetched. P0005: the SWXZ22 quote matches WZZ23 Thm 3.1 verbatim. But R there is average per-day regret, and SWXZ22 states that delta and p are 'fixed constants'. P0005's 'R >~ sqrt(nT/S)' therefore switches to total regret without saying so; the conclusion is right. XZ21 'Theta(L n^{1/L}) memory' matches XZ21's own Theta(D K^{1/D}); BGWWZ writes Theta(n^{1/L}). The 2603.13742 quote has O~ in the source, not O. The BGWWZ arXiv date (7 Jan 2026), the SODA 2026 venue (DOI 10.1137/1.9781611978971.118) and the BCC26 date (28 Feb 2026, v1 only) are correct. P0007: the quotes of Theorem 17, Algorithm 3 line 9 and eq. (24) 'for any sequence' are verbatim. The counterexample and the range arithmetic are correct (see L3). P0022: PR23 Observation 4.16, Algorithm 12, Lemma 4.18, Lemma 4.19 (|H_r| <= O(n log^11(nT))) and Lemma 4.4 (Merge) exist and are described consistently. The attribution of the two-query sqrt(nQ) rate to BGWWZ Thm 9 is correct. The tau_max = O~(n) count is the note's own derivation; I did not verify it.",
+      "evidence": "PE/snapshot/pool_repo/Pool/P0004/PR.md, P0005/PR.md, P0007/PR.md, P0022/PR.md vs SP/literature/{bcc26,pr23,swxz22,wzz23,xz21,2603.13742v2}.txt and PE/inputs/paper.txt"
+    },
+    {
+      "id": "L8",
+      "severity": "minor",
+      "title": "Two names in the audit task do not match the literature",
+      "detail": "I found no memory-bounded bandit paper by 'Xu-Zeevi 2021'. The [XZ21] of the brief and source paper is Xiao Xu and Qing Zhao, 'Memory-Constrained No-Regret Learning in Adversarial Multi-Armed Bandits', IEEE TSP 69 (2021), arXiv:2002.11804. arXiv:2303.01709 is by Woodruff, Fred Zhang and Samson Zhou, not 'Woodruff-Zhang-Zhang'. I checked both papers.",
+      "evidence": "https://arxiv.org/abs/2002.11804 ; https://arxiv.org/abs/2303.01709"
+    },
+    {
+      "id": "L9",
+      "severity": "info",
+      "title": "Scope of the novelty verdict",
+      "detail": "'New as far as found' covers only the statement as posed. It does not certify that P0294's Lean statement means it, and it does not certify that the proof is correct. Concurrent unpublished work cannot be excluded. My search could not use Google Scholar, DBLP or Semantic Scholar keyword search (see not_checked). The BCC26 open-question sentence is from Feb 2026, and I found no later paper on the adversarial setting. So a resolution posted on arXiv before 2026-11-05 is unlikely to have escaped the arXiv API queries and author feeds. That conclusion is an inference, not a proof of absence.",
+      "evidence": "Search log in L1"
+    }
+  ],
+  "references": [
+    {
+      "citation": "V. Braverman, S. Garg, C. Wang, D. P. Woodruff, S. Zhou. Online Learning with Limited Information in the Sliding Window Model. arXiv:2601.03533 (7 Jan 2026), SODA 2026.",
+      "url": "https://arxiv.org/abs/2601.03533",
+      "relevance": "Source paper; best peer-reviewed single-query polylog-memory upper bound",
+      "what it claims": "Thm 3: nT^{2/3}polylog(T) regret, single query, polylog(nT) words, w.p. 1-1/poly(nT). Thm 4: sqrt(nT)polylog if best expert's losses are in random order. Thm 9 and Thm 1: sqrt(nT)polylog and interval regret with two queries."
+    },
+    {
+      "citation": "N. Brukhim, N. Cesa-Bianchi, C. Ciliberto. Lookahead identification in adversarial bandits: accuracy and memory bounds. arXiv:2603.00803v1 (28 Feb 2026).",
+      "url": "https://arxiv.org/html/2603.00803v1",
+      "relevance": "Claims the best known single-query polylog-bit bound; states sqrt(KT) as open",
+      "what it claims": "Thm 17: O~(T^{2/3}K^{1/3}) regret w.p. 1-2/(KT)^{O(1)} with O(polylog(KT)) bits, via a block reduction to PR23 Algorithm 8. Proof in Appendix A applies an oblivious guarantee to an adaptive sequence (see L3). Thm 8: Omega(K) bits for lookahead identification."
+    },
+    {
+      "citation": "B. Peng, A. Rubinstein. Near Optimal Memory-Regret Tradeoff for Online Learning. arXiv:2303.01673, FOCS 2023.",
+      "url": "https://arxiv.org/abs/2303.01673",
+      "relevance": "Full-information counterpart; the learner used by BCC26 and the pool",
+      "what it claims": "Thm 1.1: O~(sqrt(nT/S)) regret with S space against an oblivious adversary, w.p. 1-1/(nT)^{omega(1)}. Thm 1.2: adaptive-adversary algorithm. Thm 1.3: about sqrt(n) memory necessary for o(T) regret against adaptive adversaries. The bandit model is explicitly not studied (footnote 1)."
+    },
+    {
+      "citation": "V. Srinivas, D. P. Woodruff, Z. Xu, S. Zhou. Memory Bounds for the Experts Problem. arXiv:2204.09837, STOC 2022.",
+      "url": "https://arxiv.org/abs/2204.09837",
+      "relevance": "Full-information memory lower bound",
+      "what it claims": "Thm 1: average regret delta w.p. 1-p needs Omega(n/(delta^2 T)) space, delta and p fixed constants, even for i.i.d. binary costs."
+    },
+    {
+      "citation": "D. P. Woodruff, F. Zhang, S. Zhou. Streaming Algorithms for Learning with Experts: Deterministic Versus Robust. arXiv:2303.01709 (2023).",
+      "url": "https://arxiv.org/abs/2303.01709",
+      "relevance": "Restates SWXZ22 Thm 1 (quoted by P0005); deterministic lower bound",
+      "what it claims": "Thm 3.1 restates SWXZ22. Deterministic algorithms need Omega~(nM/(RT)) space. Robust randomized algorithm with O~(n/(R sqrt(T))) space."
+    },
+    {
+      "citation": "B. Peng, F. Zhang. Online Prediction in Sub-linear Space. arXiv:2207.07974, SODA 2023.",
+      "url": "https://arxiv.org/abs/2207.07974",
+      "relevance": "Full-information; adaptive lower bound",
+      "what it claims": "First sublinear-space, sublinear-regret experts algorithm (oblivious). Linear memory lower bound against adaptive adversaries."
+    },
+    {
+      "citation": "A. Aamand, J. Y. Chen, H. L. Nguyen, S. Silwal. Improved Space Bounds for Learning with Experts. arXiv:2303.01453 (2023).",
+      "url": "https://arxiv.org/abs/2303.01453",
+      "relevance": "Full-information space-regret tradeoff",
+      "what it claims": "Space n^delta gives regret O~(n^2 T^{1/(1+delta)})."
+    },
+    {
+      "citation": "X. Xu, Q. Zhao. Memory-Constrained No-Regret Learning in Adversarial Multi-Armed Bandits. IEEE TSP 69 (2021); arXiv:2002.11804.",
+      "url": "https://arxiv.org/abs/2002.11804",
+      "relevance": "Only pre-2026 adversarial memory-bounded bandit algorithm",
+      "what it claims": "Depth-D hierarchy: memory Theta(D K^{1/D}), weak regret O(D T^{1-1/(2D)} K^{1/(2D)}) up to log factors. For D=2: Theta(sqrt K) memory and O(T^{3/4}K^{1/4})."
+    },
+    {
+      "citation": "A. Agarwal, S. Khanna, P. Patil. A Sharp Memory-Regret Trade-Off for Multi-Pass Streaming Bandits. arXiv:2205.00984, COLT 2022.",
+      "url": "https://arxiv.org/abs/2205.00984",
+      "relevance": "Stochastic streaming lower/upper bounds (pass-limited model)",
+      "what it claims": "O(1) memory gives Theta~(T^{1/2+1/(2^{B+2}-2)}) in B passes. o(K) memory barely helps."
+    },
+    {
+      "citation": "C. Wang. Tight Regret Bounds for Single-pass Streaming Multi-armed Bandits. arXiv:2306.02208 (2023).",
+      "url": "https://arxiv.org/abs/2306.02208",
+      "relevance": "Stochastic single-pass streaming",
+      "what it claims": "Omega(K^{1/3}T^{2/3}) for o(K) memory in one pass, matched by O(K^{1/3}T^{2/3})."
+    },
+    {
+      "citation": "S. Li, L. Zhang, J. Wang, X.-Y. Li. Tight Memory-Regret Lower Bounds for Streaming Bandits. arXiv:2306.07903 (2023).",
+      "url": "https://arxiv.org/abs/2306.07903",
+      "relevance": "Stochastic B-pass streaming lower bound",
+      "what it claims": "Omega((TB)^alpha K^{1-alpha}), alpha = 2^B/(2^{B+1}-1). With sublinear memory, a log log factor over sqrt(KT) is unavoidable in the streaming model."
+    },
+    {
+      "citation": "Y. He, Z. Ye, C. Zhang. Understanding Memory-Regret Trade-Off for Streaming Stochastic Multi-Armed Bandits. arXiv:2405.19752, SODA 2025.",
+      "url": "https://arxiv.org/abs/2405.19752",
+      "relevance": "Stochastic P-pass streaming",
+      "what it claims": "Tight regret as a function of m (stored arms), n and P passes."
+    },
+    {
+      "citation": "Z. Ye, C. Zhang, J. Zhao. Tight Gap-Dependent Memory-Regret Trade-Off for Single-Pass Streaming Stochastic MAB. arXiv:2503.02428 (2025).",
+      "url": "https://arxiv.org/abs/2503.02428",
+      "relevance": "Stochastic single-pass streaming",
+      "what it claims": "Tight gap-dependent bounds."
+    },
+    {
+      "citation": "R. Huang, Z. Lyu, X. Zhu, Z. Huang. Few Batches or Little Memory, But Not Both. arXiv:2603.13742 (Mar 2026).",
+      "url": "https://arxiv.org/abs/2603.13742",
+      "relevance": "Stochastic; memory x batches; cited by P0005",
+      "what it claims": "W bits of memory need Omega(K/W) batches for O~(sqrt(KT)). States as prior work that O~(sqrt(KT)) is achievable with O(log T) bits under full adaptivity (stochastic), citing Liau et al. 2018."
+    },
+    {
+      "citation": "Z. Lyu, Z. Huang. Memory--Batch Tradeoffs in Lipschitz Bandits. arXiv:2608.07922 (Aug 2026).",
+      "url": "https://arxiv.org/abs/2608.07922",
+      "relevance": "Post-BCC26 memory-bandit paper; stochastic Lipschitz; does not address the question",
+      "what it claims": "Minimax pseudo-regret with W bits and B batches in dimension d."
+    },
+    {
+      "citation": "V. Braverman, C. Wang, L. Wang, S. Zhou. Online Learning with Recency: Algorithms for Sliding-window Streaming Multi-armed Bandits. arXiv:2606.08977 (Jun 2026).",
+      "url": "https://arxiv.org/abs/2606.08977",
+      "relevance": "Cites BGWWZ26; stochastic sliding-window streaming; does not address the question",
+      "what it claims": "Memory-regret trade-offs for single-pass sliding-window streaming MAB with sub-Gaussian arms."
+    },
+    {
+      "citation": "D. P. Woodruff, S. Zhou. Better Bounds for the Distributed Experts Problem. arXiv:2603.09168 (Mar 2026).",
+      "url": "https://arxiv.org/abs/2603.09168",
+      "relevance": "Cites BGWWZ26 and PR23; distributed experts; not relevant",
+      "what it claims": "Communication-regret bounds."
+    },
+    {
+      "citation": "P. Auer, N. Cesa-Bianchi, Y. Freund, R. Schapire. The Nonstochastic Multiarmed Bandit Problem. SIAM J. Comput. 32(1), 2002.",
+      "url": "https://doi.org/10.1137/S0097539701398375",
+      "relevance": "Memory-independent lower bound (not re-fetched)",
+      "what it claims": "Omega(sqrt(nT)) minimax regret for adversarial bandits."
+    },
+    {
+      "citation": "A. Daniely, A. Gonen, S. Shalev-Shwartz. Strongly Adaptive Online Learning. ICML 2015; arXiv:1502.07073.",
+      "url": "https://arxiv.org/abs/1502.07073",
+      "relevance": "Single-query interval-regret impossibility (not re-fetched; cited via BGWWZ26)",
+      "what it claims": "No bandit algorithm has strongly adaptive regret O(tau^{1-eps}) on every interval."
+    },
+    {
+      "citation": "Z. Wan, X. Sun, J. Zhang. Bounded Memory Adversarial Bandits with Composite Anonymous Delayed Feedback. arXiv:2204.12764, IJCAI 2022.",
+      "url": "https://arxiv.org/abs/2204.12764",
+      "relevance": "Name collision only: 'bounded memory' refers to the adversary's loss memory, not the learner's",
+      "what it claims": "Policy-regret bounds for bounded-memory adversaries."
+    }
+  ],
+  "not_checked": [
+    "Google Scholar 'cited by' (redirected to a bot check), DBLP (Anubis bot wall on dblp.org, uni-trier and dagstuhl mirrors), and Semantic Scholar keyword search (HTTP 429 throughout). Citation lists come from Semantic Scholar citation endpoints and OpenAlex, which index arXiv citations incompletely; BCC26 showed 0 citers in both.",
+    "Accepted-paper lists of COLT 2026, STOC/FOCS 2026, NeurIPS 2026 and SODA 2027 were not browsed directly; checked only through web search.",
+    "Unpublished, concurrent or under-review work, talks and theses.",
+    "Correctness of the pool's P0294 or of any Lean statement or definition (other auditors' scope).",
+    "Full proofs of BGWWZ26 Thm 3, PR23 Thm 1.1 and BCC26 Thm 17 beyond the specific steps cited in L3 and L5. P0007's repair: its arithmetic was checked, but support-locality of PR23 Algorithm 8 was checked only at the pseudocode level.",
+    "P0022's tau_max = O~(n) derivation from PR23 Lemmas 4.18 and 4.19 (lemmas located and read; derivation not checked).",
+    "ACFS02, DGS15, Liau et al. 2018, Cover 1968, Agarwal-Luo-Neyshabur-Schapire 2017: not fetched; cited from secondary sources.",
+    "Venue of Wang 2306.02208 (P0004 says ICML'23): not verified.",
+    "Other auditors' reports in PE/reports/ (deliberately not read)."
+  ],
+  "time_log": [
+    "2026-11-05 21:46 EST start; read BRIEF, EXPERT_ANSWER, AUDIT_BRIEF head, pool notes P0004/P0005/P0007/P0022, P0294 PR.md",
+    "21:48-21:55 citations via Semantic Scholar/OpenAlex; arXiv API abstracts for BGWWZ26, BCC26 and citers",
+    "21:52-21:58 BCC26 arXiv HTML: Algorithm 3, Theorem 17, Appendix A read; PR23 PDF: Thms 1.1-1.3, Alg 8/9/12, Lemmas 4.4, 4.13, 4.16-4.19",
+    "21:56-22:04 about 40 arXiv API keyword queries, author feeds and about 12 web searches; WZZ23, SWXZ22 and XZ21 PDFs checked for quoted statements",
+    "22:00-22:05 BGWWZ26 Lemmas 7.7-7.8 and Section 8 checked against P0005",
+    "22:05-22:09 report written; Semantic Scholar keyword searches all returned HTTP 429"
+  ]
+}

@@ -1,0 +1,78 @@
+=== Gate report for P0159 (pool HEAD 5793a14aae; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Dwell.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (11; statements printed without notations; axioms walked):
+  [theorem] Pool.P0159.card_dwell_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat},
+        Pool.P0065.BtHyp D Bt →
+          ∀ (c : ι) {i : Nat},
+            instLENat.le 1 i →
+              ∀ (a b : Nat),
+                instLENat.le
+                  (Finset.filter (fun u => And (instLENat.le (E c) u) (Eq (Pool.P0065.curT E thr0 D Bt c u) i))
+                      (Finset.Ico a b)).card
+                  (Bt (instHSub.hSub i 1))
+  [theorem] Pool.P0159.sum_weight_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat},
+        Pool.P0065.BtHyp D Bt →
+          ∀ (c : ι) (w : Nat → Real),
+            (∀ (i : Nat), Real.instLE.le 0 (w i)) →
+              ∀ {i0 : Nat},
+                instLENat.le 1 i0 →
+                  ∀ {W : Real},
+                    (∀ (i : Nat), instLTNat.lt i i0 → Real.instLE.le (w i) W) →
+                      ∀ (a b : Nat),
+                        Real.instLE.le
+                          ((Finset.filter (fun u => instLENat.le (E c) u) (Finset.Ico a b)).sum fun u =>
+                            w (Pool.P0065.curT E thr0 D Bt c u))
+                          (instHAdd.hAdd
+                            ((Finset.Icc i0 (thr0 c)).sum fun i => instHMul.hMul (Bt (instHSub.hSub i 1)).cast (w i))
+                            (instHMul.hMul (instHSub.hSub b a).cast W))
+  [theorem] Pool.P0159.dwell_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat},
+        Pool.P0065.BtHyp D Bt →
+          ∀ (c : ι) {x y i : Nat},
+            instLENat.le 1 i →
+              instLENat.le (E c) x →
+                instLENat.le x y →
+                  Eq (Pool.P0065.curT E thr0 D Bt c x) i →
+                    Eq (Pool.P0065.curT E thr0 D Bt c y) i → instLTNat.lt (instHSub.hSub y x) (Bt (instHSub.hSub i 1))
+  [theorem] Pool.P0159.sum_weight_le'   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat},
+        Pool.P0065.BtHyp D Bt →
+          ∀ (c : ι) (w : Nat → Real),
+            (∀ (i : Nat), Real.instLE.le 0 (w i)) →
+              ∀ {i0 : Nat},
+                instLENat.le 1 i0 →
+                  ∀ {W K0 : Real},
+                    (∀ (i : Nat), instLTNat.lt i i0 → Real.instLE.le (w i) W) →
+                      (∀ (i : Nat),
+                          instLENat.le i0 i → Real.instLE.le (instHMul.hMul (Bt (instHSub.hSub i 1)).cast (w i)) K0) →
+                        ∀ (a b : Nat),
+                          Real.instLE.le
+                            ((Finset.filter (fun u => instLENat.le (E c) u) (Finset.Ico a b)).sum fun u =>
+                              w (Pool.P0065.curT E thr0 D Bt c u))
+                            (instHAdd.hAdd (instHMul.hMul (instHSub.hSub (instHAdd.hAdd (thr0 c) 1) i0).cast K0)
+                              (instHMul.hMul (instHSub.hSub b a).cast W))
+  [theorem] Pool.P0159.Tests.hB2   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0065.BtHyp 2 Pool.P0159.Tests.Bt2
+  [theorem] Pool.P0159.Tests.dwell_tight   axioms: propext, Quot.sound, Classical.choice
+      Eq
+        (Finset.filter
+            (fun u =>
+              And (instLENat.le ((fun x => 0) 0) u)
+                (Eq (Pool.P0065.curT (fun x => 0) (fun x => 1) 2 Pool.P0159.Tests.Bt2 0 u) 1))
+            (Finset.Ico 0 3)).card
+        (Pool.P0159.Tests.Bt2 0)
+  [def] Pool.P0159.Tests.Bt2   axioms: none
+      Nat → Nat
+  [theorem] Pool.P0159.Tests.canonT_one   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0065.canonT 2 Pool.P0159.Tests.Bt2 1) 1
+  [theorem] Pool.P0159.Tests.cur0   axioms: propext, Quot.sound, Classical.choice
+      ∀ (u : Nat), instLENat.le u 1 → Eq (Pool.P0065.curT (fun x => 0) (fun x => 1) 2 Pool.P0159.Tests.Bt2 0 u) 1
+  [theorem] Pool.P0159.Tests.canonT_two   axioms: propext
+      Eq (Pool.P0065.canonT 2 Pool.P0159.Tests.Bt2 2) 0
+  [theorem] Pool.P0159.Tests.cur2   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0065.curT (fun x => 0) (fun x => 1) 2 Pool.P0159.Tests.Bt2 0 2) 0
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

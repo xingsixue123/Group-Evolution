@@ -1,0 +1,97 @@
+=== Gate report for P0021 (pool HEAD fef6d6a9a7; gate version a4b47974b0d9f0dd) ===
+type: conditional; files: PR.md, Proof.lean, Statement.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (23; statements printed without notations; axioms walked):
+  [theorem] Pool.P0021.sqrt_nTx   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Real},
+        Real.instLT.lt 0 n →
+          Real.instLE.le 0 T →
+            Eq (instHMul.hMul (instHMul.hMul n T) (instHPow.hPow (instHDiv.hDiv T n) (1 / 3))).sqrt
+              (instHMul.hMul (instHPow.hPow n (1 / 3)) (instHPow.hPow T (2 / 3)))
+  [theorem] Pool.P0021.mul_pow_le_abs   axioms: propext, Quot.sound, Classical.choice
+      ∀ {a x L : Real} (m : Nat),
+        Real.instLE.le 0 x →
+          Real.instLE.le x L →
+            Real.instLE.le (instHMul.hMul a (instHPow.hPow x m)) (instHMul.hMul (abs a) (instHPow.hPow L m))
+  [theorem] Pool.P0021.trivialMachine_memBits   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n : Nat) [inst : NeZero n], Eq (Pool.P0021.trivialMachine n).memBits 0
+  [theorem] Pool.P0021.fallback_bound   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat},
+        instLENat.le 1 n →
+          instLENat.le n T →
+            instLTNat.lt (instHDiv.hDiv T (Pool.P0021.Bn n T)) n →
+              Real.instLE.le T.cast (instHMul.hMul 3 (instHMul.hMul n.cast T.cast.sqrt))
+  [theorem] Pool.P0021.T_div_x   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Real},
+        Real.instLT.lt 0 n →
+          Real.instLT.lt 0 T →
+            Eq (instHDiv.hDiv T (instHPow.hPow (instHDiv.hDiv T n) (1 / 3)))
+              (instHMul.hMul (instHPow.hPow n (1 / 3)) (instHPow.hPow T (2 / 3)))
+  [theorem] Pool.P0021.one_le_xr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat}, instLENat.le 1 n → instLENat.le n T → Real.instLE.le 1 (Pool.P0021.xr n T)
+  [theorem] Pool.P0021.rpow_two_thirds   axioms: propext, Quot.sound, Classical.choice
+      ∀ {y : Real}, Real.instLE.le 0 y → Eq (instHPow.hPow y (2 / 3)) (instHPow.hPow (instHPow.hPow y (1 / 3)) 2)
+  [theorem] Pool.P0021.sqrt_add3_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (a b c : Real),
+        Real.instLE.le 0 a →
+          Real.instLE.le 0 b →
+            Real.instLE.le 0 c →
+              Real.instLE.le (instHAdd.hAdd (instHAdd.hAdd a b) c).sqrt (instHAdd.hAdd (instHAdd.hAdd a.sqrt b.sqrt) c.sqrt)
+  [theorem] Pool.P0021.main_bound   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat},
+        instLENat.le 2 n →
+          instLENat.le n T →
+            ∀ (c cK L : Real) (j kK K : Nat),
+              Real.instLE.le 1 L →
+                Real.instLE.le K.cast (instHMul.hMul (abs cK) (instHPow.hPow L kK)) →
+                  ∀ (lj : Real),
+                    Real.instLE.le 0 lj →
+                      Real.instLE.le lj L →
+                        Real.instLE.le
+                          (instHAdd.hAdd
+                            (instHAdd.hAdd
+                              (instHMul.hMul (Pool.P0021.Bn n T).cast
+                                (instHMul.hMul
+                                  (instHMul.hMul c (instHMul.hMul n.cast (instHDiv.hDiv T (Pool.P0021.Bn n T)).cast).sqrt)
+                                  (instHPow.hPow lj j)))
+                              (instHMul.hMul K.cast (instHDiv.hDiv T (Pool.P0021.Bn n T)).cast))
+                            (instHSub.hSub T (instHMul.hMul (instHDiv.hDiv T (Pool.P0021.Bn n T)) (Pool.P0021.Bn n T))).cast)
+                          (instHMul.hMul
+                            (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 (abs c)) (abs cK)) 3)
+                              (instHAdd.hAdd (instHMul.hMul (instHPow.hPow n.cast (1 / 3)) (instHPow.hPow T.cast (2 / 3)))
+                                (instHMul.hMul n.cast T.cast.sqrt)))
+                            (instHPow.hPow L (instHAdd.hAdd j kK)))
+  [theorem] Pool.P0021.blockRate_of_kQueryLearners   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0021.KQueryLearners → Pool.P0021.BlockRate
+  [theorem] Pool.P0021.regret_one   axioms: propext, Quot.sound, Classical.choice
+      ∀ (M : Pool.P0001.Machine 1) (ℓ : Pool.P0001.LossSeq 1) (T : Nat), Eq (Pool.P0001.regret M ℓ T) 0
+  [def] Pool.P0021.trivialMachine   axioms: propext, Quot.sound, Classical.choice
+      (n : Nat) → [NeZero n] → Pool.P0001.Machine n
+  [def] Pool.P0021.xr   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Real
+  [theorem] Pool.P0021.logb_two_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {y : Real}, Real.instLE.le 1 y → Real.instLE.le (Real.logb 2 y) (instHMul.hMul 2 (Real.log y))
+  [theorem] Pool.P0021.one_le_log_nT   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat}, instLENat.le 2 n → instLENat.le n T → Real.instLE.le 1 (Real.log (instHMul.hMul n.cast T.cast))
+  [theorem] Pool.P0021.trivialMachine_isHomogeneous   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n : Nat) [inst : NeZero n], (Pool.P0021.trivialMachine n).IsHomogeneous
+  [theorem] Pool.P0021.xr_le_Bn   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat), Real.instLE.le (Pool.P0021.xr n T) (Pool.P0021.Bn n T).cast
+  [theorem] Pool.P0021.cube_rpow   axioms: propext, Quot.sound, Classical.choice
+      ∀ {y : Real}, Real.instLE.le 0 y → Eq (instHPow.hPow (instHPow.hPow y (1 / 3)) 3) y
+  [def] Pool.P0021.Bn   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Nat
+  [theorem] Pool.P0021.le_Bn   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat), instLENat.le n (Pool.P0021.Bn n T)
+  [theorem] Pool.P0021.Bn_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat},
+        instLENat.le 1 n →
+          instLENat.le n T →
+            Real.instLE.le (Pool.P0021.Bn n T).cast (instHAdd.hAdd (instHAdd.hAdd n.cast (Pool.P0021.xr n T)) 1)
+  [def] Pool.P0021.KQueryLearners   axioms: propext, Quot.sound, Classical.choice
+      Prop
+  [def] Pool.P0021.BlockRate   axioms: propext, Quot.sound, Classical.choice
+      Prop
+  CLAIM Pool.P0021.blockRate_of_kQueryLearners (upper bound: regret C'(n^{1/3}T^{2/3} + n√T)(log nT)^{k'}, memory C(log nT)^k bits, homogeneous machines, all 1 ≤ n ≤ T): found
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,480 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.runSum_neg",
+  "external_refs": 81,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.runSum"
+  ],
+  "statement": "\u2200 {Z : Type} (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (t : Nat) (\u03c9 : Fin t \u2192 Z),\n  Eq (Pool.P0092.runSum (fun s \u03c9 => Real.instNeg.neg (D s \u03c9)) t \u03c9) (Real.instNeg.neg (Pool.P0092.runSum D t \u03c9))",
+  "stmt_deps": [
+   "Pool.P0092.runSum"
+  ],
+  "type_hash": "2512893080",
+  "value_hash": "3224981495"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.wgt_snoc",
+  "external_refs": 46,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.wgt"
+  ],
+  "statement": "\u2200 {Z : Type} (\u03bd : PMF Z) {t : Nat} (\u03c9 : Fin t \u2192 Z) (z : Z),\n  Eq (Pool.P0092.wgt \u03bd (Fin.snoc \u03c9 z)) (instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9) (PMF.instFunLike.coe \u03bd z).toReal)",
+  "stmt_deps": [
+   "Pool.P0092.wgt"
+  ],
+  "type_hash": "1533785917",
+  "value_hash": "1576323109"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.azuma_coins",
+  "external_refs": 346,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.runSum",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0092.expSum_le",
+   "Pool.P0092.probGe"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real),\n  (\u2200 (s : Nat) (\u03c9 : Fin (instHAdd.hAdd s 1) \u2192 Z), Real.instLE.le (abs (D s \u03c9)) 1) \u2192\n    (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n        Real.instLE.le (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z)))\n          0) \u2192\n      \u2200 {T : Nat},\n        instLTNat.lt 0 T \u2192\n          \u2200 {x : Real},\n            Real.instLE.le 0 x \u2192\n              Real.instLE.le x (instHMul.hMul 2 T.cast) \u2192\n                Real.instLE.le (Pool.P0092.probGe \u03bd T (Pool.P0092.runSum D T) x)\n                  (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow x 2)) (instHMul.hMul 4 T.cast)))",
+  "stmt_deps": [
+   "Pool.P0092.runSum",
+   "Pool.P0092.probGe"
+  ],
+  "type_hash": "4057816103",
+  "value_hash": "332402856"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.runSum",
+  "external_refs": 18,
+  "kind": "def",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192 ((s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) \u2192 (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "3446188486",
+  "value_hash": "2482974660"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.probAbsGe",
+  "external_refs": 26,
+  "kind": "def",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192 [Fintype Z] \u2192 PMF Z \u2192 (T : Nat) \u2192 ((Fin T \u2192 Z) \u2192 Real) \u2192 Real \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0092.wgt"
+  ],
+  "type_hash": "1769399439",
+  "value_hash": "599595470"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.wgt_eq_W",
+  "external_refs": 5,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0064.QCoinAlg.Z",
+   "Pool.P0092.wgt",
+   "Pool.P0064.QCoinAlg",
+   "Pool.P0064.QCoinAlg.\u03bd"
+  ],
+  "statement": "\u2200 {n K : Nat} (A : Pool.P0064.QCoinAlg n K) {t : Nat} (\u03c9 : Fin t \u2192 A.Z), Eq (Pool.P0092.wgt A.\u03bd \u03c9) (A.W \u03c9)",
+  "stmt_deps": [
+   "Pool.P0064.QCoinAlg.W",
+   "Pool.P0064.QCoinAlg.Z",
+   "Pool.P0092.wgt",
+   "Pool.P0064.QCoinAlg",
+   "Pool.P0064.QCoinAlg.\u03bd"
+  ],
+  "type_hash": "1821092840",
+  "value_hash": "1238728667"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.expSum_le",
+  "external_refs": 279,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.runSum",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0023.sum_exp_le",
+   "Pool.P0092.sum_toReal_one",
+   "Pool.P0064.sum_split",
+   "Pool.P0092.wgt_snoc"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) {\u03ba : Real},\n  Real.instLE.le 0 \u03ba \u2192\n    Real.instLE.le \u03ba 1 \u2192\n      (\u2200 (s : Nat) (\u03c9 : Fin (instHAdd.hAdd s 1) \u2192 Z), Real.instLE.le (abs (D s \u03c9)) 1) \u2192\n        (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n            Real.instLE.le\n              (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z))) 0) \u2192\n          \u2200 (t : Nat),\n            Real.instLE.le\n              (Finset.univ.sum fun \u03c9 =>\n                instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9)\n                  (Real.exp\n                    (instHSub.hSub (instHMul.hMul \u03ba (Pool.P0092.runSum D t \u03c9))\n                      (instHMul.hMul (instHPow.hPow \u03ba 2) t.cast))))\n              1",
+  "stmt_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.runSum"
+  ],
+  "type_hash": "3194486778",
+  "value_hash": "1891163615"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.azuma_coins_scaled",
+  "external_refs": 313,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.runSum",
+   "Pool.P0092.azuma_coins",
+   "Pool.P0092.runSum_smul",
+   "Pool.P0092.probGe"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) {b : Real},\n  Real.instLT.lt 0 b \u2192\n    (\u2200 (s : Nat) (\u03c9 : Fin (instHAdd.hAdd s 1) \u2192 Z), Real.instLE.le (abs (D s \u03c9)) b) \u2192\n      (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n          Real.instLE.le (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z)))\n            0) \u2192\n        \u2200 {T : Nat},\n          instLTNat.lt 0 T \u2192\n            \u2200 {x : Real},\n              Real.instLE.le 0 x \u2192\n                Real.instLE.le x (instHMul.hMul (instHMul.hMul 2 b) T.cast) \u2192\n                  Real.instLE.le (Pool.P0092.probGe \u03bd T (Pool.P0092.runSum D T) x)\n                    (Real.exp\n                      (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow x 2))\n                        (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow b 2)) T.cast)))",
+  "stmt_deps": [
+   "Pool.P0092.runSum",
+   "Pool.P0092.probGe"
+  ],
+  "type_hash": "3359133131",
+  "value_hash": "2622222559"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.sum_wgt",
+  "external_refs": 88,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.sum_toReal_one",
+   "Pool.P0064.sum_split",
+   "Pool.P0092.wgt_snoc"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (t : Nat), Eq (Finset.univ.sum fun \u03c9 => Pool.P0092.wgt \u03bd \u03c9) 1",
+  "stmt_deps": [
+   "Pool.P0092.wgt"
+  ],
+  "type_hash": "3629701683",
+  "value_hash": "2542462338"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.probGe_mono",
+  "external_refs": 56,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0092.probGe"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) {T : Nat} {f g : (Fin T \u2192 Z) \u2192 Real} {x y : Real},\n  (\u2200 (\u03c9 : Fin T \u2192 Z), Real.instLE.le x (f \u03c9) \u2192 Real.instLE.le y (g \u03c9)) \u2192\n    Real.instLE.le (Pool.P0092.probGe \u03bd T f x) (Pool.P0092.probGe \u03bd T g y)",
+  "stmt_deps": [
+   "Pool.P0092.probGe"
+  ],
+  "type_hash": "2315453976",
+  "value_hash": "75773512"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.runSum_smul",
+  "external_refs": 68,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.runSum"
+  ],
+  "statement": "\u2200 {Z : Type} (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (c : Real) (t : Nat) (\u03c9 : Fin t \u2192 Z),\n  Eq (Pool.P0092.runSum (fun s \u03c9 => instHMul.hMul c (D s \u03c9)) t \u03c9) (instHMul.hMul c (Pool.P0092.runSum D t \u03c9))",
+  "stmt_deps": [
+   "Pool.P0092.runSum"
+  ],
+  "type_hash": "3808658200",
+  "value_hash": "1996746987"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.Tests.pm_bd",
+  "external_refs": 54,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.Tests.pm"
+  ],
+  "statement": "\u2200 (s : Nat) (\u03c9 : Fin (instHAdd.hAdd s 1) \u2192 Bool), Real.instLE.le (abs (Pool.P0092.Tests.pm s \u03c9)) 1",
+  "stmt_deps": [
+   "Pool.P0092.Tests.pm"
+  ],
+  "type_hash": "4222415806",
+  "value_hash": "1221610187"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.wgt_nonneg",
+  "external_refs": 28,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [],
+  "statement": "\u2200 {Z : Type} (\u03bd : PMF Z) {t : Nat} (\u03c9 : Fin t \u2192 Z), Real.instLE.le 0 (Pool.P0092.wgt \u03bd \u03c9)",
+  "stmt_deps": [
+   "Pool.P0092.wgt"
+  ],
+  "type_hash": "3655341356",
+  "value_hash": "3743974245"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.Tests.fair",
+  "external_refs": 80,
+  "kind": "def",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [],
+  "statement": "PMF Bool",
+  "stmt_deps": [],
+  "type_hash": "883302607",
+  "value_hash": "504360951"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.Tests.runSum_pm_one",
+  "external_refs": 50,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.Tests.pm",
+   "Pool.P0092.runSum"
+  ],
+  "statement": "\u2200 (\u03c9 : Fin 1 \u2192 Bool), Eq (abs (Pool.P0092.runSum Pool.P0092.Tests.pm 1 \u03c9)) 1",
+  "stmt_deps": [
+   "Pool.P0092.Tests.pm",
+   "Pool.P0092.runSum"
+  ],
+  "type_hash": "2866669142",
+  "value_hash": "140695136"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.probGe_nonneg",
+  "external_refs": 56,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.wgt_nonneg"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (T : Nat) (f : (Fin T \u2192 Z) \u2192 Real) (x : Real),\n  Real.instLE.le 0 (Pool.P0092.probGe \u03bd T f x)",
+  "stmt_deps": [
+   "Pool.P0092.probGe"
+  ],
+  "type_hash": "2216403981",
+  "value_hash": "430838213"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.Tests.pm_mean",
+  "external_refs": 203,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.Tests.pm",
+   "Pool.P0092.Tests.fair"
+  ],
+  "statement": "\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Bool),\n  Eq\n    (Finset.univ.sum fun z =>\n      instHMul.hMul (PMF.instFunLike.coe Pool.P0092.Tests.fair z).toReal (Pool.P0092.Tests.pm s (Fin.snoc \u03c9 z)))\n    0",
+  "stmt_deps": [
+   "Pool.P0092.Tests.pm",
+   "Pool.P0092.Tests.fair"
+  ],
+  "type_hash": "1099414484",
+  "value_hash": "779482779"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.probGe_exists_le",
+  "external_refs": 88,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0092.probGe"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) {\u03b9' : Type} (I : Finset \u03b9') {T : Nat} (f : \u03b9' \u2192 (Fin T \u2192 Z) \u2192 Real)\n  (x : Real),\n  Real.instLE.le\n    (Finset.univ.sum fun \u03c9 =>\n      instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9)\n        (ite (Exists fun i => And (SetLike.instMembership.mem I i) (Real.instLE.le x (f i \u03c9))) 1 0))\n    (I.sum fun i => Pool.P0092.probGe \u03bd T (f i) x)",
+  "stmt_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.probGe"
+  ],
+  "type_hash": "208615171",
+  "value_hash": "575686740"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.wgt",
+  "external_refs": 12,
+  "kind": "def",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192 PMF Z \u2192 {t : Nat} \u2192 (Fin t \u2192 Z) \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "884381197",
+  "value_hash": "3122649576"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.probGe",
+  "external_refs": 23,
+  "kind": "def",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192 [Fintype Z] \u2192 PMF Z \u2192 (T : Nat) \u2192 ((Fin T \u2192 Z) \u2192 Real) \u2192 Real \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0092.wgt"
+  ],
+  "type_hash": "1769399439",
+  "value_hash": "1959647143"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.azuma_coins_abs",
+  "external_refs": 231,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [
+   "Pool.P0092.wgt",
+   "Pool.P0092.runSum",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0092.probAbsGe",
+   "Pool.P0092.probGe",
+   "Pool.P0092.runSum_neg",
+   "Pool.P0092.azuma_coins_scaled"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) {b : Real},\n  Real.instLT.lt 0 b \u2192\n    (\u2200 (s : Nat) (\u03c9 : Fin (instHAdd.hAdd s 1) \u2192 Z), Real.instLE.le (abs (D s \u03c9)) b) \u2192\n      (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n          Eq (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z))) 0) \u2192\n        \u2200 {T : Nat},\n          instLTNat.lt 0 T \u2192\n            \u2200 {x : Real},\n              Real.instLE.le 0 x \u2192\n                Real.instLE.le x (instHMul.hMul (instHMul.hMul 2 b) T.cast) \u2192\n                  Real.instLE.le (Pool.P0092.probAbsGe \u03bd T (Pool.P0092.runSum D T) x)\n                    (instHMul.hMul 2\n                      (Real.exp\n                        (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow x 2))\n                          (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow b 2)) T.cast))))",
+  "stmt_deps": [
+   "Pool.P0092.runSum",
+   "Pool.P0092.probAbsGe"
+  ],
+  "type_hash": "3419918413",
+  "value_hash": "3881187438"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.sum_toReal_one",
+  "external_refs": 34,
+  "kind": "theorem",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z), Eq (Finset.univ.sum fun z => (PMF.instFunLike.coe \u03bd z).toReal) 1",
+  "stmt_deps": [],
+  "type_hash": "3063131035",
+  "value_hash": "2976732196"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0092.Tests.pm",
+  "external_refs": 18,
+  "kind": "def",
+  "module": "Pool.P0092.Azuma",
+  "proof_deps": [],
+  "statement": "(s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Bool) \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "1312936358",
+  "value_hash": "445405951"
+ }
+]

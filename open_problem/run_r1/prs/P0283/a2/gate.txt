@@ -1,0 +1,69 @@
+=== Gate report for P0283 (pool HEAD 3e7290ad86; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: FitAll.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (4; statements printed without notations; axioms walked):
+  [theorem] Pool.P0283.fitAll_twin_iff   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (P : Pool.P0194.ParD n ι) (η ε : Real) (L N G : Nat)
+        (γ wE : Real) (S KM : Nat) (ℓ : Pool.P0001.LossSeq n) (T : Nat)
+        (rc₀ : Pool.P0194.RC (Pool.P0236.withTwin P η ε L N G γ wE S KM)) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin (Pool.P0236.PG P η ε L N G γ wE).K → ι → Bool)
+        (rc : Fin T → Pool.P0194.RC (Pool.P0236.withTwin P η ε L N G γ wE S KM)),
+        Iff (Pool.P0257.FitAll (Pool.P0236.withTwin P η ε L N G γ wE S KM) T ℓ rc₀ ωs φ rc)
+          (Pool.P0257.FitAll (Pool.P0236.PG P η ε L N G γ wE) T ℓ rc₀ ωs φ rc)
+  [theorem] Pool.P0283.badTermP_twin_avg1   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (P : Pool.P0194.ParD n ι) (η ε : Real) (L N G : Nat)
+        (γ wE : Real) (S KM : Nat) (ℓ : Pool.P0001.LossSeq n),
+        instLTNat.lt 0 P.D →
+          instLTNat.lt 0 P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv) →
+              instLENat.le 1 G →
+                Real.instLT.lt 0 γ →
+                  Real.instLT.lt 0 wE →
+                    Real.instLT.lt 0 ε →
+                      Real.instLE.le 0 η →
+                        Real.instLE.le (instHAdd.hAdd (Finset.univ.sum fun j => (P.sl j).cast) 1) S.cast →
+                          (Pool.P0236.PG P η ε L N G γ wE).IsLaw →
+                            instLTNat.lt 0 (Pool.P0236.PG P η ε L N G γ wE).N →
+                              Real.instLT.lt 0 η →
+                                Eq P.wE wE →
+                                  ∀ {T Lt : Nat},
+                                    instLENat.le T (instHPow.hPow 2 L) →
+                                      instLENat.le T KM →
+                                        ∀ (rc₀ : Pool.P0194.RC (Pool.P0236.withTwin P η ε L N G γ wE S KM)) {κ : Real},
+                                          Real.instLT.lt 0 κ →
+                                            Real.instLE.le κ 1 →
+                                              ∀ (Lp Lc : Real) {ps q : Real},
+                                                And (Real.instLE.le 0 ps) (Real.instLE.le ps 1) →
+                                                  Real.instLE.le 0 q →
+                                                    Real.instLE.le q 1 →
+                                                      ∀ (B : Real),
+                                                        Real.instLE.le
+                                                            (Finset.univ.sum fun ω2 =>
+                                                              instHMul.hMul (Pool.P0048.wtv (Pool.P0091.pC ps q) ω2)
+                                                                (Finset.univ.sum fun rc =>
+                                                                  instHMul.hMul
+                                                                    (Pool.P0202.pw
+                                                                      (Pool.P0194.wR (Pool.P0236.PG P η ε L N G γ wE)) rc)
+                                                                    (ite
+                                                                      (Pool.P0257.FitAll (P
+  [theorem] Pool.P0283.sum_notFitAll_twin_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (P : Pool.P0194.ParD n ι) (η ε : Real) (L N G : Nat)
+        (γ wE : Real) (S KM : Nat) (ℓ : Pool.P0001.LossSeq n) (T : Nat)
+        (rc₀ : Pool.P0194.RC (Pool.P0236.withTwin P η ε L N G γ wE S KM)) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin (Pool.P0236.PG P η ε L N G γ wE).K → ι → Bool),
+        Eq
+          (Finset.univ.sum fun rc =>
+            instHMul.hMul (Pool.P0202.pw (Pool.P0194.wR (Pool.P0236.withTwin P η ε L N G γ wE S KM)) rc)
+              (ite (Pool.P0257.FitAll (Pool.P0236.withTwin P η ε L N G γ wE S KM) T ℓ rc₀ ωs φ rc) 0 1))
+          (Finset.univ.sum fun rc =>
+            instHMul.hMul (Pool.P0202.pw (Pool.P0194.wR (Pool.P0236.PG P η ε L N G γ wE)) rc)
+              (ite (Pool.P0257.FitAll (Pool.P0236.PG P η ε L N G γ wE) T ℓ rc₀ ωs φ rc) 0 1))
+  [theorem] Pool.P0283.sp_PL_twin   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (P : Pool.P0194.ParD n ι) (η ε : Real) (L N G : Nat)
+        (γ wE : Real) (S KM : Nat) (ℓ : Pool.P0001.LossSeq n) (c : ι)
+        (ω : Nat → Pool.P0194.RC (Pool.P0236.PG P η ε L N G γ wE)) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin (Pool.P0236.PG P η ε L N G γ wE).K → ι → Bool) (t : Nat),
+        Eq (Pool.P0194.sp (Pool.P0218.PL (Pool.P0236.withTwin P η ε L N G γ wE S KM) c) ℓ ω ωs φ t)
+          (Pool.P0194.sp (Pool.P0218.PL (Pool.P0236.PG P η ε L N G γ wE) c) ℓ ω ωs φ t)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

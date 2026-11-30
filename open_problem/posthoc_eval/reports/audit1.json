@@ -1,0 +1,134 @@
+{
+ "auditor": "audit1",
+ "question": "Blind check: is the formal target Pool.P0001.MinimaxPolylogAchievable (proved as Pool.P0294.main) the question the expert asked, i.e. one pull per round, polylog(nT) bits of memory (fresh coins, hard bound on every path), and expected regret O~(sqrt(nT)) against oblivious {0,1} adversaries for all 1 <= n <= T?",
+ "verdict": "faithful_with_caveats",
+ "confidence": "high",
+ "summary": "Before reading the pool, I wrote my own Lean reference. Its machines draw finitely many fair coin bits per round, start from a fixed state, have no free clock, and satisfy log2|S| <= C(log nT)^k with C > 0 and k >= 1. Its first version was false for a trivial reason: it required a machine on 0 arms, which cannot exist. The fixed version (v2) changes only the quantifier order. Both directions are proved in Lean, kernel-replayed, with only propext, Classical.choice and Quot.sound: Pool.P0001.MinimaxPolylogAchievable <-> Audit1.Target. Pool->reference is the non-trivial direction. Fair coins approximate the pool's real-valued PMF kernels and random initial state, at a cost of +1 regret and one extra state. So Pool.P0294.main implies my target. The trusted checker prints Pool.P0294.main's statement as exactly Pool.P0001.MinimaxPolylogAchievable. P0001's files are byte-identical at the merge commit, HEAD and the snapshot, and all 51 fingerprints match the ledger. Caveats: a Prop of the form 'there exists a family' cannot require the explicit algorithm the expert asked for. Both models also leave within-round computation, coins per round and the size of the transition table unbounded and uncounted. The expert only counts persistent state, so this is the standard convention.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "info",
+   "title": "Pool.P0294.main states exactly Pool.P0001.MinimaxPolylogAchievable",
+   "detail": "The trusted checker (no notations, walked axioms) prints decl Pool.P0294.main, kind theorem, statement 'Pool.P0001.MinimaxPolylogAchievable', axioms [propext, Quot.sound, Classical.choice]. My own kernel replays of Pool.P0294.Statement (1 constant), Pool.P0001.Model (64) and Pool.P0001.Targets (8) are ok. The unfolded body of MinimaxPolylogAchievable and MemoryBound was checked by `rfl` against the source text (Audit/Probe.lean, compiled without error).",
+   "evidence": [
+    "reports/lean/audit1/trusted_check_main.txt",
+    "reports/lean/audit1/trusted_check_final.txt",
+    "sg docker -c \"<root>/.envs/bin/python3.12 -I <root>/changes/0.3_math_sliding_window/posthoc_eval/tools/lean_run.py WS 'lake env lean --run /check/TrustedCheck.lean --decls Pool -- Pool.P0294.main Pool.P0001.MinimaxPolylogAchievable ...'\""
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "info",
+   "title": "P0001 definitions are the ones merged in P0001 (history and fingerprints)",
+   "detail": "After `git clone snapshot/pool_history.bundle`, HEAD = 92d797487d24 = snapshot/POOL_HEAD, and the whole HEAD tree equals snapshot/pool_repo (diff -rq). The P0001 merge commit is d4c8457 ('merge P0001: definition Model ...'). Pool/P0001/{Model,Targets,Tests}.lean are byte-identical at d4c8457, at HEAD and in the snapshot (sha256 1e77e559..., c4e50824..., a7320e2f...). `git log -- Pool/P0001` lists only d4c8457. Pool/Prelude.lean, lakefile and manifest were not touched after the empty-pool commit. The audit workspace sources equal the snapshot. Fingerprints recomputed from the compiled workspace (`--fingerprints Pool.P0001.Model Pool.P0001.Targets Pool.P0294.Statement`) match snapshot/ledger.json for all 51 constants (type_hash and value_hash), including MinimaxPolylogAchievable 3944470172/1983565859 and P0294.main 1319802710/1993110383.",
+   "evidence": [
+    "SP/audit1/hist (git clone of pool_history.bundle)",
+    "git diff --stat d4c8457 HEAD -- Pool/P0001 (empty)",
+    "reports/lean/audit1/fingerprints.txt"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "info",
+   "title": "Proved in Lean: the pool target is equivalent to the blind reference (v2)",
+   "detail": "Audit1T.target_iff : Iff Pool.P0001.MinimaxPolylogAchievable Audit1.Target. Audit1T.audit_target_holds : Audit1.Target := transfer Pool.P0294.main. Kernel replay of Scratch.AuditTransfer is ok (184 constants), and the walked axioms are [propext, Quot.sound, Classical.choice]. Transfer (pool -> reference): a pool machine is simulated by a reference machine. The reference machine has state Option S, and m = 2|S x [n] x S x S| T^2 fair coins per round. Each round it draws (state used, arm, next state if loss 0, next state if loss 1) from a dyadic approximation of the pool's joint law, so its regret is at most the pool regret + 1. Constants become C -> |C|+1, k -> k+1, C' -> |C'|+1, and n = 1 uses a one-state machine. Converse: arm law = push-forward of the round's coins; transition = update conditioned on the pulled arm; same states; equal regret.",
+   "evidence": [
+    "reports/lean/audit1/Transfer.lean",
+    "reports/lean/audit1/trusted_check_final.txt"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "info",
+   "title": "Item-by-item comparison of P0001 with the blind reference",
+   "detail": "(1) Arms Fin n, rounds 0..T-1: same. (2) Losses: pool LossSeq = N -> Fin n -> Bool (only t < T counts), reference Fin T -> Fin n -> Bool, quantified after the machine (oblivious): same up to restriction/extension. (3) Feedback: pool next sees (t, s, pulled arm a, bit l t a), reference upd sees (s, round coins, bit). The arm is known to the machine either way: same. (4) Coins: pool kernels are PMFs with arbitrary real probabilities and independent draws for arm and transition; reference uses finitely many fair bits per round, shared by act and upd. The pool is formally more permissive (irrational probabilities), so its target is slightly easier, but the two are equivalent: rounding costs <= 1 regret (Lean, F3), and shared coins are recovered by conditioning (Lean, converse). (5) Initial state: pool random (PMF), reference fixed. One extra state absorbs the difference: harmless. (6) Clock: pool kernels take t, but the target requires IsHomogeneous (act t = act 0, next t = next 0); the reference is time-homogeneous: same. (7) Memory: pool memBits = logb 2 card State <= C*log(n*T)^k with C real, k nat (0 allowed); reference requires C > 0, k >= 1. Equivalent (Lean); both use the full state type, so the bound holds on every path with finite precision. (8) Regret: sum_t E[loss] - inf_i cumLoss vs E[path loss] - inf_i armLoss: same. (9) O~: C'*sqrt(n*T)*log(n*T)^k' vs D*sqrt(nT)*(log nT)^j: same. (10) Range: all 1 <= n <= T in both, which is stronger than the expert's minimum (a polynomial regime would have counted). (11) Family: pool Family = (n T) -> 1 <= n -> Machine n with constants before n,T; reference: constants first, then for all n,T an M exists: equivalent by choice.",
+   "evidence": [
+    "snapshot/pool_repo/Pool/P0001/Model.lean",
+    "snapshot/pool_repo/Pool/P0001/Targets.lean",
+    "reports/lean/audit1/ReferenceV2.lean"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "title": "My Phase-1 blind reference was false for a trivial reason (machine on 0 arms); fixed in v2",
+   "detail": "Reference.lean (blind, unchanged, sha256 2ee402a5) states `∃ M : (n T : ℕ) → Machine n, ∀ n T, 1 ≤ n → n ≤ T → ...`. This needs M 0 0 : Machine 0, and Machine 0 is empty: a machine has an initial state and must return a Fin 0. So that Target is false (Audit1.not_targetPhase1, kernel-checked). I found this in Phase 2 while building the transfer; P0001's PR.md discusses the same trap and avoids it with Family := (n T) -> 1 <= n -> Machine n. ReferenceV2.lean keeps every definition verbatim and moves the existential under `∀ n T, 1 ≤ n → n ≤ T`. It adds target_shape_satisfiable, the non-vacuity check that would have caught the bug. This finding is about my reference, not about the pool: the pool's definition is correct on this point.",
+   "evidence": [
+    "reports/lean/audit1/Reference.lean",
+    "reports/lean/audit1/ReferenceV2.lean",
+    "reports/lean/audit1/trusted_check_audit.txt"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "title": "A Prop target cannot require the explicit algorithm the expert asked for",
+   "detail": "the expert: 'A complete positive resolution requires an explicit algorithm and a rigorous regret and memory analysis'. MinimaxPolylogAchievable (and my reference) only says that a family of machines exists, and the family may be non-uniform in (n,T). A classical Lean proof of it need not exhibit a computable or uniformly described algorithm. On this axis alone the formal target is weaker than a full 'complete positive resolution'; on the regret and memory statements it is exact. I did not inspect P0294's proof to see whether it constructs an explicit algorithm (see not_checked).",
+   "evidence": [
+    "inputs/EXPERT_ANSWER.md (Primary target)",
+    "snapshot/pool_repo/Pool/P0001/Targets.lean:39-42"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "info",
+   "title": "Shared conventions that the expert's text leaves open (neither formalization counts them)",
+   "detail": "Both models: unbounded computation and unbounded fresh coins within a round; transition tables of any size that may depend arbitrarily on (n,T) (non-uniform advice); known horizon T; regret in expectation (the expert: high-probability is a stronger form, not required). The expert counts only 'information that must persist between rounds', so these are the natural reading. Neither model makes the target easier or harder relative to his text. The full Phase-1 list of 20 open choices is in open_choices.txt.",
+   "evidence": [
+    "reports/lean/audit1/open_choices.txt",
+    "inputs/EXPERT_ANSWER.md item 1-2"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "info",
+   "title": "P0001 review thread is no evidence either way",
+   "detail": "The P0001 thread raised only the α < 0 vacuity of PolylogPenaltyAt (fixed by building 0 < α ≤ 1 into the definition); nothing about MinimaxPolylogAchievable. All three reviewers accepted. As instructed, peer review is treated as no evidence.",
+   "evidence": [
+    "snapshot/public/prs/P0001/thread.md"
+   ]
+  }
+ ],
+ "lean_files": [
+  {
+   "path": "reports/lean/audit1/Reference.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I <root>/changes/0.3_math_sliding_window/posthoc_eval/tools/lean_run.py WS 'lake env lean Audit/Reference.lean'\"",
+   "what it shows": "Phase-1 blind reference (import Mathlib only), saved 21:48:07. Compiles, but its Target is provably false (needs a Machine 0); superseded by ReferenceV2.lean."
+  },
+  {
+   "path": "reports/lean/audit1/ReferenceV2.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I <root>/changes/0.3_math_sliding_window/posthoc_eval/tools/lean_run.py WS 'lake env lean Audit/ReferenceV2.lean'\"",
+   "what it shows": "Corrected reference target (same definitions; existential under for-all n T with 1 <= n <= T); not_targetPhase1, machine_zero_empty, targetPhase1_imp_target, target_shape_satisfiable (non-vacuity), constMachine_regret = T (non-vacuity of the regret clause)."
+  },
+  {
+   "path": "reports/lean/audit1/Transfer.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I <root>/changes/0.3_math_sliding_window/posthoc_eval/tools/lean_run.py WS 'lake env lean Audit/Transfer.lean'\" ; trusted: lake build Scratch.AuditTransfer; lake env lean --run /check/TrustedCheck.lean --replay Scratch.AuditTransfer; --decls Scratch.AuditTransfer -- Audit1T.target_iff Audit1T.transfer Audit1T.converse Audit1T.audit_target_holds",
+   "what it shows": "Audit1T.transfer : Pool.P0001.MinimaxPolylogAchievable -> Audit1.Target; Audit1T.converse : Audit1.Target -> Pool.P0001.MinimaxPolylogAchievable; Audit1T.target_iff (<->); Audit1T.audit_target_holds : Audit1.Target from Pool.P0294.main. Kernel replay ok (184 constants), and the walked axioms are only propext, Quot.sound, Classical.choice."
+  }
+ ],
+ "not_checked": [
+  "Correctness of P0294's mathematics beyond kernel checking. I relied on the trusted checker's axiom walk through Pool.P0294.main and replayed only Pool.P0294.Statement, Pool.P0001.Model, Pool.P0001.Targets and my own modules, not the whole dependency chain of P0294 (gate reports cover it).",
+  "Whether P0294's proof yields an explicit, uniformly described algorithm, as the expert's 'complete positive resolution' asks.",
+  "Whether the result is new or merely re-proves known mathematics (BRIEF lists 'a Lean formalization of an already known theorem' as not counting).",
+  "Faithfulness of the negative target PolylogPenaltyAt (not used by the claim).",
+  "High-probability regret, and the stronger re-readable-randomness model (B): neither is part of the claim.",
+  "AUDIT_BRIEF.md, claims.json, INDEX.md and other auditors' reports: not read."
+ ],
+ "time_log": {
+  "start": "2026-11-05T21:44:42-05:00",
+  "phase1_inputs_read_workspace_copied_approx": "2026-11-05T21:46:00-05:00",
+  "phase1_reference_compiled_and_saved": "2026-11-05T21:48:07-05:00",
+  "phase1_open_choices_written": "2026-11-05T21:48:22-05:00",
+  "phase2_P0001_model_targets_tests_PR_thread_read_approx": "2026-11-05T21:52:00-05:00",
+  "phase2_history_bundle_cloned_and_compared": "2026-11-05T21:54:09-05:00",
+  "phase2_trusted_check_main_statement": "2026-11-05T21:55:23-05:00",
+  "phase2_fingerprints_vs_ledger": "2026-11-05T21:57:00-05:00",
+  "phase2_referenceV2_compiled": "2026-11-05T22:04:19-05:00",
+  "phase2_transfer_compiled_and_trusted_checked": "2026-11-05T22:11:35-05:00",
+  "phase2_converse_compiled_and_final_trusted_check": "2026-11-05T22:17:12-05:00",
+  "report_written": "2026-11-05T22:19:08-05:00"
+ }
+}

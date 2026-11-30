@@ -1,0 +1,213 @@
+=== Gate report for P0153 (pool HEAD ac85efe47a; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: CountB.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (15; statements printed without notations; axioms walked):
+  [theorem] Pool.P0153.sum_costB_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (f a : Nat → Real) (c : Real),
+            (∀ (j : Nat), instLTNat.lt j R → Real.instLE.le 0 (a j)) →
+              Real.instLE.le 0 c →
+                (∀ (j : Nat),
+                    instLTNat.lt j R →
+                      ∀ (ℓ : Nat), instLENat.le (B j) ℓ → Real.instLE.le (f ℓ) (instHMul.hMul ℓ.cast (a j))) →
+                  (∀ (ℓ : Nat), instLTNat.lt ℓ (B (instHSub.hSub R 1)) → Real.instLE.le (f ℓ) c) →
+                    Real.instLE.le
+                      (List.map (fun x => f (Pool.P0135.len x))
+                          (List.filter Pool.P0135.counted (Pool.P0135.theWalkB R T B t g))).sum
+                      (instHAdd.hAdd
+                        (instHAdd.hAdd (instHMul.hMul T.cast (a 0))
+                          ((Finset.Ico 1 R).sum fun j =>
+                            instHMul.hMul
+                              (instHMul.hMul (B (instHSub.hSub j 1)).cast
+                                (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub j 1)).cast)
+                              (a j)))
+                        (instHMul.hMul (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub R 1)).cast c))
+  [theorem] Pool.P0153.sum_affineB_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {α β : Real},
+            Real.instLE.le 0 α →
+              Real.instLE.le 0 β →
+                Real.instLE.le
+                  (List.map (fun x => instHAdd.hAdd (instHMul.hMul α (Pool.P0135.len x).cast.sqrt) β)
+                      (List.filter Pool.P0135.counted (Pool.P0135.theWalkB R T B t g))).sum
+                  (instHAdd.hAdd
+                    (instHMul.hMul α
+                      (instHAdd.hAdd
+                        (instHAdd.hAdd (instHDiv.hDiv T.cast (B 0).cast.sqrt)
+                          ((Finset.Ico 1 R).sum fun j =>
+                            instHDiv.hDiv
+                              (instHMul.hMul (B (instHSub.hSub j 1)).cast
+                                (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub j 1)).cast)
+                              (B j).cast.sqrt))
+                        (instHMul.hMul (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub R 1)).cast
+                          (B (instHSub.hSub R 1)).cast.sqrt)))
+                    (instHMul.hMul β
+                      (instHAdd.hAdd
+                        (instHAdd.hAdd (instHDiv.hDiv T.cast (B 0).cast)
+                          ((Finset.Ico 1 R).sum fun j =>
+                            instHDiv.hDiv
+                              (instHMul.hMul (B (instHSub.hSub j 1)).cast
+                                (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub j 1)).cast)
+                              (B j).cast))
+                        (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub R 1)).cast)))
+  [theorem] Pool.P0153.sum_sqrtB_le'   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          Real.instLE.le
+            (List.map (fun x => (Pool.P0135.len x).cast.sqrt)
+                (List.filter Pool.P0135.counted (Pool.P0135.theWalkB R T B t g))).sum
+            (instHAdd.hAdd
+              (instHAdd.hAdd (instHMul.hMul T.cast (instHDiv.hDiv 1 (B 0).cast.sqrt))
+                ((Finset.Ico 1 R).sum fun j =>
+                  instHMul.hMul
+                    (instHMul.hMul (B (instHSub.hSub j 1)).cast
+                      (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub j 1)).cast)
+                    (instHDiv.hDiv 1 (B j).cast.sqrt)))
+              (instHMul.hMul (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub R 1)).cast
+                (B (instHSub.hSub R 1)).cast.sqrt))
+  [theorem] Pool.P0153.card_countedB_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          Real.instLE.le (List.filter Pool.P0135.counted (Pool.P0135.theWalkB R T B t g)).length.cast
+            (instHAdd.hAdd
+              (instHAdd.hAdd (instHDiv.hDiv T.cast (B 0).cast)
+                ((Finset.Ico 1 R).sum fun j =>
+                  instHDiv.hDiv
+                    (instHMul.hMul (B (instHSub.hSub j 1)).cast
+                      (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub j 1)).cast)
+                    (B j).cast))
+              (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub R 1)).cast)
+  [theorem] Pool.P0153.card_countedB_le_ratio   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {r : Real},
+            (∀ (j : Nat),
+                instLENat.le 1 j →
+                  instLTNat.lt j R → Real.instLE.le (B (instHSub.hSub j 1)).cast (instHMul.hMul r (B j).cast)) →
+              Real.instLE.le (List.filter Pool.P0135.counted (Pool.P0135.theWalkB R T B t g)).length.cast
+                (instHAdd.hAdd
+                  (instHAdd.hAdd (instHDiv.hDiv T.cast (B 0).cast)
+                    (instHMul.hMul r
+                      ((Finset.Ico 1 R).sum fun j =>
+                        (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub j 1)).cast)))
+                  (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub R 1)).cast)
+  [theorem] Pool.P0153.Tests.canon6   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0057.canon 2 Pool.P0135.Tests.BI 6) 1
+  [theorem] Pool.P0153.Tests.walkJ   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+        (List.cons { start := 0, stop := 3, lvl := 0, free := Bool.false, out := Pool.P0135.Out.bev 3 0 }
+          (List.cons { start := 3, stop := 4, lvl := 2, free := Bool.true, out := Pool.P0135.Out.cov 4 }
+            (List.cons { start := 4, stop := 6, lvl := 1, free := Bool.false, out := Pool.P0135.Out.bad }
+              (List.cons { start := 6, stop := 8, lvl := 1, free := Bool.false, out := Pool.P0135.Out.bad } List.nil))))
+  [theorem] Pool.P0153.Tests.card_ratio_J   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le
+        (List.filter Pool.P0135.counted
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)).length.cast
+        (instHAdd.hAdd
+          (instHAdd.hAdd (instHDiv.hDiv 8 (Pool.P0135.Tests.BI 0).cast)
+            (instHMul.hMul 2
+              ((Finset.Ico 1 2).sum fun j =>
+                (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                    (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                    (instHSub.hSub j 1)).cast)))
+          (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI) (instHSub.hSub 2 1)).cast)
+  [theorem] Pool.P0153.Tests.affine_J   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le
+        (List.map (fun x => instHAdd.hAdd (instHMul.hMul 3 (Pool.P0135.len x).cast.sqrt) 5)
+            (List.filter Pool.P0135.counted
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI))).sum
+        (instHAdd.hAdd
+          (instHMul.hMul 3
+            (instHAdd.hAdd
+              (instHAdd.hAdd (instHDiv.hDiv 8 (Pool.P0135.Tests.BI 0).cast.sqrt)
+                ((Finset.Ico 1 2).sum fun j =>
+                  instHDiv.hDiv
+                    (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast
+                      (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                          (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                          (instHSub.hSub j 1)).cast)
+                    (Pool.P0135.Tests.BI j).cast.sqrt))
+              (instHMul.hMul
+                (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                    (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                    (instHSub.hSub 2 1)).cast
+                (Pool.P0135.Tests.BI (instHSub.hSub 2 1)).cast.sqrt)))
+          (instHMul.hMul 5
+            (instHAdd.hAdd
+              (instHAdd.hAdd (instHDiv.hDiv 8 (Pool.P0135.Tests.BI 0).cast)
+                ((Finset.Ico 1 2).sum fun j =>
+                  instHDiv.hDiv
+                    (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast
+                      (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                          (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                          (instHSub.hSub j 1)).cast)
+                    (Pool.P0135.Tests.BI j).cast))
+              (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                  (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                  (instHSub.hSub 2 1)).cast)))
+  [theorem] Pool.P0153.Tests.canon4   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0057.canon 2 Pool.P0135.Tests.BI 4) 0
+  [theorem] Pool.P0153.Tests.card_J   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le
+        (List.filter Pool.P0135.counted
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)).length.cast
+        (instHAdd.hAdd
+          (instHAdd.hAdd (instHDiv.hDiv 8 (Pool.P0135.Tests.BI 0).cast)
+            ((Finset.Ico 1 2).sum fun j =>
+              instHDiv.hDiv
+                (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast
+                  (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                      (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                      (instHSub.hSub j 1)).cast)
+                (Pool.P0135.Tests.BI j).cast))
+          (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI) (instHSub.hSub 2 1)).cast)
+  [theorem] Pool.P0153.Tests.count_exceeds_first_term   axioms: propext, Quot.sound, Classical.choice
+      Real.instLT.lt (instHDiv.hDiv 8 (Pool.P0135.Tests.BI 0).cast)
+        (List.filter Pool.P0135.counted
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)).length.cast
+  [theorem] Pool.P0153.Tests.canon8   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0057.canon 2 Pool.P0135.Tests.BI 8) 0
+  [theorem] Pool.P0153.Tests.short_term_needed   axioms: propext, Quot.sound, Classical.choice
+      And
+        (∀ (j : Nat),
+          instLTNat.lt j 2 →
+            ∀ (ℓ : Nat),
+              instLENat.le (Pool.P0135.Tests.BI j) ℓ →
+                Real.instLE.le ((fun ℓ => ite (instLTNat.lt ℓ 2) 1 0) ℓ) (instHMul.hMul ℓ.cast 0))
+        (Real.instLT.lt
+          (instHAdd.hAdd (instHMul.hMul 8 0)
+            ((Finset.Ico 1 2).sum fun j =>
+              instHMul.hMul
+                (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast
+                  (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                      (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                      (instHSub.hSub j 1)).cast)
+                0))
+          (List.map (fun x => (fun ℓ => ite (instLTNat.lt ℓ 2) 1 0) (Pool.P0135.len x))
+              (List.filter Pool.P0135.counted
+                (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI))).sum)
+  [theorem] Pool.P0153.Tests.sqrt_J'   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le
+        (List.map (fun x => (Pool.P0135.len x).cast.sqrt)
+            (List.filter Pool.P0135.counted
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI))).sum
+        (instHAdd.hAdd
+          (instHAdd.hAdd (instHMul.hMul 8 (instHDiv.hDiv 1 (Pool.P0135.Tests.BI 0).cast.sqrt))
+            ((Finset.Ico 1 2).sum fun j =>
+              instHMul.hMul
+                (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast
+                  (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                      (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                      (instHSub.hSub j 1)).cast)
+                (instHDiv.hDiv 1 (Pool.P0135.Tests.BI j).cast.sqrt)))
+          (instHMul.hMul
+            (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ
+                (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)
+                (instHSub.hSub 2 1)).cast
+            (Pool.P0135.Tests.BI (instHSub.hSub 2 1)).cast.sqrt))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

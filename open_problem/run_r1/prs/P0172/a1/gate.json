@@ -1,0 +1,809 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 24039,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Round.lean",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "f91682c944efe2e2a759f6ec539a5da0b05e81a5a3e34c436d40710e423f3a73",
+ "head": "ce8ccd7ac0efd69ba5033de5f6a7fb5c8cdc9f65",
+ "header": {
+  "challenges": [],
+  "depends": [],
+  "tags": [
+   "rounding",
+   "coin-model",
+   "upper-bound",
+   "exploration"
+  ],
+  "title": "Coin-realizable rounded draw (P0166's component C8): a 1/N-rounded play law pt (floors off a designated meta-arm b, remainder on b) is EXACTLY the law of an inverse-c.d.f. draw from one uniform coin on Fin N, and its three error terms are |\u27e8pt \u2212 p, \u2113\u27e9| \u2264 (|\u03b9|\u22121)/N, IX bias \u03a3 p \u2113 \u03b3/(pt+\u03b3) \u2264 |\u03b9|(\u03b3 + 1/N), IX second moment \u03a3 p\u00b7pt\u00b7\u2113\u00b2/(pt+\u03b3)\u00b2 \u2264 |\u03b9|(1 + 1/(4N\u03b3)); abstract, no process",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.uniform_draw_expect",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.draw",
+    "Pool.P0172.sum_uniform_draw",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9}\n  (hp : \u2200 (i : \u03b9), Real.instLE.le 0 (p i)) (hsum : Eq (Finset.univ.sum fun i => p i) 1) (\u03bd : PMF (Fin N)),\n  (\u2200 (u : Fin N), Eq (PMF.instFunLike.coe \u03bd u).toReal (instHDiv.hDiv 1 N.cast)) \u2192\n    \u2200 (f : \u03b9 \u2192 Real),\n      Eq (Finset.univ.sum fun u => instHMul.hMul (PMF.instFunLike.coe \u03bd u).toReal (f (Pool.P0172.draw p N b hp hsum u)))\n        (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (f i))",
+   "stmt_deps": [
+    "Pool.P0172.draw",
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "633576156",
+   "value_hash": "2029454660"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.played_loss_diff",
+   "external_refs": 274,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.lt_pt_add_of_ne",
+    "Pool.P0172.pt_le_of_ne",
+    "Pool.P0172.sum_pt",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  instLTNat.lt 0 N \u2192\n    (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n      Eq (Finset.univ.sum fun i => p i) 1 \u2192\n        \u2200 (\u2113 : \u03b9 \u2192 Real),\n          (\u2200 (i : \u03b9), Real.instLE.le 0 (\u2113 i)) \u2192\n            (\u2200 (i : \u03b9), Real.instLE.le (\u2113 i) 1) \u2192\n              Real.instLE.le\n                (abs\n                  (instHSub.hSub (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (\u2113 i))\n                    (Finset.univ.sum fun i => instHMul.hMul (p i) (\u2113 i))))\n                (instHDiv.hDiv (instHSub.hSub (Fintype.card \u03b9).cast 1) N.cast)",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "1198210593",
+   "value_hash": "3133958916"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.pt.congr_simp",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {inst_1 : DecidableEq \u03b9} [inst_2 : DecidableEq \u03b9] (p p_1 : \u03b9 \u2192 Real),\n  Eq p p_1 \u2192\n    \u2200 (N N_1 : Nat),\n      Eq N N_1 \u2192\n        \u2200 (b b_1 : \u03b9), Eq b b_1 \u2192 \u2200 (i i_1 : \u03b9), Eq i i_1 \u2192 Eq (Pool.P0172.pt p N b i) (Pool.P0172.pt p_1 N_1 b_1 i_1)",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "330383039",
+   "value_hash": "4229991167"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.p_le_pt_add",
+   "external_refs": 191,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.p_le_pt_b",
+    "Pool.P0172.lt_pt_add_of_ne",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  instLTNat.lt 0 N \u2192\n    (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n      Eq (Finset.univ.sum fun i => p i) 1 \u2192\n        \u2200 (i : \u03b9), Real.instLE.le (p i) (instHAdd.hAdd (Pool.P0172.pt p N b i) (instHDiv.hDiv 1 N.cast))",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "1491103969",
+   "value_hash": "3562873448"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.pt_nonneg",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.cnt",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9} (i : \u03b9),\n  Real.instLE.le 0 (Pool.P0172.pt p N b i)",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "1262207371",
+   "value_hash": "4257754859"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.cntF",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [inst : Fintype \u03b9] \u2192 [DecidableEq \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 Fin (Fintype.card \u03b9) \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0172.cnt"
+   ],
+   "type_hash": "1241294184",
+   "value_hash": "1277597621"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.uniform_draw_mass",
+   "external_refs": 64,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.uniform_draw_expect",
+    "Pool.P0172.draw",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9}\n  (hp : \u2200 (i : \u03b9), Real.instLE.le 0 (p i)) (hsum : Eq (Finset.univ.sum fun i => p i) 1) (\u03bd : PMF (Fin N)),\n  (\u2200 (u : Fin N), Eq (PMF.instFunLike.coe \u03bd u).toReal (instHDiv.hDiv 1 N.cast)) \u2192\n    \u2200 (i : \u03b9),\n      Eq\n        (Finset.univ.sum fun u =>\n          instHMul.hMul (PMF.instFunLike.coe \u03bd u).toReal (ite (Eq (Pool.P0172.draw p N b hp hsum u) i) 1 0))\n        (Pool.P0172.pt p N b i)",
+   "stmt_deps": [
+    "Pool.P0172.draw",
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "2601461860",
+   "value_hash": "3281715312"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.sum_cntF",
+   "external_refs": 29,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.cntF",
+    "Pool.P0172.cnt",
+    "Pool.P0172.sum_cnt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n    Eq (Finset.univ.sum fun i => p i) 1 \u2192 Eq (Finset.univ.sum fun k => Pool.P0172.cntF p N b k) N",
+   "stmt_deps": [
+    "Pool.P0172.cntF"
+   ],
+   "type_hash": "1527328130",
+   "value_hash": "2307429317"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.cnt",
+   "external_refs": 25,
+   "kind": "def",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 [DecidableEq \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 \u03b9 \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "679769452",
+   "value_hash": "3244459377"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.bias_term_le",
+   "external_refs": 216,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [],
+   "statement": "\u2200 {a \u03b3 : Real} (N : Nat),\n  Real.instLE.le 0 a \u2192\n    Real.instLT.lt 0 \u03b3 \u2192\n      Real.instLE.le (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd a (instHDiv.hDiv 1 N.cast)) \u03b3) (instHAdd.hAdd a \u03b3))\n        (instHAdd.hAdd \u03b3 (instHDiv.hDiv 1 N.cast))",
+   "stmt_deps": [],
+   "type_hash": "859896357",
+   "value_hash": "725283039"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.draw",
+   "external_refs": 30,
+   "kind": "def",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    [DecidableEq \u03b9] \u2192\n      (p : \u03b9 \u2192 Real) \u2192\n        (N : Nat) \u2192 \u03b9 \u2192 (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192 Eq (Finset.univ.sum fun i => p i) 1 \u2192 Fin N \u2192 \u03b9",
+   "stmt_deps": [
+    "Pool.P0172.sum_cntF",
+    "Pool.P0172.cntF"
+   ],
+   "type_hash": "854785063",
+   "value_hash": "213804635"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.ix_bias_le",
+   "external_refs": 161,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.pt_nonneg",
+    "Pool.P0172.bias_term_le",
+    "Pool.P0172.p_le_pt_add",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  instLTNat.lt 0 N \u2192\n    (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n      Eq (Finset.univ.sum fun i => p i) 1 \u2192\n        \u2200 (\u2113 : \u03b9 \u2192 Real),\n          (\u2200 (i : \u03b9), Real.instLE.le 0 (\u2113 i)) \u2192\n            (\u2200 (i : \u03b9), Real.instLE.le (\u2113 i) 1) \u2192\n              \u2200 {\u03b3 : Real},\n                Real.instLT.lt 0 \u03b3 \u2192\n                  Real.instLE.le\n                    (Finset.univ.sum fun i =>\n                      instHDiv.hDiv (instHMul.hMul (instHMul.hMul (p i) (\u2113 i)) \u03b3)\n                        (instHAdd.hAdd (Pool.P0172.pt p N b i) \u03b3))\n                    (instHMul.hMul (Fintype.card \u03b9).cast (instHAdd.hAdd \u03b3 (instHDiv.hDiv 1 N.cast)))",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "2011404342",
+   "value_hash": "1321951412"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.sum_draw_eq",
+   "external_refs": 57,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.sum_cntF",
+    "Pool.P0172.cntF",
+    "Pool.P0172.draw",
+    "Pool.P0172.cnt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9}\n  (hp : \u2200 (i : \u03b9), Real.instLE.le 0 (p i)) (hsum : Eq (Finset.univ.sum fun i => p i) 1) {M : Type}\n  [inst_2 : AddCommMonoid M] (f : \u03b9 \u2192 M),\n  Eq (Finset.univ.sum fun u => f (Pool.P0172.draw p N b hp hsum u))\n    (Finset.univ.sum fun i => instHSMul.hSMul (Pool.P0172.cnt p N b i) (f i))",
+   "stmt_deps": [
+    "Pool.P0172.draw",
+    "Pool.P0172.cnt"
+   ],
+   "type_hash": "4093791995",
+   "value_hash": "3154847948"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.pt",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 [DecidableEq \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 \u03b9 \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0172.cnt"
+   ],
+   "type_hash": "1884146793",
+   "value_hash": "2988419507"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.p_le_pt_b",
+   "external_refs": 138,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.pt_le_of_ne",
+    "Pool.P0172.sum_pt",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  instLTNat.lt 0 N \u2192\n    (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n      Eq (Finset.univ.sum fun i => p i) 1 \u2192 Real.instLE.le (p b) (Pool.P0172.pt p N b b)",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "1372838349",
+   "value_hash": "541928964"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.sum_pt",
+   "external_refs": 77,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.cnt",
+    "Pool.P0172.sum_cnt",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  instLTNat.lt 0 N \u2192\n    (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n      Eq (Finset.univ.sum fun i => p i) 1 \u2192 Eq (Finset.univ.sum fun i => Pool.P0172.pt p N b i) 1",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "413800543",
+   "value_hash": "2497873899"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.pt_eq_zero_of",
+   "external_refs": 56,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.pt_of_ne",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b i : \u03b9},\n  Ne i b \u2192 Eq (p i) 0 \u2192 Eq (Pool.P0172.pt p N b i) 0",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "2298337091",
+   "value_hash": "1228637421"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.lt_pt_add_of_ne",
+   "external_refs": 168,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.pt_of_ne",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  instLTNat.lt 0 N \u2192\n    \u2200 {i : \u03b9}, Ne i b \u2192 Real.instLT.lt (p i) (instHAdd.hAdd (Pool.P0172.pt p N b i) (instHDiv.hDiv 1 N.cast))",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "1120139887",
+   "value_hash": "3600395297"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.moment_term_le",
+   "external_refs": 320,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [],
+   "statement": "\u2200 {a \u03b3 : Real} (N : Nat),\n  Real.instLE.le 0 a \u2192\n    Real.instLT.lt 0 \u03b3 \u2192\n      Real.instLE.le\n        (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd a (instHDiv.hDiv 1 N.cast)) a)\n          (instHPow.hPow (instHAdd.hAdd a \u03b3) 2))\n        (instHAdd.hAdd 1 (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 4 N.cast) \u03b3)))",
+   "stmt_deps": [],
+   "type_hash": "3761890146",
+   "value_hash": "1322251512"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.ix_second_moment_le",
+   "external_refs": 214,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.moment_term_le",
+    "Pool.P0172.pt_nonneg",
+    "Pool.P0172.p_le_pt_add",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  instLTNat.lt 0 N \u2192\n    (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n      Eq (Finset.univ.sum fun i => p i) 1 \u2192\n        \u2200 (\u2113 : \u03b9 \u2192 Real),\n          (\u2200 (i : \u03b9), Real.instLE.le 0 (\u2113 i)) \u2192\n            (\u2200 (i : \u03b9), Real.instLE.le (\u2113 i) 1) \u2192\n              \u2200 {\u03b3 : Real},\n                Real.instLT.lt 0 \u03b3 \u2192\n                  Real.instLE.le\n                    (Finset.univ.sum fun i =>\n                      instHDiv.hDiv\n                        (instHMul.hMul (instHMul.hMul (p i) (Pool.P0172.pt p N b i)) (instHPow.hPow (\u2113 i) 2))\n                        (instHPow.hPow (instHAdd.hAdd (Pool.P0172.pt p N b i) \u03b3) 2))\n                    (instHMul.hMul (Fintype.card \u03b9).cast\n                      (instHAdd.hAdd 1 (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 4 N.cast) \u03b3))))",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "2431715316",
+   "value_hash": "2838920264"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.cntF.congr_simp",
+   "external_refs": 14,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.cntF"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {inst_1 : DecidableEq \u03b9} [inst_2 : DecidableEq \u03b9] (p p_1 : \u03b9 \u2192 Real),\n  Eq p p_1 \u2192\n    \u2200 (N N_1 : Nat),\n      Eq N N_1 \u2192\n        \u2200 (b b_1 : \u03b9),\n          Eq b b_1 \u2192\n            \u2200 (k k_1 : Fin (Fintype.card \u03b9)), Eq k k_1 \u2192 Eq (Pool.P0172.cntF p N b k) (Pool.P0172.cntF p_1 N_1 b_1 k_1)",
+   "stmt_deps": [
+    "Pool.P0172.cntF"
+   ],
+   "type_hash": "2918650467",
+   "value_hash": "289284780"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.sum_cnt",
+   "external_refs": 121,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.sum_floor_le",
+    "Pool.P0172.cnt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n    Eq (Finset.univ.sum fun i => p i) 1 \u2192 Eq (Finset.univ.sum fun i => Pool.P0172.cnt p N b i) N",
+   "stmt_deps": [
+    "Pool.P0172.cnt"
+   ],
+   "type_hash": "336669820",
+   "value_hash": "2959960303"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.pt_of_ne",
+   "external_refs": 37,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.cnt",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b i : \u03b9},\n  Ne i b \u2192 Eq (Pool.P0172.pt p N b i) (instHDiv.hDiv (Nat.floor (instHMul.hMul N.cast (p i))).cast N.cast)",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "2582363607",
+   "value_hash": "4037827322"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.sum_uniform_draw",
+   "external_refs": 121,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.draw",
+    "Pool.P0172.cnt",
+    "Pool.P0172.sum_draw_eq",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9}\n  (hp : \u2200 (i : \u03b9), Real.instLE.le 0 (p i)) (hsum : Eq (Finset.univ.sum fun i => p i) 1) (f : \u03b9 \u2192 Real),\n  Eq (Finset.univ.sum fun u => instHMul.hMul (instHDiv.hDiv 1 N.cast) (f (Pool.P0172.draw p N b hp hsum u)))\n    (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (f i))",
+   "stmt_deps": [
+    "Pool.P0172.draw",
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "2639543003",
+   "value_hash": "4207917727"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.pt_le_of_ne",
+   "external_refs": 86,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.pt_of_ne",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  instLTNat.lt 0 N \u2192\n    (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192 \u2200 {i : \u03b9}, Ne i b \u2192 Real.instLE.le (Pool.P0172.pt p N b i) (p i)",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "1230134494",
+   "value_hash": "681213678"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.ix_mean_split",
+   "external_refs": 189,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.pt_nonneg",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9} (\u2113 : \u03b9 \u2192 Real) {\u03b3 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    Eq (Finset.univ.sum fun i => instHMul.hMul (p i) (\u2113 i))\n      (instHAdd.hAdd\n        (Finset.univ.sum fun i =>\n          instHMul.hMul (p i)\n            (instHDiv.hDiv (instHMul.hMul (Pool.P0172.pt p N b i) (\u2113 i)) (instHAdd.hAdd (Pool.P0172.pt p N b i) \u03b3)))\n        (Finset.univ.sum fun i =>\n          instHDiv.hDiv (instHMul.hMul (instHMul.hMul (p i) (\u2113 i)) \u03b3) (instHAdd.hAdd (Pool.P0172.pt p N b i) \u03b3)))",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "3413927553",
+   "value_hash": "203025973"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.cnt.congr_simp",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.cnt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {inst_1 : DecidableEq \u03b9} [inst_2 : DecidableEq \u03b9] (p p_1 : \u03b9 \u2192 Real),\n  Eq p p_1 \u2192\n    \u2200 (N N_1 : Nat),\n      Eq N N_1 \u2192\n        \u2200 (b b_1 : \u03b9), Eq b b_1 \u2192 \u2200 (i i_1 : \u03b9), Eq i i_1 \u2192 Eq (Pool.P0172.cnt p N b i) (Pool.P0172.cnt p_1 N_1 b_1 i_1)",
+   "stmt_deps": [
+    "Pool.P0172.cnt"
+   ],
+   "type_hash": "2231757136",
+   "value_hash": "1419527947"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.sum_floor_le",
+   "external_refs": 87,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n    Eq (Finset.univ.sum fun i => p i) 1 \u2192\n      instLENat.le ((Finset.univ.erase b).sum fun j => Nat.floor (instHMul.hMul N.cast (p j))) N",
+   "stmt_deps": [],
+   "type_hash": "3130384264",
+   "value_hash": "1328129438"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.played_le_ix_mean",
+   "external_refs": 234,
+   "kind": "theorem",
+   "module": "Pool.P0172.Round",
+   "proof_deps": [
+    "Pool.P0172.ix_mean_split",
+    "Pool.P0172.played_loss_diff",
+    "Pool.P0172.ix_bias_le",
+    "Pool.P0172.pt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {p : \u03b9 \u2192 Real} {N : Nat} {b : \u03b9},\n  instLTNat.lt 0 N \u2192\n    (\u2200 (i : \u03b9), Real.instLE.le 0 (p i)) \u2192\n      Eq (Finset.univ.sum fun i => p i) 1 \u2192\n        \u2200 (\u2113 : \u03b9 \u2192 Real),\n          (\u2200 (i : \u03b9), Real.instLE.le 0 (\u2113 i)) \u2192\n            (\u2200 (i : \u03b9), Real.instLE.le (\u2113 i) 1) \u2192\n              \u2200 {\u03b3 : Real},\n                Real.instLT.lt 0 \u03b3 \u2192\n                  Real.instLE.le (Finset.univ.sum fun i => instHMul.hMul (Pool.P0172.pt p N b i) (\u2113 i))\n                    (instHAdd.hAdd\n                      (Finset.univ.sum fun i =>\n                        instHMul.hMul (p i)\n                          (instHDiv.hDiv (instHMul.hMul (Pool.P0172.pt p N b i) (\u2113 i))\n                            (instHAdd.hAdd (Pool.P0172.pt p N b i) \u03b3)))\n                      (instHMul.hMul (Fintype.card \u03b9).cast (instHAdd.hAdd \u03b3 (instHDiv.hDiv 2 N.cast))))",
+   "stmt_deps": [
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "2932772125",
+   "value_hash": "878071599"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.Tests.asleep_zero",
+   "external_refs": 45,
+   "kind": "theorem",
+   "module": "Pool.P0172.Tests",
+   "proof_deps": [
+    "Pool.P0172.Tests.p3",
+    "Pool.P0172.pt_eq_zero_of"
+   ],
+   "statement": "Eq (Pool.P0172.pt Pool.P0172.Tests.p3 7 1 0) 0",
+   "stmt_deps": [
+    "Pool.P0172.Tests.p3",
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "4040745892",
+   "value_hash": "3758764622"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.Tests.draw_count",
+   "external_refs": 165,
+   "kind": "theorem",
+   "module": "Pool.P0172.Tests",
+   "proof_deps": [
+    "Pool.P0172.draw",
+    "Pool.P0172.Tests.p3",
+    "Pool.P0172.cnt",
+    "Pool.P0172.sum_draw_eq",
+    "Pool.P0172.Tests.p3_sum",
+    "Pool.P0172.Tests.p3_nonneg"
+   ],
+   "statement": "Eq\n  (Finset.univ.sum fun u =>\n    ite (Eq (Pool.P0172.draw Pool.P0172.Tests.p3 2 0 Pool.P0172.Tests.p3_nonneg Pool.P0172.Tests.p3_sum u) 2) 1 0)\n  1",
+   "stmt_deps": [
+    "Pool.P0172.draw",
+    "Pool.P0172.Tests.p3",
+    "Pool.P0172.Tests.p3_sum",
+    "Pool.P0172.Tests.p3_nonneg"
+   ],
+   "type_hash": "285514216",
+   "value_hash": "3771300151"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.Tests.p3_sum",
+   "external_refs": 107,
+   "kind": "theorem",
+   "module": "Pool.P0172.Tests",
+   "proof_deps": [
+    "Pool.P0172.Tests.p3"
+   ],
+   "statement": "Eq (Finset.univ.sum fun i => Pool.P0172.Tests.p3 i) 1",
+   "stmt_deps": [
+    "Pool.P0172.Tests.p3"
+   ],
+   "type_hash": "4271097522",
+   "value_hash": "459765758"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.Tests.p3",
+   "external_refs": 23,
+   "kind": "def",
+   "module": "Pool.P0172.Tests",
+   "proof_deps": [],
+   "statement": "Fin 3 \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2045788720",
+   "value_hash": "2862764647"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.Tests.pt_N2",
+   "external_refs": 245,
+   "kind": "theorem",
+   "module": "Pool.P0172.Tests",
+   "proof_deps": [
+    "Pool.P0172.Tests.p3",
+    "Pool.P0172.Tests.p3_sum",
+    "Pool.P0172.Tests.p3_nonneg",
+    "Pool.P0172.pt_of_ne",
+    "Pool.P0172.sum_pt",
+    "Pool.P0172.pt"
+   ],
+   "statement": "And (Eq (Pool.P0172.pt Pool.P0172.Tests.p3 2 0 1) 0)\n  (And (Eq (Pool.P0172.pt Pool.P0172.Tests.p3 2 0 2) (1 / 2)) (Eq (Pool.P0172.pt Pool.P0172.Tests.p3 2 0 0) (1 / 2)))",
+   "stmt_deps": [
+    "Pool.P0172.Tests.p3",
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "2777865562",
+   "value_hash": "350250526"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.Tests.p3_nonneg",
+   "external_refs": 123,
+   "kind": "theorem",
+   "module": "Pool.P0172.Tests",
+   "proof_deps": [
+    "Pool.P0172.Tests.p3"
+   ],
+   "statement": "\u2200 (i : Fin 3), Real.instLE.le 0 (Pool.P0172.Tests.p3 i)",
+   "stmt_deps": [
+    "Pool.P0172.Tests.p3"
+   ],
+   "type_hash": "1033890326",
+   "value_hash": "3265548563"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0172.Tests.pt_ne_p",
+   "external_refs": 77,
+   "kind": "theorem",
+   "module": "Pool.P0172.Tests",
+   "proof_deps": [
+    "Pool.P0172.Tests.pt_N2",
+    "Pool.P0172.Tests.p3",
+    "Pool.P0172.pt"
+   ],
+   "statement": "Ne (Pool.P0172.pt Pool.P0172.Tests.p3 2 0) Pool.P0172.Tests.p3",
+   "stmt_deps": [
+    "Pool.P0172.Tests.p3",
+    "Pool.P0172.pt"
+   ],
+   "type_hash": "2104736185",
+   "value_hash": "2290202172"
+  }
+ ],
+ "lines": 376,
+ "modules": [
+  "Pool.P0172.Round",
+  "Pool.P0172.Tests"
+ ],
+ "pr": "P0172",
+ "replay": {
+  "Pool.P0172.Round": {
+   "constants": 41,
+   "ok": true,
+   "replay": "Pool.P0172.Round"
+  },
+  "Pool.P0172.Tests": {
+   "constants": 11,
+   "ok": true,
+   "replay": "Pool.P0172.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793780603.7093277,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 35.9,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0172-submit-a28922/ws"
+}

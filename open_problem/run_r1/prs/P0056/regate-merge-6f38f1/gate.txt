@@ -1,0 +1,230 @@
+=== Gate report for P0056 (pool HEAD 1fca14b8bf; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Tests.lean, WalkI.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (38; statements printed without notations; axioms walked):
+  [def] Pool.P0056.Tests.Bx   axioms: none
+      Nat → Nat
+  [theorem] Pool.P0056.Tests.hypI_x   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0056.HypI 1 Pool.P0056.Tests.Bx 4 Pool.P0056.Tests.evI
+  [theorem] Pool.P0056.Tests.not_hyp_x   axioms: propext, Classical.choice, Quot.sound
+      Not (Pool.P0049.Hyp 1 Pool.P0056.Tests.Bx 4 Pool.P0056.Tests.evI)
+  [theorem] Pool.P0056.Tests.walk_x   axioms: propext, Classical.choice, Quot.sound
+      Eq (Pool.P0049.walk 1 Pool.P0056.Tests.Bx 4 Pool.P0056.Tests.evI 0 0)
+        (List.cons (Pool.P0049.Ev.bad 0 0) (List.cons (Pool.P0049.Ev.good 0 4 1) List.nil))
+  [theorem] Pool.P0056.Tests.not_hypI_bad   axioms: propext, Classical.choice, Quot.sound
+      Not (Pool.P0056.HypI 1 Pool.P0056.Tests.Bx 4 Pool.P0056.Tests.evBad)
+  [def] Pool.P0056.Tests.evI   axioms: none
+      Nat → Nat → Option Nat
+  [def] Pool.P0056.Tests.evBad   axioms: none
+      Nat → Nat → Option Nat
+  [theorem] Pool.P0056.Tests.evI_some   axioms: propext
+      ∀ {k a e : Nat}, Eq (Pool.P0056.Tests.evI k a) (Option.some e) → And (Eq k 1) (And (Eq a 0) (Eq e 4))
+  [theorem] Pool.P0056.nxt_le_of_dvd   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ {i s m : Nat}, Nat.instDvd.dvd (B i) m → instLTNat.lt s m → instLENat.le (Pool.P0049.nxt i s) m
+  [def] Pool.P0056.slen   axioms: none
+      Nat → (Nat → Nat) → Nat → Pool.P0049.Ev → Nat
+  [theorem] Pool.P0056.valid_of_mem   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (s j : Nat),
+            instLENat.le j D →
+              Nat.instDvd.dvd (B j) s →
+                ∀ (x : Pool.P0049.Ev), List.instMembership.mem (Pool.P0049.walk D B T ev s j) x → Pool.P0049.Valid D B T ev x
+  [theorem] Pool.P0056.B_le_of_le   axioms: propext
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev → ∀ {i k : Nat}, instLENat.le i k → instLENat.le (B k) (B i)
+  [theorem] Pool.P0056.dvd_rise   axioms: propext
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ {u j : Nat}, instLENat.le j D → Nat.instDvd.dvd (B j) u → Nat.instDvd.dvd (B (Pool.P0049.rise D B u)) u
+  [inductive] Pool.P0056.HypI   axioms: none
+      Nat → (Nat → Nat) → Nat → (Nat → Nat → Option Nat) → Prop
+  [theorem] Pool.P0056.HypI.ev_cross   axioms: none
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (j a e i : Nat),
+            instLENat.le j D →
+              Nat.instDvd.dvd (B j) a →
+                instLTNat.lt a T →
+                  Eq (ev j a) (Option.some e) →
+                    instLTNat.lt i j → instLTNat.lt (Pool.P0049.nxt i a) e → Nat.instDvd.dvd (B i) e
+  [theorem] Pool.P0056.HypI.chain   axioms: none
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev → ∀ (k : Nat), Nat.instDvd.dvd (B (instHAdd.hAdd k 1)) (B k)
+  [theorem] Pool.P0056.HypI.ev_leT   axioms: none
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (j a e : Nat),
+            instLENat.le j D → Nat.instDvd.dvd (B j) a → instLTNat.lt a T → Eq (ev j a) (Option.some e) → instLENat.le e T
+  [constructor] Pool.P0056.HypI.mk   axioms: none
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        (∀ (j : Nat), instLTNat.lt 0 (B j)) →
+          (∀ (k : Nat), Nat.instDvd.dvd (B (instHAdd.hAdd k 1)) (B k)) →
+            Nat.instDvd.dvd (B 0) T →
+              (∀ (j a e : Nat),
+                  instLENat.le j D →
+                    Nat.instDvd.dvd (B j) a →
+                      instLTNat.lt a T → Eq (ev j a) (Option.some e) → instLENat.le (instHAdd.hAdd a (B j)) e) →
+                (∀ (j a e : Nat),
+                    instLENat.le j D →
+                      Nat.instDvd.dvd (B j) a → instLTNat.lt a T → Eq (ev j a) (Option.some e) → Nat.instDvd.dvd (B j) e) →
+                  (∀ (j a e : Nat),
+                      instLENat.le j D →
+                        Nat.instDvd.dvd (B j) a → instLTNat.lt a T → Eq (ev j a) (Option.some e) → instLENat.le e T) →
+                    (∀ (j a e i : Nat),
+                        instLENat.le j D →
+                          Nat.instDvd.dvd (B j) a →
+                            instLTNat.lt a T →
+                              Eq (ev j a) (Option.some e) →
+                                instLTNat.lt i j → instLTNat.lt (Pool.P0049.nxt i a) e → Nat.instDvd.dvd (B i) e) →
+                      Pool.P0056.HypI D B T ev
+  [theorem] Pool.P0056.ccl_le_slen   axioms: propext, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} (k : Nat) (x : Pool.P0049.Ev),
+        instLENat.le (Pool.P0056.ccl B (instHAdd.hAdd k 1) x) (Pool.P0056.slen D B k x)
+  [theorem] Pool.P0056.nxt_mono   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ {i k : Nat}, instLENat.le i k → ∀ (s : Nat), instLENat.le (Pool.P0049.nxt k s) (Pool.P0049.nxt i s)
+  [theorem] Pool.P0056.nb_le_card   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (i : Nat),
+            instLENat.le (List.map (Pool.P0049.nb i) (Pool.P0049.walk D B T ev 0 0)).sum
+              (Finset.filter (fun a => And (Nat.instDvd.dvd (B i) a) (Eq (ev i a) Option.none)) (Finset.range T)).card
+  [theorem] Pool.P0056.dvd_of_rise_le   axioms: propext
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ {u i j : Nat},
+            instLENat.le j D → Nat.instDvd.dvd (B j) u → instLENat.le (Pool.P0049.rise D B u) i → Nat.instDvd.dvd (B i) u
+  [theorem] Pool.P0056.HypI.T_dvd   axioms: none
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat}, Pool.P0056.HypI D B T ev → Nat.instDvd.dvd (B 0) T
+  [theorem] Pool.P0056.lt_nxt   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev → ∀ (i s : Nat), instLTNat.lt s (Pool.P0049.nxt i s)
+  [theorem] Pool.P0056.badStart_sorted   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (i s j : Nat),
+            instLENat.le j D →
+              Nat.instDvd.dvd (B j) s →
+                And
+                  (List.Pairwise (fun x1 x2 => instLTNat.lt x1 x2)
+                    (List.filterMap (Pool.P0049.badStart i) (Pool.P0049.walk D B T ev s j)))
+                  (∀ (a : Nat),
+                    List.instMembership.mem (List.filterMap (Pool.P0049.badStart i) (Pool.P0049.walk D B T ev s j)) a →
+                      Or (instLTNat.lt s a) (And (Eq s a) (instLENat.le j i)))
+  [theorem] Pool.P0056.HypI.of_hyp   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat}, Pool.P0049.Hyp D B T ev → Pool.P0056.HypI D B T ev
+  [theorem] Pool.P0056.sum_le_walkI   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (r : Nat → Real) {α β c : Real},
+            Real.instLE.le 0 α →
+              Real.instLE.le 0 β →
+                (∀ (a e k : Nat),
+                    instLENat.le k D →
+                      Nat.instDvd.dvd (B k) a →
+                        instLTNat.lt a T →
+                          Eq (ev k a) (Option.some e) →
+                            Real.instLE.le ((Finset.Ico a e).sum fun u => r u)
+                              (instHAdd.hAdd (instHMul.hMul α (instHSub.hSub e a).cast.sqrt) β)) →
+                  (∀ (a : Nat),
+                      Nat.instDvd.dvd (B D) a →
+                        instLTNat.lt a T →
+                          Eq (ev D a) Option.none →
+                            Real.instLE.le ((Finset.Ico a (instHAdd.hAdd a (B D))).sum fun u => r u) c) →
+                    Real.instLE.le ((Finset.range T).sum fun u => r u)
+                      (instHAdd.hAdd
+                        (instHAdd.hAdd (instHMul.hMul (Pool.P0049.wt B α β 0) T.cast)
+                          ((Finset.range D).sum fun i =>
+                            instHMul.hMul (Pool.P0049.wt B α β (instHAdd.hAdd i 1))
+                              (instHMul.hMul (B i).cast
+                                (List.map (Pool.P0049.nb i) (Pool.P0049.walk D B T ev 0 0)).sum.cast)))
+                        (instHMul.hMul c (List.map (Pool.P0049.nb D) (Pool.P0049.walk D B T ev 0 0)).sum.cast))
+  [theorem] Pool.P0056.slen_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (i : Nat),
+            instLTNat.lt i D →
+              ∀ (s j : Nat),
+                instLENat.le j D →
+                  Nat.instDvd.dvd (B j) s →
+                    instLENat.le
+                      (instHAdd.hAdd (List.map (Pool.P0056.slen D B i) (Pool.P0049.walk D B T ev s j)).sum
+                        (ite (instLTNat.lt i j) s 0))
+                      (instHAdd.hAdd (instHMul.hMul (B i) (List.map (Pool.P0049.nb i) (Pool.P0049.walk D B T ev s j)).sum)
+                        (ite (instLTNat.lt i j) (Pool.P0049.nxt i s) 0))
+  [theorem] Pool.P0056.nxt_of_dvd   axioms: propext
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev → ∀ {i s : Nat}, Nat.instDvd.dvd (B i) s → Eq (Pool.P0049.nxt i s) (instHAdd.hAdd s (B i))
+  [def] Pool.P0056.ccl   axioms: none
+      (Nat → Nat) → Nat → Pool.P0049.Ev → Nat
+  [theorem] Pool.P0056.div_eq_of_lt_nxt   axioms: propext, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ {i s e : Nat},
+            instLENat.le s e → instLTNat.lt e (Pool.P0049.nxt i s) → Eq (instHDiv.hDiv e (B i)) (instHDiv.hDiv s (B i))
+  [theorem] Pool.P0056.sum_le_walkI_dyadic   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          (∀ (i : Nat), instLTNat.lt i D → Eq (B i) (instHMul.hMul 2 (B (instHAdd.hAdd i 1)))) →
+            ∀ (r : Nat → Real) {α β c hb : Real},
+              Real.instLE.le 0 α →
+                Real.instLE.le 0 β →
+                  Real.instLE.le 0 c →
+                    (∀ (a e k : Nat),
+                        instLENat.le k D →
+                          Nat.instDvd.dvd (B k) a →
+                            instLTNat.lt a T →
+                              Eq (ev k a) (Option.some e) →
+                                Real.instLE.le ((Finset.Ico a e).sum fun u => r u)
+                                  (instHAdd.hAdd (instHMul.hMul α (instHSub.hSub e a).cast.sqrt) β)) →
+                      (∀ (a : Nat),
+                          Nat.instDvd.dvd (B D) a →
+                            instLTNat.lt a T →
+                              Eq (ev D a) Option.none →
+                                Real.instLE.le ((Finset.Ico a (instHAdd.hAdd a (B D))).sum fun u => r u) c) →
+                        (∀ (i : Nat),
+                            instLENat.le i D →
+                              Real.instLE.le (List.map (Pool.P0049.nb i) (Pool.P0049.walk D B T ev 0 0)).sum.cast hb) →
+                          Real.instLE.le ((Finset.range T).sum fun u => r u)
+                            (instHAdd.hAdd
+                              (instHAdd.hAdd
+                                (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul α T.cast) (B 0).cast.sqrt)
+                                  (instHDiv.hDiv (instHMul.hMul β T.cast) (B 0).cast))
+                                (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 D.cast) hb)
+                                  (instHAdd.hAdd (instHMul.hMul α (B 0).cast.sqrt) β)))
+                              (instHMul.hMul c hb))
+  [theorem] Pool.P0056.sum_Ico_eq_walk   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (f : Nat → Real) (s j : Nat),
+            instLENat.le j D →
+              Nat.instDvd.dvd (B j) s →
+                Eq ((Finset.Ico s T).sum fun u => f u) (List.map (Pool.P0049.cov D B f) (Pool.P0049.walk D B T ev s j)).sum
+  [theorem] Pool.P0056.nxt_le_T   axioms: propext, Classical.choice, Quot.sound
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev → ∀ {i s : Nat}, instLTNat.lt s T → instLENat.le (Pool.P0049.nxt i s) T
+  [theorem] Pool.P0056.HypI.pos   axioms: none
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev → ∀ (j : Nat), instLTNat.lt 0 (B j)
+  [theorem] Pool.P0056.HypI.ev_ge   axioms: none
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (j a e : Nat),
+            instLENat.le j D →
+              Nat.instDvd.dvd (B j) a →
+                instLTNat.lt a T → Eq (ev j a) (Option.some e) → instLENat.le (instHAdd.hAdd a (B j)) e
+  [theorem] Pool.P0056.dvd_of_le   axioms: propext
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev → ∀ {i k : Nat}, instLENat.le i k → Nat.instDvd.dvd (B k) (B i)
+  [theorem] Pool.P0056.HypI.ev_dvd   axioms: none
+      ∀ {D : Nat} {B : Nat → Nat} {T : Nat} {ev : Nat → Nat → Option Nat},
+        Pool.P0056.HypI D B T ev →
+          ∀ (j a e : Nat),
+            instLENat.le j D →
+              Nat.instDvd.dvd (B j) a → instLTNat.lt a T → Eq (ev j a) (Option.some e) → Nat.instDvd.dvd (B j) e
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

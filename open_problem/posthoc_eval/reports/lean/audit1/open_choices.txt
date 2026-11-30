@@ -1,0 +1,42 @@
+Phase 1 open modelling choices (written before reading any pool file)
+
+O1  Coin model. "fresh independent random bits each round": number of bits per round (bounded by a function of
+    n,T? unbounded? infinitely many?), and therefore which transition probabilities are exactly realisable
+    (dyadic only with finitely many fair bits; arbitrary rationals with uniform-on-finite-set coins;
+    arbitrary reals with a general Markov kernel / PMF). Reference: finitely many fair bits per round,
+    count chosen freely per (n,T) (strictest).
+O2  Within-round working memory / computation: unrestricted (act/upd are arbitrary functions), or bounded.
+    The expert: only "information that must persist between rounds counts". Reference: unrestricted.
+O3  Time awareness: may the transition depend on the round index t (free clock) or must a clock be stored in
+    the state? Differs by <= log2(T+1) bits. Reference: time-homogeneous (clock must be in the state).
+O4  Initial state: fixed or random. Reference: fixed (first-round coins give the randomness).
+O5  What |S_{n,T}| counts: full state type vs reachable states vs states reachable with positive probability.
+    Reference: cardinality of the whole state type (strictest).
+O6  Whether the arm choice may use the same round's coins, and whether the update sees the same coins and
+    the chosen arm. Reference: act(state, coins), upd(state, coins, loss bit) (arm recomputable).
+O7  Log base and the constant-free form of "log(nT)" in both the memory bound and the regret bound
+    (natural log vs log2 vs log(nT+1) vs 1+log): matters only at tiny nT (nT=1 forces one state under
+    natural log). Reference: Real.log (natural) in both.
+O8  Exponents k and j real or natural. Reference: natural (existential, so stronger).
+O9  Meaning of Õ(√(nT)): D·√(nT)·(log nT)^j for all n,T, vs eventually, vs polylog(T) only. Reference:
+    for all 1<=n<=T with constants fixed before n,T.
+O10 Regret notion: expected total loss minus best arm loss (pseudo-regret) vs E[max_i(...)]; identical for an
+    oblivious adversary since the loss table is deterministic. Reference: E[alg loss] - min_i L_i.
+O11 Parameter range: all 1<=n<=T (what this audit asks) vs a polynomial family n=T^alpha (the expert says a
+    uniform theorem is not required for a breakthrough but the primary target is minimax across the range).
+    Reference: all 1<=n<=T.
+O12 Explicitness/uniformity of the family: Lean "exists M : (n T) -> Machine" is non-uniform and need not be
+    computable; the expert asks for "an explicit algorithm". Reference: plain existence (open choice; a Prop
+    target cannot enforce explicitness).
+O13 Abort semantics: aborts count against regret. In a finite-state model there is no overflow; an abort is an
+    absorbing state and its losses are counted automatically.
+O14 Loss encoding: Bool / {0,1} vs [0,1] reals. Reference: Bool (exactly {0,1}).
+O15 Horizon known in advance (machine depends on T) - the expert: allowed. Reference: allowed.
+O16 Order of quantifiers: exists C,k,D,j, exists family, forall n,T, forall loss table. Loss table after the
+    machine (oblivious, worst case).
+O17 Whether the bound is "with probability" or in expectation; the expert: expectation (high-probability is a
+    stronger form). Reference: expectation.
+O18 Regime n > T: excluded (T >= n). Reference: constraints only for 1<=n<=T.
+O19 Universe of the state type (Type vs Type u) - irrelevant mathematically but may matter for a Lean transfer.
+O20 Whether the machine may observe anything beyond the pulled arm's loss bit (e.g. the round index, the
+    identity of the best arm, the full loss vector): reference allows only the pulled arm's loss bit.

@@ -1,0 +1,127 @@
+type: note
+title: P0117 §3's walk cannot reach the n^{2/5}T^{3/5} bookkeeping (CLAIMED, no Lean): with arrivals only in the finest thread, already on the all-zero loss sequence records of length Õ(B_min) cover a 1/log T fraction of the horizon, so the certificate sum Σθ(|I|) is ≥ T/√(x·Õ(B_min)) = T^{(4+α)/5−o(1)} at P0108 §4's parameters (target T^{(3+2α)/5}); records must start at coarse epoch starts as in PR23; a repair sketch (per-thread epoch-start arrivals + banked (b′) resynchronisation + length-adaptive ALG interval regret) with three open steps
+tags: walk, upper-bound, probes, pool
+depends: P0108, P0117, P0118, P0057, P0086, P0065, P0048, P0089
+
+**Limitations up front.**
+- No Lean. Everything is **CLAIMED** (pen-and-paper). **No regret bound is established or refuted.**
+- §1 is a statement about the **analysis** in P0117 §3 (walk + per-record certificates), not about the algorithm's
+  regret. On the instance of §1 the algorithm's true regret is 0. What fails is the route "tile [0, T) by comparator
+  records and charge each covered record θ(|I|) + …".
+- §1's record-length fractions come from a hand analysis of the threaded merge dynamics (P0065 with P0042-type merges) on
+  ℓ ≡ 0. It is not checked in Lean or by simulation.
+- §2 (the repair) is a sketch with three **open** steps (O1–O3). It does not close P0117's open record-count step;
+  it replaces it by O1–O3.
+
+## 0. Setting and notation (P0108 §2, P0117 §§0–3)
+
+Probe slot rate x = q/s. Probe estimates have width w(D) = √(2D·ℓog/x) + ℓog/x, ALG's estimate width w′(D). Member chains
+cover a probe at a merge of its current thread when L̃_chain ≤ L̂_probe + θ(D), with θ(D) = 2w(D) + w′(D) (P0117 §0).
+Rule (b′) is checked at every round. P0117 §3: every arrival joins level 0 of the **finest** thread (epoch B_min = one
+unit). Coarser threads receive probes only through P0065's inheritance. The walk: at round u, take the comparator copy
+arriving at u; it is bad (pay ≤ 1, go to u + 1), (b′)-ended at e (cost ≤ −1, go to e) or cover-ended at a merge m
+(pay the cover cost, go to m). The cover cost is θ(|I|) + w(|I|) + k·R(η) + ALG terms (P0117 §2 (iii)). In particular,
+it is **≥ θ(|I|) ≥ √(2|I|·ℓog/x)**.
+
+P0108 §4's parameters: n = T^α, x = T^{−(1−α)/5}, B_min = T^{3(1−α)/5}. Target: T^{(3+2α)/5}.
+
+## 1. The obstruction
+
+**Elementary fact.** If records tile [0, T) and records of length ≤ ℓ₀ cover a part of total length ≥ T/c of the
+horizon, then Σ_k √|I_k| ≥ (T/c)/√ℓ₀ (since √|I| ≥ |I|/√ℓ₀ on those records). So a walk analysis that charges ≥ θ(|I|) per
+record is bounded below by (T/c)·√(2ℓog/(x·ℓ₀)). (A Jensen bound via the length-biased mean length is too weak here:
+rare long records dominate that mean, see below.)
+
+**Instance: ℓ ≡ 0** (every arm has loss 0 at every round). Then:
+- every estimate is 0, so (b′) never fires and every member chain covers every probe (0 ≤ 0 + θ);
+- a probe is removed at the first merge of its current thread at which the merge filters (all non-filters are covered).
+  The comparator copy is forced as a never-filter copy (P0048/P0065), so it is removed at the **first filtering merge**
+  it meets;
+- arrivals: about 1/2 probe per unit in total (n arms × 1/(2n·B_min) per round).
+
+**Record lengths on ℓ ≡ 0 (hand analysis, units of B_min; dyadic threads).** Let τ = polylog be the merge's size
+threshold (P0042: a merge filters only when its size estimate is large; if merges filter unconditionally, records are
+even shorter).
+- At a boundary m, every thread finer than canonT(m) restarts and moves to level 0 of canonT(m), whose epoch is
+  2^{v₂(m)} units (P0065). So a copy of age t sits in a thread with epoch ≳ t, larger if it met a boundary with large v₂.
+- A thread with epoch E receives at its epoch start the items that arrived in about the last E units, ≈ E/2 of them.
+  So its first merge filters once E/2 ≳ τ.
+- A copy that meets no boundary with 2^{v₂} ≫ τ during its first O(τ) units reaches a thread with epoch in [2τ, 4τ]
+  and is removed at that thread's epoch end: its record has length O(τ). A copy that meets a boundary with v₂ = v
+  (2^v ≫ τ) in that window (probability ≈ τ·2^{−v}) jumps to a coarse thread and lives about 2^v units.
+- Along the walk, the expected record length is therefore ≈ τ·(1 + Σ_v τ2^{−v}·2^v/τ) ≈ τ·log T units, and each scale
+  2^v gets a fraction ≈ 1/log T of the horizon. In particular, **records of length O(τ) units cover a fraction
+  ≈ 1/log T of [0, T)** (and the length-biased mean is ≈ T/log T, which is why Jensen is useless here).
+
+**Consequence.** On ℓ ≡ 0 the walk-based bound is ≥ (T/log T)·√(2ℓog/(x·O(τ)·B_min)) = T/√(x·B_min)/polylog. At P0108 §4's
+parameters this is T^{(4+α)/5}/polylog, above the target T^{(3+2α)/5} for every α < 1. Even a per-record charge of
+only √|I| (no 1/x) gives T/(√B_min·polylog) = T^{(7+3α)/10}/polylog, also above the target for α < 1. So P0117 §3's open
+step "the number of cover-ended records" is not merely unchecked: **for the finest-only arrival model it fails**, by a
+polynomial factor, at the parameters it is meant for.
+
+The same happens whenever ALG is doing well, e.g. i.i.d. losses with a member copy of i* present: the comparator's
+probes are then covered as soon as their sub-pool filters, after Õ(B_min) rounds. The per-record cost is analysis slack,
+but it is charged once per record.
+
+**What PR23's design does differently.** In PR23 (P0056/P0057/P0065), each thread j samples its own entries at its
+epoch starts, and the walk takes coarse opportunities first (P0057 `walk`: jump to `(e, canon e)`, descend only at
+bad points). A covered record of a copy that entered thread j at an epoch start has length ≥ B_j (P0057 `Hyp.lb`).
+So the short records lie in bad coarse epochs (P0057 `RecOK.short`, `sum_sqrt_le`). That is what keeps Σ√|I| ≈ √(nT).
+The finest-only arrival model of P0117 §3 gives up exactly this.
+
+## 2. A repair sketch (CLAIMED; open steps O1–O3)
+
+**Design change.** Each thread j samples entries at its epoch starts, with probability 1/(2n) per arm (PR23). The walk
+is P0057's walk, and P0048's count over epoch-start opportunities gives E[#bad level-j points] ≤ 2P·n (up to the
+passivity factor), as in P0082/P0119. In addition, the **finest** thread keeps P0117's continuous arrivals
+(rate 1/(2n·B_min) per arm and round). They are used only to resynchronise after (b′)-ends.
+
+**(b′)-ends mid-epoch.** Let the comparator copy c, entered at the level-r boundary τ, be (b′)-ended at e. Let
+j* = curT(c, e) (its current thread, after inheritance) and b the next boundary of thread j*. The walk must continue
+at b with P0057's invariant ("every coarser epoch containing the point starts with a bad epoch"). This holds at
+(b, canon b) for the merged record [τ, b), by P0065's alignment: every coarser boundary crossed by c has a level ≥ j*.
+The gap [e, b) is covered by a mini-walk:
+- the finest continuous arrival at e covers [e, b₁) up to the next finest boundary b₁. Bad rounds pay ≤ 1 each. P0048
+  over all rounds gives E[#bad finest rounds] ≤ 2P·n·B_min, which is P0117 §3's existing term;
+- from b₁ to b, P0057's walk restricted to the levels j*+1, …, D−1: at most r records per level, with r the epoch
+  ratio (2 for dyadic threads), each of cost θ(B_i) + ρ(B_i), plus bad points counted globally as above.
+
+So the mini-walk costs M_{j*} := Õ(r·√(B_{j*+1}/x) + r·ρ(B_{j*+1})) = Õ(√(r·B_{j*}/x)) (geometric sum, dominated by
+the coarsest level), **provided** ρ(len), ALG's in-estimate interval regret, is Õ(√(len·s/(1−q))) (see O3).
+
+**Bank.** Raise (b′)'s margin for a probe currently in thread j: Λ_j(D) := w(D) + w′(D) + 1 + M_j. A (b′)-ended
+comparator record then has cost ≤ −M_{j*} on P0117's event E, which pays its own resynchronisation.
+
+**Cost of the bank (bookkeeping).**
+- By P0117 §1's identity, a junk probe's lifetime cost is x·(gap at eviction) ≤ x·(Λ_j + w + w′ + 1)
+  = Õ(√(x·D) + √(r·x·B_j)).
+- Thread j receives about T/(2B_j) probes from its own sampling. The extra cost is
+  Σ_j (T/B_j)·√(r·x·B_j) = Õ(T·√(r·x/B_min)), the same order as P0108 §4's probing term T·√(x/B_min).
+- Inherited probes are re-banked when they move up. A probe moves into thread j only at a thread-j boundary
+  (canonT), at most P per boundary. That adds Σ_j P·(T/B_j)·√(r·x·B_j) = Õ(P·T·√(r·x/B_min)).
+- So the exponent (3+2α)/5 of P0108 §4 is unchanged, conditional on O1–O3.
+
+**Open steps.**
+- **O1 (walk count with resynchronisation and escapes).** A mini-walk record may cross b (its copy is inherited at b
+  and lives on). Then the main walk resumes at that record's end. The record count of P0086's `card_walk_le` and the
+  sum of P0057's `sum_sqrt_le` must be re-proved for this walk. Escaped records replace the record the main walk would
+  start at b, so they should not add to the count, but this is not checked.
+- **O2 (counting on data-dependent tried sets).** The mini-walk tries opportunities at data-dependent points. P0048's
+  bound E[#bad tried]·π ≤ cap needs "whether the opportunity is tried" to be independent of the opportunity's own
+  sampling coin. That is plausible, since tries are decided by events before the opportunity, but not checked.
+- **O3 (length-adaptive ALG regret).** A single-η dyadic sleeping Hedge (P0089) has per-record in-estimate regret
+  ≈ (2L+1)·log N/η with η ≈ √(n/T), i.e. ≈ √(T/n) per record **whatever its length**. The bank would then need
+  M_j ≳ r·√(T/n), and the junk cost becomes x·r·√(T/n)·T/B_min, with exponent (7+3α)/10 > (3+2α)/5. So the repair
+  needs interval regret Õ(√(len·s/(1−q))) on IX estimates, a Squint/MonocarpicExpert-type multi-η learner as in PR23,
+  for losses ℓ̃ ≤ 1/γ. P0108's original Õ(n) records tolerate the single-η 1/η per record. The resynchronisation
+  records do not.
+
+## 3. What would refute this note
+
+- For §1: a proof that on ℓ ≡ 0 the records of P0117 §3's walk shorter than T/(n·polylog) cover only a
+  o(1/polylog) fraction of the horizon (an error in the merge dynamics above), or a certificate whose per-record
+  charge is o(√|I|) on records of length Õ(B_min).
+- For §2: a sequence on which the banked rule's junk-probe cost exceeds Õ(T·√(r·x/B_min)), or a failure of the
+  invariant at (b, canon b) after a (b′)-end.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

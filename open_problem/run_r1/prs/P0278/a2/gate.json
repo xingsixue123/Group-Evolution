@@ -1,0 +1,390 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 16946,
+ "checker_errors": [],
+ "claims": [
+  {
+   "bound": "\u00d5(\u221a(nT)) regret with polylog(nT) bits, conditional on FamHyp C k",
+   "decl": "Pool.P0278.main",
+   "direction": "upper",
+   "present": true,
+   "text": "If every homogeneous coin-algorithm BASE can be wrapped, for every rate n/T \u2264 q \u2264 1/32, into a homogeneous coin algorithm with C\u00b7Lg^k extra bits and regret C\u00b7Lg^k\u00b7\u221a(nT/q) plus at most twice its subsampling rate times BASE's subsampled regret over at most 2T rounds (at most qT expected BASE updates), then homogeneous polylog-memory machines with regret \u00d5(\u221a(nT)) exist for all 1 \u2264 n \u2264 T."
+  }
+ ],
+ "files": [
+  "Family.lean",
+  "PR.md",
+  "Statement.lean",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "7d735227058e3575a3db9e76f78f5d99e0920629f40ed88e4747e445ac65eb42",
+ "head": "571bb0ae9c94f9ee0c318d6d32def5f902711454",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0173",
+   "P0161",
+   "P0067",
+   "P0140",
+   "P0144",
+   "P0055"
+  ],
+  "tags": [
+   "assembly",
+   "reduction",
+   "upper-bound"
+  ],
+  "title": "The main result from a ONE-LEVEL FAMILY with an explicit BASE term (P0262's final step, BASE part F3 and BASE-horizon arithmetic done; the machine-horizon item F10 remains inside the hypothesis): if for all 1 \u2264 n \u2264 T, n/T \u2264 q \u2264 1/32 and every homogeneous coin algorithm A there is a homogeneous coin algorithm with \u2264 C\u00b7Lg^k extra bits and regret over T rounds \u2264 C\u00b7Lg^k\u00b7\u221a(nT/q) + \u03b2\u00b7regret(Sub(A, \u03b3), \u2113', Tb) (0 < \u03b3, 0 \u2264 \u03b2 \u2264 2\u03b3, \u03b3\u00b7Tb \u2264 qT, Tb \u2264 2T), then P0173's StepAtIn CoinCls (max C 0 + 6) k and MinimaxPolylogAchievable hold; only the single rate q = qOf (max C 0 + 6) k n T is used (FamHypAt, weaker, also gives both)",
+  "type": "conditional"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.qOf_pos",
+   "external_refs": 64,
+   "kind": "theorem",
+   "module": "Pool.P0278.Family",
+   "proof_deps": [
+    "Pool.P0161.qOf",
+    "Pool.P0161.one_le_Lam",
+    "Pool.P0161.Lam"
+   ],
+   "statement": "\u2200 (c : Real) (k n T : Nat), instLENat.le 1 n \u2192 instLENat.le 1 T \u2192 Real.instLT.lt 0 (Pool.P0161.qOf c k n T)",
+   "stmt_deps": [
+    "Pool.P0161.qOf"
+   ],
+   "type_hash": "1211293233",
+   "value_hash": "758998185"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.FamHypAt",
+   "external_refs": 41,
+   "kind": "def",
+   "module": "Pool.P0278.Family",
+   "proof_deps": [],
+   "statement": "Real \u2192 Nat \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0055.Sub",
+    "Pool.P0161.qOf",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0173.CoinHom",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "type_hash": "368215914",
+   "value_hash": "2146976647"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.stepAtIn_of_famHyp",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0278.Family",
+   "proof_deps": [
+    "Pool.P0278.FamHyp",
+    "Pool.P0278.famHypAt_of_famHyp",
+    "Pool.P0278.stepAtIn_of_famHypAt"
+   ],
+   "statement": "\u2200 {C : Real} {k : Nat},\n  Pool.P0278.FamHyp C k \u2192\n    Pool.P0173.StepAtIn (fun {n} M => Pool.P0173.CoinCls M) (instHAdd.hAdd (Real.instMax.max C 0) 6) k",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0278.FamHyp",
+    "Pool.P0173.CoinCls",
+    "Pool.P0173.StepAtIn"
+   ],
+   "type_hash": "1507775492",
+   "value_hash": "854155338"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.FamHyp",
+   "external_refs": 39,
+   "kind": "def",
+   "module": "Pool.P0278.Family",
+   "proof_deps": [],
+   "statement": "Real \u2192 Nat \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0055.Sub",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0173.CoinHom",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "type_hash": "368215914",
+   "value_hash": "2577851956"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.stepAtIn_of_famHypAt",
+   "external_refs": 337,
+   "kind": "theorem",
+   "module": "Pool.P0278.Family",
+   "proof_deps": [
+    "Pool.P0055.Sub",
+    "Pool.P0278.qOf_pos",
+    "Pool.P0161.qOf",
+    "Pool.P0161.one_le_Lg",
+    "Pool.P0001.Machine",
+    "Pool.P0067.tail_le_exp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0278.inv_le_sqrt",
+    "Pool.P0173.CoinHom",
+    "Pool.P0144.regret_zero_seq",
+    "Pool.P0140.regret_prefix_le",
+    "Pool.P0173.toMachine_isHomogeneous",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0173.CoinCls",
+    "Pool.P0278.FamHypAt",
+    "Pool.P0001.regret",
+    "Pool.P0067.regret_Sub_le_fixed",
+    "Pool.P0278.T_exp_le",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "statement": "\u2200 {C : Real} {k : Nat},\n  Pool.P0278.FamHypAt C k \u2192\n    Pool.P0173.StepAtIn (fun {n} M => Pool.P0173.CoinCls M) (instHAdd.hAdd (Real.instMax.max C 0) 6) k",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0173.CoinCls",
+    "Pool.P0278.FamHypAt",
+    "Pool.P0173.StepAtIn"
+   ],
+   "type_hash": "4274963270",
+   "value_hash": "152155166"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.qOf_le",
+   "external_refs": 175,
+   "kind": "theorem",
+   "module": "Pool.P0278.Family",
+   "proof_deps": [
+    "Pool.P0161.qOf",
+    "Pool.P0161.one_le_Lam",
+    "Pool.P0161.Lam"
+   ],
+   "statement": "\u2200 (c : Real) (k n T : Nat), instLENat.le 1 n \u2192 instLENat.le 1 T \u2192 Real.instLE.le (Pool.P0161.qOf c k n T) (1 / 32)",
+   "stmt_deps": [
+    "Pool.P0161.qOf"
+   ],
+   "type_hash": "2468211063",
+   "value_hash": "3910520221"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.famHypAt_of_famHyp",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0278.Family",
+   "proof_deps": [
+    "Pool.P0278.qOf_le",
+    "Pool.P0161.qOf",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0278.FamHyp",
+    "Pool.P0173.CoinHom"
+   ],
+   "statement": "\u2200 {C : Real} {k : Nat}, Pool.P0278.FamHyp C k \u2192 Pool.P0278.FamHypAt C k",
+   "stmt_deps": [
+    "Pool.P0278.FamHyp",
+    "Pool.P0278.FamHypAt"
+   ],
+   "type_hash": "3789114520",
+   "value_hash": "960379366"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.T_exp_le",
+   "external_refs": 160,
+   "kind": "theorem",
+   "module": "Pool.P0278.Family",
+   "proof_deps": [],
+   "statement": "\u2200 {q : Real},\n  Real.instLT.lt 0 q \u2192\n    \u2200 (T : Nat),\n      Real.instLE.le (instHMul.hMul T.cast (Real.exp (Real.instNeg.neg (instHMul.hMul q T.cast)))) (instHDiv.hDiv 1 q)",
+   "stmt_deps": [],
+   "type_hash": "865561805",
+   "value_hash": "3983691649"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.inv_le_sqrt",
+   "external_refs": 241,
+   "kind": "theorem",
+   "module": "Pool.P0278.Family",
+   "proof_deps": [],
+   "statement": "\u2200 {n T : Nat} {q : Real},\n  instLENat.le 1 n \u2192\n    instLENat.le 1 T \u2192\n      Real.instLT.lt 0 q \u2192\n        Real.instLE.le (instHDiv.hDiv n.cast T.cast) q \u2192\n          Real.instLE.le (instHDiv.hDiv 1 q) (instHDiv.hDiv (instHMul.hMul n.cast T.cast) q).sqrt",
+   "stmt_deps": [],
+   "type_hash": "2823177907",
+   "value_hash": "886577710"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.stepAtIn",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0278.Statement",
+   "proof_deps": [
+    "Pool.P0278.FamHyp",
+    "Pool.P0278.stepAtIn_of_famHyp"
+   ],
+   "statement": "\u2200 {C : Real} {k : Nat},\n  Pool.P0278.FamHyp C k \u2192\n    Pool.P0173.StepAtIn (fun {n} M => Pool.P0173.CoinCls M) (instHAdd.hAdd (Real.instMax.max C 0) 6) k",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0278.FamHyp",
+    "Pool.P0173.CoinCls",
+    "Pool.P0173.StepAtIn"
+   ],
+   "type_hash": "1507775492",
+   "value_hash": "3920541682"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.main_at",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0278.Statement",
+   "proof_deps": [
+    "Pool.P0173.mainCoin",
+    "Pool.P0278.FamHypAt",
+    "Pool.P0278.stepAtIn_of_famHypAt"
+   ],
+   "statement": "\u2200 {C : Real} {k : Nat}, Pool.P0278.FamHypAt C k \u2192 Pool.P0001.MinimaxPolylogAchievable",
+   "stmt_deps": [
+    "Pool.P0278.FamHypAt",
+    "Pool.P0001.MinimaxPolylogAchievable"
+   ],
+   "type_hash": "1859615417",
+   "value_hash": "2620092412"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.main",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0278.Statement",
+   "proof_deps": [
+    "Pool.P0173.mainCoin",
+    "Pool.P0278.FamHyp",
+    "Pool.P0278.stepAtIn_of_famHyp"
+   ],
+   "statement": "\u2200 {C : Real} {k : Nat}, Pool.P0278.FamHyp C k \u2192 Pool.P0001.MinimaxPolylogAchievable",
+   "stmt_deps": [
+    "Pool.P0278.FamHyp",
+    "Pool.P0001.MinimaxPolylogAchievable"
+   ],
+   "type_hash": "2584949885",
+   "value_hash": "1292521693"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0278.stepAtIn_at",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0278.Statement",
+   "proof_deps": [
+    "Pool.P0278.FamHypAt",
+    "Pool.P0278.stepAtIn_of_famHypAt"
+   ],
+   "statement": "\u2200 {C : Real} {k : Nat},\n  Pool.P0278.FamHypAt C k \u2192\n    Pool.P0173.StepAtIn (fun {n} M => Pool.P0173.CoinCls M) (instHAdd.hAdd (Real.instMax.max C 0) 6) k",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0173.CoinCls",
+    "Pool.P0278.FamHypAt",
+    "Pool.P0173.StepAtIn"
+   ],
+   "type_hash": "4274963270",
+   "value_hash": "2448182862"
+  }
+ ],
+ "lines": 224,
+ "modules": [
+  "Pool.P0278.Family",
+  "Pool.P0278.Statement",
+  "Pool.P0278.Tests"
+ ],
+ "pr": "P0278",
+ "replay": {
+  "Pool.P0278.Family": {
+   "constants": 13,
+   "ok": true,
+   "replay": "Pool.P0278.Family"
+  },
+  "Pool.P0278.Statement": {
+   "constants": 4,
+   "ok": true,
+   "replay": "Pool.P0278.Statement"
+  },
+  "Pool.P0278.Tests": {
+   "constants": 0,
+   "ok": true,
+   "replay": "Pool.P0278.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793913151.8191862,
+ "type": "conditional",
+ "violations": [],
+ "wall_s": 40.6,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0278-revision-a6ef00/ws"
+}

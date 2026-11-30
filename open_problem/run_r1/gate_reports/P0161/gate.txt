@@ -1,0 +1,115 @@
+=== Gate report for P0161 (pool HEAD 8e48a0aa80; gate version a4b47974b0d9f0dd) ===
+type: conditional; files: Defs.lean, PR.md, Recursion.lean, Statement.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (34; statements printed without notations; axioms walked):
+  [def] Pool.P0161.Lam   axioms: propext, Quot.sound, Classical.choice
+      Real → Nat → Nat → Nat → Real
+  [theorem] Pool.P0161.triv_memBits   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n : Nat) (hn : instLENat.le 1 n), Eq (Pool.P0161.triv n hn).memBits 0
+  [def] Pool.P0161.qOf   axioms: propext, Quot.sound, Classical.choice
+      Real → Nat → Nat → Nat → Real
+  [theorem] Pool.P0161.regret_one   axioms: propext, Quot.sound, Classical.choice
+      ∀ (M : Pool.P0001.Machine 1) (ℓ : Pool.P0001.LossSeq 1) (T : Nat), Eq (Pool.P0001.regret M ℓ T) 0
+  [def] Pool.P0161.DZStepAt   axioms: propext, Quot.sound, Classical.choice
+      Real → Nat → Prop
+  [def] Pool.P0161.Lg   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Real
+  [theorem] Pool.P0161.triv_isHomogeneous   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n : Nat) (hn : instLENat.le 1 n), (Pool.P0161.triv n hn).IsHomogeneous
+  [def] Pool.P0161.DZStep   axioms: propext, Quot.sound, Classical.choice
+      Real → Nat → Prop
+  [def] Pool.P0161.triv   axioms: propext, Quot.sound, Classical.choice
+      (n : Nat) → instLENat.le 1 n → Pool.P0001.Machine n
+  [theorem] Pool.P0161.dzstep_of_minimax   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0001.MinimaxPolylogAchievable → Exists fun c => Exists fun k => Pool.P0161.DZStep c k
+  [theorem] Pool.P0161.one_le_Lam   axioms: propext, Quot.sound, Classical.choice
+      ∀ {c : Real} {k n T : Nat}, instLENat.le 1 n → instLENat.le 1 T → Real.instLE.le 1 (Pool.P0161.Lam c k n T)
+  [theorem] Pool.P0161.step_arith   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Λ x y q : Real},
+        Real.instLE.le 1 Λ →
+          Real.instLE.le 0 x →
+            Real.instLE.le 0 y →
+              Eq q (instHDiv.hDiv 1 (instHMul.hMul 32 (instHPow.hPow Λ 2))) →
+                Real.instLE.le y (instHMul.hMul (instHMul.hMul 8 q) x) →
+                  Real.instLE.le
+                    (instHMul.hMul Λ
+                      (instHAdd.hAdd (instHDiv.hDiv x q).sqrt (instHMul.hMul (instHMul.hMul 12 (instHPow.hPow Λ 2)) y.sqrt)))
+                    (instHMul.hMul (instHMul.hMul 12 (instHPow.hPow Λ 2)) x.sqrt)
+  [theorem] Pool.P0161.Lam_mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {c : Real} {k n H T : Nat},
+        instLENat.le 1 n →
+          instLENat.le 1 H → instLENat.le H T → Real.instLE.le (Pool.P0161.Lam c k n H) (Pool.P0161.Lam c k n T)
+  [theorem] Pool.P0161.one_le_log   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat}, instLENat.le 2 n → instLENat.le n T → Real.instLE.le 1 (Real.log (instHMul.hMul n.cast T.cast))
+  [theorem] Pool.P0161.cLg_le_Lam   axioms: propext, Quot.sound, Classical.choice
+      ∀ {c : Real} {k n H T : Nat},
+        instLENat.le 1 n →
+          instLENat.le 1 H →
+            instLENat.le H T → Real.instLE.le (instHMul.hMul c (instHPow.hPow (Pool.P0161.Lg n H) k)) (Pool.P0161.Lam c k n T)
+  [theorem] Pool.P0161.natLog_le_two_log   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat},
+        instLENat.le 1 n →
+          instLENat.le n T → Real.instLE.le (Nat.log 2 T).cast (instHMul.hMul 2 (Real.log (instHMul.hMul n.cast T.cast)))
+  [theorem] Pool.P0161.memBits_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n), Real.instLE.le 0 M.memBits
+  [theorem] Pool.P0161.Lg_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n H : Nat}, instLENat.le 1 n → instLENat.le 1 H → Real.instLE.le 0 (Real.log (instHMul.hMul n.cast H.cast))
+  [theorem] Pool.P0161.minimax_of_DZStepAt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {c : Real} {k : Nat}, Pool.P0161.DZStepAt c k → Pool.P0001.MinimaxPolylogAchievable
+  [theorem] Pool.P0161.exists_machine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {c : Real} {k : Nat},
+        Pool.P0161.DZStepAt c k →
+          ∀ {n : Nat},
+            instLENat.le 1 n →
+              ∀ (H : Nat),
+                instLENat.le 1 H →
+                  Exists fun M =>
+                    And M.IsHomogeneous
+                      (And (Real.instLE.le M.memBits (instHMul.hMul (Nat.log 2 H).cast (Pool.P0161.Lam c k n H)))
+                        (∀ (ℓ : Pool.P0001.LossSeq n),
+                          Real.instLE.le (Pool.P0001.regret M ℓ H)
+                            (instHMul.hMul (instHMul.hMul 12 (instHPow.hPow (Pool.P0161.Lam c k n H) 2))
+                              (instHMul.hMul n.cast H.cast).sqrt)))
+  [theorem] Pool.P0161.one_le_Lg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n H : Nat}, instLENat.le 1 n → instLENat.le 1 H → Real.instLE.le 1 (Pool.P0161.Lg n H)
+  [theorem] Pool.P0161.minimax_of_DZStep   axioms: propext, Quot.sound, Classical.choice
+      ∀ {c : Real} {k : Nat}, Pool.P0161.DZStep c k → Pool.P0001.MinimaxPolylogAchievable
+  [theorem] Pool.P0161.Lg_mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n H T : Nat},
+        instLENat.le 1 n → instLENat.le 1 H → instLENat.le H T → Real.instLE.le (Pool.P0161.Lg n H) (Pool.P0161.Lg n T)
+  [theorem] Pool.P0161.dzstepAt_of_dzstep   axioms: propext, Quot.sound, Classical.choice
+      ∀ {c : Real} {k : Nat}, Pool.P0161.DZStep c k → Pool.P0161.DZStepAt c k
+  [theorem] Pool.P0161.converseAt   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0001.MinimaxPolylogAchievable → Exists fun c => Exists fun k => Pool.P0161.DZStepAt c k
+  [theorem] Pool.P0161.main   axioms: propext, Quot.sound, Classical.choice
+      ∀ {c : Real} {k : Nat}, Pool.P0161.DZStep c k → Pool.P0001.MinimaxPolylogAchievable
+  [theorem] Pool.P0161.mainAt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {c : Real} {k : Nat}, Pool.P0161.DZStepAt c k → Pool.P0001.MinimaxPolylogAchievable
+  [theorem] Pool.P0161.converse   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0001.MinimaxPolylogAchievable → Exists fun c => Exists fun k => Pool.P0161.DZStep c k
+  [theorem] Pool.P0161.Tests.stepAt_guard_satisfiable   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le (instHDiv.hDiv (Nat.cast 2) (Nat.cast 64)) (Pool.P0161.qOf 1 0 2 64)
+  [theorem] Pool.P0161.Tests.regret_ge_round0   axioms: propext, Quot.sound, Classical.choice
+      ∀ (M : Pool.P0001.Machine 2) (a b : Fin 2),
+        Ne a b →
+          Real.instLE.le
+            (PMF.instFunLike.coe (M.armDist (fun t i => instDecidableAnd.decide (And (Eq t 0) (Eq i a))) 0) a).toReal
+            (Pool.P0001.regret M (fun t i => instDecidableAnd.decide (And (Eq t 0) (Eq i a))) 2)
+  [theorem] Pool.P0161.Tests.step_hyp_satisfiable   axioms: propext, Quot.sound, Classical.choice
+      And (Real.instLE.le (instHDiv.hDiv (Nat.cast 2) (Nat.cast 16)) (1 / 5))
+        (Real.instLE.le (instHMul.hMul (1 / 5) (instHMul.hMul 1 (instHPow.hPow (Pool.P0161.Lg 2 16) 1))) 1)
+  [theorem] Pool.P0161.Tests.not_dzstep_zero   axioms: propext, Quot.sound, Classical.choice
+      Not (Pool.P0161.DZStep 0 0)
+  [theorem] Pool.P0161.Tests.not_dzstepAt_zero   axioms: propext, Quot.sound, Classical.choice
+      Not (Pool.P0161.DZStepAt 0 0)
+  [theorem] Pool.P0161.Tests.regret_ge_round0'   axioms: propext, Quot.sound, Classical.choice
+      ∀ (M : Pool.P0001.Machine 2) (a b : Fin 2),
+        Ne a b →
+          ∀ (T : Nat),
+            instLENat.le 1 T →
+              Real.instLE.le
+                (PMF.instFunLike.coe (M.armDist (fun t i => instDecidableAnd.decide (And (Eq t 0) (Eq i a))) 0) a).toReal
+                (Pool.P0001.regret M (fun t i => instDecidableAnd.decide (And (Eq t 0) (Eq i a))) T)
+  CLAIM Pool.P0161.mainAt (upper bound: Õ(√(nT)) regret with polylog(nT) bits, conditional on DZStepAt c k (equivalent to the target)): found
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

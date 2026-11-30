@@ -1,0 +1,571 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 19911,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Params.lean",
+  "Recipe.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "28708ad02320850bb1a813d7c18e3257f110bb1f41b7f497cd560af8bf7a10c3",
+ "head": "e74b2b1b08644ce98cf7b34ddfd95dfc23c6f1cd",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0042",
+   "P0063",
+   "P0071"
+  ],
+  "tags": [
+   "upper-bound",
+   "parameters",
+   "pool",
+   "merge"
+  ],
+  "title": "Parameter recipe for the one-level K-query pool baseline: P0042's failure term \u2264 2(N+1)^{-c} with polylog parameters, and P0071's expected-regret bound with all side conditions (P0063, P0048, slots) discharged: E[regret] \u2264 (1+Rh)\u00b7NE + 2n\u00b7Bd\u00b7(L+2)(S+1) + O(Bd\u00b7polylog), S = polylog(NE\u00b7n\u00b7Bd) \u2014 abstract learner, machine not linked",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.delta_le",
+   "external_refs": 301,
+   "kind": "theorem",
+   "module": "Pool.P0079.Params",
+   "proof_deps": [
+    "Pool.P0079.geom_le",
+    "Pool.P0079.one_sub_pow_le_exp",
+    "Pool.P0042.delta"
+   ],
+   "statement": "\u2200 {N L k : Nat} {p M0 c : Real},\n  instLENat.le 1 L \u2192\n    Real.instLE.le 0 p \u2192\n      Real.instLE.le p 1 \u2192\n        Real.instLE.le\n            (instHAdd.hAdd\n              (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd L.cast 1) c) (Real.log (instHAdd.hAdd N.cast 1)))\n              (Real.log (instHMul.hMul 2 L.cast)))\n            (instHMul.hMul p k.cast) \u2192\n          Real.instLE.le (instHMul.hMul (instHMul.hMul (instHMul.hMul 32 L.cast) c) (Real.log (instHAdd.hAdd N.cast 1)))\n              M0 \u2192\n            Real.instLE.le (Pool.P0042.delta N p L k M0)\n              (instHMul.hMul 2 (Real.exp (Real.instNeg.neg (instHMul.hMul c (Real.log (instHAdd.hAdd N.cast 1))))))",
+   "stmt_deps": [
+    "Pool.P0042.delta"
+   ],
+   "type_hash": "1811560920",
+   "value_hash": "3337657649"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.one_sub_pow_le_exp",
+   "external_refs": 154,
+   "kind": "theorem",
+   "module": "Pool.P0079.Params",
+   "proof_deps": [],
+   "statement": "\u2200 {p : Real},\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      \u2200 (k : Nat),\n        Real.instLE.le (instHPow.hPow (instHSub.hSub 1 p) k) (Real.exp (Real.instNeg.neg (instHMul.hMul p k.cast)))",
+   "stmt_deps": [],
+   "type_hash": "1814816003",
+   "value_hash": "3507228085"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.one_sub_pow_ge_half",
+   "external_refs": 204,
+   "kind": "theorem",
+   "module": "Pool.P0079.Params",
+   "proof_deps": [],
+   "statement": "\u2200 {p : Real},\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      \u2200 {m : Nat},\n        Real.instLE.le (instHMul.hMul p m.cast) (1 / 2) \u2192 Real.instLE.le (1 / 2) (instHPow.hPow (instHSub.hSub 1 p) m)",
+   "stmt_deps": [],
+   "type_hash": "4252218065",
+   "value_hash": "1543320736"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.geom_le",
+   "external_refs": 165,
+   "kind": "theorem",
+   "module": "Pool.P0079.Params",
+   "proof_deps": [],
+   "statement": "\u2200 (N L : Nat),\n  Real.instLE.le ((Finset.range L).sum fun m => instHPow.hPow N.cast m)\n    (instHMul.hMul L.cast (instHPow.hPow (instHAdd.hAdd N.cast 1) L))",
+   "stmt_deps": [],
+   "type_hash": "3723285573",
+   "value_hash": "3815405173"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.rho_half",
+   "external_refs": 312,
+   "kind": "theorem",
+   "module": "Pool.P0079.Params",
+   "proof_deps": [
+    "Pool.P0079.one_sub_pow_le_exp"
+   ],
+   "statement": "\u2200 {R : Nat},\n  instLENat.le 1 R \u2192\n    Real.instLE.le\n      (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul 4 R.cast))) (instHMul.hMul 4 R)) 2)\n      1",
+   "stmt_deps": [],
+   "type_hash": "105437988",
+   "value_hash": "1618592918"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.Sp",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0079.s0p",
+    "Pool.P0079.M0p"
+   ],
+   "type_hash": "3512939730",
+   "value_hash": "3584647814"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.card_ent",
+   "external_refs": 136,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [
+    "Pool.P0071.ent",
+    "Pool.P0071.cp",
+    "Pool.P0071.ent_cp",
+    "Pool.P0071.Copy"
+   ],
+   "statement": "\u2200 (n NE : Nat) {a : Nat},\n  instLTNat.lt a NE \u2192 Eq (Finset.filter (fun c => Eq (Pool.P0071.ent n NE c) a) Finset.univ).card n",
+   "stmt_deps": [
+    "Pool.P0071.ent",
+    "Pool.P0071.Copy"
+   ],
+   "type_hash": "794400849",
+   "value_hash": "3173515572"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0079.Lp",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "2709907021"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0079.Rp",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "9906956",
+   "value_hash": "4235757293"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.pi_ge",
+   "external_refs": 270,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [
+    "Pool.P0079.Lp",
+    "Pool.P0079.Rp_pos",
+    "Pool.P0079.Rp",
+    "Pool.P0079.pp",
+    "Pool.P0079.NE_lt_pow",
+    "Pool.P0079.one_sub_pow_ge_half",
+    "Pool.P0079.pp_le_one",
+    "Pool.P0079.Kp",
+    "Pool.P0079.pp_pos"
+   ],
+   "statement": "\u2200 (n NE Bd : Nat) {ps : Real},\n  Real.instLE.le 0 ps \u2192\n    Real.instLE.le (instHDiv.hDiv ps 2)\n      (instHMul.hMul ps\n        (instHPow.hPow (instHSub.hSub 1 (Pool.P0079.pp NE Bd))\n          (instHMul.hMul (Pool.P0079.Kp NE Bd)\n            (instHAdd.hAdd\n              (instHAdd.hAdd (instHMul.hMul 2 (Pool.P0079.Lp NE))\n                (instHDiv.hDiv NE (instHPow.hPow 2 (Pool.P0079.Lp NE))))\n              1))))",
+   "stmt_deps": [
+    "Pool.P0079.Lp",
+    "Pool.P0079.pp",
+    "Pool.P0079.Kp"
+   ],
+   "type_hash": "2859869683",
+   "value_hash": "3721483548"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0079.Rp_pos",
+   "external_refs": 66,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [
+    "Pool.P0079.Rp"
+   ],
+   "statement": "\u2200 (NE Bd : Nat), instLENat.le 1 (Pool.P0079.Rp NE Bd)",
+   "stmt_deps": [
+    "Pool.P0079.Rp"
+   ],
+   "type_hash": "438857607",
+   "value_hash": "20891851"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.NE_lt_pow",
+   "external_refs": 24,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "\u2200 (NE : Nat), instLTNat.lt NE (instHPow.hPow 2 (Pool.P0079.Lp NE))",
+   "stmt_deps": [
+    "Pool.P0079.Lp"
+   ],
+   "type_hash": "3031434296",
+   "value_hash": "267283921"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.s0p",
+   "external_refs": 27,
+   "kind": "def",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "2459133680"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.Tmax_le",
+   "external_refs": 144,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [
+    "Pool.P0079.Rp"
+   ],
+   "statement": "\u2200 (NE Bd : Nat),\n  Real.instLE.le (instHMul.hMul Bd.cast NE.cast)\n    (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub (Pool.P0079.Rp NE Bd) 1)) 1)",
+   "stmt_deps": [
+    "Pool.P0079.Rp"
+   ],
+   "type_hash": "143367294",
+   "value_hash": "801795365"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.M0p",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0079.Rp",
+    "Pool.P0079.kkp"
+   ],
+   "type_hash": "3299353064",
+   "value_hash": "4096071111"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.M0p_nonneg",
+   "external_refs": 53,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [
+    "Pool.P0079.Rp",
+    "Pool.P0079.log_nn",
+    "Pool.P0079.kkp",
+    "Pool.P0079.M0p"
+   ],
+   "statement": "\u2200 (n NE Bd : Nat), Real.instLE.le 0 (Pool.P0079.M0p n NE Bd)",
+   "stmt_deps": [
+    "Pool.P0079.M0p"
+   ],
+   "type_hash": "4224782968",
+   "value_hash": "1211102851"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.pp_pos",
+   "external_refs": 91,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [
+    "Pool.P0079.Lp",
+    "Pool.P0079.Rp_pos",
+    "Pool.P0079.Rp",
+    "Pool.P0079.pp"
+   ],
+   "statement": "\u2200 (NE Bd : Nat), Real.instLT.lt 0 (Pool.P0079.pp NE Bd)",
+   "stmt_deps": [
+    "Pool.P0079.pp"
+   ],
+   "type_hash": "1721726008",
+   "value_hash": "2067369143"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.pp_le_one",
+   "external_refs": 201,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [
+    "Pool.P0079.Lp",
+    "Pool.P0079.Rp_pos",
+    "Pool.P0079.Rp",
+    "Pool.P0079.pp"
+   ],
+   "statement": "\u2200 (NE Bd : Nat), Real.instLE.le (Pool.P0079.pp NE Bd) 1",
+   "stmt_deps": [
+    "Pool.P0079.pp"
+   ],
+   "type_hash": "3142217338",
+   "value_hash": "1836159727"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0079.Kp",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0079.Rp"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "788304209"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.pp",
+   "external_refs": 23,
+   "kind": "def",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0079.Lp",
+    "Pool.P0079.Rp"
+   ],
+   "type_hash": "1115136145",
+   "value_hash": "3781095520"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.log_nn",
+   "external_refs": 127,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "\u2200 (NE n : Nat), Real.instLE.le 0 (Real.log (instHAdd.hAdd (instHMul.hMul NE.cast n.cast) 1))",
+   "stmt_deps": [],
+   "type_hash": "529011359",
+   "value_hash": "934977696"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.baseline_expected",
+   "external_refs": 504,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [
+    "Pool.P0071.pools\u03c9",
+    "Pool.P0079.delta_le",
+    "Pool.P0071.notGood_eq",
+    "Pool.P0079.Sp",
+    "Pool.P0061.Lint_cumL",
+    "Pool.P0079.rho_half",
+    "Pool.P0071.ent",
+    "Pool.P0079.Lp",
+    "Pool.P0071.J",
+    "Pool.P0079.Rp_pos",
+    "Pool.P0079.hp_cond",
+    "Pool.P0071.pJ",
+    "Pool.P0071.cp",
+    "Pool.P0079.s0p",
+    "Pool.P0062.levPR",
+    "Pool.P0030.Lint",
+    "Pool.P0079.Rp",
+    "Pool.P0062.levPR_le",
+    "Pool.P0079.pp",
+    "Pool.P0079.card_ent",
+    "Pool.P0071.ent_mono",
+    "Pool.P0079.Tmax_le",
+    "Pool.P0063.sample_tail_le",
+    "Pool.P0071.Copy",
+    "Pool.P0048.wtv",
+    "Pool.P0071.sp\u03c9",
+    "Pool.P0063.qOf",
+    "Pool.P0061.cumL",
+    "Pool.P0079.pp_le_one",
+    "Pool.P0063.\u03c6Of",
+    "Pool.P0063.prob_pools_large_le",
+    "Pool.P0042.delta",
+    "Pool.P0046.bw2",
+    "Pool.P0079.Kp",
+    "Pool.P0061.InP",
+    "Pool.P0079.kkp",
+    "Pool.P0052.pools",
+    "Pool.P0079.M0p",
+    "Pool.P0063.\u03c9sOf",
+    "Pool.P0079.pi_ge",
+    "Pool.P0071.expected_bound",
+    "Pool.P0063.Slot",
+    "Pool.P0079.pp_pos"
+   ],
+   "statement": "\u2200 (n NE Bd : Nat),\n  instLENat.le 1 n \u2192\n    \u2200 (ep : Nat \u2192 Pool.P0071.Copy n NE \u2192 Real),\n      (\u2200 (u : Nat) (c : Pool.P0071.Copy n NE), Real.instLE.le 0 (ep u c)) \u2192\n        (\u2200 (u : Nat) (c : Pool.P0071.Copy n NE), Real.instLE.le (ep u c) Bd.cast) \u2192\n          \u2200 (istar : Fin n) (g : Nat \u2192 Real),\n            (\u2200 (u : Nat) (a : Fin NE), Eq (ep u (Pool.P0071.cp a istar)) (g u)) \u2192\n              \u2200 (A : (Pool.P0071.J n NE (Pool.P0079.Lp NE) (Pool.P0079.Kp NE Bd) \u2192 Bool) \u2192 Nat \u2192 Real) (Rh : Real),\n                Real.instLE.le 0 Rh \u2192\n                  (\u2200 (\u03c9 : Pool.P0071.J n NE (Pool.P0079.Lp NE) (Pool.P0079.Kp NE Bd) \u2192 Bool) (u : Nat)\n                      (f : Pool.P0071.Copy n NE),\n                      Pool.P0061.InP (Pool.P0071.sp\u03c9 1 (Pool.P0079.Rp NE Bd) ep \u03c9 u) f \u2192\n                        Real.instLE.le (A \u03c9 u) (instHAdd.hAdd (ep u f) Rh)) \u2192\n                    (\u2200 (\u03c9 : Pool.P0071.J n NE (Pool.P0079.Lp NE) (Pool.P0079.Kp NE Bd) \u2192 Bool) (u : Nat),\n                        Real.instLE.le (instHSub.hSub (A \u03c9 u) (g u)) Bd.cast) \u2192\n                      Real.instLE.le\n                        (Finset.univ.sum fun \u03c9 =>\n                          instHMul.hMul\n                            (Pool.P0048.wtv (Pool.P0071.pJ (instHDiv.hDiv 1 n.cast) (Pool.P0079.pp NE Bd)) \u03c9)\n                            ((Finset.range NE).sum fun u => instHSub.hSub (A \u03c9 u) (g u)))\n                        (instHAdd.hAdd\n                          (instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd 1 Rh) NE.cast)\n                            (instHMul.hMul (instHMul.hMul (instHMul.hMul 2 n.cast) Bd.cast)\n                              (instHMul.hMul (instHAdd.hAdd (Pool.P0079.Lp NE) 2)\n                                  (instHAdd.hAdd (Pool.P0079.Sp n NE Bd) 1)).cast))\n                          (instHMul.hMul (instHMul.hMul Bd.cast NE.cast)\n                            (instHAdd.hAdd\n                              (instHMul.hMul NE.cast\n                                (Real.exp (instHSub.hSub (instHSub.hSub (Real.exp 1) 2) (Pool.P0079.s0p NE).cast)))\n                              (instHMul.hMul\n                                (instHMul.hMul (instHMul.hMul NE.cast (instHAdd.hAdd (Pool.P0079.Lp NE).cast 1))\n                                  (Pool.P0079.Kp NE Bd).cast)\n                                (instHMul.hMul 2\n                                  (Real.exp\n                                    (Real.instNeg.neg\n                                      (instHMul.hMul 3 (Real.log (instHAdd.hAdd (instHMul.hMul NE n).cast 1))))))))))",
+   "stmt_deps": [
+    "Pool.P0079.Sp",
+    "Pool.P0079.Lp",
+    "Pool.P0071.J",
+    "Pool.P0071.pJ",
+    "Pool.P0071.cp",
+    "Pool.P0079.s0p",
+    "Pool.P0079.Rp",
+    "Pool.P0079.pp",
+    "Pool.P0071.Copy",
+    "Pool.P0048.wtv",
+    "Pool.P0071.sp\u03c9",
+    "Pool.P0079.Kp",
+    "Pool.P0061.InP",
+    "Pool.P0063.Slot"
+   ],
+   "type_hash": "1469114407",
+   "value_hash": "316632336"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.kkp",
+   "external_refs": 31,
+   "kind": "def",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0079.Rp",
+    "Pool.P0079.pp"
+   ],
+   "type_hash": "3512939730",
+   "value_hash": "3008021165"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0079.hp_cond",
+   "external_refs": 269,
+   "kind": "theorem",
+   "module": "Pool.P0079.Recipe",
+   "proof_deps": [
+    "Pool.P0079.Lp",
+    "Pool.P0079.Rp_pos",
+    "Pool.P0079.Rp",
+    "Pool.P0079.pp"
+   ],
+   "statement": "\u2200 (NE Bd : Nat),\n  Real.instLE.le (instHMul.hMul (Pool.P0079.pp NE Bd) (instHSub.hSub (Real.exp 1) 1))\n    (instHDiv.hDiv 1 (instHMul.hMul 32 (Pool.P0079.Rp NE Bd).cast))",
+   "stmt_deps": [
+    "Pool.P0079.Rp",
+    "Pool.P0079.pp"
+   ],
+   "type_hash": "853821791",
+   "value_hash": "1464731698"
+  }
+ ],
+ "lines": 323,
+ "modules": [
+  "Pool.P0079.Params",
+  "Pool.P0079.Recipe"
+ ],
+ "pr": "P0079",
+ "replay": {
+  "Pool.P0079.Params": {
+   "constants": 5,
+   "ok": true,
+   "replay": "Pool.P0079.Params"
+  },
+  "Pool.P0079.Recipe": {
+   "constants": 32,
+   "ok": true,
+   "replay": "Pool.P0079.Recipe"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793764896.3804488,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 37.2,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0079-submit-752cae/ws"
+}

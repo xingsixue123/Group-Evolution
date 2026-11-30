@@ -1,0 +1,63 @@
+=== Gate report for P0293 (pool HEAD 5b306a2565; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: BadTerm.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (7; statements printed without notations; axioms walked):
+  [theorem] Pool.P0293.famM_P_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        Eq (Pool.P0284.famM n T q A).P (Pool.P0293.TF n T q A)
+  [theorem] Pool.P0293.Tp_le_LA   axioms: propext, Quot.sound, Classical.choice
+      ∀ (T : Nat), instLENat.le (Pool.P0284.Tp T) (instHPow.hPow 2 (Pool.P0284.LA T))
+  [theorem] Pool.P0293.εA_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n] (q : Real), Real.instLT.lt 0 (Pool.P0284.εA n T q)
+  [theorem] Pool.P0293.tails_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n],
+        Real.instLE.le
+          (instHAdd.hAdd
+            (instHAdd.hAdd
+              (instHMul.hMul (Fintype.card (Pool.P0261.CpG n (Pool.P0284.Tp T))).cast
+                (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2))
+                  (Real.exp (Real.instNeg.neg (Pool.P0284.Lx n T)))))
+              (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2))
+                (Real.exp (Real.instNeg.neg (Pool.P0284.Lx n T)))))
+            (instHMul.hMul (instHAdd.hAdd (Fintype.card (Pool.P0261.CpG n (Pool.P0284.Tp T))).cast 2)
+              (instHMul.hMul (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2)
+                (Real.exp (Real.instNeg.neg (Pool.P0284.Lx n T))))))
+          (instHDiv.hDiv 1 (instHAdd.hAdd (Pool.P0284.Tp T).cast 1))
+  [def] Pool.P0293.TF   axioms: propext, Quot.sound, Classical.choice
+      (n T : Nat) → [inst : NeZero n] → Real → Pool.P0050.CoinAlg n → Pool.P0194.ParD n (Pool.P0261.CpG n (Pool.P0284.Tp T))
+  [theorem] Pool.P0293.ηA_le_one   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n] (q : Real), Real.instLE.le (Pool.P0284.ηA n T q) 1
+  [theorem] Pool.P0293.badTerm_famM   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        instLENat.le 1 n →
+          Real.instLT.lt 0 q →
+            Real.instLE.le q (1 / 32) →
+              ∀ (ℓ : Pool.P0001.LossSeq n) (rc₀ : Pool.P0194.RC (Pool.P0293.TF n T q A)),
+                Real.instLE.le
+                  (Finset.univ.sum fun ω2 =>
+                    instHMul.hMul
+                      (Pool.P0048.wtv (Pool.P0091.pC (instHDiv.hDiv 1 n.cast) (Pool.P0261.qf n (Pool.P0284.Tp T))) ω2)
+                      (Pool.P0246.badTermP (Pool.P0293.TF n T q A) ℓ
+                        (Pool.P0082.ωsC (Pool.P0287.QF n T q A).E (Pool.P0284.Tp T) (Pool.P0287.QF n T q A).D
+                          (Pool.P0261.Ld (Pool.P0284.Tp T)) (Pool.P0287.QF n T q A).K ω2)
+                        (Pool.P0082.φC (Pool.P0284.Tp T) (Pool.P0287.QF n T q A).D (Pool.P0261.Ld (Pool.P0284.Tp T))
+                          (Pool.P0287.QF n T q A).K ω2)
+                        rc₀ (Pool.P0284.Tp T) (Pool.P0284.Lx n T)
+                        (Pool.P0243.vOK (Pool.P0284.P1 n T q A) (Pool.P0284.ηA n T q) (Pool.P0284.LA T) (Pool.P0284.NA n T q)
+                          (Pool.P0284.NA n T q) (Pool.P0284.ηA n T q) (Pool.P0284.wEA n T q A)
+                          (Pool.P0225.ρStar (Pool.P0284.ηA n T q) (Pool.P0284.LA T) (Pool.P0284.NA n T q)
+                            (Pool.P0284.NA n T q) (Pool.P0284.ηA n T q) (Pool.P0284.wEA n T q A) (Pool.P0284.εA n T q))
+                          ℓ
+                          (Pool.P0082.ωsC (Pool.P0287.QF n T q A).E (Pool.P0284.Tp T) (Pool.P0287.QF n T q A).D
+                            (Pool.P0261.Ld (Pool.P0284.Tp T)) (Pool.P0287.QF n T q A).K ω2)
+                          (Pool.P0082.φC (Pool.P0284.Tp T) (Pool.P0287.QF n T q A).D (Pool.P0261.Ld (Pool.P0284.Tp T))
+                            (Pool.P0287.QF n T q A).K ω2)
+                          rc₀ (Pool.P0284.Tp T) (Pool.P0284.ηA n T q))
+                        (Pool.P0243.ρOK (Pool.P0284.ηA n T q) (Pool.P0284.LA T) (Pool.P0284.ηA n T q) (Pool.P0284.wEA n T q A)
+                          (Pool.P0284.Tp T) (Pool.P0284.εA n T q) (Pool.P0284.ηA n T q) (Pool.P0284.Lx n T))
+                        0
+                        (Pool.P0243.rOK (Pool.P0284.P1 n T q A) (Pool.P0284.ηA n T q) (Pool.P0284.LA T) (Pool.P0284.NA n T q)
+                          (Pool.P0284.NA n T q) (Pool.P0284.ηA n T q) (Pool.P0284.wEA n T q A)
+                          (Pool.P0225.ρStar (Pool.P0284.ηA n T q) (Pool.P0284.LA T) (Pool.P028
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

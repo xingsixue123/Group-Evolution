@@ -1,0 +1,670 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 28440,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "MergeCore.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "8306f4cb5b7cc1e677a18d9191e28b893b37e35a4349b2d4a0a6da5b54c96a6c",
+ "head": "541b1b12fba29bfc9c8f4741beb202ce53a1ae78",
+ "header": {
+  "challenges": [],
+  "depends": [],
+  "tags": [
+   "pool",
+   "covering",
+   "merge",
+   "infrastructure",
+   "upper-bound"
+  ],
+  "title": "Deterministic core of Peng\u2013Rubinstein's Merge lemma (pool-size bound) for cumulative loss data with interval losses in [0, Tmax] and margin \u03b8, with chain covers and explicit goodness properties",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.covered_of_D",
+   "external_refs": 186,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Covered",
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.Inv",
+    "Pool.P0030.Lint",
+    "Pool.P0030.pieceSum_cons",
+    "Pool.P0030.PivOK",
+    "Pool.P0030.tau",
+    "Pool.P0030.D",
+    "Pool.P0030.Lint_add",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (Q : Finset \u03b9),\n  Monotone E \u2192\n    (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLENat.le (E i) t) \u2192\n      \u2200 (F W : Finset \u03b9) (ps : List \u03b9),\n        Pool.P0030.Inv E C t \u03b8 W ps \u2192\n          Pool.P0030.PivOK E t F ps \u2192\n            \u2200 {i j : \u03b9},\n              SetLike.instMembership.mem W i \u2192\n                SetLike.instMembership.mem Q i \u2192\n                  SetLike.instMembership.mem (Pool.P0030.D E C t \u03b8 Q ps i) j \u2192\n                    SetLike.instMembership.mem F j \u2192 Pool.P0030.Covered E C t \u03b8 F i (instHAdd.hAdd ps.length 1)",
+   "stmt_deps": [
+    "Pool.P0030.Covered",
+    "Pool.P0030.Inv",
+    "Pool.P0030.PivOK",
+    "Pool.P0030.D"
+   ],
+   "type_hash": "1002901908",
+   "value_hash": "2590486926"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.card_Wnext",
+   "external_refs": 111,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.D",
+    "Pool.P0030.Oset",
+    "Pool.P0030.Wnext"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (Q : Finset \u03b9) (k : Nat)\n  (W : Finset \u03b9) (ps : List \u03b9) {j : \u03b9},\n  SetLike.instMembership.mem (Finset.instSDiff.sdiff W (Pool.P0030.Rset E C t \u03b8 Q k W ps)) j \u2192\n    instLENat.le W.card\n      (instHAdd.hAdd\n        (instHAdd.hAdd\n          (instHAdd.hAdd (Pool.P0030.Wnext E C t \u03b8 Q k W ps j).card (Pool.P0030.Rset E C t \u03b8 Q k W ps).card)\n          (Pool.P0030.Oset E C t \u03b8 Q k W ps j).card)\n        (instHSub.hSub k 1))",
+   "stmt_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.Oset",
+    "Pool.P0030.Wnext"
+   ],
+   "type_hash": "1729491180",
+   "value_hash": "2306219502"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Oset",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset \u03b9 \u2192 List \u03b9 \u2192 \u03b9 \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0030.Rset"
+   ],
+   "type_hash": "1294307254",
+   "value_hash": "1974147113"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Wof_sub",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.Wof",
+    "Pool.P0030.D",
+    "Pool.P0030.Oset"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (Q : Finset \u03b9) (k : Nat)\n  (ps : List \u03b9), Finset.instPartialOrder.le (Pool.P0030.Wof E C t \u03b8 Q k ps) Q",
+   "stmt_deps": [
+    "Pool.P0030.Wof"
+   ],
+   "type_hash": "873927751",
+   "value_hash": "572787125"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.card_U_le",
+   "external_refs": 192,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.Inv",
+    "Pool.P0030.card_few_below",
+    "Pool.P0030.Lint",
+    "Pool.P0030.tau",
+    "Pool.P0030.D",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (Q : Finset \u03b9)\n  (k : Nat),\n  Monotone E \u2192\n    (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLENat.le (E i) t) \u2192\n      \u2200 (Tmax : Real),\n        (\u2200 (i : \u03b9),\n            SetLike.instMembership.mem Q i \u2192\n              \u2200 (a b : Nat),\n                instLENat.le a b \u2192\n                  instLENat.le b t \u2192\n                    And (Real.instLE.le 0 (Pool.P0030.Lint C i a b)) (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) \u2192\n          \u2200 (W : Finset \u03b9),\n            Finset.instPartialOrder.le W Q \u2192\n              \u2200 (ps : List \u03b9),\n                Pool.P0030.Inv E C t \u03b8 W ps \u2192\n                  instLENat.le (Pool.P0030.tau E t ps) t \u2192\n                    Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 ps.length) \u03b8) \u2192\n                      instLENat.le (Finset.instSDiff.sdiff W (Pool.P0030.Rset E C t \u03b8 Q k W ps)).card k",
+   "stmt_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.Inv",
+    "Pool.P0030.Lint",
+    "Pool.P0030.tau"
+   ],
+   "type_hash": "139833421",
+   "value_hash": "4009753444"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Rset",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset \u03b9 \u2192 List \u03b9 \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0030.D"
+   ],
+   "type_hash": "3706520962",
+   "value_hash": "457687781"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.main",
+   "external_refs": 264,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.Covered",
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.inv_step",
+    "Pool.P0030.Inv",
+    "Pool.P0030.Lint",
+    "Pool.P0030.Wof",
+    "Pool.P0030.covered_of_D",
+    "Pool.P0030.PivOK",
+    "Pool.P0030.tau",
+    "Pool.P0030.D",
+    "Pool.P0030.Wof_sub",
+    "Pool.P0030.Oset",
+    "Pool.P0030.G2",
+    "Pool.P0030.card_Wnext",
+    "Pool.P0030.G1",
+    "Pool.P0030.Uof",
+    "Pool.P0030.pieceSum",
+    "Pool.P0030.Wnext",
+    "Pool.P0030.tau_le",
+    "Pool.P0030.card_U_le"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (Q : Finset \u03b9)\n  (k : Nat),\n  Monotone E \u2192\n    (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLENat.le (E i) t) \u2192\n      \u2200 (Tmax : Real),\n        (\u2200 (i : \u03b9),\n            SetLike.instMembership.mem Q i \u2192\n              \u2200 (a b : Nat),\n                instLENat.le a b \u2192\n                  instLENat.le b t \u2192\n                    And (Real.instLE.le 0 (Pool.P0030.Lint C i a b)) (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) \u2192\n          \u2200 (F : Finset \u03b9) (rstar a : Nat),\n            instLENat.le 1 rstar \u2192\n              Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub rstar 1)) \u03b8) \u2192\n                instLENat.le\n                    (instHAdd.hAdd (instHAdd.hAdd a k)\n                      (instHMul.hMul (instHSub.hSub rstar 1) (instHAdd.hAdd a (instHMul.hMul 2 k))))\n                    Q.card \u2192\n                  Pool.P0030.G1 E C t \u03b8 Q k F rstar \u2192\n                    Pool.P0030.G2 E C t \u03b8 Q k F rstar \u2192\n                      Exists fun R =>\n                        And (Finset.instPartialOrder.le R Q)\n                          (And (instLENat.le a R.card)\n                            (\u2200 (i : \u03b9),\n                              SetLike.instMembership.mem R i \u2192\n                                Not (SetLike.instMembership.mem F i) \u2192 Pool.P0030.Covered E C t \u03b8 F i rstar))",
+   "stmt_deps": [
+    "Pool.P0030.Covered",
+    "Pool.P0030.Lint",
+    "Pool.P0030.G2",
+    "Pool.P0030.G1"
+   ],
+   "type_hash": "2543046617",
+   "value_hash": "3448604399"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.D",
+   "external_refs": 41,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 List \u03b9 \u2192 \u03b9 \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0030.tau"
+   ],
+   "type_hash": "2551931627",
+   "value_hash": "597295321"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Inv",
+   "external_refs": 46,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 List \u03b9 \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0030.tau",
+    "Pool.P0030.pieceSum"
+   ],
+   "type_hash": "3653435897",
+   "value_hash": "2756728843"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.G1",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset \u03b9 \u2192 Nat \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0030.D"
+   ],
+   "type_hash": "3409145622",
+   "value_hash": "2067900783"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Lint",
+   "external_refs": 5,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 \u03b9 \u2192 Nat \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "337022147",
+   "value_hash": "3209178789"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.G2_self",
+   "external_refs": 108,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.Wof",
+    "Pool.P0030.Wof_sub",
+    "Pool.P0030.Uof"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (Q : Finset \u03b9)\n  (k rstar : Nat), instLENat.le 1 k \u2192 Pool.P0030.G2 E C t \u03b8 Q k Q rstar",
+   "stmt_deps": [
+    "Pool.P0030.G2"
+   ],
+   "type_hash": "1445990464",
+   "value_hash": "1247439057"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.card_filterRound_le",
+   "external_refs": 151,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Covered",
+    "Pool.P0030.Lint",
+    "Pool.P0030.main",
+    "Pool.P0030.G2",
+    "Pool.P0030.G1",
+    "Pool.P0030.filterRound"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (Q : Finset \u03b9)\n  (k : Nat),\n  Monotone E \u2192\n    (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLENat.le (E i) t) \u2192\n      \u2200 (Tmax : Real),\n        (\u2200 (i : \u03b9),\n            SetLike.instMembership.mem Q i \u2192\n              \u2200 (a b : Nat),\n                instLENat.le a b \u2192\n                  instLENat.le b t \u2192\n                    And (Real.instLE.le 0 (Pool.P0030.Lint C i a b)) (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) \u2192\n          \u2200 (F : Finset \u03b9) (rstar a : Nat),\n            instLENat.le 1 rstar \u2192\n              Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub rstar 1)) \u03b8) \u2192\n                instLENat.le\n                    (instHAdd.hAdd (instHAdd.hAdd a k)\n                      (instHMul.hMul (instHSub.hSub rstar 1) (instHAdd.hAdd a (instHMul.hMul 2 k))))\n                    Q.card \u2192\n                  Pool.P0030.G1 E C t \u03b8 Q k F rstar \u2192\n                    Pool.P0030.G2 E C t \u03b8 Q k F rstar \u2192\n                      instLENat.le (instHAdd.hAdd (Pool.P0030.filterRound E C t \u03b8 Q F rstar).card a)\n                        (instHAdd.hAdd Q.card (instHMul.hMul 2 F.card))",
+   "stmt_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0030.G2",
+    "Pool.P0030.G1",
+    "Pool.P0030.filterRound"
+   ],
+   "type_hash": "2564123632",
+   "value_hash": "1633924687"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Lint_add",
+   "external_refs": 73,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Lint"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] (C : \u03b9 \u2192 Nat \u2192 Real) (i : \u03b9) (a b c : Nat),\n  Eq (instHAdd.hAdd (Pool.P0030.Lint C i a b) (Pool.P0030.Lint C i b c)) (Pool.P0030.Lint C i a c)",
+   "stmt_deps": [
+    "Pool.P0030.Lint"
+   ],
+   "type_hash": "1787798030",
+   "value_hash": "1773948320"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0030.ChainOK",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 List \u03b9 \u2192 Nat \u2192 Prop",
+   "stmt_deps": [],
+   "type_hash": "1966465562",
+   "value_hash": "646677171"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Wnext",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset \u03b9 \u2192 List \u03b9 \u2192 \u03b9 \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.D",
+    "Pool.P0030.Oset"
+   ],
+   "type_hash": "1294307254",
+   "value_hash": "842242432"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.G2",
+   "external_refs": 25,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset \u03b9 \u2192 Nat \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0030.Uof"
+   ],
+   "type_hash": "3409145622",
+   "value_hash": "799668763"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.tau_le",
+   "external_refs": 28,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.tau"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (t : Nat) (Q : Finset \u03b9),\n  (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLENat.le (E i) t) \u2192\n    \u2200 (ps : List \u03b9),\n      (\u2200 (p : \u03b9), List.instMembership.mem ps p \u2192 SetLike.instMembership.mem Q p) \u2192\n        instLENat.le (Pool.P0030.tau E t ps) t",
+   "stmt_deps": [
+    "Pool.P0030.tau"
+   ],
+   "type_hash": "2630231742",
+   "value_hash": "3097217406"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0030.tau",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 List \u03b9 \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2378609559",
+   "value_hash": "3890128635"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.filterRound",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0030.Covered"
+   ],
+   "type_hash": "4206261803",
+   "value_hash": "3229589900"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.inv_step",
+   "external_refs": 212,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.Inv",
+    "Pool.P0030.Lint",
+    "Pool.P0030.pieceSum_cons",
+    "Pool.P0030.PivOK",
+    "Pool.P0030.tau",
+    "Pool.P0030.D",
+    "Pool.P0030.Oset",
+    "Pool.P0030.Lint_add",
+    "Pool.P0030.pieceSum",
+    "Pool.P0030.Wnext"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (Q : Finset \u03b9)\n  (k : Nat),\n  Monotone E \u2192\n    (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLENat.le (E i) t) \u2192\n      \u2200 (F W : Finset \u03b9),\n        Finset.instPartialOrder.le W Q \u2192\n          \u2200 (ps : List \u03b9),\n            Pool.P0030.Inv E C t \u03b8 W ps \u2192\n              Pool.P0030.PivOK E t F ps \u2192\n                \u2200 {j : \u03b9},\n                  SetLike.instMembership.mem (Finset.instSDiff.sdiff W (Pool.P0030.Rset E C t \u03b8 Q k W ps)) j \u2192\n                    SetLike.instMembership.mem F j \u2192\n                      And (Pool.P0030.Inv E C t \u03b8 (Pool.P0030.Wnext E C t \u03b8 Q k W ps j) (List.cons j ps))\n                        (Pool.P0030.PivOK E t F (List.cons j ps))",
+   "stmt_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.Inv",
+    "Pool.P0030.PivOK",
+    "Pool.P0030.Wnext"
+   ],
+   "type_hash": "2569365309",
+   "value_hash": "2941093433"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.card_few_below",
+   "external_refs": 122,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (S : Finset \u03b9) (k : Nat),\n  instLENat.le\n    (Finset.filter\n        (fun i =>\n          instLTNat.lt (Finset.filter (fun x => instDistribLatticeOfLinearOrder.toSemilatticeInf.lt x i) S).card k)\n        S).card\n    k",
+   "stmt_deps": [],
+   "type_hash": "1367316809",
+   "value_hash": "4202643183"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.G1_self",
+   "external_refs": 105,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0030.tau",
+    "Pool.P0030.D"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (Q : Finset \u03b9)\n  (k rstar : Nat), instLENat.le 1 k \u2192 Pool.P0030.G1 E C t \u03b8 Q k Q rstar",
+   "stmt_deps": [
+    "Pool.P0030.G1"
+   ],
+   "type_hash": "14958312",
+   "value_hash": "4080351749"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Covered",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 \u03b9 \u2192 Nat \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.Lint",
+    "Pool.P0030.pieceSum"
+   ],
+   "type_hash": "2498334541",
+   "value_hash": "1773456100"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.pieceSum_cons",
+   "external_refs": 22,
+   "kind": "theorem",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0030.tau",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (j : \u03b9) (ps : List \u03b9) (a : Nat),\n  Eq (Pool.P0030.pieceSum E C t (List.cons j ps) a)\n    (instHAdd.hAdd (Pool.P0030.Lint C j a (Pool.P0030.tau E t ps))\n      (Pool.P0030.pieceSum E C t ps (Pool.P0030.tau E t ps)))",
+   "stmt_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0030.tau",
+    "Pool.P0030.pieceSum"
+   ],
+   "type_hash": "2330589524",
+   "value_hash": "462548811"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Uof",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 Nat \u2192 List \u03b9 \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0030.Rset",
+    "Pool.P0030.Wof"
+   ],
+   "type_hash": "3728166971",
+   "value_hash": "3247655348"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.pieceSum",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 List \u03b9 \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0030.Lint"
+   ],
+   "type_hash": "3319106914",
+   "value_hash": "2034207286"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.Wof",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Finset \u03b9 \u2192 Nat \u2192 List \u03b9 \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0030.Wnext"
+   ],
+   "type_hash": "3728166971",
+   "value_hash": "3352838800"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0030.PivOK",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0030.MergeCore",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 Finset \u03b9 \u2192 List \u03b9 \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.tau"
+   ],
+   "type_hash": "3430041836",
+   "value_hash": "528705216"
+  }
+ ],
+ "lines": 452,
+ "modules": [
+  "Pool.P0030.MergeCore"
+ ],
+ "pr": "P0030",
+ "replay": {
+  "Pool.P0030.MergeCore": {
+   "constants": 78,
+   "ok": true,
+   "replay": "Pool.P0030.MergeCore"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793760130.336095,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 33.4,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0030-merge-fb2479/ws"
+}

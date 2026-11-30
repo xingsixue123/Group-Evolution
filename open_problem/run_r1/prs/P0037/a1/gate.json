@@ -1,0 +1,954 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 33756,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Filter.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "2927fd0efda96ce1cac1a1da66a51ae6f470947c0949b7a5c44da9e08caab964",
+ "head": "b9fbea1d21e498f6dd5236964c1953d46d25aaf0",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0022"
+  ],
+  "tags": [
+   "pool-size",
+   "merge-lemma",
+   "upper-bound",
+   "infrastructure"
+  ],
+  "title": "Peng\u2013Rubinstein filter lemma with its probability bound: a random p-filter covers \u2265 c \u2212 |F| experts except with probability \u2264 (|Q|+1)^rmax\u00b72|Q|(1\u2212p)^d",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.mem_prefixes",
+   "external_refs": 105,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.prefixes"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] (Q : Finset \u03b9) (r : Nat) (js : List \u03b9),\n  instLENat.le js.length r \u2192\n    (\u2200 (x : \u03b9), List.instMembership.mem js x \u2192 SetLike.instMembership.mem Q x) \u2192\n      SetLike.instMembership.mem (Pool.P0037.prefixes Q r) js",
+   "stmt_deps": [
+    "Pool.P0037.prefixes"
+   ],
+   "type_hash": "3749866400",
+   "value_hash": "845200277"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.covered_of_D",
+   "external_refs": 178,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.Inv.htail",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.Inv.h\u03c4",
+    "Pool.P0037.Covered",
+    "Pool.P0037.Inv.hbound",
+    "Pool.P0037.Inv.hlt",
+    "Pool.P0037.Inv",
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.Dset",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real},\n  (\u2200 (i : \u03b9) (a b c : Nat), instLENat.le a b \u2192 instLENat.le b c \u2192 Eq (Lf i a c) (instHAdd.hAdd (Lf i a b) (Lf i b c))) \u2192\n    \u2200 {F W : Finset \u03b9} {\u03c4 r : Nat} {tc : Real},\n      Pool.P0037.Inv F W \u03c4 r tc \u2192\n        \u2200 {i k : \u03b9},\n          SetLike.instMembership.mem W i \u2192\n            SetLike.instMembership.mem (Pool.P0037.Dset ent Lf W \u03c4 r i) k \u2192\n              SetLike.instMembership.mem F k \u2192 Pool.P0037.Covered ent t Lf F i",
+   "stmt_deps": [
+    "Pool.P0037.Covered",
+    "Pool.P0037.Inv",
+    "Pool.P0037.Dset"
+   ],
+   "type_hash": "3290759679",
+   "value_hash": "4193892961"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.last",
+   "external_refs": 9,
+   "kind": "constructor",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9} {f : \u03b9} {a : Nat} {c : Real},\n  SetLike.instMembership.mem F f \u2192\n    instLENat.le (ent f) a \u2192 Real.instLE.le (Lf f a t) c \u2192 Pool.P0037.ChainCov ent t Lf F a c",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov"
+   ],
+   "type_hash": "3832147217",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.recOn",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9}\n  {motive : (a : Nat) \u2192 (a_1 : Real) \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop} {a : Nat} {a_1 : Real}\n  (t_1 : Pool.P0037.ChainCov ent t Lf F a a_1),\n  (\u2200 {f : \u03b9} {a : Nat} {c : Real} (a_2 : SetLike.instMembership.mem F f) (a_3 : instLENat.le (ent f) a)\n      (a_4 : Real.instLE.le (Lf f a t) c), motive a c \u22ef) \u2192\n    (\u2200 {f : \u03b9} {a : Nat} {c : Real} (g : \u03b9) (c' : Real) (a_2 : SetLike.instMembership.mem F f)\n        (a_3 : instLENat.le (ent f) a) (a_4 : SetLike.instMembership.mem F g) (a_5 : instLTNat.lt a (ent g))\n        (a_6 : Pool.P0037.ChainCov ent t Lf F (ent g) c') (a_7 : Real.instLE.le (instHAdd.hAdd (Lf f a (ent g)) c') c),\n        motive (ent g) c' a_6 \u2192 motive a c \u22ef) \u2192\n      motive a a_1 t_1",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.rec",
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "type_hash": "1533515785",
+   "value_hash": "510280281"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.sum_filter_or_le",
+   "external_refs": 127,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b2 : Type} [DecidableEq \u03b2] (s : Finset \u03b2) (f : \u03b2 \u2192 Real),\n  (\u2200 (x : \u03b2), Real.instLE.le 0 (f x)) \u2192\n    \u2200 (P R : \u03b2 \u2192 Prop) [inst : DecidablePred P] [inst_1 : DecidablePred R],\n      Real.instLE.le ((Finset.filter (fun x => Or (P x) (R x)) s).sum fun x => f x)\n        (instHAdd.hAdd ((Finset.filter P s).sum fun x => f x) ((Finset.filter R s).sum fun x => f x))",
+   "stmt_deps": [],
+   "type_hash": "2326842932",
+   "value_hash": "2011935565"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.rec",
+   "external_refs": 14,
+   "kind": "recursor",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9}\n  {motive : (a : Nat) \u2192 (a_1 : Real) \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop},\n  (\u2200 {f : \u03b9} {a : Nat} {c : Real} (a_1 : SetLike.instMembership.mem F f) (a_2 : instLENat.le (ent f) a)\n      (a_3 : Real.instLE.le (Lf f a t) c), motive a c \u22ef) \u2192\n    (\u2200 {f : \u03b9} {a : Nat} {c : Real} (g : \u03b9) (c' : Real) (a_1 : SetLike.instMembership.mem F f)\n        (a_2 : instLENat.le (ent f) a) (a_3 : SetLike.instMembership.mem F g) (a_4 : instLTNat.lt a (ent g))\n        (a_5 : Pool.P0037.ChainCov ent t Lf F (ent g) c') (a_6 : Real.instLE.le (instHAdd.hAdd (Lf f a (ent g)) c') c),\n        motive (ent g) c' a_5 \u2192 motive a c \u22ef) \u2192\n      \u2200 {a : Nat} {a_1 : Real} (t : Pool.P0037.ChainCov ent t Lf F a a_1), motive a a_1 t",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "type_hash": "764073793",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.sum_wt",
+   "external_refs": 39,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.wt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [DecidableEq \u03b9] (p : Real) (Q : Finset \u03b9), Eq (Q.powerset.sum fun F => Pool.P0037.wt p Q F) 1",
+   "stmt_deps": [
+    "Pool.P0037.wt"
+   ],
+   "type_hash": "239238128",
+   "value_hash": "4282214669"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.st",
+   "external_refs": 26,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [DecidableEq \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 (\u03b9 \u2192 Nat \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Finset \u03b9 \u2192 List \u03b9 \u2192 Prod (Finset \u03b9) Nat",
+   "stmt_deps": [
+    "Pool.P0037.Rset",
+    "Pool.P0037.Dset"
+   ],
+   "type_hash": "2908869495",
+   "value_hash": "3752496046"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.st_cons",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.st"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} (d : Nat) (Q : Finset \u03b9)\n  (j : \u03b9) (js : List \u03b9),\n  Eq (Pool.P0037.st ent t Lf d Q (List.cons j js))\n    {\n      fst :=\n        Finset.instSDiff.sdiff (Pool.P0037.st ent t Lf d Q js).fst\n          (Finset.instUnion.union\n            (Finset.instUnion.union\n              (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst (Pool.P0037.st ent t Lf d Q js).snd\n                js.length)\n              (Finset.filter (fun i => instLENat.le (ent j) (ent i))\n                (Finset.instSDiff.sdiff (Pool.P0037.st ent t Lf d Q js).fst\n                  (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst (Pool.P0037.st ent t Lf d Q js).snd\n                    js.length))))\n            (Pool.P0037.Dset ent Lf (Pool.P0037.st ent t Lf d Q js).fst (Pool.P0037.st ent t Lf d Q js).snd js.length\n              j)),\n      snd := ent j }",
+   "stmt_deps": [
+    "Pool.P0037.st",
+    "Pool.P0037.Rset",
+    "Pool.P0037.Dset"
+   ],
+   "type_hash": "1692988345",
+   "value_hash": "2483797083"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.prob_miss",
+   "external_refs": 235,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.wt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] (p : Real) {Q S : Finset \u03b9},\n  Finset.instPartialOrder.le S Q \u2192\n    Eq\n      ((Finset.filter (fun F => Eq (Finset.instInter.inter S F) Finset.instEmptyCollection.emptyCollection)\n            Q.powerset).sum\n        fun F => Pool.P0037.wt p Q F)\n      (instHPow.hPow (instHSub.hSub 1 p) S.card)",
+   "stmt_deps": [
+    "Pool.P0037.wt"
+   ],
+   "type_hash": "2317790884",
+   "value_hash": "3829894743"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov",
+   "external_refs": 14,
+   "kind": "inductive",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 (\u03b9 \u2192 Nat \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Nat \u2192 Real \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "type_hash": "3896792795",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.below.casesOn",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9}\n  {motive : (a : Nat) \u2192 (a_1 : Real) \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop}\n  {motive_1 :\n    {a : Nat} \u2192 {a_1 : Real} \u2192 (t_1 : Pool.P0037.ChainCov ent t Lf F a a_1) \u2192 Pool.P0037.ChainCov.below t_1 \u2192 Prop}\n  {a : Nat} {a_1 : Real} {t_1 : Pool.P0037.ChainCov ent t Lf F a a_1} (t_2 : Pool.P0037.ChainCov.below t_1),\n  (\u2200 {f : \u03b9} {a : Nat} {c : Real} (a_2 : SetLike.instMembership.mem F f) (a_3 : instLENat.le (ent f) a)\n      (a_4 : Real.instLE.le (Lf f a t) c), motive_1 \u22ef \u22ef) \u2192\n    (\u2200 {f : \u03b9} {a : Nat} {c : Real} (g : \u03b9) (c' : Real) (a_2 : SetLike.instMembership.mem F f)\n        (a_3 : instLENat.le (ent f) a) (a_4 : SetLike.instMembership.mem F g) (a_5 : instLTNat.lt a (ent g))\n        (a_6 : Pool.P0037.ChainCov ent t Lf F (ent g) c') (a_7 : Real.instLE.le (instHAdd.hAdd (Lf f a (ent g)) c') c)\n        (ih : Pool.P0037.ChainCov.below a_6) (a_ih : motive (ent g) c' a_6), motive_1 \u22ef \u22ef) \u2192\n      motive_1 t_1 t_2",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov.below.cons",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.below.rec",
+    "Pool.P0037.ChainCov.below",
+    "Pool.P0037.ChainCov.below.last",
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "type_hash": "3058451650",
+   "value_hash": "4147983697"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Rset",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [DecidableEq \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Finset \u03b9 \u2192 Nat \u2192 Nat \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0037.Dset"
+   ],
+   "type_hash": "968875827",
+   "value_hash": "1133765585"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.card_prefixes",
+   "external_refs": 106,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.prefixes"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] (Q : Finset \u03b9) (r : Nat),\n  instLENat.le (Pool.P0037.prefixes Q r).card (instHPow.hPow (instHAdd.hAdd Q.card 1) r)",
+   "stmt_deps": [
+    "Pool.P0037.prefixes"
+   ],
+   "type_hash": "2935053995",
+   "value_hash": "1087247697"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.below.last",
+   "external_refs": 9,
+   "kind": "constructor",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9}\n  {motive : (a : Nat) \u2192 (a_1 : Real) \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop} {f : \u03b9} {a : Nat} {c : Real}\n  (a_1 : SetLike.instMembership.mem F f) (a_2 : instLENat.le (ent f) a) (a_3 : Real.instLE.le (Lf f a t) c),\n  Pool.P0037.ChainCov.below \u22ef",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.below",
+    "Pool.P0037.ChainCov.last"
+   ],
+   "type_hash": "481883961",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.below.rec",
+   "external_refs": 14,
+   "kind": "recursor",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9}\n  {motive : (a : Nat) \u2192 (a_1 : Real) \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop}\n  {motive_1 :\n    {a : Nat} \u2192 {a_1 : Real} \u2192 (t_1 : Pool.P0037.ChainCov ent t Lf F a a_1) \u2192 Pool.P0037.ChainCov.below t_1 \u2192 Prop},\n  (\u2200 {f : \u03b9} {a : Nat} {c : Real} (a_1 : SetLike.instMembership.mem F f) (a_2 : instLENat.le (ent f) a)\n      (a_3 : Real.instLE.le (Lf f a t) c), motive_1 \u22ef \u22ef) \u2192\n    (\u2200 {f : \u03b9} {a : Nat} {c : Real} (g : \u03b9) (c' : Real) (a_1 : SetLike.instMembership.mem F f)\n        (a_2 : instLENat.le (ent f) a) (a_3 : SetLike.instMembership.mem F g) (a_4 : instLTNat.lt a (ent g))\n        (a_5 : Pool.P0037.ChainCov ent t Lf F (ent g) c') (a_6 : Real.instLE.le (instHAdd.hAdd (Lf f a (ent g)) c') c)\n        (ih : Pool.P0037.ChainCov.below a_5) (a_ih : motive (ent g) c' a_5), motive_1 a_5 ih \u2192 motive_1 \u22ef \u22ef) \u2192\n      \u2200 {a : Nat} {a_1 : Real} {t_1 : Pool.P0037.ChainCov ent t Lf F a a_1} (t : Pool.P0037.ChainCov.below t_1),\n        motive_1 t_1 t",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov.below.cons",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.below",
+    "Pool.P0037.ChainCov.below.last",
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "type_hash": "3966990633",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Inv.rec",
+   "external_refs": 33,
+   "kind": "recursor",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  {ent : \u03b9 \u2192 Nat} \u2192\n    {t : Nat} \u2192\n      {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} \u2192\n        {F W : Finset \u03b9} \u2192\n          {\u03c4 r : Nat} \u2192\n            {tc : Real} \u2192\n              {motive : Pool.P0037.Inv F W \u03c4 r tc \u2192 Sort u} \u2192\n                ((h\u03c4 : instLENat.le \u03c4 t) \u2192\n                    (hlt : \u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLTNat.lt (ent i) \u03c4) \u2192\n                      (htail :\n                          Or (And (Eq r 0) (And (Eq \u03c4 t) (Eq tc 0)))\n                            (Exists fun g =>\n                              And (SetLike.instMembership.mem F g)\n                                (And (Eq \u03c4 (ent g)) (Pool.P0037.ChainCov ent t Lf F \u03c4 tc)))) \u2192\n                        (hbound :\n                            \u2200 (i : \u03b9),\n                              SetLike.instMembership.mem W i \u2192\n                                Real.instLE.le tc (instHSub.hSub (Lf i \u03c4 t) (instHSub.hSub (instHPow.hPow 2 r) 1))) \u2192\n                          motive \u22ef) \u2192\n                  (t : Pool.P0037.Inv F W \u03c4 r tc) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0037.Inv.mk",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.Inv"
+   ],
+   "type_hash": "42331213",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Inv.hbound",
+   "external_refs": 24,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.Inv"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F W : Finset \u03b9} {\u03c4 r : Nat} {tc : Real},\n  Pool.P0037.Inv F W \u03c4 r tc \u2192\n    \u2200 (i : \u03b9),\n      SetLike.instMembership.mem W i \u2192\n        Real.instLE.le tc (instHSub.hSub (Lf i \u03c4 t) (instHSub.hSub (instHPow.hPow 2 r) 1))",
+   "stmt_deps": [
+    "Pool.P0037.Inv"
+   ],
+   "type_hash": "3810553652",
+   "value_hash": "564775056"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.below.cons",
+   "external_refs": 14,
+   "kind": "constructor",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9}\n  {motive : (a : Nat) \u2192 (a_1 : Real) \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop} {f : \u03b9} {a : Nat} {c : Real} (g : \u03b9)\n  (c' : Real) (a_1 : SetLike.instMembership.mem F f) (a_2 : instLENat.le (ent f) a)\n  (a_3 : SetLike.instMembership.mem F g) (a_4 : instLTNat.lt a (ent g))\n  (a_5 : Pool.P0037.ChainCov ent t Lf F (ent g) c') (a_6 : Real.instLE.le (instHAdd.hAdd (Lf f a (ent g)) c') c),\n  Pool.P0037.ChainCov.below a_5 \u2192 motive (ent g) c' a_5 \u2192 Pool.P0037.ChainCov.below \u22ef",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.below",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "type_hash": "103983122",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Inv.h\u03c4",
+   "external_refs": 5,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.Inv"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F W : Finset \u03b9} {\u03c4 r : Nat} {tc : Real},\n  Pool.P0037.Inv F W \u03c4 r tc \u2192 instLENat.le \u03c4 t",
+   "stmt_deps": [
+    "Pool.P0037.Inv"
+   ],
+   "type_hash": "266018658",
+   "value_hash": "198369924"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.wt_nonneg",
+   "external_refs": 119,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} [DecidableEq \u03b9] {p : Real},\n  Real.instLE.le 0 p \u2192 Real.instLE.le p 1 \u2192 \u2200 (Q F : Finset \u03b9), Real.instLE.le 0 (Pool.P0037.wt p Q F)",
+   "stmt_deps": [
+    "Pool.P0037.wt"
+   ],
+   "type_hash": "2446426558",
+   "value_hash": "4197123587"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Dset",
+   "external_refs": 34,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [DecidableEq \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Nat \u2192 Nat \u2192 \u03b9 \u2192 Finset \u03b9",
+   "stmt_deps": [],
+   "type_hash": "4142934949",
+   "value_hash": "3237564066"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Inv.mk",
+   "external_refs": 33,
+   "kind": "constructor",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F W : Finset \u03b9} {\u03c4 r : Nat} {tc : Real},\n  instLENat.le \u03c4 t \u2192\n    (\u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLTNat.lt (ent i) \u03c4) \u2192\n      Or (And (Eq r 0) (And (Eq \u03c4 t) (Eq tc 0)))\n          (Exists fun g =>\n            And (SetLike.instMembership.mem F g) (And (Eq \u03c4 (ent g)) (Pool.P0037.ChainCov ent t Lf F \u03c4 tc))) \u2192\n        (\u2200 (i : \u03b9),\n            SetLike.instMembership.mem W i \u2192\n              Real.instLE.le tc (instHSub.hSub (Lf i \u03c4 t) (instHSub.hSub (instHPow.hPow 2 r) 1))) \u2192\n          Pool.P0037.Inv F W \u03c4 r tc",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.Inv"
+   ],
+   "type_hash": "2978883375",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Inv",
+   "external_refs": 33,
+   "kind": "inductive",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 {ent : \u03b9 \u2192 Nat} \u2192 {t : Nat} \u2192 {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} \u2192 Finset \u03b9 \u2192 Finset \u03b9 \u2192 Nat \u2192 Nat \u2192 Real \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0037.Inv.mk",
+    "Pool.P0037.ChainCov"
+   ],
+   "type_hash": "2165697937",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Inv.casesOn",
+   "external_refs": 33,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  {ent : \u03b9 \u2192 Nat} \u2192\n    {t : Nat} \u2192\n      {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} \u2192\n        {F W : Finset \u03b9} \u2192\n          {\u03c4 r : Nat} \u2192\n            {tc : Real} \u2192\n              {motive : Pool.P0037.Inv F W \u03c4 r tc \u2192 Sort u} \u2192\n                (t_1 : Pool.P0037.Inv F W \u03c4 r tc) \u2192\n                  ((h\u03c4 : instLENat.le \u03c4 t) \u2192\n                      (hlt : \u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLTNat.lt (ent i) \u03c4) \u2192\n                        (htail :\n                            Or (And (Eq r 0) (And (Eq \u03c4 t) (Eq tc 0)))\n                              (Exists fun g =>\n                                And (SetLike.instMembership.mem F g)\n                                  (And (Eq \u03c4 (ent g)) (Pool.P0037.ChainCov ent t Lf F \u03c4 tc)))) \u2192\n                          (hbound :\n                              \u2200 (i : \u03b9),\n                                SetLike.instMembership.mem W i \u2192\n                                  Real.instLE.le tc (instHSub.hSub (Lf i \u03c4 t) (instHSub.hSub (instHPow.hPow 2 r) 1))) \u2192\n                            motive \u22ef) \u2192\n                    motive t_1",
+   "stmt_deps": [
+    "Pool.P0037.Inv.mk",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.Inv"
+   ],
+   "type_hash": "3496021598",
+   "value_hash": "3331509157"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.st_sub",
+   "external_refs": 37,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.st",
+    "Pool.P0037.Rset",
+    "Pool.P0037.st_cons",
+    "Pool.P0037.Dset"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} (d : Nat) (Q : Finset \u03b9)\n  (js : List \u03b9), Finset.instPartialOrder.le (Pool.P0037.st ent t Lf d Q js).fst Q",
+   "stmt_deps": [
+    "Pool.P0037.st"
+   ],
+   "type_hash": "1681611586",
+   "value_hash": "266529616"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.card_sdiff_R_le",
+   "external_refs": 173,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.card_few_earlier",
+    "Pool.P0037.Rset",
+    "Pool.P0037.Dset"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] {ent : \u03b9 \u2192 Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} (W : Finset \u03b9),\n  Set.InjOn ent (Finset.instSetLike.coe W) \u2192\n    \u2200 (\u03c4 r d : Nat) (\u039b : Real),\n      (\u2200 (i : \u03b9) (a b : Nat), Real.instLE.le 0 (Lf i a b)) \u2192\n        (\u2200 (i : \u03b9) (a b : Nat), Real.instLE.le (Lf i a b) \u039b) \u2192\n          Real.instLE.le \u039b (instHPow.hPow 2 r) \u2192\n            instLENat.le (Finset.instSDiff.sdiff W (Pool.P0037.Rset ent Lf d W \u03c4 r)).card d",
+   "stmt_deps": [
+    "Pool.P0037.Rset"
+   ],
+   "type_hash": "701036158",
+   "value_hash": "3087158555"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.brecOn",
+   "external_refs": 14,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.ChainCov.below.cons",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.below",
+    "Pool.P0037.ChainCov.rec",
+    "Pool.P0037.ChainCov.below.last"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9}\n  {motive : (a : Nat) \u2192 (a_1 : Real) \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop} {a : Nat} {a_1 : Real}\n  (t_1 : Pool.P0037.ChainCov ent t Lf F a a_1),\n  (\u2200 (a : Nat) (a_2 : Real) (t_2 : Pool.P0037.ChainCov ent t Lf F a a_2),\n      Pool.P0037.ChainCov.below t_2 \u2192 motive a a_2 t_2) \u2192\n    motive a a_1 t_1",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.below"
+   ],
+   "type_hash": "732169931",
+   "value_hash": "3359116964"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.below",
+   "external_refs": 14,
+   "kind": "inductive",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  {ent : \u03b9 \u2192 Nat} \u2192\n    {t : Nat} \u2192\n      {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} \u2192\n        {F : Finset \u03b9} \u2192\n          {motive : (a : Nat) \u2192 (a_1 : Real) \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop} \u2192\n            {a : Nat} \u2192 {a_1 : Real} \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov.below.cons",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.below.last",
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "type_hash": "821820122",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.card_few_earlier",
+   "external_refs": 66,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} (W : Finset \u03b9),\n  Set.InjOn ent (Finset.instSetLike.coe W) \u2192\n    \u2200 (d : Nat),\n      instLENat.le\n        (Finset.filter (fun i => instLTNat.lt (Finset.filter (fun k => instLTNat.lt (ent k) (ent i)) W).card d) W).card\n        d",
+   "stmt_deps": [],
+   "type_hash": "2082567941",
+   "value_hash": "2817308577"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.prefixes",
+   "external_refs": 26,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [DecidableEq \u03b9] \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset (List \u03b9)",
+   "stmt_deps": [],
+   "type_hash": "102298185",
+   "value_hash": "2942710563"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.wt",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Real \u2192 Finset \u03b9 \u2192 Finset \u03b9 \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "789399210",
+   "value_hash": "161317112"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.casesOn",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9}\n  {motive : (a : Nat) \u2192 (a_1 : Real) \u2192 Pool.P0037.ChainCov ent t Lf F a a_1 \u2192 Prop} {a : Nat} {a_1 : Real}\n  (t_1 : Pool.P0037.ChainCov ent t Lf F a a_1),\n  (\u2200 {f : \u03b9} {a : Nat} {c : Real} (a_2 : SetLike.instMembership.mem F f) (a_3 : instLENat.le (ent f) a)\n      (a_4 : Real.instLE.le (Lf f a t) c), motive a c \u22ef) \u2192\n    (\u2200 {f : \u03b9} {a : Nat} {c : Real} (g : \u03b9) (c' : Real) (a_2 : SetLike.instMembership.mem F f)\n        (a_3 : instLENat.le (ent f) a) (a_4 : SetLike.instMembership.mem F g) (a_5 : instLTNat.lt a (ent g))\n        (a_6 : Pool.P0037.ChainCov ent t Lf F (ent g) c') (a_7 : Real.instLE.le (instHAdd.hAdd (Lf f a (ent g)) c') c),\n        motive a c \u22ef) \u2192\n      motive a a_1 t_1",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.rec",
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "type_hash": "225951072",
+   "value_hash": "4208935521"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Inv.htail",
+   "external_refs": 14,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.Inv"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F W : Finset \u03b9} {\u03c4 r : Nat} {tc : Real},\n  Pool.P0037.Inv F W \u03c4 r tc \u2192\n    Or (And (Eq r 0) (And (Eq \u03c4 t) (Eq tc 0)))\n      (Exists fun g => And (SetLike.instMembership.mem F g) (And (Eq \u03c4 (ent g)) (Pool.P0037.ChainCov ent t Lf F \u03c4 tc)))",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.Inv"
+   ],
+   "type_hash": "1800434104",
+   "value_hash": "1264580623"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.mono",
+   "external_refs": 22,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.ChainCov.casesOn",
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [DecidableEq \u03b9] {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9} {a : Nat}\n  {c c' : Real}, Pool.P0037.ChainCov ent t Lf F a c \u2192 Real.instLE.le c c' \u2192 Pool.P0037.ChainCov ent t Lf F a c'",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov"
+   ],
+   "type_hash": "3443621988",
+   "value_hash": "457316276"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Inv.recOn",
+   "external_refs": 33,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  {ent : \u03b9 \u2192 Nat} \u2192\n    {t : Nat} \u2192\n      {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} \u2192\n        {F W : Finset \u03b9} \u2192\n          {\u03c4 r : Nat} \u2192\n            {tc : Real} \u2192\n              {motive : Pool.P0037.Inv F W \u03c4 r tc \u2192 Sort u} \u2192\n                (t_1 : Pool.P0037.Inv F W \u03c4 r tc) \u2192\n                  ((h\u03c4 : instLENat.le \u03c4 t) \u2192\n                      (hlt : \u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLTNat.lt (ent i) \u03c4) \u2192\n                        (htail :\n                            Or (And (Eq r 0) (And (Eq \u03c4 t) (Eq tc 0)))\n                              (Exists fun g =>\n                                And (SetLike.instMembership.mem F g)\n                                  (And (Eq \u03c4 (ent g)) (Pool.P0037.ChainCov ent t Lf F \u03c4 tc)))) \u2192\n                          (hbound :\n                              \u2200 (i : \u03b9),\n                                SetLike.instMembership.mem W i \u2192\n                                  Real.instLE.le tc (instHSub.hSub (Lf i \u03c4 t) (instHSub.hSub (instHPow.hPow 2 r) 1))) \u2192\n                            motive \u22ef) \u2192\n                    motive t_1",
+   "stmt_deps": [
+    "Pool.P0037.Inv.mk",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.Inv",
+    "Pool.P0037.Inv.casesOn"
+   ],
+   "type_hash": "3496021598",
+   "value_hash": "1745212867"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.inv_step",
+   "external_refs": 207,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.Inv.htail",
+    "Pool.P0037.Inv.mk",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.Inv.h\u03c4",
+    "Pool.P0037.Rset",
+    "Pool.P0037.Inv.hbound",
+    "Pool.P0037.Inv.hlt",
+    "Pool.P0037.Inv",
+    "Pool.P0037.ChainCov.last",
+    "Pool.P0037.Dset",
+    "Pool.P0037.ChainCov.cons"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real},\n  (\u2200 (i : \u03b9) (a b c : Nat), instLENat.le a b \u2192 instLENat.le b c \u2192 Eq (Lf i a c) (instHAdd.hAdd (Lf i a b) (Lf i b c))) \u2192\n    \u2200 {F W : Finset \u03b9} {\u03c4 r : Nat} {tc : Real} (d : Nat),\n      Pool.P0037.Inv F W \u03c4 r tc \u2192\n        \u2200 {j : \u03b9},\n          SetLike.instMembership.mem (Finset.instSDiff.sdiff W (Pool.P0037.Rset ent Lf d W \u03c4 r)) j \u2192\n            SetLike.instMembership.mem F j \u2192\n              Pool.P0037.Inv F\n                (Finset.instSDiff.sdiff W\n                  (Finset.instUnion.union\n                    (Finset.instUnion.union (Pool.P0037.Rset ent Lf d W \u03c4 r)\n                      (Finset.filter (fun i => instLENat.le (ent j) (ent i))\n                        (Finset.instSDiff.sdiff W (Pool.P0037.Rset ent Lf d W \u03c4 r))))\n                    (Pool.P0037.Dset ent Lf W \u03c4 r j)))\n                (ent j) (instHAdd.hAdd r 1) (instHAdd.hAdd (Lf j (ent j) \u03c4) tc)",
+   "stmt_deps": [
+    "Pool.P0037.Rset",
+    "Pool.P0037.Inv",
+    "Pool.P0037.Dset"
+   ],
+   "type_hash": "2963914122",
+   "value_hash": "3530635012"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.filter_det",
+   "external_refs": 358,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.st",
+    "Pool.P0037.Inv.mk",
+    "Pool.P0037.inv_step",
+    "Pool.P0037.ChainCov",
+    "Pool.P0037.Covered",
+    "Pool.P0037.card_sdiff_R_le",
+    "Pool.P0037.Rset",
+    "Pool.P0037.covered_of_D",
+    "Pool.P0037.Inv",
+    "Pool.P0037.st_cons",
+    "Pool.P0037.Dset"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real},\n  (\u2200 (i : \u03b9) (a b c : Nat), instLENat.le a b \u2192 instLENat.le b c \u2192 Eq (Lf i a c) (instHAdd.hAdd (Lf i a b) (Lf i b c))) \u2192\n    \u2200 (Q F : Finset \u03b9),\n      Finset.instPartialOrder.le F Q \u2192\n        Set.InjOn ent (Finset.instSetLike.coe Q) \u2192\n          (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLTNat.lt (ent i) t) \u2192\n            (\u2200 (i : \u03b9) (a b : Nat), Real.instLE.le 0 (Lf i a b)) \u2192\n              \u2200 (\u039b : Real),\n                (\u2200 (i : \u03b9) (a b : Nat), Real.instLE.le (Lf i a b) \u039b) \u2192\n                  \u2200 (c d rmax : Nat),\n                    Real.instLE.le \u039b (instHPow.hPow 2 rmax) \u2192\n                      (\u2200 (js : List \u03b9),\n                          instLENat.le js.length rmax \u2192\n                            (\u2200 (x : \u03b9), List.instMembership.mem js x \u2192 SetLike.instMembership.mem Q x) \u2192\n                              \u2200 (i : \u03b9),\n                                SetLike.instMembership.mem\n                                    (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst\n                                      (Pool.P0037.st ent t Lf d Q js).snd js.length)\n                                    i \u2192\n                                  (Finset.instInter.inter\n                                      (Pool.P0037.Dset ent Lf (Pool.P0037.st ent t Lf d Q js).fst\n                                        (Pool.P0037.st ent t Lf d Q js).snd js.length i)\n                                      F).Nonempty) \u2192\n                        (\u2200 (js : List \u03b9),\n                            instLENat.le js.length rmax \u2192\n                              (\u2200 (x : \u03b9), List.instMembership.mem js x \u2192 SetLike.instMembership.mem Q x) \u2192\n                                \u2200 (i : \u03b9),\n                                  SetLike.instMembership.mem\n                                      (Finset.instSDiff.sdiff (Pool.P0037.st ent t Lf d Q js).fst\n                                        (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst\n                                          (Pool.P0037.st ent t Lf d Q js).snd js.length))\n                                      i \u2192\n                                    instLENat.le (instHAdd.hAdd d 1)\n                                        (Finset.filter (fun k => instLTNat.lt (ent i) (ent k))\n                                            (Finset.instSDiff.sdiff (Pool.P0037.st ent t Lf d Q js).fst\n                                              (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst\n                                                (Pool.P0037.st ent t Lf d Q js).snd js.length))).card \u2192\n                                      (Finset.instInter.inter\n                                          (Finset.filter (fun k => instLTNat.lt (ent i) (ent k))\n                                            (Finset.instSDiff.sdiff (Pool.P0037.st ent t Lf d Q js).fst\n                                              (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst\n                                                (Pool.P0037.st ent t Lf d Q js).snd js.length)))\n                                          F).Nonempty) \u2192\n                          instLENat.le\n                              (instHAdd.hAdd\n                                (instHAdd.hAdd\n                                  (instHAdd.hAdd\n                                    (instHMul.hMul rmax (instHAdd.hAdd (instHAdd.hAdd c (instHMul.hMul 2 d)) 1)) c)\n                                  d)\n                                1)\n                              Q.card \u2192\n                            instLENat.le c\n                              (instHAdd.hAdd\n                                (Finset.filter (fun i => Pool.P0037.Covered ent t Lf F i)\n                                    (Finset.instSDiff.sdiff Q F)).card\n                                F.card)",
+   "stmt_deps": [
+    "Pool.P0037.st",
+    "Pool.P0037.Covered",
+    "Pool.P0037.Rset",
+    "Pool.P0037.Dset"
+   ],
+   "type_hash": "1077901130",
+   "value_hash": "2871853112"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.prob_exists_le",
+   "external_refs": 204,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.wt",
+    "Pool.P0037.wt_nonneg"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [DecidableEq \u03b9] {\u03b1 : Type} (p : Real),\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      \u2200 (Q : Finset \u03b9) (X : Finset \u03b1) (bad : \u03b1 \u2192 Finset \u03b9 \u2192 Prop)\n        [inst : (x : \u03b1) \u2192 (F : Finset \u03b9) \u2192 Decidable (bad x F)],\n        Real.instLE.le\n          ((Finset.filter (fun F => Exists fun x => And (SetLike.instMembership.mem X x) (bad x F)) Q.powerset).sum\n            fun F => Pool.P0037.wt p Q F)\n          (X.sum fun x => (Finset.filter (fun F => bad x F) Q.powerset).sum fun F => Pool.P0037.wt p Q F)",
+   "stmt_deps": [
+    "Pool.P0037.wt"
+   ],
+   "type_hash": "4081311477",
+   "value_hash": "1615457031"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Covered",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 (\u03b9 \u2192 Nat \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 \u03b9 \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov"
+   ],
+   "type_hash": "3064602722",
+   "value_hash": "870243865"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.ChainCov.cons",
+   "external_refs": 14,
+   "kind": "constructor",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F : Finset \u03b9} {f : \u03b9} {a : Nat} {c : Real} (g : \u03b9)\n  (c' : Real),\n  SetLike.instMembership.mem F f \u2192\n    instLENat.le (ent f) a \u2192\n      SetLike.instMembership.mem F g \u2192\n        instLTNat.lt a (ent g) \u2192\n          Pool.P0037.ChainCov ent t Lf F (ent g) c' \u2192\n            Real.instLE.le (instHAdd.hAdd (Lf f a (ent g)) c') c \u2192 Pool.P0037.ChainCov ent t Lf F a c",
+   "stmt_deps": [
+    "Pool.P0037.ChainCov"
+   ],
+   "type_hash": "2452005914",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.Inv.hlt",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.Inv"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real} {F W : Finset \u03b9} {\u03c4 r : Nat} {tc : Real},\n  Pool.P0037.Inv F W \u03c4 r tc \u2192 \u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLTNat.lt (ent i) \u03c4",
+   "stmt_deps": [
+    "Pool.P0037.Inv"
+   ],
+   "type_hash": "1687709536",
+   "value_hash": "2578521199"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0037.filter_prob",
+   "external_refs": 319,
+   "kind": "theorem",
+   "module": "Pool.P0037.Filter",
+   "proof_deps": [
+    "Pool.P0037.filter_det",
+    "Pool.P0037.prob_miss",
+    "Pool.P0037.st",
+    "Pool.P0037.wt",
+    "Pool.P0037.wt_nonneg",
+    "Pool.P0037.Covered",
+    "Pool.P0037.prob_exists_le",
+    "Pool.P0037.card_prefixes",
+    "Pool.P0037.Rset",
+    "Pool.P0037.prefixes",
+    "Pool.P0037.mem_prefixes",
+    "Pool.P0037.sum_filter_or_le",
+    "Pool.P0037.st_sub",
+    "Pool.P0037.Dset"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : DecidableEq \u03b9] {ent : \u03b9 \u2192 Nat} {t : Nat} {Lf : \u03b9 \u2192 Nat \u2192 Nat \u2192 Real},\n  (\u2200 (i : \u03b9) (a b c : Nat), instLENat.le a b \u2192 instLENat.le b c \u2192 Eq (Lf i a c) (instHAdd.hAdd (Lf i a b) (Lf i b c))) \u2192\n    \u2200 (Q : Finset \u03b9),\n      Set.InjOn ent (Finset.instSetLike.coe Q) \u2192\n        (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLTNat.lt (ent i) t) \u2192\n          (\u2200 (i : \u03b9) (a b : Nat), Real.instLE.le 0 (Lf i a b)) \u2192\n            \u2200 (\u039b : Real),\n              (\u2200 (i : \u03b9) (a b : Nat), Real.instLE.le (Lf i a b) \u039b) \u2192\n                \u2200 (c d rmax : Nat),\n                  Real.instLE.le \u039b (instHPow.hPow 2 rmax) \u2192\n                    instLENat.le\n                        (instHAdd.hAdd\n                          (instHAdd.hAdd\n                            (instHAdd.hAdd (instHMul.hMul rmax (instHAdd.hAdd (instHAdd.hAdd c (instHMul.hMul 2 d)) 1))\n                              c)\n                            d)\n                          1)\n                        Q.card \u2192\n                      \u2200 (p : Real),\n                        Real.instLE.le 0 p \u2192\n                          Real.instLE.le p 1 \u2192\n                            Real.instLE.le\n                              ((Finset.filter\n                                    (fun F =>\n                                      Not\n                                        (instLENat.le c\n                                          (instHAdd.hAdd\n                                            (Finset.filter (fun i => Pool.P0037.Covered ent t Lf F i)\n                                                (Finset.instSDiff.sdiff Q F)).card\n                                            F.card)))\n                                    Q.powerset).sum\n                                fun F => Pool.P0037.wt p Q F)\n                              (instHMul.hMul (instHPow.hPow (instHAdd.hAdd Q.card.cast 1) rmax)\n                                (instHMul.hMul (instHMul.hMul 2 Q.card.cast) (instHPow.hPow (instHSub.hSub 1 p) d)))",
+   "stmt_deps": [
+    "Pool.P0037.wt",
+    "Pool.P0037.Covered"
+   ],
+   "type_hash": "3661864618",
+   "value_hash": "211654192"
+  }
+ ],
+ "lines": 539,
+ "modules": [
+  "Pool.P0037.Filter"
+ ],
+ "pr": "P0037",
+ "replay": {
+  "Pool.P0037.Filter": {
+   "constants": 102,
+   "ok": true,
+   "replay": "Pool.P0037.Filter"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793759740.3134296,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 32.3,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0037-submit-0f5b21/ws"
+}

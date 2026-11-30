@@ -1,0 +1,68 @@
+=== Gate report for P0012 (pool HEAD e8f6f5b5f1; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Potential.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (12; statements printed without notations; axioms walked):
+  [theorem] Pool.P0012.expLoss_eq_expect   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq (M.expLoss ℓ t)
+          (Pool.P0012.expect M ℓ t fun s =>
+            Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe (M.act t s) a).toReal (ℓ t a).toNat.cast)
+  [theorem] Pool.P0012.drift   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (Φ g : Nat → M.State → Real),
+        (∀ (t : Nat) (s : M.State),
+            Real.instLE.le (Pool.P0012.stepExp M ℓ t s (Φ (instHAdd.hAdd t 1))) (instHAdd.hAdd (Φ t s) (g t s))) →
+          ∀ (T : Nat),
+            Real.instLE.le (Pool.P0012.expect M ℓ T (Φ T))
+              (instHAdd.hAdd (Pool.P0012.expect M ℓ 0 (Φ 0)) ((Finset.range T).sum fun t => Pool.P0012.expect M ℓ t (g t)))
+  [theorem] Pool.P0012.regret_le_T_via_potential   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) [NeZero n] (T : Nat),
+        Real.instLE.le (Pool.P0001.regret M ℓ T) T.cast
+  [theorem] Pool.P0012.expect_mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) {f g : M.State → Real},
+        (∀ (s : M.State), Real.instLE.le (f s) (g s)) → Real.instLE.le (Pool.P0012.expect M ℓ t f) (Pool.P0012.expect M ℓ t g)
+  [theorem] Pool.P0012.loss_sub_cumLoss_le_of_potential   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (i : Fin n) (Φ g : Nat → M.State → Real) (T : Nat),
+        (∀ (s : M.State), Real.instLE.le 0 (Φ T s)) →
+          (∀ (t : Nat),
+              instLTNat.lt t T →
+                ∀ (s : M.State),
+                  Real.instLE.le (Pool.P0012.stepExp M ℓ t s (Φ (instHAdd.hAdd t 1)))
+                    (instHAdd.hAdd (instHAdd.hAdd (instHSub.hSub (Φ t s) (Pool.P0012.stateLoss M ℓ t s)) (ℓ t i).toNat.cast)
+                      (g t s))) →
+            Real.instLE.le (instHSub.hSub ((Finset.range T).sum fun t => M.expLoss ℓ t) (Pool.P0001.cumLoss ℓ T i))
+              (instHAdd.hAdd (Pool.P0012.expect M ℓ 0 (Φ 0)) ((Finset.range T).sum fun t => Pool.P0012.expect M ℓ t (g t)))
+  [def] Pool.P0012.stepExp   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (M : Pool.P0001.Machine n) → Pool.P0001.LossSeq n → Nat → M.State → (M.State → Real) → Real
+  [theorem] Pool.P0012.regret_le_of_potential   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) [NeZero n] (Φ g : Fin n → Nat → M.State → Real)
+        (T : Nat) (B : Real),
+        (∀ (i : Fin n) (s : M.State), Real.instLE.le 0 (Φ i T s)) →
+          (∀ (i : Fin n) (t : Nat),
+              instLTNat.lt t T →
+                ∀ (s : M.State),
+                  Real.instLE.le (Pool.P0012.stepExp M ℓ t s (Φ i (instHAdd.hAdd t 1)))
+                    (instHAdd.hAdd (instHAdd.hAdd (instHSub.hSub (Φ i t s) (Pool.P0012.stateLoss M ℓ t s)) (ℓ t i).toNat.cast)
+                      (g i t s))) →
+            (∀ (i : Fin n),
+                Real.instLE.le
+                  (instHAdd.hAdd (Pool.P0012.expect M ℓ 0 (Φ i 0))
+                    ((Finset.range T).sum fun t => Pool.P0012.expect M ℓ t (g i t)))
+                  B) →
+              Real.instLE.le (Pool.P0001.regret M ℓ T) B
+  [def] Pool.P0012.stateLoss   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (M : Pool.P0001.Machine n) → Pool.P0001.LossSeq n → Nat → M.State → Real
+  [theorem] Pool.P0012.bind_toReal   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α β : Type} [inst : Fintype α] (p : PMF α) (q : α → PMF β) (b : β),
+        Eq (PMF.instFunLike.coe (p.bind q) b).toReal
+          (Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe p a).toReal (PMF.instFunLike.coe (q a) b).toReal)
+  [theorem] Pool.P0012.expect_add   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (f g : M.State → Real),
+        Eq (Pool.P0012.expect M ℓ t fun s => instHAdd.hAdd (f s) (g s))
+          (instHAdd.hAdd (Pool.P0012.expect M ℓ t f) (Pool.P0012.expect M ℓ t g))
+  [def] Pool.P0012.expect   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (M : Pool.P0001.Machine n) → Pool.P0001.LossSeq n → Nat → (M.State → Real) → Real
+  [theorem] Pool.P0012.expect_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (f : M.State → Real),
+        Eq (Pool.P0012.expect M ℓ (instHAdd.hAdd t 1) f) (Pool.P0012.expect M ℓ t fun s => Pool.P0012.stepExp M ℓ t s f)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,346 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.expLoss_eq_expect",
+  "external_refs": 77,
+  "kind": "theorem",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0012.bind_toReal",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat),\n  Eq (M.expLoss \u2113 t)\n    (Pool.P0012.expect M \u2113 t fun s =>\n      Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe (M.act t s) a).toReal (\u2113 t a).toNat.cast)",
+  "stmt_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss"
+  ],
+  "type_hash": "2536152142",
+  "value_hash": "247190793"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.drift",
+  "external_refs": 120,
+  "kind": "theorem",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0012.expect_mono",
+   "Pool.P0012.expect_add",
+   "Pool.P0012.expect_succ"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (\u03a6 g : Nat \u2192 M.State \u2192 Real),\n  (\u2200 (t : Nat) (s : M.State),\n      Real.instLE.le (Pool.P0012.stepExp M \u2113 t s (\u03a6 (instHAdd.hAdd t 1))) (instHAdd.hAdd (\u03a6 t s) (g t s))) \u2192\n    \u2200 (T : Nat),\n      Real.instLE.le (Pool.P0012.expect M \u2113 T (\u03a6 T))\n        (instHAdd.hAdd (Pool.P0012.expect M \u2113 0 (\u03a6 0)) ((Finset.range T).sum fun t => Pool.P0012.expect M \u2113 t (g t)))",
+  "stmt_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "2383020738",
+  "value_hash": "2623490077"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.regret_le_T_via_potential",
+  "external_refs": 202,
+  "kind": "theorem",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine.act",
+   "Pool.P0012.regret_le_of_potential",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0012.stateLoss",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) [NeZero n] (T : Nat),\n  Real.instLE.le (Pool.P0001.regret M \u2113 T) T.cast",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret"
+  ],
+  "type_hash": "1466737029",
+  "value_hash": "1330980103"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.expect_mono",
+  "external_refs": 29,
+  "kind": "theorem",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) {f g : M.State \u2192 Real},\n  (\u2200 (s : M.State), Real.instLE.le (f s) (g s)) \u2192 Real.instLE.le (Pool.P0012.expect M \u2113 t f) (Pool.P0012.expect M \u2113 t g)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "2406154218",
+  "value_hash": "3363351006"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.loss_sub_cumLoss_le_of_potential",
+  "external_refs": 245,
+  "kind": "theorem",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0012.expLoss_eq_expect",
+   "Pool.P0012.stateLoss",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0012.expect_mono",
+   "Pool.P0012.expect_succ",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (i : Fin n) (\u03a6 g : Nat \u2192 M.State \u2192 Real) (T : Nat),\n  (\u2200 (s : M.State), Real.instLE.le 0 (\u03a6 T s)) \u2192\n    (\u2200 (t : Nat),\n        instLTNat.lt t T \u2192\n          \u2200 (s : M.State),\n            Real.instLE.le (Pool.P0012.stepExp M \u2113 t s (\u03a6 (instHAdd.hAdd t 1)))\n              (instHAdd.hAdd (instHAdd.hAdd (instHSub.hSub (\u03a6 t s) (Pool.P0012.stateLoss M \u2113 t s)) (\u2113 t i).toNat.cast)\n                (g t s))) \u2192\n      Real.instLE.le (instHSub.hSub ((Finset.range T).sum fun t => M.expLoss \u2113 t) (Pool.P0001.cumLoss \u2113 T i))\n        (instHAdd.hAdd (Pool.P0012.expect M \u2113 0 (\u03a6 0)) ((Finset.range T).sum fun t => Pool.P0012.expect M \u2113 t (g t)))",
+  "stmt_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine",
+   "Pool.P0012.stateLoss",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss"
+  ],
+  "type_hash": "2197680189",
+  "value_hash": "3784543964"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.stepExp",
+  "external_refs": 15,
+  "kind": "def",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (M : Pool.P0001.Machine n) \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 M.State \u2192 (M.State \u2192 Real) \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "264632198",
+  "value_hash": "2647289041"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.regret_le_of_potential",
+  "external_refs": 36,
+  "kind": "theorem",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine",
+   "Pool.P0012.stateLoss",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.exists_bestLoss_eq",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0001.regret",
+   "Pool.P0001.bestLoss",
+   "Pool.P0012.loss_sub_cumLoss_le_of_potential"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) [NeZero n] (\u03a6 g : Fin n \u2192 Nat \u2192 M.State \u2192 Real)\n  (T : Nat) (B : Real),\n  (\u2200 (i : Fin n) (s : M.State), Real.instLE.le 0 (\u03a6 i T s)) \u2192\n    (\u2200 (i : Fin n) (t : Nat),\n        instLTNat.lt t T \u2192\n          \u2200 (s : M.State),\n            Real.instLE.le (Pool.P0012.stepExp M \u2113 t s (\u03a6 i (instHAdd.hAdd t 1)))\n              (instHAdd.hAdd (instHAdd.hAdd (instHSub.hSub (\u03a6 i t s) (Pool.P0012.stateLoss M \u2113 t s)) (\u2113 t i).toNat.cast)\n                (g i t s))) \u2192\n      (\u2200 (i : Fin n),\n          Real.instLE.le\n            (instHAdd.hAdd (Pool.P0012.expect M \u2113 0 (\u03a6 i 0))\n              ((Finset.range T).sum fun t => Pool.P0012.expect M \u2113 t (g i t)))\n            B) \u2192\n        Real.instLE.le (Pool.P0001.regret M \u2113 T) B",
+  "stmt_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine",
+   "Pool.P0012.stateLoss",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret"
+  ],
+  "type_hash": "3684242730",
+  "value_hash": "2920225789"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.stateLoss",
+  "external_refs": 18,
+  "kind": "def",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (M : Pool.P0001.Machine n) \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 M.State \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "3355661574",
+  "value_hash": "219775599"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.bind_toReal",
+  "external_refs": 44,
+  "kind": "theorem",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [],
+  "statement": "\u2200 {\u03b1 \u03b2 : Type} [inst : Fintype \u03b1] (p : PMF \u03b1) (q : \u03b1 \u2192 PMF \u03b2) (b : \u03b2),\n  Eq (PMF.instFunLike.coe (p.bind q) b).toReal\n    (Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe p a).toReal (PMF.instFunLike.coe (q a) b).toReal)",
+  "stmt_deps": [],
+  "type_hash": "735965361",
+  "value_hash": "23080778"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.expect_add",
+  "external_refs": 38,
+  "kind": "theorem",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (f g : M.State \u2192 Real),\n  Eq (Pool.P0012.expect M \u2113 t fun s => instHAdd.hAdd (f s) (g s))\n    (instHAdd.hAdd (Pool.P0012.expect M \u2113 t f) (Pool.P0012.expect M \u2113 t g))",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "2746699596",
+  "value_hash": "3441542744"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.expect",
+  "external_refs": 13,
+  "kind": "def",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (M : Pool.P0001.Machine n) \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 (M.State \u2192 Real) \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "279999653",
+  "value_hash": "1617067676"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0012.expect_succ",
+  "external_refs": 77,
+  "kind": "theorem",
+  "module": "Pool.P0012.Potential",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0012.bind_toReal",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (f : M.State \u2192 Real),\n  Eq (Pool.P0012.expect M \u2113 (instHAdd.hAdd t 1) f) (Pool.P0012.expect M \u2113 t fun s => Pool.P0012.stepExp M \u2113 t s f)",
+  "stmt_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0001.Machine",
+   "Pool.P0012.expect",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "2380250287",
+  "value_hash": "1474186559"
+ }
+]

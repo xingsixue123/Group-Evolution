@@ -1,0 +1,180 @@
+=== Gate report for P0158 (pool HEAD e7351860f3; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: FreedV.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (30; statements printed without notations; axioms walked):
+  [theorem] Pool.P0158.widV_pos   axioms: propext, Classical.choice, Quot.sound
+      ∀ {V ρ L : Real}, Real.instLT.lt 0 ρ → Real.instLT.lt 0 L → Real.instLT.lt 0 (Pool.P0158.widV V ρ L)
+  [theorem] Pool.P0158.incrV_sub   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D₁ D₂ : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real)
+        {r₁ r₂ v₁ v₂ l₁ l₂ : Nat → Real},
+        Pool.P0158.IncrV ν D₁ r₁ v₁ →
+          Pool.P0158.IncrV ν D₂ r₂ v₂ →
+            (∀ (s : Nat) (ω : Fin s → Z) (z : Z), Real.instLE.le (Real.instNeg.neg (l₁ s)) (D₁ s (Fin.snoc ω z))) →
+              (∀ (s : Nat) (ω : Fin s → Z) (z : Z), Real.instLE.le (Real.instNeg.neg (l₂ s)) (D₂ s (Fin.snoc ω z))) →
+                And
+                  (Pool.P0158.IncrV ν (fun s ω => instHSub.hSub (D₁ s ω) (D₂ s ω)) (fun s => instHAdd.hAdd (r₁ s) (l₂ s))
+                    fun s => instHMul.hMul 2 (instHAdd.hAdd (v₁ s) (v₂ s)))
+                  (∀ (s : Nat) (ω : Fin s → Z) (z : Z),
+                    Real.instLE.le (Real.instNeg.neg (instHAdd.hAdd (l₁ s) (r₂ s)))
+                      (instHSub.hSub (D₁ s (Fin.snoc ω z)) (D₂ s (Fin.snoc ω z))))
+  [inductive] Pool.P0158.IncrV   axioms: propext, Classical.choice, Quot.sound
+      {Z : Type} →
+        [Fintype Z] → PMF Z → ((s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real) → (Nat → Real) → (Nat → Real) → Prop
+  [theorem] Pool.P0158.tuneV   axioms: propext, Classical.choice, Quot.sound
+      ∀ {V ρ L : Real},
+        Real.instLE.le 0 V →
+          Real.instLT.lt 0 ρ →
+            Real.instLT.lt 0 L →
+              Exists fun κ =>
+                And (Real.instLT.lt 0 κ)
+                  (And (Real.instLE.le (instHMul.hMul κ ρ) 1)
+                    (Real.instLE.le (instHAdd.hAdd (instHMul.hMul κ V) (instHDiv.hDiv L κ)) (Pool.P0158.widV V ρ L)))
+  [def] Pool.P0158.rmax1   axioms: propext, Classical.choice, Quot.sound
+      (Nat → Real) → Nat → Nat → Real
+  [theorem] Pool.P0158.gD_negV   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real) (gate : (s : Nat) → (Fin s → Z) → Bool) (a b : Nat),
+        Eq (Pool.P0139.gD (fun s ω => Real.instNeg.neg (D s ω)) gate a b) fun s ω =>
+          Real.instNeg.neg (Pool.P0139.gD D gate a b s ω)
+  [constructor] Pool.P0158.IncrV.mk   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] {ν : PMF Z} {D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real} {r v : Nat → Real},
+        (∀ (s : Nat) (ω : Fin s → Z) (z : Z), Real.instLE.le (D s (Fin.snoc ω z)) (r s)) →
+          (∀ (s : Nat) (ω : Fin s → Z),
+              Eq (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe ν z).toReal (D s (Fin.snoc ω z))) 0) →
+            (∀ (s : Nat) (ω : Fin s → Z),
+                Real.instLE.le
+                  (Finset.univ.sum fun z =>
+                    instHMul.hMul (PMF.instFunLike.coe ν z).toReal (instHPow.hPow (D s (Fin.snoc ω z)) 2))
+                  (v s)) →
+              Pool.P0158.IncrV ν D r v
+  [theorem] Pool.P0158.interval_tail_negV   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real)
+        (gate : (s : Nat) → (Fin s → Z) → Bool) {r v : Nat → Real},
+        Pool.P0158.IncrV ν D r v →
+          (∀ (s : Nat) (ω : Fin s → Z) (z : Z), Real.instLE.le (Real.instNeg.neg (r s)) (D s (Fin.snoc ω z))) →
+            (∀ (s : Nat), Real.instLE.le 0 (v s)) →
+              ∀ {ρ L : Real},
+                Real.instLT.lt 0 ρ →
+                  Real.instLT.lt 0 L →
+                    ∀ {a b T : Nat},
+                      instLENat.le b T →
+                        (∀ (s : Nat), instLENat.le a s → instLTNat.lt s b → Real.instLE.le (r s) ρ) →
+                          Real.instLE.le
+                            (Pool.P0092.probGe ν T
+                              (fun ω => Real.instNeg.neg (Pool.P0092.runSum (Pool.P0139.gD D gate a b) T ω))
+                              (Pool.P0158.widV ((Finset.Ico a b).sum fun s => v s) ρ L))
+                            (Real.exp (Real.instNeg.neg L))
+  [theorem] Pool.P0158.prob_not_goodV   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real)
+        (gate : (s : Nat) → (Fin s → Z) → Bool) {r v : Nat → Real},
+        Pool.P0158.IncrV ν D r v →
+          (∀ (s : Nat) (ω : Fin s → Z) (z : Z), Real.instLE.le (Real.instNeg.neg (r s)) (D s (Fin.snoc ω z))) →
+            (∀ (s : Nat), Real.instLE.le 0 (v s)) →
+              ∀ (ρ : Nat → Nat → Real),
+                (∀ (a b : Nat), Real.instLT.lt 0 (ρ a b)) →
+                  (∀ (a b s : Nat), instLENat.le a s → instLTNat.lt s b → Real.instLE.le (r s) (ρ a b)) →
+                    ∀ {L : Real},
+                      Real.instLT.lt 0 L →
+                        ∀ (T : Nat),
+                          Real.instLE.le
+                            (Finset.univ.sum fun ω =>
+                              instHMul.hMul (Pool.P0092.wgt ν ω) (ite (Pool.P0158.GoodV D gate v ρ L T ω) 0 1))
+                            (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2))
+                              (Real.exp (Real.instNeg.neg L)))
+  [theorem] Pool.P0158.incrV_of_unbiased   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (Y : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real)
+        (μ : (s : Nat) → (Fin s → Z) → Real) {c : Nat → Real},
+        (∀ (s : Nat), Real.instLE.le 1 (c s)) →
+          (∀ (s : Nat) (ω : Fin s → Z) (z : Z), Real.instLE.le 0 (Y s (Fin.snoc ω z))) →
+            (∀ (s : Nat) (ω : Fin s → Z) (z : Z), Real.instLE.le (Y s (Fin.snoc ω z)) (c s)) →
+              (∀ (s : Nat) (ω : Fin s → Z),
+                  Eq (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe ν z).toReal (Y s (Fin.snoc ω z))) (μ s ω)) →
+                (∀ (s : Nat) (ω : Fin s → Z), Real.instLE.le 0 (μ s ω)) →
+                  (∀ (s : Nat) (ω : Fin s → Z), Real.instLE.le (μ s ω) 1) →
+                    And (Pool.P0158.IncrV ν (fun s ω => instHSub.hSub (Y s ω) (μ s (Fin.init ω))) c c)
+                      (∀ (s : Nat) (ω : Fin s → Z) (z : Z), Real.instLE.le (-1) (instHSub.hSub (Y s (Fin.snoc ω z)) (μ s ω)))
+  [theorem] Pool.P0158.rmax1_pos   axioms: propext, Classical.choice, Quot.sound
+      ∀ (r : Nat → Real) (a b : Nat), Real.instLT.lt 0 (Pool.P0158.rmax1 r a b)
+  [theorem] Pool.P0158.le_rmax1   axioms: propext, Classical.choice, Quot.sound
+      ∀ (r : Nat → Real) {a b s : Nat}, instLENat.le a s → instLTNat.lt s b → Real.instLE.le (r s) (Pool.P0158.rmax1 r a b)
+  [theorem] Pool.P0158.IncrV.up   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] {ν : PMF Z} {D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real} {r v : Nat → Real},
+        Pool.P0158.IncrV ν D r v → ∀ (s : Nat) (ω : Fin s → Z) (z : Z), Real.instLE.le (D s (Fin.snoc ω z)) (r s)
+  [theorem] Pool.P0158.interval_tailV   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real)
+        (gate : (s : Nat) → (Fin s → Z) → Bool) {r v : Nat → Real},
+        Pool.P0158.IncrV ν D r v →
+          (∀ (s : Nat), Real.instLE.le 0 (v s)) →
+            ∀ {ρ L : Real},
+              Real.instLT.lt 0 ρ →
+                Real.instLT.lt 0 L →
+                  ∀ {a b T : Nat},
+                    instLENat.le b T →
+                      (∀ (s : Nat), instLENat.le a s → instLTNat.lt s b → Real.instLE.le (r s) ρ) →
+                        Real.instLE.le
+                          (Pool.P0092.probGe ν T (Pool.P0092.runSum (Pool.P0139.gD D gate a b) T)
+                            (Pool.P0158.widV ((Finset.Ico a b).sum fun s => v s) ρ L))
+                          (Real.exp (Real.instNeg.neg L))
+  [theorem] Pool.P0158.goodV_prefix   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real) (gate : (s : Nat) → (Fin s → Z) → Bool)
+        (v : Nat → Real) (ρ : Nat → Nat → Real) (L : Real) (t : Nat) (ω : Fin t → Z) (z : Z),
+        Pool.P0158.GoodV D gate v ρ L (instHAdd.hAdd t 1) (Fin.snoc ω z) → Pool.P0158.GoodV D gate v ρ L t ω
+  [theorem] Pool.P0158.incrV_const   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real) {c : Real},
+        Pool.P0139.Incr ν D c → Pool.P0158.IncrV ν D (fun x => c) fun x => c
+  [def] Pool.P0158.GoodV   axioms: propext, Classical.choice, Quot.sound
+      {Z : Type} →
+        ((s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real) →
+          ((s : Nat) → (Fin s → Z) → Bool) → (Nat → Real) → (Nat → Nat → Real) → Real → (t : Nat) → (Fin t → Z) → Prop
+  [theorem] Pool.P0158.IncrV.mean   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] {ν : PMF Z} {D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real} {r v : Nat → Real},
+        Pool.P0158.IncrV ν D r v →
+          ∀ (s : Nat) (ω : Fin s → Z),
+            Eq (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe ν z).toReal (D s (Fin.snoc ω z))) 0
+  [theorem] Pool.P0158.IncrV.var   axioms: propext, Classical.choice, Quot.sound
+      ∀ {Z : Type} [inst : Fintype Z] {ν : PMF Z} {D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real} {r v : Nat → Real},
+        Pool.P0158.IncrV ν D r v →
+          ∀ (s : Nat) (ω : Fin s → Z),
+            Real.instLE.le
+              (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe ν z).toReal (instHPow.hPow (D s (Fin.snoc ω z)) 2))
+              (v s)
+  [def] Pool.P0158.widV   axioms: propext, Classical.choice, Quot.sound
+      Real → Real → Real → Real
+  [theorem] Pool.P0158.Tests.slot_goodV   axioms: propext, Classical.choice, Quot.sound
+      ∀ (L : Real),
+        Real.instLT.lt 0 L →
+          ∀ (T : Nat) (gate : (s : Nat) → (Fin s → Fin 4) → Bool),
+            Real.instLE.le
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0092.wgt Pool.P0158.Tests.ν4 ω)
+                  (ite
+                    (Pool.P0158.GoodV (fun s ω => instHSub.hSub (Pool.P0158.Tests.Ys s ω) 1) gate Pool.P0158.Tests.cs
+                      (Pool.P0158.rmax1 Pool.P0158.Tests.cs) L T ω)
+                    0 1))
+              (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2)) (Real.exp (Real.instNeg.neg L)))
+  [theorem] Pool.P0158.Tests.slot_incrV   axioms: propext, Classical.choice, Quot.sound
+      And
+        (Pool.P0158.IncrV Pool.P0158.Tests.ν4
+          (fun s ω => instHSub.hSub (Pool.P0158.Tests.Ys s ω) ((fun x x_1 => 1) s (Fin.init ω))) Pool.P0158.Tests.cs
+          Pool.P0158.Tests.cs)
+        (∀ (s : Nat) (ω : Fin s → Fin 4) (z : Fin 4),
+          Real.instLE.le (-1) (instHSub.hSub (Pool.P0158.Tests.Ys s (Fin.snoc ω z)) 1))
+  [theorem] Pool.P0158.Tests.pm_incrV   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0158.IncrV Pool.P0092.Tests.fair Pool.P0092.Tests.pm (fun x => 1) fun x => 1
+  [theorem] Pool.P0158.Tests.k_pos   axioms: propext, Classical.choice, Quot.sound
+      ∀ (s : Nat), Real.instLT.lt 0 (Pool.P0158.Tests.k s).cast
+  [def] Pool.P0158.Tests.cs   axioms: propext, Classical.choice, Quot.sound
+      Nat → Real
+  [theorem] Pool.P0158.Tests.not_goodV_example   axioms: propext, Classical.choice, Quot.sound
+      Not
+        (Pool.P0158.GoodV (fun s ω => instHSub.hSub (Pool.P0158.Tests.Ys s ω) 1) (fun x x_1 => Bool.true) Pool.P0158.Tests.cs
+          (Pool.P0158.rmax1 Pool.P0158.Tests.cs) (1 / 100) 1 fun x => 0)
+  [theorem] Pool.P0158.Tests.ν4_apply   axioms: propext, Classical.choice, Quot.sound
+      ∀ (z : Fin 4), Eq (PMF.instFunLike.coe Pool.P0158.Tests.ν4 z).toReal (1 / 4)
+  [def] Pool.P0158.Tests.Ys   axioms: propext, Classical.choice, Quot.sound
+      (s : Nat) → (Fin (instHAdd.hAdd s 1) → Fin 4) → Real
+  [def] Pool.P0158.Tests.ν4   axioms: propext, Classical.choice, Quot.sound
+      PMF (Fin 4)
+  [def] Pool.P0158.Tests.k   axioms: none
+      Nat → Nat
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,335 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 22258,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Bridge.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "d56040237071db70ca391cf45c797568f7db10fd057964b6d17389a152c66052",
+ "head": "955b486ac43281529b5d6d555aa5bed9cf73dd64",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0186",
+   "P0185",
+   "P0176",
+   "P0168",
+   "P0164",
+   "P0135",
+   "P0065",
+   "P0048",
+   "P0097"
+  ],
+  "tags": [
+   "assembly",
+   "counting",
+   "walk",
+   "upper-bound"
+  ],
+  "title": "From P0186's per-run walk bound to P0185's bad count (Design Z per-thread process, P0166's C9 glue): mixed bad epoch starts are unsampled never-evicted opportunities, P0186's coupling hypothesis holds for P0176's dzRun, and E[right-hand side of run_bound_mix] \u2264 NE\u00b7a\u2080 + M\u00b7Kb for any bound Kb on P0185's expected count (e.g. its closed form), when every level weight Bt_{j\u22121}\u00b7a_j and c is \u2264 M",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0197.sum_card_filter_eq",
+   "external_refs": 47,
+   "kind": "theorem",
+   "module": "Pool.P0197.Bridge",
+   "proof_deps": [],
+   "statement": "\u2200 {D : Nat} (T : Nat) (P : Nat \u2192 Nat \u2192 Prop),\n  Eq ((Finset.range D).sum fun j => (Finset.filter (fun a => P j a) (Finset.range T)).card.cast)\n    (Finset.filter (fun ja => P ja.fst.val ja.snd.val) Finset.univ).card.cast",
+   "stmt_deps": [],
+   "type_hash": "2383385349",
+   "value_hash": "370771269"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0197.outZ_bad_evict",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0197.Bridge",
+   "proof_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.cov",
+    "Pool.P0065.curT",
+    "Pool.P0168.remT",
+    "Pool.P0168.fRun_pools",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0168.fChat",
+    "Pool.P0168.retT",
+    "Pool.P0168.fRun",
+    "Pool.P0135.Out.bev",
+    "Pool.P0168.outZ",
+    "Pool.P0065.forceF",
+    "Pool.P0065.Alive",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0156.GSt.pools",
+    "Pool.P0065.tpools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {U : \u03b9 \u2192 Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {A0 : \u03b9 \u2192 Finset \u03b9}\n  {T : Nat} {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {jmax : Nat} (cstar : Nat \u2192 Nat \u2192 \u03b9) {j a : Nat},\n  Eq (E (cstar j a)) a \u2192\n    Eq (Pool.P0168.outZ E thr0 \u03b8 R K D Lv Bt lev (U (cstar j a)) (A0 (cstar j a)) jmax T \u03c9s \u03c6 (cstar j a))\n        Pool.P0135.Out.bad \u2192\n      Eq\n        (Pool.P0065.evict E thr0\n          (Pool.P0168.fChat E thr0 \u03b8 R K D Lv Bt lev (U (cstar j a)) (A0 (cstar j a)) \u03c9s \u03c6 (cstar j a)) \u03b8 R K D Lv Bt\n          lev T cstar \u03c9s \u03c6 j a)\n        Option.none",
+   "stmt_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0168.fChat",
+    "Pool.P0168.outZ",
+    "Pool.P0065.evict"
+   ],
+   "type_hash": "1826483481",
+   "value_hash": "1173489602"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0197.coup_dz",
+   "external_refs": 20,
+   "kind": "theorem",
+   "module": "Pool.P0197.Bridge",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.dzUpd",
+    "Pool.P0156.GSt",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0156.gRun",
+    "Pool.P0168.fRun",
+    "Pool.P0065.forceF",
+    "Pool.P0176.dzRun",
+    "Pool.P0156.GSt.est",
+    "Pool.P0176.sortLay",
+    "Pool.P0065.forceS",
+    "Pool.P0176.dz_free_eq",
+    "Pool.P0156.GSt.pools",
+    "Pool.P0176.lastLay",
+    "Pool.P0176.dz_forced_erase"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (rh : Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real)\n  (R K : Nat) (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (z : Nat \u2192 Fin B \u2192 Pool.P0176.RT D sl) {c : \u03b9} {\u03c9s : \u03b9 \u2192 Bool},\n  Eq (\u03c9s c) Bool.false \u2192\n    \u2200 (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n      Pool.P0186.Coup E thr0 \u03b8 R K D Lv Bt lev (Pool.P0176.dzUpd D Lv sl B Bm xr \u2113r rh (Pool.P0176.sortLay sl) z)\n        Finset.instEmptyCollection.emptyCollection\n        (fun c' => Pool.P0176.dzUpd D Lv sl B Bm xr \u2113r rh (Pool.P0176.lastLay sl c') z)\n        (fun x => Finset.instEmptyCollection.emptyCollection) \u03c9s \u03c6 c",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.dzUpd",
+    "Pool.P0176.sortLay",
+    "Pool.P0176.lastLay",
+    "Pool.P0186.Coup"
+   ],
+   "type_hash": "2480733323",
+   "value_hash": "466027645"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0197.outA_ne_bad",
+   "external_refs": 41,
+   "kind": "theorem",
+   "module": "Pool.P0197.Bridge",
+   "proof_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.cov",
+    "Pool.P0065.curT",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0186.aRem",
+    "Pool.P0186.outA",
+    "Pool.P0135.Out.bev",
+    "Pool.P0186.aRet"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {T : Nat} {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {jmax : Nat} {c : \u03b9},\n  Ne (Pool.P0186.outA E thr0 \u03b8 R K D Lv Bt lev upd aux0 jmax T \u03c9s \u03c6 c) Pool.P0135.Out.bad",
+   "stmt_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0186.outA"
+   ],
+   "type_hash": "3838501267",
+   "value_hash": "4289789863"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0197.nBadB_le",
+   "external_refs": 58,
+   "kind": "theorem",
+   "module": "Pool.P0197.Bridge",
+   "proof_deps": [
+    "Pool.P0135.instDecidableEqOut",
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.nBadB",
+    "Pool.P0168.fChat",
+    "Pool.P0186.outA",
+    "Pool.P0168.outZ",
+    "Pool.P0197.outA_ne_bad",
+    "Pool.P0186.outMix",
+    "Pool.P0065.evict",
+    "Pool.P0197.outZ_bad_evict"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {aux0 : Finset \u03b9}\n  {U : \u03b9 \u2192 Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)} {A0 : \u03b9 \u2192 Finset \u03b9}\n  {T : Nat} {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} (cstar : Nat \u2192 Nat \u2192 \u03b9),\n  (\u2200 (j a : Nat), instLTNat.lt j D \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (E (cstar j a)) a) \u2192\n    \u2200 {j : Nat},\n      instLTNat.lt j D \u2192\n        instLENat.le\n          (Pool.P0135.nBadB T Bt\n            (fun \u03c4 r => Pool.P0186.outMix E thr0 \u03b8 R K D Lv Bt lev upd aux0 U A0 (instHSub.hSub D 1) T \u03c9s \u03c6 (cstar r \u03c4))\n            j)\n          (Finset.filter\n              (fun a =>\n                And (Nat.instDvd.dvd (Bt j) a)\n                  (And (Eq (\u03c9s (cstar j a)) Bool.false)\n                    (Eq\n                      (Pool.P0065.evict E thr0\n                        (Pool.P0168.fChat E thr0 \u03b8 R K D Lv Bt lev (U (cstar j a)) (A0 (cstar j a)) \u03c9s \u03c6 (cstar j a)) \u03b8\n                        R K D Lv Bt lev T cstar \u03c9s \u03c6 j a)\n                      Option.none)))\n              (Finset.range T)).card",
+   "stmt_deps": [
+    "Pool.P0135.nBadB",
+    "Pool.P0168.fChat",
+    "Pool.P0186.outMix",
+    "Pool.P0065.evict"
+   ],
+   "type_hash": "2016293671",
+   "value_hash": "2621467498"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0197.exp_walkRHS_DZ",
+   "external_refs": 221,
+   "kind": "theorem",
+   "module": "Pool.P0197.Bridge",
+   "proof_deps": [
+    "Pool.P0185.wR_nonneg_U",
+    "Pool.P0176.RT",
+    "Pool.P0176.extZ",
+    "Pool.P0176.dzUpd",
+    "Pool.P0048.wtv_nonneg",
+    "Pool.P0197.walkRHS_le",
+    "Pool.P0135.nBadB",
+    "Pool.P0156.gChat",
+    "Pool.P0082.SlotC",
+    "Pool.P0176.wU",
+    "Pool.P0197.sum_card_filter_eq",
+    "Pool.P0048.wtv",
+    "Pool.P0168.fChat",
+    "Pool.P0048.sum_wtv",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0097.sum_wR",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0176.sortLay",
+    "Pool.P0186.outMix",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0197.nBadB_le",
+    "Pool.P0176.lastLay",
+    "Pool.P0082.coinFintype"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (rh : Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real)\n  (R K : Nat) (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) {NE Lt : Nat} (w0 : Real),\n  Real.instLE.le 0 w0 \u2192\n    (\u2200 (j : Fin D), Real.instLE.le 0 (xr j)) \u2192\n      Eq (Finset.univ.sum fun zc => Pool.P0176.wU sl B xr w0 zc) 1 \u2192\n        \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9),\n          (\u2200 (j a : Nat), instLTNat.lt j D \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a) \u2192\n            instLTNat.lt 0 D \u2192\n              \u2200 (p : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Real),\n                (\u2200 (x : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9), Real.instLE.le 0 (p x)) \u2192\n                  (\u2200 (x : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9), Real.instLE.le (p x) 1) \u2192\n                    \u2200 (a : Nat \u2192 Real) (c M Kb : Real),\n                      Real.instLE.le 0 M \u2192\n                        (\u2200 (j : Nat),\n                            instLENat.le 1 j \u2192\n                              instLTNat.lt j D \u2192 Real.instLE.le (instHMul.hMul (Bt (instHSub.hSub j 1)).cast (a j)) M) \u2192\n                          Real.instLE.le c M \u2192\n                            Real.instLE.le\n                                (Finset.univ.sum fun \u03c9 =>\n                                  instHMul.hMul (Pool.P0048.wtv p \u03c9)\n                                    (Finset.univ.sum fun yy =>\n                                      instHMul.hMul (Pool.P0070.wR (Pool.P0176.wU sl B xr w0) yy)\n                                        (Finset.filter\n                                              (fun ja =>\n                                                And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n                                                  (And\n                                                    (Eq (Pool.P0082.\u03c9sC E NE D Lt K \u03c9 (cstar ja.fst.val ja.snd.val))\n                                                      Bool.false)\n                                                    (Eq\n                                                      (Pool.P0065.evict E thr0\n                                                        (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev\n                                                          (Pool.P0176.dzUpd D Lv sl B Bm xr \u2113r rh\n                                                            (Pool.P0176.lastLay sl (cstar ja.fst.val ja.snd.val))\n                                                            (Pool.P0176.extZ sl B yy))\n                                                          Finset.instEmptyCollection.emptyCollection\n                                                          (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9)\n                                                            (cstar ja.fst.val ja.snd.val))\n                                                          (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9)\n                                                            (cstar ja.fst.val ja.snd.val)))\n                                                        \u03b8 R K D Lv Bt lev NE cstar (Pool.P0082.\u03c9sC E NE D Lt K \u03c9)\n                                                        (Pool.P0082.\u03c6C NE D Lt K \u03c9) ja.fst.val ja.snd.val)\n                                                      Option.none)))\n                                              Finset.univ).card.cast))\n                                Kb \u2192\n                              Real.instLE.le\n                                (Finset.univ.sum fun \u03c9 =>\n                                  instHMul.hMul (Pool.P0048.wtv p \u03c9)\n                                    (Finset.univ.sum fun yy =>\n                                      instHMul.hMul (Pool.P0070.wR (Pool.P0176.wU sl B xr w0) yy)\n                                        (instHAdd.hAdd\n                                          (instHAdd.hAdd (instHMul.hMul NE.cast (a 0))\n                                            ((Finset.Ico 1 D).sum fun j =>\n            ",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.extZ",
+    "Pool.P0176.dzUpd",
+    "Pool.P0135.nBadB",
+    "Pool.P0156.gChat",
+    "Pool.P0082.SlotC",
+    "Pool.P0176.wU",
+    "Pool.P0048.wtv",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0176.sortLay",
+    "Pool.P0186.outMix",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0176.lastLay",
+    "Pool.P0082.coinFintype"
+   ],
+   "type_hash": "2904400077",
+   "value_hash": "1926891973"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0197.walkRHS_le",
+   "external_refs": 244,
+   "kind": "theorem",
+   "module": "Pool.P0197.Bridge",
+   "proof_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.nBadB"
+   ],
+   "statement": "\u2200 {D : Nat} {Bt : Nat \u2192 Nat} {T : Nat} (t : Nat \u2192 Nat \u2192 Pool.P0135.Out) (a : Nat \u2192 Real) (c M : Real),\n  Real.instLE.le 0 M \u2192\n    (\u2200 (j : Nat),\n        instLENat.le 1 j \u2192 instLTNat.lt j D \u2192 Real.instLE.le (instHMul.hMul (Bt (instHSub.hSub j 1)).cast (a j)) M) \u2192\n      Real.instLE.le c M \u2192\n        instLTNat.lt 0 D \u2192\n          Real.instLE.le\n            (instHAdd.hAdd\n              (instHAdd.hAdd (instHMul.hMul T.cast (a 0))\n                ((Finset.Ico 1 D).sum fun j =>\n                  instHMul.hMul\n                    (instHMul.hMul (Bt (instHSub.hSub j 1)).cast (Pool.P0135.nBadB T Bt t (instHSub.hSub j 1)).cast)\n                    (a j)))\n              (instHMul.hMul (Pool.P0135.nBadB T Bt t (instHSub.hSub D 1)).cast c))\n            (instHAdd.hAdd (instHMul.hMul T.cast (a 0))\n              (instHMul.hMul M ((Finset.range D).sum fun j => (Pool.P0135.nBadB T Bt t j).cast)))",
+   "stmt_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.nBadB"
+   ],
+   "type_hash": "2098124715",
+   "value_hash": "4175967594"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0197.Tests.sampled_mixed_not_bad",
+   "external_refs": 24,
+   "kind": "theorem",
+   "module": "Pool.P0197.Tests",
+   "proof_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0168.Tests.outZ_bad_T0",
+    "Pool.P0135.Out",
+    "Pool.P0186.outA",
+    "Pool.P0168.outZ",
+    "Pool.P0197.outA_ne_bad",
+    "Pool.P0186.outMix"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat)\n  (upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)) (aux0 : Finset \u03b9)\n  (U : \u03b9 \u2192 Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Finset \u03b9 \u2192 Prod (\u03b9 \u2192 Real) (Finset \u03b9)) (A0 : \u03b9 \u2192 Finset \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (c : \u03b9),\n  Eq (\u03c9s c) Bool.true \u2192\n    And (Eq (Pool.P0168.outZ E thr0 \u03b8 R K D Lv Bt lev (U c) (A0 c) (instHSub.hSub D 1) 0 \u03c9s \u03c6 c) Pool.P0135.Out.bad)\n      (Ne (Pool.P0186.outMix E thr0 \u03b8 R K D Lv Bt lev upd aux0 U A0 (instHSub.hSub D 1) 0 \u03c9s \u03c6 c) Pool.P0135.Out.bad)",
+   "stmt_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0168.outZ",
+    "Pool.P0186.outMix"
+   ],
+   "type_hash": "402278282",
+   "value_hash": "1910899753"
+  }
+ ],
+ "lines": 293,
+ "modules": [
+  "Pool.P0197.Bridge",
+  "Pool.P0197.Tests"
+ ],
+ "pr": "P0197",
+ "replay": {
+  "Pool.P0197.Bridge": {
+   "constants": 23,
+   "ok": true,
+   "replay": "Pool.P0197.Bridge"
+  },
+  "Pool.P0197.Tests": {
+   "constants": 1,
+   "ok": true,
+   "replay": "Pool.P0197.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793902598.593952,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 32.4,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0197-submit-7724b5/ws"
+}

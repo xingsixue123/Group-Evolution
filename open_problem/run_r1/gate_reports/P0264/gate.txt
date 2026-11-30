@@ -1,0 +1,52 @@
+=== Gate report for P0264 (pool HEAD 5b64ac25fd; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Tests.lean, WalkLvl.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (4; statements printed without notations; axioms walked):
+  [theorem] Pool.P0264.Tests.card_mult_example   axioms: propext, Quot.sound, Classical.choice
+      instLENat.le (Finset.filter (fun s => Nat.instDvd.dvd 4 s) (Finset.range 10)).card (instHAdd.hAdd (10 / 4) 1)
+  [theorem] Pool.P0264.nBadB_le_mult   axioms: propext, Quot.sound, Classical.choice
+      ∀ (NE : Nat) (B : Nat → Nat) (t : Nat → Nat → Pool.P0135.Out) (j : Nat),
+        instLTNat.lt 0 (B j) → instLENat.le (Pool.P0135.nBadB NE B t j) (instHAdd.hAdd (instHDiv.hDiv NE (B j)) 1)
+  [theorem] Pool.P0264.card_mult_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (NE B : Nat),
+        instLTNat.lt 0 B →
+          instLENat.le (Finset.filter (fun s => Nat.instDvd.dvd B s) (Finset.range NE)).card
+            (instHAdd.hAdd (instHDiv.hDiv NE B) 1)
+  [theorem] Pool.P0264.exp_walkRHS_lvl   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {D : Nat} (Lv : Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real)
+        (xr : Fin D → Real) (ℓr : Nat → ι → Real) (E thr0 : ι → Nat) (θ : Real) (R K : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) {Y X : Type} [inst_2 : Fintype Y] (zOf : Y → Fin B → Pool.P0176.RT D sl) (ext : Y → X)
+        (xd : X) (rhX : (Nat → X) → Nat → ι → (Nat → Real) → Bool) (μ : Y → Real) {NE Lt : Nat},
+        (∀ (y : Y), Real.instLE.le 0 (μ y)) →
+          Eq (Finset.univ.sum fun y => μ y) 1 →
+            ∀ (cstar : Nat → Nat → ι),
+              (∀ (j a : Nat), instLTNat.lt j D → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a) →
+                instLTNat.lt 0 D →
+                  (∀ (j : Nat), instLTNat.lt 0 (Bt j)) →
+                    ∀ (p : Prod (Pool.P0082.SlotC NE D Lt K) ι → Real),
+                      (∀ (x : Prod (Pool.P0082.SlotC NE D Lt K) ι), Real.instLE.le 0 (p x)) →
+                        (∀ (x : Prod (Pool.P0082.SlotC NE D Lt K) ι), Real.instLE.le (p x) 1) →
+                          ∀ (a : Nat → Real) (c Kb : Real),
+                            (∀ (j : Nat), Real.instLE.le 0 (a j)) →
+                              Real.instLE.le 0 c →
+                                Real.instLE.le
+                                    (Finset.univ.sum fun ω =>
+                                      instHMul.hMul (Pool.P0048.wtv p ω)
+                                        (Finset.univ.sum fun yy =>
+                                          instHMul.hMul (Pool.P0070.wR μ yy)
+                                            (Finset.filter
+                                                  (fun ja =>
+                                                    And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)
+                                                      (And
+                                                        (Eq (Pool.P0082.ωsC E NE D Lt K ω (cstar ja.fst.val ja.snd.val))
+                                                          Bool.false)
+                                                        (Eq ⋯ Option.none)))
+                                                  Finset.univ).card.cast))
+                                    Kb →
+                                  Real.instLE.le
+                                    (Finset.univ.sum fun ω =>
+                                      instHMul.hMul (Pool.P0048.wtv p ω)
+                                        (Finset.univ.sum fun yy =>
+                             
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

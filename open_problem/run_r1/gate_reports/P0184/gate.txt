@@ -1,0 +1,199 @@
+=== Gate report for P0184 (pool HEAD 58ac216e07; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Tests.lean, WalkFin.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (26; statements printed without notations; axioms walked):
+  [def] Pool.P0184.Tests.tK   axioms: none
+      Nat → Nat → Pool.P0135.Out
+  [theorem] Pool.P0184.Tests.hyp_K   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0135.HypB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK
+  [theorem] Pool.P0184.Tests.nBadK   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0135.nBadB 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK 0) 0
+  [theorem] Pool.P0184.Tests.hw_needed   axioms: propext, Quot.sound, Classical.choice
+      have hc := fun u => ite (instLTNat.lt u 3) 1 0;
+      And
+        (∀ (x : Pool.P0135.RecB),
+          List.instMembership.mem (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI) x →
+            Eq (Pool.P0135.counted x) Bool.true →
+              Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) ((fun x => 0) (Pool.P0135.len x)))
+        (And
+          (∀ (x : Pool.P0135.RecB),
+            List.instMembership.mem (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI) x →
+              ∀ (e i : Nat),
+                Eq x.out (Pool.P0135.Out.bev e i) →
+                  Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (Real.instNeg.neg ((fun x => -3) i)))
+          (Real.instLT.lt
+            (instHAdd.hAdd
+              (instHAdd.hAdd
+                (instHAdd.hAdd (instHMul.hMul 8 0)
+                  ((Finset.Ico 1 2).sum fun j =>
+                    instHMul.hMul
+                      (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast
+                        (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub j 1)).cast)
+                      0))
+                (instHMul.hMul (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub 2 1)).cast 0))
+              (instHMul.hMul 0
+                (List.countP Pool.P0184.freeBad
+                    (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)).cast))
+            ((Finset.range 8).sum fun u => hc u)))
+  [def] Pool.P0184.Tests.hcJ   axioms: propext, Quot.sound, Classical.choice
+      Nat → Real
+  [theorem] Pool.P0184.Tests.hw_domination_needed   axioms: propext, Quot.sound, Classical.choice
+      have hc := fun u => ite (Eq u 1) 1 0;
+      have f := fun ℓ => ite (instLTNat.lt ℓ 2) 1 0;
+      And
+        (∀ (j : Nat),
+          instLTNat.lt j 1 →
+            ∀ (ℓ : Nat), instLENat.le (Pool.P0184.Tests.B2 j) ℓ → Real.instLE.le (f ℓ) (instHMul.hMul ℓ.cast 0))
+        (And (∀ (ℓ : Nat), instLTNat.lt ℓ (Pool.P0184.Tests.B2 (instHSub.hSub 1 1)) → Real.instLE.le (f ℓ) 1)
+          (And
+            (∀ (x : Pool.P0135.RecB),
+              List.instMembership.mem (Pool.P0135.theWalkB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK)
+                  x →
+                Eq (Pool.P0135.counted x) Bool.true →
+                  Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (f (Pool.P0135.len x)))
+            (And
+              (∀ (x : Pool.P0135.RecB),
+                List.instMembership.mem (Pool.P0135.theWalkB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK)
+                    x →
+                  ∀ (e i : Nat),
+                    Eq x.out (Pool.P0135.Out.bev e i) →
+                      Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (Real.instNeg.neg ((fun x => 0) i)))
+              (And
+                (∀ (x : Pool.P0135.RecB),
+                  List.instMembership.mem
+                      (Pool.P0135.theWalkB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK) x →
+                    Eq (Pool.P0184.freeBad x) Bool.true → Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) 0)
+                (And
+                  (Not
+                    (Real.instLE.le
+                      (instHAdd.hAdd
+                        ((Finset.Ico 1 1).sum fun j =>
+                          ite (instLENat.le 0 (instHSub.hSub j 1))
+                            (instHMul.hMul (Pool.P0184.Tests.B2 (instHSub.hSub j 1)).cast 0) 0)
+                        (ite (instLENat.le 0 (instHSub.hSub 1 1)) 1 0))
+                      ((fun x => 0) 0)))
+                  (Real.instLT.lt
+                    (instHAdd.hAdd
+                      (instHAdd.hAdd
+                        (instHAdd.hAdd (instHMul.hMul 4 0)
+                          ((Finset.Ico 1 1).sum fun j =>
+                            instHMul.hMul
+                              (instHMul.hMul (Pool.P0184.Tests.B2 (instHSub.hSub j 1)).cast
+                                (Pool.P0135.nBadB 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK (instHSub.hSub j 1)).cast)
+                              0))
+                        (instHMul.hMul (Pool.P0135.nB
+  [theorem] Pool.P0184.Tests.instance_J   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le ((Finset.range 8).sum fun u => Pool.P0184.Tests.hcJ u)
+        (instHAdd.hAdd
+          (instHAdd.hAdd
+            (instHAdd.hAdd (instHMul.hMul 8 1)
+              ((Finset.Ico 1 2).sum fun j =>
+                instHMul.hMul
+                  (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast
+                    (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub j 1)).cast)
+                  1))
+            (instHMul.hMul (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub 2 1)).cast 2))
+          (instHMul.hMul 0
+            (List.countP Pool.P0184.freeBad
+                (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)).cast))
+  [theorem] Pool.P0184.Tests.walkK   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0135.theWalkB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK)
+        (List.cons { start := 0, stop := 1, lvl := 0, free := Bool.false, out := Pool.P0135.Out.bev 1 0 }
+          (List.cons { start := 1, stop := 2, lvl := 1, free := Bool.true, out := Pool.P0135.Out.cov 2 }
+            (List.cons { start := 2, stop := 4, lvl := 0, free := Bool.false, out := Pool.P0135.Out.cov 4 } List.nil)))
+  [def] Pool.P0184.Tests.B2   axioms: none
+      Nat → Nat
+  [theorem] Pool.P0184.Tests.canonK2   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0057.canon 1 Pool.P0184.Tests.B2 2) 0
+  [def] Pool.P0184.Tests.gK   axioms: none
+      Nat → Pool.P0135.Out
+  [theorem] Pool.P0184.Tests.canonK4   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0057.canon 1 Pool.P0184.Tests.B2 4) 0
+  [def] Pool.P0184.cw   axioms: propext, Quot.sound, Classical.choice
+      Nat → (Nat → Nat) → (Nat → Real) → Real → Pool.P0135.RecB → Real
+  [theorem] Pool.P0184.bev_terms_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R : Nat} {B : Nat → Nat} (L : List Pool.P0135.RecB) (a : Nat → Real) (c : Real),
+        Eq
+          (instHAdd.hAdd
+            ((Finset.Ico 1 R).sum fun j =>
+              instHMul.hMul
+                (instHMul.hMul (B (instHSub.hSub j 1)).cast (List.countP (Pool.P0135.bevLe (instHSub.hSub j 1)) L).cast)
+                (a j))
+            (instHMul.hMul (List.countP (Pool.P0135.bevLe (instHSub.hSub R 1)) L).cast c))
+          (List.map (Pool.P0184.cw R B a c) L).sum
+  [theorem] Pool.P0184.chainB_sum   axioms: propext, Quot.sound, Classical.choice
+      ∀ {T : Nat} (hfun : Nat → Real) (L : List Pool.P0135.RecB) (τ : Nat),
+        Pool.P0135.ChainB T τ L →
+          Eq ((Finset.Ico τ T).sum fun u => hfun u)
+            (List.map (fun x => (Finset.Ico x.start x.stop).sum fun u => hfun u) L).sum
+  [theorem] Pool.P0184.sum_map_filter   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L : List Pool.P0135.RecB) (p : Pool.P0135.RecB → Bool) (f : Pool.P0135.RecB → Real),
+        Eq (List.map f (List.filter p L)).sum (List.map (fun x => ite (Eq (p x) Bool.true) (f x) 0) L).sum
+  [theorem] Pool.P0184.walk_sum_fin   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (hc f a : Nat → Real) (c cf : Real) (w : Nat → Real),
+            (∀ (j : Nat), instLTNat.lt j R → Real.instLE.le 0 (a j)) →
+              Real.instLE.le 0 c →
+                (∀ (j : Nat),
+                    instLTNat.lt j R →
+                      ∀ (ℓ : Nat), instLENat.le (B j) ℓ → Real.instLE.le (f ℓ) (instHMul.hMul ℓ.cast (a j))) →
+                  (∀ (ℓ : Nat), instLTNat.lt ℓ (B (instHSub.hSub R 1)) → Real.instLE.le (f ℓ) c) →
+                    (∀ (x : Pool.P0135.RecB),
+                        List.instMembership.mem (Pool.P0135.theWalkB R T B t g) x →
+                          Eq (Pool.P0135.counted x) Bool.true →
+                            Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (f (Pool.P0135.len x))) →
+                      (∀ (x : Pool.P0135.RecB),
+                          List.instMembership.mem (Pool.P0135.theWalkB R T B t g) x →
+                            ∀ (e i : Nat),
+                              Eq x.out (Pool.P0135.Out.bev e i) →
+                                Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (Real.instNeg.neg (w i))) →
+                        (∀ (x : Pool.P0135.RecB),
+                            List.instMembership.mem (Pool.P0135.theWalkB R T B t g) x →
+                              Eq (Pool.P0184.freeBad x) Bool.true →
+                                Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) cf) →
+                          (∀ (i : Nat),
+                              instLTNat.lt i R →
+                                Real.instLE.le
+                                  (instHAdd.hAdd
+                                    ((Finset.Ico 1 R).sum fun j =>
+                                      ite (instLENat.le i (instHSub.hSub j 1))
+                                        (instHMul.hMul (B (instHSub.hSub j 1)).cast (a j)) 0)
+                                    (ite (instLENat.le i (instHSub.hSub R 1)) c 0))
+                                  (w i)) →
+                            Real.instLE.le ((Finset.range T).sum fun u => hc u)
+                              (instHAdd.hAdd
+                                (instHAdd.hAdd
+                                  (instHAdd.hAdd (instHMul.hMul T.cast (a 0))
+                                    ((Finset.Ico 1 R).sum fun j =>
+                                      instHMul.hMul
+                 
+  [theorem] Pool.P0184.sum_map_mul   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L : List Pool.P0135.RecB) (f : Pool.P0135.RecB → Real) (k : Real),
+        Eq (List.map (fun x => instHMul.hMul k (f x)) L).sum (instHMul.hMul k (List.map f L).sum)
+  [def] Pool.P0184.freeBad   axioms: propext
+      Pool.P0135.RecB → Bool
+  [theorem] Pool.P0184.sum_map_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L : List Pool.P0135.RecB) (f1 f2 : Pool.P0135.RecB → Real),
+        (∀ (x : Pool.P0135.RecB), List.instMembership.mem L x → Real.instLE.le (f1 x) (f2 x)) →
+          Real.instLE.le (List.map f1 L).sum (List.map f2 L).sum
+  [theorem] Pool.P0184.chainB_le   axioms: none
+      ∀ {T : Nat} (L : List Pool.P0135.RecB) (τ : Nat), Pool.P0135.ChainB T τ L → instLENat.le τ T
+  [theorem] Pool.P0184.countP_eq_sum   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L : List Pool.P0135.RecB) (p : Pool.P0135.RecB → Bool),
+        Eq (List.countP p L).cast (List.map (fun x => ite (Eq (p x) Bool.true) 1 0) L).sum
+  [theorem] Pool.P0184.sum_map_add   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L : List Pool.P0135.RecB) (f1 f2 : Pool.P0135.RecB → Real),
+        Eq (List.map (fun x => instHAdd.hAdd (f1 x) (f2 x)) L).sum (instHAdd.hAdd (List.map f1 L).sum (List.map f2 L).sum)
+  [theorem] Pool.P0184.sum_map_finset   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L : List Pool.P0135.RecB) (s : Finset Nat) (F : Nat → Pool.P0135.RecB → Real),
+        Eq (List.map (fun x => s.sum fun j => F j x) L).sum (s.sum fun j => (List.map (F j) L).sum)
+  [theorem] Pool.P0184.bev_thread_lt   axioms: propext, Quot.sound
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {x : Pool.P0135.RecB},
+            Pool.P0135.RecOKB R T B t g W x → ∀ {e i : Nat}, Eq x.out (Pool.P0135.Out.bev e i) → instLTNat.lt i R
+  [def] Pool.P0184.bw   axioms: propext, Quot.sound, Classical.choice
+      (Nat → Real) → Pool.P0135.RecB → Real
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

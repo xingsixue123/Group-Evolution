@@ -1,0 +1,1862 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 38142,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Exp3.lean",
+  "PR.md",
+  "Pexp.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "37a19e6017f22ca599a9a90b18129dd5eefa29c8b3a738b3432ad9c5fb4697d7",
+ "head": "0effd963d2ee6597e03f81670fe8db1cf30059bc",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0001",
+   "P0009",
+   "P0012"
+  ],
+  "tags": [
+   "exp3",
+   "upper-bound",
+   "infrastructure",
+   "finite-precision"
+  ],
+  "title": "EXP3 with finite-precision counters as a P0001 machine: regret \u2264 (3/2)\u221a((1+log n)(2n+1)(T+1)) + 1/2 with n\u00b7log\u2082(T(n(2T+2)+1)+1) bits",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.iw",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 Real \u2192 {K : Nat} \u2192 Pool.P0018.St n K \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0018.p",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "1899770771",
+   "value_hash": "3081021671"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3",
+   "external_refs": 28,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "(n : Nat) \u2192 [NeZero n] \u2192 Real \u2192 (\u03b3 : Real) \u2192 Real.instLT.lt 0 \u03b3 \u2192 Real.instLE.le \u03b3 1 \u2192 Nat \u2192 Pool.P0001.Machine n",
+   "stmt_deps": [
+    "Pool.P0001.Machine.mk",
+    "Pool.P0001.Machine",
+    "Pool.P0018.St",
+    "Pool.P0018.nextPMF",
+    "Pool.P0018.actPMF"
+   ],
+   "type_hash": "3541711146",
+   "value_hash": "3010427019"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.iw_pos",
+   "external_refs": 43,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.p_pos",
+    "Pool.P0018.p",
+    "Pool.P0018.St"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} {\u03b7 \u03b3 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    Real.instLE.le \u03b3 1 \u2192 \u2200 (s : Pool.P0018.St n K) (a : Fin n), Real.instLT.lt 0 (Pool.P0018.iw \u03b7 \u03b3 s a)",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.iw"
+   ],
+   "type_hash": "2180920613",
+   "value_hash": "833216569"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3M_regret_le",
+   "external_refs": 256,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0012.stepExp",
+    "Pool.P0018.\u03b4c",
+    "Pool.P0018.pexp",
+    "Pool.P0012.regret_le_of_potential",
+    "Pool.P0018.\u03a6_nonneg",
+    "Pool.P0012.stateLoss",
+    "Pool.P0018.gam_le",
+    "Pool.P0018.\u03a6",
+    "Pool.P0012.expect",
+    "Pool.P0018.wt",
+    "Pool.P0018.Kcap",
+    "Pool.P0001.Machine.State",
+    "Pool.P0018.noSat_of_good",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0018.St",
+    "Pool.P0018.stateLoss_le_one",
+    "Pool.P0018.pexp_pure",
+    "Pool.P0018.nextPMF",
+    "Pool.P0018.pexp_const",
+    "Pool.P0018.iw",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M",
+    "Pool.P0018.gam",
+    "Pool.P0018.actPMF",
+    "Pool.P0018.pexp_congr",
+    "Pool.P0018.eta_pos",
+    "Pool.P0018.gam_pos",
+    "Pool.P0018.step_le",
+    "Pool.P0018.\u03a6_le",
+    "Pool.P0001.Machine.fintypeState",
+    "Pool.P0018.pexp_mono",
+    "Pool.P0018.good_reachable",
+    "Pool.P0018.W",
+    "Pool.P0018.gam_le_one"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat} (\u2113 : Pool.P0001.LossSeq n),\n  Real.instLE.le (Pool.P0001.regret (Pool.P0018.exp3M n T) \u2113 T)\n    (instHAdd.hAdd (instHMul.hMul (instHDiv.hDiv 1 (Pool.P0018.eta n T)) (Real.log n.cast))\n      (instHMul.hMul T.cast (Pool.P0018.\u03b4c n T)))",
+   "stmt_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.\u03b4c",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "1567447813",
+   "value_hash": "171023806"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3M_memBits",
+   "external_refs": 60,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.Kcap",
+    "Pool.P0001.Machine.State",
+    "Pool.P0018.St",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0018.exp3M",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat},\n  Eq (Pool.P0018.exp3M n T).memBits (instHMul.hMul n.cast (Real.logb 2 (instHAdd.hAdd (Pool.P0018.Kcap n T).cast 1)))",
+   "stmt_deps": [
+    "Pool.P0018.Kcap",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0018.exp3M"
+   ],
+   "type_hash": "499453592",
+   "value_hash": "3201959173"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.eta",
+   "external_refs": 25,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1115136145",
+   "value_hash": "81662251"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.X",
+   "external_refs": 35,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 Real \u2192 Real \u2192 Fin n \u2192 Pool.P0018.St n K \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.iw",
+    "Pool.P0018.q"
+   ],
+   "type_hash": "3101863472",
+   "value_hash": "1108076641"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.p_pos",
+   "external_refs": 196,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.q",
+    "Pool.P0018.q_nonneg"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {\u03b7 \u03b3 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    Real.instLE.le \u03b3 1 \u2192 \u2200 {K : Nat} (s : Pool.P0018.St n K) (i : Fin n), Real.instLT.lt 0 (Pool.P0018.p \u03b7 \u03b3 s i)",
+   "stmt_deps": [
+    "Pool.P0018.p",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "80868827",
+   "value_hash": "900875932"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.p",
+   "external_refs": 21,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 Real \u2192 {K : Nat} \u2192 Pool.P0018.St n K \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.q"
+   ],
+   "type_hash": "1899770771",
+   "value_hash": "2755334881"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3M",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "(n : Nat) \u2192 [NeZero n] \u2192 Nat \u2192 Pool.P0001.Machine n",
+   "stmt_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0001.Machine",
+    "Pool.P0018.Kcap",
+    "Pool.P0018.exp3",
+    "Pool.P0018.gam",
+    "Pool.P0018.gam_pos",
+    "Pool.P0018.gam_le_one"
+   ],
+   "type_hash": "301846934",
+   "value_hash": "812324846"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.actPMF.congr_simp",
+   "external_refs": 20,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.actPMF"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {\u03b7 \u03b7_1 : Real},\n  Eq \u03b7 \u03b7_1 \u2192\n    \u2200 {\u03b3 \u03b3_1 : Real} (e_\u03b3 : Eq \u03b3 \u03b3_1) (h\u03b30 : Real.instLT.lt 0 \u03b3) (h\u03b31 : Real.instLE.le \u03b3 1) {K : Nat}\n      (s s_1 : Pool.P0018.St n K), Eq s s_1 \u2192 Eq (Pool.P0018.actPMF h\u03b30 h\u03b31 s) (Pool.P0018.actPMF \u22ef \u22ef s_1)",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.actPMF"
+   ],
+   "type_hash": "2666658133",
+   "value_hash": "3910745670"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0018.Good",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n T : Nat} \u2192 Nat \u2192 Pool.P0018.St n (Pool.P0018.Kcap n T) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0018.Dinc",
+    "Pool.P0018.Kcap",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "926300033",
+   "value_hash": "1107823493"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0018.St",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Type",
+   "stmt_deps": [],
+   "type_hash": "2179427294",
+   "value_hash": "334039806"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3Family_regretBound",
+   "external_refs": 30,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M_regret_le_sqrt"
+   ],
+   "statement": "Pool.P0001.RegretBound Pool.P0018.exp3Family fun n T =>\n  instHAdd.hAdd\n    (instHMul.hMul (3 / 2)\n      (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast))\n          (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1) (instHAdd.hAdd T.cast 1))).sqrt)\n    (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0018.exp3Family",
+    "Pool.P0001.RegretBound"
+   ],
+   "type_hash": "2788926833",
+   "value_hash": "324841253"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0018.Kcap",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0018.Dinc"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "2091099095"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.gam",
+   "external_refs": 23,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2570800247",
+   "value_hash": "1274063817"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_bernoulli",
+   "external_refs": 51,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "statement": "\u2200 (p : NNReal) (h : NNReal.instPartialOrder.le p 1) (f : Bool \u2192 Real),\n  Eq (Pool.P0018.pexp (PMF.bernoulli p h) f)\n    (instHAdd.hAdd (instHMul.hMul p.toReal (f Bool.true)) (instHMul.hMul (instHSub.hSub 1 p.toReal) (f Bool.false)))",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "1929561974",
+   "value_hash": "2300806620"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.arm_term_le",
+   "external_refs": 292,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.p_pos",
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.iw",
+    "Pool.P0018.q",
+    "Pool.P0018.n_pos",
+    "Pool.P0018.X",
+    "Pool.P0018.p_mul_iw",
+    "Pool.P0018.q_nonneg",
+    "Pool.P0018.p_le_one"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} {\u03b7 \u03b3 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    Real.instLT.lt 0 \u03b3 \u2192\n      Real.instLE.le \u03b3 (1 / 2) \u2192\n        \u2200 (i : Fin n) (s : Pool.P0018.St n K) (a : Fin n) (b : Bool),\n          Real.instLE.le (instHMul.hMul (Pool.P0018.p \u03b7 \u03b3 s a) (instHMul.hMul b.toNat.cast (Pool.P0018.X \u03b7 \u03b3 i s a)))\n            (instHAdd.hAdd\n              (instHAdd.hAdd (Real.instNeg.neg (instHMul.hMul (Pool.P0018.p \u03b7 \u03b3 s a) b.toNat.cast))\n                (ite (Eq i a) b.toNat.cast 0))\n              (instHAdd.hAdd (instHDiv.hDiv \u03b3 n.cast)\n                (instHDiv.hDiv (instHMul.hMul \u03b7 (instHAdd.hAdd 2 (Pool.P0018.q \u03b7 s a))) 2)))",
+   "stmt_deps": [
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.q",
+    "Pool.P0018.X"
+   ],
+   "type_hash": "2202654453",
+   "value_hash": "2089373558"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.\u03b4c",
+   "external_refs": 23,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.gam"
+   ],
+   "type_hash": "1115136145",
+   "value_hash": "2708429106"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.W_le",
+   "external_refs": 95,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.wt",
+    "Pool.P0018.St",
+    "Pool.P0018.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} (\u03b7 : Real),\n  Real.instLE.le 0 \u03b7 \u2192 \u2200 (s : Pool.P0018.St n K), Real.instLE.le (Pool.P0018.W \u03b7 s) n.cast",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.W"
+   ],
+   "type_hash": "4271229946",
+   "value_hash": "2852825614"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_ofFintype",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (g : \u03b1 \u2192 ENNReal) (hg : Eq (Finset.univ.sum fun a => g a) 1) (f : \u03b1 \u2192 Real),\n  Eq (Pool.P0018.pexp (PMF.ofFintype g hg) f) (Finset.univ.sum fun a => instHMul.hMul (g a).toReal (f a))",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "3718990273",
+   "value_hash": "982242700"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_pure",
+   "external_refs": 59,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] [DecidableEq \u03b1] (a : \u03b1) (f : \u03b1 \u2192 Real), Eq (Pool.P0018.pexp (PMF.pure a) f) (f a)",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "3257675013",
+   "value_hash": "2922028743"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.step_le",
+   "external_refs": 316,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.pexp_add",
+    "Pool.P0018.pexp",
+    "Pool.P0018.sum_q",
+    "Pool.P0018.toReal_act",
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.nextPMF",
+    "Pool.P0018.pexp_const",
+    "Pool.P0018.iw",
+    "Pool.P0018.q",
+    "Pool.P0018.n_pos",
+    "Pool.P0018.X",
+    "Pool.P0018.actPMF",
+    "Pool.P0018.arm_term_le",
+    "Pool.P0018.pexp_next_le",
+    "Pool.P0018.pexp_mono"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {K : Nat} {\u03b7 \u03b3 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (h\u03b30 : Real.instLT.lt 0 \u03b3) (h\u03b32 : Real.instLE.le \u03b3 (1 / 2)) (i : Fin n) (s : Pool.P0018.St n K)\n      (b : Fin n \u2192 Bool),\n      (\u2200 (a : Fin n), instLENat.le (instHAdd.hAdd (instHAdd.hAdd (s a).val (Nat.floor (Pool.P0018.iw \u03b7 \u03b3 s a))) 1) K) \u2192\n        Real.instLE.le\n          (Pool.P0018.pexp (Pool.P0018.actPMF h\u03b30 \u22ef s) fun a =>\n            Pool.P0018.pexp (Pool.P0018.nextPMF \u03b7 \u03b3 s a (b a)) (Pool.P0018.\u03a6 \u03b7 i))\n          (instHAdd.hAdd\n            (instHAdd.hAdd\n              (instHSub.hSub (Pool.P0018.\u03a6 \u03b7 i s)\n                (Finset.univ.sum fun a =>\n                  instHMul.hMul (PMF.instFunLike.coe (Pool.P0018.actPMF h\u03b30 \u22ef s) a).toReal (b a).toNat.cast))\n              (b i).toNat.cast)\n            (instHAdd.hAdd \u03b3 (instHDiv.hDiv (instHMul.hMul \u03b7 (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1)) 2)))",
+   "stmt_deps": [
+    "Pool.P0018.pexp",
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.St",
+    "Pool.P0018.nextPMF",
+    "Pool.P0018.iw",
+    "Pool.P0018.actPMF"
+   ],
+   "type_hash": "2430473529",
+   "value_hash": "2962090684"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.W_pos",
+   "external_refs": 37,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.wt_pos",
+    "Pool.P0018.wt",
+    "Pool.P0018.St"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 : Real) {K : Nat} (s : Pool.P0018.St n K), Real.instLT.lt 0 (Pool.P0018.W \u03b7 s)",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.W"
+   ],
+   "type_hash": "222659550",
+   "value_hash": "2362429084"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.\u03a6",
+   "external_refs": 22,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 Real \u2192 Fin n \u2192 Pool.P0018.St n K \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.W"
+   ],
+   "type_hash": "650990839",
+   "value_hash": "813546748"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.gam_le",
+   "external_refs": 169,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.gam"
+   ],
+   "statement": "\u2200 (T : Nat), Real.instLE.le (Pool.P0018.gam T) (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0018.gam"
+   ],
+   "type_hash": "4232880656",
+   "value_hash": "1547079474"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.q_nonneg",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.wt_pos",
+    "Pool.P0018.wt",
+    "Pool.P0018.St",
+    "Pool.P0018.W_pos",
+    "Pool.P0018.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 : Real) {K : Nat} (s : Pool.P0018.St n K) (i : Fin n), Real.instLE.le 0 (Pool.P0018.q \u03b7 s i)",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.q"
+   ],
+   "type_hash": "804307272",
+   "value_hash": "1220518316"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.W",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 {K : Nat} \u2192 Pool.P0018.St n K \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0018.wt",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "752722883",
+   "value_hash": "4275477501"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0018.bump_val_self_le",
+   "external_refs": 101,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.bump"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} (s : Pool.P0018.St n K) (a : Fin n) (k : Nat),\n  instLENat.le (Pool.P0018.bump s a k a).val (instHAdd.hAdd (s a).val k)",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.bump"
+   ],
+   "type_hash": "2947190538",
+   "value_hash": "3007555603"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.p_le_one",
+   "external_refs": 34,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.sum_p",
+    "Pool.P0018.p_pos",
+    "Pool.P0018.p",
+    "Pool.P0018.St"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} {\u03b7 \u03b3 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    Real.instLE.le \u03b3 1 \u2192 \u2200 (s : Pool.P0018.St n K) (a : Fin n), Real.instLE.le (Pool.P0018.p \u03b7 \u03b3 s a) 1",
+   "stmt_deps": [
+    "Pool.P0018.p",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "453993541",
+   "value_hash": "515929723"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.W_bump",
+   "external_refs": 112,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.wt_bump_self",
+    "Pool.P0018.wt",
+    "Pool.P0018.bump_val_ne",
+    "Pool.P0018.St",
+    "Pool.P0018.bump",
+    "Pool.P0018.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} (\u03b7 : Real) {s : Pool.P0018.St n K} {a : Fin n} {k : Nat},\n  instLENat.le (instHAdd.hAdd (s a).val k) K \u2192\n    Eq (Pool.P0018.W \u03b7 (Pool.P0018.bump s a k))\n      (instHAdd.hAdd (instHSub.hSub (Pool.P0018.W \u03b7 s) (Pool.P0018.wt \u03b7 s a))\n        (instHMul.hMul (Pool.P0018.wt \u03b7 s a) (Real.exp (instHMul.hMul (Real.instNeg.neg \u03b7) k.cast))))",
+   "stmt_deps": [
+    "Pool.P0018.wt",
+    "Pool.P0018.St",
+    "Pool.P0018.bump",
+    "Pool.P0018.W"
+   ],
+   "type_hash": "800249292",
+   "value_hash": "508031918"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_next_le",
+   "external_refs": 343,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.pexp",
+    "Pool.P0018.frac_coe",
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.pexp_bernoulli",
+    "Pool.P0018.St",
+    "Pool.P0018.pexp_pure",
+    "Pool.P0018.nextPMF",
+    "Pool.P0018.iw",
+    "Pool.P0018.q",
+    "Pool.P0018.X",
+    "Pool.P0018.bump",
+    "Pool.P0018.frac_le_one",
+    "Pool.P0018.q_nonneg",
+    "Pool.P0018.pexp_map",
+    "Pool.P0018.\u03a6_bump_le",
+    "Pool.P0018.iw_pos"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} {\u03b7 \u03b3 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    Real.instLT.lt 0 \u03b3 \u2192\n      Real.instLE.le \u03b3 1 \u2192\n        \u2200 (i : Fin n) (s : Pool.P0018.St n K) (a : Fin n),\n          instLENat.le (instHAdd.hAdd (instHAdd.hAdd (s a).val (Nat.floor (Pool.P0018.iw \u03b7 \u03b3 s a))) 1) K \u2192\n            \u2200 (b : Bool),\n              Real.instLE.le (Pool.P0018.pexp (Pool.P0018.nextPMF \u03b7 \u03b3 s a b) (Pool.P0018.\u03a6 \u03b7 i))\n                (instHAdd.hAdd (Pool.P0018.\u03a6 \u03b7 i s) (instHMul.hMul b.toNat.cast (Pool.P0018.X \u03b7 \u03b3 i s a)))",
+   "stmt_deps": [
+    "Pool.P0018.pexp",
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.St",
+    "Pool.P0018.nextPMF",
+    "Pool.P0018.iw",
+    "Pool.P0018.X"
+   ],
+   "type_hash": "2101707779",
+   "value_hash": "3879677383"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3Family",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "Pool.P0001.Family",
+   "stmt_deps": [
+    "Pool.P0001.Family",
+    "Pool.P0018.exp3M"
+   ],
+   "type_hash": "137445455",
+   "value_hash": "120234506"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.floor_iw_le",
+   "external_refs": 293,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.Kcap",
+    "Pool.P0018.p_pos",
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.iw",
+    "Pool.P0018.q",
+    "Pool.P0018.n_pos",
+    "Pool.P0018.gam",
+    "Pool.P0018.q_nonneg",
+    "Pool.P0018.gam_pos",
+    "Pool.P0018.gam_le_one"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {T : Nat} (s : Pool.P0018.St n (Pool.P0018.Kcap n T)) (a : Fin n),\n  instLENat.le (Nat.floor (Pool.P0018.iw (Pool.P0018.eta n T) (Pool.P0018.gam T) s a))\n    (instHMul.hMul n (instHAdd.hAdd (instHMul.hMul 2 T) 2))",
+   "stmt_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.Kcap",
+    "Pool.P0018.St",
+    "Pool.P0018.iw",
+    "Pool.P0018.gam"
+   ],
+   "type_hash": "169901162",
+   "value_hash": "2045477522"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.q",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 {K : Nat} \u2192 Pool.P0018.St n K \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0018.wt",
+    "Pool.P0018.St",
+    "Pool.P0018.W"
+   ],
+   "type_hash": "914119828",
+   "value_hash": "1015643976"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.sum_q",
+   "external_refs": 35,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.wt",
+    "Pool.P0018.St",
+    "Pool.P0018.q",
+    "Pool.P0018.W_pos",
+    "Pool.P0018.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 : Real) {K : Nat} (s : Pool.P0018.St n K), Eq (Finset.univ.sum fun i => Pool.P0018.q \u03b7 s i) 1",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.q"
+   ],
+   "type_hash": "1486813259",
+   "value_hash": "1518675229"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.\u03a6_nonneg",
+   "external_refs": 265,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.wt_pos",
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.wt",
+    "Pool.P0018.St",
+    "Pool.P0018.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192 \u2200 (i : Fin n) (s : Pool.P0018.St n K), Real.instLE.le 0 (Pool.P0018.\u03a6 \u03b7 i s)",
+   "stmt_deps": [
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "2951796877",
+   "value_hash": "1510067916"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.nextPMF",
+   "external_refs": 37,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 Real \u2192 {K : Nat} \u2192 Pool.P0018.St n K \u2192 Fin n \u2192 Bool \u2192 PMF (Pool.P0018.St n K)",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.iw",
+    "Pool.P0018.bump",
+    "Pool.P0018.frac_le_one"
+   ],
+   "type_hash": "1739906115",
+   "value_hash": "2164369864"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.frac_coe",
+   "external_refs": 117,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "\u2200 {y : Real},\n  Real.instLE.le 0 y \u2192 Eq (instHSub.hSub y (Nat.floor y).cast).toNNReal.toReal (instHSub.hSub y (Nat.floor y).cast)",
+   "stmt_deps": [],
+   "type_hash": "3108465765",
+   "value_hash": "1336564233"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0018.Dinc",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "9906956",
+   "value_hash": "290061785"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.noSat_of_good",
+   "external_refs": 131,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.Dinc",
+    "Pool.P0018.Kcap",
+    "Pool.P0018.St",
+    "Pool.P0018.floor_iw_le",
+    "Pool.P0018.iw",
+    "Pool.P0018.Good",
+    "Pool.P0018.gam"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {T t : Nat},\n  instLTNat.lt t T \u2192\n    \u2200 {s : Pool.P0018.St n (Pool.P0018.Kcap n T)},\n      Pool.P0018.Good t s \u2192\n        \u2200 (a : Fin n),\n          instLENat.le\n            (instHAdd.hAdd\n              (instHAdd.hAdd (s a).val (Nat.floor (Pool.P0018.iw (Pool.P0018.eta n T) (Pool.P0018.gam T) s a))) 1)\n            (Pool.P0018.Kcap n T)",
+   "stmt_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.Kcap",
+    "Pool.P0018.St",
+    "Pool.P0018.iw",
+    "Pool.P0018.Good",
+    "Pool.P0018.gam"
+   ],
+   "type_hash": "3362700707",
+   "value_hash": "752510325"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.wt_pos",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.St"
+   ],
+   "statement": "\u2200 {n : Nat} (\u03b7 : Real) {K : Nat} (s : Pool.P0018.St n K) (i : Fin n), Real.instLT.lt 0 (Pool.P0018.wt \u03b7 s i)",
+   "stmt_deps": [
+    "Pool.P0018.wt",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "1288819664",
+   "value_hash": "2399776321"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.wt_bump_self",
+   "external_refs": 96,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.wt",
+    "Pool.P0018.St",
+    "Pool.P0018.bump",
+    "Pool.P0018.bump_val_self"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} (\u03b7 : Real) {s : Pool.P0018.St n K} {a : Fin n} {k : Nat},\n  instLENat.le (instHAdd.hAdd (s a).val k) K \u2192\n    Eq (Pool.P0018.wt \u03b7 (Pool.P0018.bump s a k) a)\n      (instHMul.hMul (Pool.P0018.wt \u03b7 s a) (Real.exp (instHMul.hMul (Real.instNeg.neg \u03b7) k.cast)))",
+   "stmt_deps": [
+    "Pool.P0018.wt",
+    "Pool.P0018.St",
+    "Pool.P0018.bump"
+   ],
+   "type_hash": "1206320385",
+   "value_hash": "2539040231"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.sum_p",
+   "external_refs": 195,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.sum_q",
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.q"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 \u03b3 : Real) {K : Nat} (s : Pool.P0018.St n K),\n  Eq (Finset.univ.sum fun i => Pool.P0018.p \u03b7 \u03b3 s i) 1",
+   "stmt_deps": [
+    "Pool.P0018.p",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "1832819029",
+   "value_hash": "1452881472"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.good_reachable",
+   "external_refs": 185,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.stateDist_support_of_invariant",
+    "Pool.P0001.Machine.act",
+    "Pool.P0018.Dinc",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.init",
+    "Pool.P0018.Kcap",
+    "Pool.P0018.bump_val_ne",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0018.St",
+    "Pool.P0018.floor_iw_le",
+    "Pool.P0018.bump_val_self_le",
+    "Pool.P0018.nextPMF",
+    "Pool.P0018.iw",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.bump",
+    "Pool.P0018.Good",
+    "Pool.P0018.exp3M",
+    "Pool.P0018.gam",
+    "Pool.P0018.frac_le_one"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat} (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (s : (Pool.P0018.exp3M n T).State),\n  Ne (PMF.instFunLike.coe ((Pool.P0018.exp3M n T).stateDist \u2113 t) s) 0 \u2192 Pool.P0018.Good t s",
+   "stmt_deps": [
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.Good",
+    "Pool.P0018.exp3M"
+   ],
+   "type_hash": "153557695",
+   "value_hash": "3423919448"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.wt",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 {K : Nat} \u2192 Pool.P0018.St n K \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0018.St"
+   ],
+   "type_hash": "914119828",
+   "value_hash": "4108096582"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.gam_le_one",
+   "external_refs": 60,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.gam_le",
+    "Pool.P0018.gam"
+   ],
+   "statement": "\u2200 (T : Nat), Real.instLE.le (Pool.P0018.gam T) 1",
+   "stmt_deps": [
+    "Pool.P0018.gam"
+   ],
+   "type_hash": "416823680",
+   "value_hash": "207229713"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.toReal_act",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.p_pos",
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.actPMF"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {K : Nat} {\u03b7 \u03b3 : Real} (h\u03b30 : Real.instLT.lt 0 \u03b3) (h\u03b31 : Real.instLE.le \u03b3 1)\n  (s : Pool.P0018.St n K) (a : Fin n),\n  Eq (PMF.instFunLike.coe (Pool.P0018.actPMF h\u03b30 h\u03b31 s) a).toReal (Pool.P0018.p \u03b7 \u03b3 s a)",
+   "stmt_deps": [
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.actPMF"
+   ],
+   "type_hash": "3054170682",
+   "value_hash": "1659508029"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.\u03a6_le",
+   "external_refs": 201,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.W_le",
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.St",
+    "Pool.P0018.W_pos",
+    "Pool.P0018.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (i : Fin n) (s : Pool.P0018.St n K),\n      Real.instLE.le (Pool.P0018.\u03a6 \u03b7 i s) (instHAdd.hAdd (instHMul.hMul (instHDiv.hDiv 1 \u03b7) (Real.log n.cast)) K.cast)",
+   "stmt_deps": [
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "2980964831",
+   "value_hash": "3551549969"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0018.bump",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n K : Nat} \u2192 Pool.P0018.St n K \u2192 Fin n \u2192 Nat \u2192 Pool.P0018.St n K",
+   "stmt_deps": [
+    "Pool.P0018.sat",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "3205524613",
+   "value_hash": "2787517003"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_map",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.pexp",
+    "Pool.P0018.pexp_pure",
+    "Pool.P0018.pexp_bind"
+   ],
+   "statement": "\u2200 {\u03b1 \u03b2 : Type} [inst : Fintype \u03b1] [inst_1 : Fintype \u03b2] [DecidableEq \u03b2] (\u03bc : PMF \u03b1) (g : \u03b1 \u2192 \u03b2) (f : \u03b2 \u2192 Real),\n  Eq (Pool.P0018.pexp (PMF.map g \u03bc) f) (Pool.P0018.pexp \u03bc fun a => f (g a))",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "2817338528",
+   "value_hash": "1851511378"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3Family_isHomogeneous",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.State",
+    "Pool.P0018.exp3Family"
+   ],
+   "statement": "\u2200 (n T : Nat) (hn : instLENat.le 1 n), (Pool.P0018.exp3Family n T hn).IsHomogeneous",
+   "stmt_deps": [
+    "Pool.P0018.exp3Family",
+    "Pool.P0001.Machine.IsHomogeneous"
+   ],
+   "type_hash": "728462223",
+   "value_hash": "4252280412"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3M_regret_le_sqrt",
+   "external_refs": 344,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.\u03b4c",
+    "Pool.P0018.exp3M_regret_le",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M",
+    "Pool.P0018.gam",
+    "Pool.P0001.regret",
+    "Pool.P0018.eta_pos"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat} (\u2113 : Pool.P0001.LossSeq n),\n  Real.instLE.le (Pool.P0001.regret (Pool.P0018.exp3M n T) \u2113 T)\n    (instHAdd.hAdd\n      (instHMul.hMul (3 / 2)\n        (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast))\n            (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1) (instHAdd.hAdd T.cast 1))).sqrt)\n      (1 / 2))",
+   "stmt_deps": [
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "2516652295",
+   "value_hash": "1176063516"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.p_mul_iw",
+   "external_refs": 88,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.p_pos",
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.iw"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} {\u03b7 \u03b3 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    Real.instLE.le \u03b3 1 \u2192\n      \u2200 (s : Pool.P0018.St n K) (a : Fin n), Eq (instHMul.hMul (Pool.P0018.p \u03b7 \u03b3 s a) (Pool.P0018.iw \u03b7 \u03b3 s a)) 1",
+   "stmt_deps": [
+    "Pool.P0018.p",
+    "Pool.P0018.St",
+    "Pool.P0018.iw"
+   ],
+   "type_hash": "850621983",
+   "value_hash": "2106930943"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.eta_pos",
+   "external_refs": 99,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.eta"
+   ],
+   "statement": "\u2200 (n : Nat) [NeZero n] (T : Nat), Real.instLT.lt 0 (Pool.P0018.eta n T)",
+   "stmt_deps": [
+    "Pool.P0018.eta"
+   ],
+   "type_hash": "1746494145",
+   "value_hash": "2308881715"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.\u03a6_bump_le",
+   "external_refs": 329,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.wt",
+    "Pool.P0018.bump_val_ne",
+    "Pool.P0018.St",
+    "Pool.P0018.W_bump",
+    "Pool.P0018.q",
+    "Pool.P0018.bump",
+    "Pool.P0009.exp_neg_le_quadratic",
+    "Pool.P0018.bump_val_self",
+    "Pool.P0018.q_nonneg",
+    "Pool.P0018.W_pos",
+    "Pool.P0018.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (i : Fin n) {s : Pool.P0018.St n K} {a : Fin n} {k : Nat},\n      instLENat.le (instHAdd.hAdd (s a).val k) K \u2192\n        Real.instLE.le (Pool.P0018.\u03a6 \u03b7 i (Pool.P0018.bump s a k))\n          (instHAdd.hAdd\n            (instHAdd.hAdd (instHSub.hSub (Pool.P0018.\u03a6 \u03b7 i s) (instHMul.hMul (Pool.P0018.q \u03b7 s a) k.cast))\n              (instHDiv.hDiv (instHMul.hMul (instHMul.hMul \u03b7 (Pool.P0018.q \u03b7 s a)) (instHPow.hPow k.cast 2)) 2))\n            (ite (Eq i a) k.cast 0))",
+   "stmt_deps": [
+    "Pool.P0018.\u03a6",
+    "Pool.P0018.St",
+    "Pool.P0018.q",
+    "Pool.P0018.bump"
+   ],
+   "type_hash": "2824869333",
+   "value_hash": "587911141"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0018.bump_val_ne",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.sat",
+    "Pool.P0018.St",
+    "Pool.P0018.bump"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} (s : Pool.P0018.St n K) {a j : Fin n} (k : Nat),\n  Ne j a \u2192 Eq (Pool.P0018.bump s a k j) (s j)",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.bump"
+   ],
+   "type_hash": "1913094527",
+   "value_hash": "1367443504"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.stateLoss_le_one",
+   "external_refs": 84,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0018.pexp_toReal_sum",
+    "Pool.P0012.stateLoss",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat} (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (s : (Pool.P0018.exp3M n T).State),\n  Real.instLE.le (Pool.P0012.stateLoss (Pool.P0018.exp3M n T) \u2113 t s) 1",
+   "stmt_deps": [
+    "Pool.P0012.stateLoss",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M"
+   ],
+   "type_hash": "781513722",
+   "value_hash": "670125021"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3M_isHomogeneous",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.State",
+    "Pool.P0018.exp3M"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat}, (Pool.P0018.exp3M n T).IsHomogeneous",
+   "stmt_deps": [
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0018.exp3M"
+   ],
+   "type_hash": "655112837",
+   "value_hash": "44192194"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.exp3Family_memBits",
+   "external_refs": 104,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.Dinc",
+    "Pool.P0018.Kcap",
+    "Pool.P0018.exp3Family",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0018.exp3M",
+    "Pool.P0018.exp3M_memBits"
+   ],
+   "statement": "\u2200 (n T : Nat) (hn : instLENat.le 1 n),\n  Eq (Pool.P0018.exp3Family n T hn).memBits\n    (instHMul.hMul n.cast\n      (Real.logb 2\n        (instHAdd.hAdd\n          (instHMul.hMul T.cast (instHAdd.hAdd (instHMul.hMul n.cast (instHAdd.hAdd (instHMul.hMul 2 T.cast) 2)) 1))\n          1)))",
+   "stmt_deps": [
+    "Pool.P0018.exp3Family",
+    "Pool.P0001.Machine.memBits"
+   ],
+   "type_hash": "3746332946",
+   "value_hash": "3796433600"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0018.sat",
+   "external_refs": 80,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "(K : Nat) \u2192 Nat \u2192 Fin (instHAdd.hAdd K 1)",
+   "stmt_deps": [],
+   "type_hash": "2043358975",
+   "value_hash": "2564353380"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.n_pos",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "\u2200 {n : Nat} [NeZero n], Real.instLT.lt 0 n.cast",
+   "stmt_deps": [],
+   "type_hash": "1614390281",
+   "value_hash": "3875393807"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0018.bump_val_self",
+   "external_refs": 98,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.sat",
+    "Pool.P0018.St",
+    "Pool.P0018.bump"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {K : Nat} {s : Pool.P0018.St n K} {a : Fin n} {k : Nat},\n  instLENat.le (instHAdd.hAdd (s a).val k) K \u2192 Eq (Pool.P0018.bump s a k a).val (instHAdd.hAdd (s a).val k)",
+   "stmt_deps": [
+    "Pool.P0018.St",
+    "Pool.P0018.bump"
+   ],
+   "type_hash": "986668074",
+   "value_hash": "1067383936"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.gam_pos",
+   "external_refs": 66,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [
+    "Pool.P0018.gam"
+   ],
+   "statement": "\u2200 (T : Nat), Real.instLT.lt 0 (Pool.P0018.gam T)",
+   "stmt_deps": [
+    "Pool.P0018.gam"
+   ],
+   "type_hash": "3564755711",
+   "value_hash": "4184117917"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.actPMF",
+   "external_refs": 39,
+   "kind": "def",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  [NeZero n] \u2192\n    {\u03b7 : Real} \u2192 {\u03b3 : Real} \u2192 Real.instLT.lt 0 \u03b3 \u2192 Real.instLE.le \u03b3 1 \u2192 {K : Nat} \u2192 Pool.P0018.St n K \u2192 PMF (Fin n)",
+   "stmt_deps": [
+    "Pool.P0018.sum_p",
+    "Pool.P0018.p_pos",
+    "Pool.P0018.p",
+    "Pool.P0018.St"
+   ],
+   "type_hash": "1793168025",
+   "value_hash": "3745257264"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.frac_le_one",
+   "external_refs": 151,
+   "kind": "theorem",
+   "module": "Pool.P0018.Exp3",
+   "proof_deps": [],
+   "statement": "\u2200 (y : Real), NNReal.instPartialOrder.le (instHSub.hSub y (Nat.floor y).cast).toNNReal 1",
+   "stmt_deps": [],
+   "type_hash": "3690307850",
+   "value_hash": "175555103"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [],
+   "statement": "{\u03b1 : Type} \u2192 [Fintype \u03b1] \u2192 PMF \u03b1 \u2192 (\u03b1 \u2192 Real) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "3971364577",
+   "value_hash": "500463465"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.stateDist_support_of_invariant",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.init",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (P : Nat \u2192 M.State \u2192 Prop),\n  (\u2200 (s : M.State), Ne (PMF.instFunLike.coe M.init s) 0 \u2192 P 0 s) \u2192\n    (\u2200 (t : Nat) (s : M.State),\n        P t s \u2192\n          \u2200 (a : Fin n),\n            Ne (PMF.instFunLike.coe (M.act t s) a) 0 \u2192\n              \u2200 (s' : M.State), Ne (PMF.instFunLike.coe (M.next t s a (\u2113 t a)) s') 0 \u2192 P (instHAdd.hAdd t 1) s') \u2192\n      \u2200 (t : Nat) (s : M.State), Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192 P t s",
+   "stmt_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.init",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "3863292531",
+   "value_hash": "742236968"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_mono",
+   "external_refs": 51,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (\u03bc : PMF \u03b1) {f g : \u03b1 \u2192 Real},\n  (\u2200 (a : \u03b1), Ne (PMF.instFunLike.coe \u03bc a) 0 \u2192 Real.instLE.le (f a) (g a)) \u2192\n    Real.instLE.le (Pool.P0018.pexp \u03bc f) (Pool.P0018.pexp \u03bc g)",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "1729135758",
+   "value_hash": "701506552"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.expect_eq_pexp",
+   "external_refs": 4,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0012.expect",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (f : M.State \u2192 Real),\n  Eq (Pool.P0012.expect M \u2113 t f) (Pool.P0018.pexp (M.stateDist \u2113 t) f)",
+   "stmt_deps": [
+    "Pool.P0018.pexp",
+    "Pool.P0001.Machine",
+    "Pool.P0012.expect",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "460425312",
+   "value_hash": "1906882850"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.stepExp_eq_pexp",
+   "external_refs": 6,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0012.stepExp",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (s : M.State) (f : M.State \u2192 Real),\n  Eq (Pool.P0012.stepExp M \u2113 t s f) (Pool.P0018.pexp (M.act t s) fun a => Pool.P0018.pexp (M.next t s a (\u2113 t a)) f)",
+   "stmt_deps": [
+    "Pool.P0012.stepExp",
+    "Pool.P0001.Machine.act",
+    "Pool.P0018.pexp",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "1064108742",
+   "value_hash": "3007690726"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_sub",
+   "external_refs": 96,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (\u03bc : PMF \u03b1) (f g : \u03b1 \u2192 Real),\n  Eq (Pool.P0018.pexp \u03bc fun a => instHSub.hSub (f a) (g a)) (instHSub.hSub (Pool.P0018.pexp \u03bc f) (Pool.P0018.pexp \u03bc g))",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "2543313245",
+   "value_hash": "448265843"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_toReal_sum",
+   "external_refs": 34,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (\u03bc : PMF \u03b1), Eq (Finset.univ.sum fun a => (PMF.instFunLike.coe \u03bc a).toReal) 1",
+   "stmt_deps": [],
+   "type_hash": "3063131035",
+   "value_hash": "2976732196"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_congr",
+   "external_refs": 16,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0018.pexp",
+    "Pool.P0018.pexp_mono"
+   ],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (\u03bc : PMF \u03b1) {f g : \u03b1 \u2192 Real},\n  (\u2200 (a : \u03b1), Ne (PMF.instFunLike.coe \u03bc a) 0 \u2192 Eq (f a) (g a)) \u2192 Eq (Pool.P0018.pexp \u03bc f) (Pool.P0018.pexp \u03bc g)",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "2546436922",
+   "value_hash": "3862866945"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_const",
+   "external_refs": 38,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0018.pexp",
+    "Pool.P0018.pexp_toReal_sum"
+   ],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (\u03bc : PMF \u03b1) (c : Real), Eq (Pool.P0018.pexp \u03bc fun x => c) c",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "3422959130",
+   "value_hash": "2510212961"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_add",
+   "external_refs": 69,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (\u03bc : PMF \u03b1) (f g : \u03b1 \u2192 Real),\n  Eq (Pool.P0018.pexp \u03bc fun a => instHAdd.hAdd (f a) (g a)) (instHAdd.hAdd (Pool.P0018.pexp \u03bc f) (Pool.P0018.pexp \u03bc g))",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "170200016",
+   "value_hash": "1343659332"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_bind",
+   "external_refs": 72,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0018.pexp",
+    "Pool.P0012.bind_toReal"
+   ],
+   "statement": "\u2200 {\u03b1 \u03b2 : Type} [inst : Fintype \u03b1] [inst_1 : Fintype \u03b2] (\u03bc : PMF \u03b1) (\u03ba : \u03b1 \u2192 PMF \u03b2) (f : \u03b2 \u2192 Real),\n  Eq (Pool.P0018.pexp (\u03bc.bind \u03ba) f) (Pool.P0018.pexp \u03bc fun a => Pool.P0018.pexp (\u03ba a) f)",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "2676273193",
+   "value_hash": "3797067636"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0018.pexp_mul_left",
+   "external_refs": 68,
+   "kind": "theorem",
+   "module": "Pool.P0018.Pexp",
+   "proof_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (\u03bc : PMF \u03b1) (c : Real) (f : \u03b1 \u2192 Real),\n  Eq (Pool.P0018.pexp \u03bc fun a => instHMul.hMul c (f a)) (instHMul.hMul c (Pool.P0018.pexp \u03bc f))",
+   "stmt_deps": [
+    "Pool.P0018.pexp"
+   ],
+   "type_hash": "1575987130",
+   "value_hash": "506713958"
+  }
+ ],
+ "lines": 757,
+ "modules": [
+  "Pool.P0018.Exp3",
+  "Pool.P0018.Pexp"
+ ],
+ "pr": "P0018",
+ "replay": {
+  "Pool.P0018.Exp3": {
+   "constants": 107,
+   "ok": true,
+   "replay": "Pool.P0018.Exp3"
+  },
+  "Pool.P0018.Pexp": {
+   "constants": 12,
+   "ok": true,
+   "replay": "Pool.P0018.Pexp"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793757955.8962946,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 32.7,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0018-merge-b0af45/ws"
+}

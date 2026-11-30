@@ -1,0 +1,129 @@
+=== Gate report for P0209 (pool HEAD c7aa737744; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, ProbeD.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (13; statements printed without notations; axioms walked):
+  [theorem] Pool.P0209.probe_totalD_le   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (ω : Nat → Pool.P0194.RC P) (T : Nat) (b : ι → Nat)
+        (M : ι → Real),
+        instLTNat.lt 0 P.Bmin →
+          (∀ (x : ι), instLTNat.lt (P.E x) T → Real.instLE.le 0 (M x)) →
+            (∀ (x : ι), instLTNat.lt (P.E x) T → instLENat.le (P.E x) (b x)) →
+              (∀ (x : ι), instLTNat.lt (P.E x) T → instLENat.le (b x) T) →
+                (∀ (j : Fin P.D), Real.instLE.le 0 (P.xr j)) →
+                  (∀ (x : ι) (u : Nat),
+                      instLTNat.lt u T →
+                        Or (instLTNat.lt u (P.E x)) (instLENat.le (b x) u) → Eq (Pool.P0209.rateD P ℓ ωs φ ω u x) 0) →
+                    (∀ (x : ι),
+                        instLTNat.lt (P.E x) T →
+                          ∀ (t : Nat),
+                            instLENat.le (instHAdd.hAdd (P.E x) 1) t →
+                              instLTNat.lt t (b x) →
+                                Real.instLE.le (Pool.P0209.rateD P ℓ ωs φ ω (instHSub.hSub t 1) x)
+                                  (Pool.P0209.rateD P ℓ ωs φ ω t x)) →
+                      (∀ (x : ι),
+                          instLTNat.lt (P.E x) T →
+                            ∀ (m : Nat),
+                              instLTNat.lt (P.E x) m →
+                                instLTNat.lt m (b x) →
+                                  Nat.instDvd.dvd P.Bmin m →
+                                    Real.instLE.le
+                                      ((Finset.Ico (P.E x) m).sum fun t =>
+                                        instHSub.hSub (Pool.P0194.ℓr P ℓ t x) (Pool.P0194.bPol P ℓ ω t))
+                                      (M x)) →
+                        Real.instLE.le
+                          ((Finset.range T).sum fun u =>
+                            Finset.univ.sum fun s =>
+                              instHMul.hMul (P.xr s.fst)
+                                (instHSub.hSub (Pool.P0194.slotVal P ℓ ωs φ ω u s) (Pool.P0194.bPol P ℓ ω u)))
+                          ((Finset.filter (fun x => instLTNat.lt (P.E x) T) Finset.univ).sum fun x =>
+                            instHAdd.hAdd
+                              (instHMul.hMul (Pool.P0209.rateD P ℓ ωs φ ω (instHSub.hSub (b x) 1) x)
+                                (instHAdd.hAdd (M x) P.Bmin.cast))
+                              ((Finset.Ico (instHAdd.hAdd (P.E x) 1) (b x)).sum fun t =>
+        
+  [def] Pool.P0209.rateD   axioms: Quot.sound, propext, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              (P : Pool.P0194.ParD n ι) →
+                Pool.P0001.LossSeq n →
+                  (ι → Bool) → (Nat → Nat → Nat → Fin P.K → ι → Bool) → (Nat → Pool.P0194.RC P) → Nat → ι → Real
+  [theorem] Pool.P0209.member_rate_le   axioms: Quot.sound, propext, Classical.choice
+      ∀ (r g : Nat → Real),
+        (∀ (t : Nat), Real.instLE.le (g t) 1) →
+          ∀ (a b Bmin : Nat),
+            instLENat.le a b →
+              instLTNat.lt 0 Bmin →
+                ∀ (M : Real),
+                  Real.instLE.le 0 M →
+                    (∀ (t : Nat), Real.instLE.le 0 (r t)) →
+                      (∀ (t : Nat),
+                          instLENat.le (instHAdd.hAdd a 1) t →
+                            instLTNat.lt t b → Real.instLE.le (r (instHSub.hSub t 1)) (r t)) →
+                        (∀ (m : Nat),
+                            instLTNat.lt a m →
+                              instLTNat.lt m b →
+                                Nat.instDvd.dvd Bmin m → Real.instLE.le ((Finset.Ico a m).sum fun t => g t) M) →
+                          Real.instLE.le ((Finset.Ico a b).sum fun t => instHMul.hMul (r t) (g t))
+                            (instHAdd.hAdd (instHMul.hMul (r (instHSub.hSub b 1)) (instHAdd.hAdd M Bmin.cast))
+                              ((Finset.Ico (instHAdd.hAdd a 1) b).sum fun t =>
+                                instHMul.hMul (instHSub.hSub (r t) (r (instHSub.hSub t 1)))
+                                  (Real.instMax.max 0 (Real.instNeg.neg (Pool.P0154.isum g a t)))))
+  [theorem] Pool.P0209.sum_probeD_eq   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (ω : Nat → Pool.P0194.RC P) (u : Nat),
+        Eq
+          (Finset.univ.sum fun s =>
+            instHMul.hMul (P.xr s.fst) (instHSub.hSub (Pool.P0194.slotVal P ℓ ωs φ ω u s) (Pool.P0194.bPol P ℓ ω u)))
+          (Finset.univ.sum fun x =>
+            instHMul.hMul (Pool.P0209.rateD P ℓ ωs φ ω u x) (instHSub.hSub (Pool.P0194.ℓr P ℓ u x) (Pool.P0194.bPol P ℓ ω u)))
+  [theorem] Pool.P0209.Tests.total_T2_retire   axioms: Quot.sound, propext, Classical.choice
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (ω : Nat → Pool.P0194.RC Pool.P0194.Tests.par)
+        (φ : Nat → Nat → Nat → Fin Pool.P0194.Tests.par.K → Fin 1 → Bool),
+        Eq (ω 0).fst (Option.some (Option.some ⟨0, 0⟩)) →
+          Real.instLE.le
+            ((Finset.range 2).sum fun u =>
+              Finset.univ.sum fun s =>
+                instHMul.hMul (Pool.P0194.Tests.par.xr s.fst)
+                  (instHSub.hSub (Pool.P0194.slotVal Pool.P0194.Tests.par ℓ (fun x => Bool.true) φ ω u s)
+                    (Pool.P0194.bPol Pool.P0194.Tests.par ℓ ω u)))
+            (1 / 2)
+  [theorem] Pool.P0209.Tests.rate_retired   axioms: Quot.sound, propext, Classical.choice
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (ω : Nat → Pool.P0194.RC Pool.P0194.Tests.par)
+        (φ : Nat → Nat → Nat → Fin Pool.P0194.Tests.par.K → Fin 1 → Bool),
+        Eq (ω 0).fst (Option.some (Option.some ⟨0, 0⟩)) →
+          Eq (Pool.P0209.rateD Pool.P0194.Tests.par ℓ (fun x => Bool.true) φ ω 1 0) 0
+  [theorem] Pool.P0209.Tests.lhs3   axioms: Quot.sound, propext, Classical.choice
+      Eq ((Finset.Ico 0 3).sum fun t => instHMul.hMul (Pool.P0209.Tests.r3 t) (Pool.P0209.Tests.g3 t)) 2
+  [theorem] Pool.P0209.Tests.credit_needed3   axioms: Quot.sound, propext, Classical.choice
+      Not
+        (Real.instLE.le ((Finset.Ico 0 3).sum fun t => instHMul.hMul (Pool.P0209.Tests.r3 t) (Pool.P0209.Tests.g3 t))
+          (instHMul.hMul (Pool.P0209.Tests.r3 (instHSub.hSub 3 1)) (instHAdd.hAdd 0 1)))
+  [theorem] Pool.P0209.Tests.inst3   axioms: Quot.sound, propext, Classical.choice
+      Real.instLE.le ((Finset.Ico 0 3).sum fun t => instHMul.hMul (Pool.P0209.Tests.r3 t) (Pool.P0209.Tests.g3 t))
+        (instHAdd.hAdd (instHMul.hMul (Pool.P0209.Tests.r3 (instHSub.hSub 3 1)) (instHAdd.hAdd 0 1))
+          ((Finset.Ico (instHAdd.hAdd 0 1) 3).sum fun t =>
+            instHMul.hMul (instHSub.hSub (Pool.P0209.Tests.r3 t) (Pool.P0209.Tests.r3 (instHSub.hSub t 1)))
+              (Real.instMax.max 0 (Real.instNeg.neg (Pool.P0154.isum Pool.P0209.Tests.g3 0 t)))))
+  [def] Pool.P0209.Tests.r3   axioms: Quot.sound, propext, Classical.choice
+      Nat → Real
+  [theorem] Pool.P0209.Tests.total_T1   axioms: Quot.sound, propext, Classical.choice
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (ω : Nat → Pool.P0194.RC Pool.P0194.Tests.par)
+        (φ : Nat → Nat → Nat → Fin Pool.P0194.Tests.par.K → Fin 1 → Bool),
+        Real.instLE.le
+          ((Finset.range 1).sum fun u =>
+            Finset.univ.sum fun s =>
+              instHMul.hMul (Pool.P0194.Tests.par.xr s.fst)
+                (instHSub.hSub (Pool.P0194.slotVal Pool.P0194.Tests.par ℓ (fun x => Bool.true) φ ω u s)
+                  (Pool.P0194.bPol Pool.P0194.Tests.par ℓ ω u)))
+          (1 / 2)
+  [def] Pool.P0209.Tests.g3   axioms: Quot.sound, propext, Classical.choice
+      Nat → Real
+  [theorem] Pool.P0209.Tests.rate_par   axioms: Quot.sound, propext, Classical.choice
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (ω : Nat → Pool.P0194.RC Pool.P0194.Tests.par)
+        (φ : Nat → Nat → Nat → Fin Pool.P0194.Tests.par.K → Fin 1 → Bool),
+        Eq (Pool.P0209.rateD Pool.P0194.Tests.par ℓ (fun x => Bool.true) φ ω 0 0) (1 / 2)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

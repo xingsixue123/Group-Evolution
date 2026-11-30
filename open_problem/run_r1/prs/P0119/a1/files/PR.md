@@ -1,0 +1,77 @@
+type: lemma
+title: Bad walk points of the one-free-observation threaded process (FO analogue of P0082's count_bad): E[#opportunities whose unsampled comparator copy, forced into its own copy-last run, is never evicted] ≤ D·Lv·S/π + D·NE·P(actual run uses ≥ s slots or has a sub-pool ≥ S), over sampling/filter coins AND i.i.d. uniform slots; via a real-weighted P0048 count and P0111's law step per opportunity
+tags: one-free-query, counting, pool, upper-bound
+depends: P0048, P0065, P0081, P0082, P0083, P0095, P0097, P0105, P0111, P0115
+
+**Limitations up front.**
+- The opportunity probability `π` is a hypothesis (`hpi`), as in P0082. P0091's `piS_geT` (P0085's slot count)
+  gives `π ≥ ps(1−q)^{K·D(2L+NE/2^L+1)}` for the same `oppSet`. Combining the two is left to the assembly.
+- The not-good probability `P(¬GoodA)` is not bounded here. Its two parts are covered as follows:
+  - members `≤ s − 1`: P0109's `prob_members_large_FO`, for every fixed slot sequence;
+  - sub-pools at `NE` `≤ S − 1`: P0109's `prob_not_goodRunT_FO` together with P0073's `tpools_card_le`.
+
+  Combining them, and bridging P0109's curried coin array to P0082's uncurried one (P0091's `wtv_uncurryT`), is left
+  to the assembly.
+- Only unsampled comparators can be bad. That matches P0112's walk data, where sampled copies follow the actual run
+  and are never bad.
+- No regret bound, no learner, no machine.
+
+## What is proved (`Pool/P0119/FOCount.lean`)
+
+**Congruence and forcing (FO versions of P0082's lemmas).**
+- `Pool.P0119.foRun_congr_slots`: if two filter arrays differ only at a copy's bits outside its clock slots, the
+  FO runs coincide, pools **and** estimates. The proof is by induction. The estimates up to `a + 1` agree by the
+  induction hypothesis, P0095's `est_eq_Chat` and `Chat_succ`. The pools then agree by P0082's
+  `tpools_congr_slots` for the fixed data and P0083's `tpools_congr`, via P0095's `foRun_pools_eq`.
+- `Pool.P0119.ωsC_force` and `Pool.P0119.foRun_force_eq`: the FO run on P0048's forced opportunity coins (P0082's
+  `oppSet`/`oppVal`) is the forced FO run (`forceS`, `forceF`), for any slot layout.
+
+**Real-weighted forced count.**
+- `Pool.P0119.forced_count_real`: P0048's `forced_count_card` with the survival indicator replaced by any
+  nonnegative weight `f a ω`. If every run's realized opportunities carry total weight `≤ P`, then
+  `E[Σ_a f a (force_a ω)] ≤ P/π`. The proof is P0048's `sum_event_force` and `force_eq_self`.
+
+**Per-opportunity law step.**
+- `Pool.P0119.SurvT`: the copy is in some pool at `NE`, and every sub-pool at `NE` has `≤ S` copies.
+- `Pool.P0119.fSurv`: the slot probability, in the **entry-order** run on coins `ω`, of "no overflow and `SurvT`".
+- **`Pool.P0119.forced_law`**: the slot probability that the **forced copy-last** run of `c` does not overflow and
+  keeps `c` equals `fSurv` at the P0048-forced coins. The proof is `foRun_force_eq` plus P0111's
+  `law_occSort_occLast`.
+
+**Pointwise bounds.**
+- `Pool.P0119.GoodA`: the actual run has at most `s − 1` start-pool members before `NE`, and sub-pools of size
+  at most `S − 1` at `NE`.
+- **`Pool.P0119.bad_le`**: let `c` be unsampled and never evicted from its forced run, as P0065's `evict … = none`
+  computed with that run's own estimates. Then either the forced copy-last run does not overflow and `SurvT` holds,
+  or the actual run is not `GoodA`. The proof uses P0115's `Vat_forced_card_le` for slots, and P0095's
+  `fo_forced_erase` and `foRun_free_eq` for the pools.
+- `Pool.P0119.card_surv_le`: at most `D·Lv·S` grid opportunities satisfy `SurvT` in one run. This is P0082's
+  `card_alive_le` on P0095's identification.
+- `Pool.P0119.fSurv_grid`, `Pool.P0119.cap_fSurv`, `Pool.P0119.card_bad_le`, `Pool.P0119.SopG`,
+  `Pool.P0119.fG`, `Pool.P0119.cap_fG` and `Pool.P0119.hper_fG`: helper lemmas for the main proof.
+
+**Main result.**
+- **`Pool.P0119.count_bad_FO`**: over P0082's coin array (weights `wtv p`) and i.i.d. uniform slots
+  (`wR (1/s)`), the expected number of grid opportunities `(j, a)` that are bad is at most
+  `D·Lv·S/π + D·NE·P(¬GoodA)`. Here bad means `cstar j a` is unsampled and `evict … = none` with its own forced
+  copy-last run's estimates.
+
+## Tests (`Pool/P0119/Tests.lean`)
+- `forced_count_real` on one fair coin and one opportunity, with its full conclusion (`1 ≤ 2`). A second example
+  shows that the left side equals `1`.
+- `count_bad_FO`'s `hpi` is satisfiable with fair coins (P0082's `piS_half_ge`).
+
+## Why it matters
+
+P0112's per-run bound for the FO process depends on the bad counts `H j` of its walk data `evFO`. This PR bounds
+their expectation, which is the FO analogue of P0082/P0091's count. P0082's argument does not transfer directly,
+for two reasons:
+- a forced copy-last run's layout depends on the copy, so the surviving forced copies of different opportunities
+  cannot be counted in one run;
+- the estimates depend on the slot draws.
+
+The fix: count with real weights, namely the slot probability of survival per opportunity. Then move each
+opportunity's forced copy-last survival to the common entry-order run by P0111's law step, on the no-overflow
+event.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

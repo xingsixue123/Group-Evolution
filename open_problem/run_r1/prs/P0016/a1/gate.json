@@ -1,0 +1,1165 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 31704,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Machine.lean",
+  "PR.md",
+  "Potential.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "c088272f05288850ca72f8d4c68b5ef7a27c37bf995c009b0460683f9104549a",
+ "head": "6453f930f2e818490a82d0a729f7886c07c28cb3",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0001",
+   "P0012"
+  ],
+  "tags": [
+   "exp3",
+   "infrastructure",
+   "upper-bound"
+  ],
+  "title": "EXP3 as a finite-state P0001 machine (capped shifted integer counts, randomized rounding) with a proved regret bound",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.sum_pure_toReal",
+   "external_refs": 58,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (x : \u03b1) (f : \u03b1 \u2192 Real),\n  Eq (Finset.univ.sum fun s => instHMul.hMul (PMF.instFunLike.coe (PMF.pure x) s).toReal (f s)) (f x)",
+   "stmt_deps": [],
+   "type_hash": "380206626",
+   "value_hash": "2740093552"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.memBits_machine",
+   "external_refs": 74,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.machine",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) (\u03b7 : Real),\n  Eq (Pool.P0016.machine D \u03b7).memBits (instHMul.hMul n.cast (Real.logb 2 (instHAdd.hAdd D.cast 1)))",
+   "stmt_deps": [
+    "Pool.P0016.machine",
+    "Pool.P0001.Machine.memBits"
+   ],
+   "type_hash": "1570282379",
+   "value_hash": "1195232843"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.actPMF_toReal",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.actPMF",
+    "Pool.P0016.soft",
+    "Pool.P0016.cnt",
+    "Pool.P0016.St",
+    "Pool.P0016.soft_nonneg"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) (\u03b7 : Real) (s : Pool.P0016.St n D) (j : Fin n),\n  Eq (PMF.instFunLike.coe (Pool.P0016.actPMF D \u03b7 s) j).toReal (Pool.P0016.soft \u03b7 (Pool.P0016.cnt D s) j)",
+   "stmt_deps": [
+    "Pool.P0016.actPMF",
+    "Pool.P0016.soft",
+    "Pool.P0016.cnt",
+    "Pool.P0016.St"
+   ],
+   "type_hash": "3298557433",
+   "value_hash": "2806640151"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.stepExp_le",
+   "external_refs": 390,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0012.stepExp",
+    "Pool.P0016.soft_pos",
+    "Pool.P0001.Machine.act",
+    "Pool.P0016.machine",
+    "Pool.P0016.phi",
+    "Pool.P0001.Machine.next",
+    "Pool.P0012.stateLoss",
+    "Pool.P0016.soft_le_one",
+    "Pool.P0001.Machine.State",
+    "Pool.P0016.soft",
+    "Pool.P0016.cnt",
+    "Pool.P0001.LossSeq",
+    "Pool.P0016.actPMF_toReal",
+    "Pool.P0016.St",
+    "Pool.P0016.nextPMF",
+    "Pool.P0016.ite_bool_eq",
+    "Pool.P0016.inner_le",
+    "Pool.P0016.sum_soft",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (s : Pool.P0016.St n D) (i : Fin n),\n      Real.instLE.le\n        (Pool.P0012.stepExp (Pool.P0016.machine D \u03b7) \u2113 t s fun s' => Pool.P0016.phi \u03b7 (Pool.P0016.cnt D s') i)\n        (instHAdd.hAdd\n          (instHAdd.hAdd\n            (instHSub.hSub (Pool.P0016.phi \u03b7 (Pool.P0016.cnt D s) i)\n              (Pool.P0012.stateLoss (Pool.P0016.machine D \u03b7) \u2113 t s))\n            (\u2113 t i).toNat.cast)\n          (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul (instHMul.hMul 5 \u03b7) n.cast) 8)\n            (instHDiv.hDiv (instHMul.hMul n.cast (Real.exp (instHMul.hMul (Real.instNeg.neg \u03b7) D.cast))) \u03b7)))",
+   "stmt_deps": [
+    "Pool.P0012.stepExp",
+    "Pool.P0016.machine",
+    "Pool.P0016.phi",
+    "Pool.P0012.stateLoss",
+    "Pool.P0001.Machine.State",
+    "Pool.P0016.cnt",
+    "Pool.P0001.LossSeq",
+    "Pool.P0016.St"
+   ],
+   "type_hash": "3045860957",
+   "value_hash": "1429316529"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.etaOf_pos",
+   "external_refs": 177,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.etaOf"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {T : Nat}, instLENat.le 1 T \u2192 Real.instLT.lt 0 (Pool.P0016.etaOf n T)",
+   "stmt_deps": [
+    "Pool.P0016.etaOf"
+   ],
+   "type_hash": "771702158",
+   "value_hash": "1428388986"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.bern",
+   "external_refs": 146,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "(r : Real) \u2192 Real.instLE.le 0 r \u2192 Real.instLE.le r 1 \u2192 PMF Bool",
+   "stmt_deps": [],
+   "type_hash": "2383343197",
+   "value_hash": "3888538161"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.machine.congr_simp",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.machine",
+    "Pool.P0001.Machine"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D D_1 : Nat),\n  Eq D D_1 \u2192 \u2200 (\u03b7 \u03b7_1 : Real), Eq \u03b7 \u03b7_1 \u2192 Eq (Pool.P0016.machine D \u03b7) (Pool.P0016.machine D_1 \u03b7_1)",
+   "stmt_deps": [
+    "Pool.P0016.machine",
+    "Pool.P0001.Machine"
+   ],
+   "type_hash": "3926328426",
+   "value_hash": "363936048"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.nextPMF",
+   "external_refs": 50,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 [NeZero n] \u2192 (D : Nat) \u2192 Real \u2192 Pool.P0016.St n D \u2192 Fin n \u2192 Bool \u2192 PMF (Pool.P0016.St n D)",
+   "stmt_deps": [
+    "Pool.P0016.frac_le_one",
+    "Pool.P0016.frac",
+    "Pool.P0016.soft",
+    "Pool.P0016.cnt",
+    "Pool.P0016.St",
+    "Pool.P0016.frac_nonneg",
+    "Pool.P0016.incr",
+    "Pool.P0016.soft_nonneg",
+    "Pool.P0016.bern",
+    "Pool.P0016.normalize"
+   ],
+   "type_hash": "3740360191",
+   "value_hash": "3014043296"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.regret_tuned",
+   "external_refs": 366,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.regret_le",
+    "Pool.P0016.machine",
+    "Pool.P0016.etaOf",
+    "Pool.P0016.capOf",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret",
+    "Pool.P0016.etaOf_pos"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat},\n  instLENat.le 1 T \u2192\n    \u2200 (\u2113 : Pool.P0001.LossSeq n),\n      Real.instLE.le (Pool.P0001.regret (Pool.P0016.machine (Pool.P0016.capOf n T) (Pool.P0016.etaOf n T)) \u2113 T)\n        (instHAdd.hAdd\n          (instHMul.hMul 2 (instHMul.hMul (instHMul.hMul n.cast T.cast) (instHAdd.hAdd 1 (Real.log n.cast))).sqrt) 1)",
+   "stmt_deps": [
+    "Pool.P0016.machine",
+    "Pool.P0016.etaOf",
+    "Pool.P0016.capOf",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "2828426272",
+   "value_hash": "156259721"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.soft_pos",
+   "external_refs": 32,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.W_pos",
+    "Pool.P0016.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 : Real) (c : Fin n \u2192 Real) (j : Fin n), Real.instLT.lt 0 (Pool.P0016.soft \u03b7 c j)",
+   "stmt_deps": [
+    "Pool.P0016.soft"
+   ],
+   "type_hash": "3781322102",
+   "value_hash": "180422086"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.frac",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "Real \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "3468892319",
+   "value_hash": "1938444035"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.incr",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "Real \u2192 Bool \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "62017713",
+   "value_hash": "1715899447"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.normalize.congr_simp",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.St",
+    "Pool.P0016.normalize"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) (s s_1 : Pool.P0016.St n D),\n  Eq s s_1 \u2192\n    \u2200 (a a_1 : Fin n),\n      Eq a a_1 \u2192\n        \u2200 (X X_1 : Nat),\n          Eq X X_1 \u2192\n            \u2200 (a_2 a_3 : Fin n),\n              Eq a_2 a_3 \u2192 Eq (Pool.P0016.normalize D s a X a_2) (Pool.P0016.normalize D s_1 a_1 X_1 a_3)",
+   "stmt_deps": [
+    "Pool.P0016.St",
+    "Pool.P0016.normalize"
+   ],
+   "type_hash": "1628210839",
+   "value_hash": "382760776"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.phi_normalize_le",
+   "external_refs": 228,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.phi_cap",
+    "Pool.P0016.phi",
+    "Pool.P0016.phi_step",
+    "Pool.P0016.phi_sub_const",
+    "Pool.P0016.soft",
+    "Pool.P0016.cnt",
+    "Pool.P0016.St",
+    "Pool.P0016.cnt_normalize",
+    "Pool.P0016.normalize"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (s : Pool.P0016.St n D) (a i : Fin n) (X : Nat),\n      Real.instLE.le (Pool.P0016.phi \u03b7 (Pool.P0016.cnt D (Pool.P0016.normalize D s a X)) i)\n        (instHAdd.hAdd\n          (instHAdd.hAdd\n            (instHAdd.hAdd\n              (instHSub.hSub (Pool.P0016.phi \u03b7 (Pool.P0016.cnt D s) i)\n                (instHMul.hMul (Pool.P0016.soft \u03b7 (Pool.P0016.cnt D s) a) X.cast))\n              (ite (Eq a i) X.cast 0))\n            (instHMul.hMul (instHMul.hMul (instHDiv.hDiv \u03b7 2) (Pool.P0016.soft \u03b7 (Pool.P0016.cnt D s) a))\n              (instHPow.hPow X.cast 2)))\n          (instHDiv.hDiv (instHMul.hMul n.cast (Real.exp (instHMul.hMul (Real.instNeg.neg \u03b7) D.cast))) \u03b7))",
+   "stmt_deps": [
+    "Pool.P0016.phi",
+    "Pool.P0016.soft",
+    "Pool.P0016.cnt",
+    "Pool.P0016.St",
+    "Pool.P0016.normalize"
+   ],
+   "type_hash": "1755324028",
+   "value_hash": "325481268"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.ite_bool_eq",
+   "external_refs": 57,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "\u2200 (b : Bool) (x : Real), Eq (ite (Eq b Bool.true) x 0) (instHMul.hMul b.toNat.cast x)",
+   "stmt_deps": [],
+   "type_hash": "1811409159",
+   "value_hash": "2447557240"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.etaOf",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1115136145",
+   "value_hash": "1971451925"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.normalize",
+   "external_refs": 35,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 [NeZero n] \u2192 (D : Nat) \u2192 Pool.P0016.St n D \u2192 Fin n \u2192 Nat \u2192 Pool.P0016.St n D",
+   "stmt_deps": [
+    "Pool.P0016.St"
+   ],
+   "type_hash": "754517168",
+   "value_hash": "1544616237"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.machine_isHomogeneous",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0016.machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.State"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) (\u03b7 : Real), (Pool.P0016.machine D \u03b7).IsHomogeneous",
+   "stmt_deps": [
+    "Pool.P0016.machine",
+    "Pool.P0001.Machine.IsHomogeneous"
+   ],
+   "type_hash": "3281983567",
+   "value_hash": "2617813833"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.expect_const",
+   "external_refs": 53,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0012.expect",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (c : Real),\n  Eq (Pool.P0012.expect M \u2113 t fun x => c) c",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0012.expect",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "3990619386",
+   "value_hash": "1938786583"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.sum_map_toReal",
+   "external_refs": 88,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b1 \u03b2 : Type} [inst : Fintype \u03b1] [inst_1 : Fintype \u03b2] (p : PMF \u03b1) (\u03c6 : \u03b1 \u2192 \u03b2) (F : \u03b2 \u2192 Real),\n  Eq (Finset.univ.sum fun b => instHMul.hMul (PMF.instFunLike.coe (PMF.map \u03c6 p) b).toReal (F b))\n    (Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe p a).toReal (F (\u03c6 a)))",
+   "stmt_deps": [],
+   "type_hash": "2614918641",
+   "value_hash": "3416722691"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.regret_le",
+   "external_refs": 94,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.expect_const",
+    "Pool.P0016.machine",
+    "Pool.P0012.regret_le_of_potential",
+    "Pool.P0016.phi",
+    "Pool.P0016.stepExp_le",
+    "Pool.P0012.expect",
+    "Pool.P0001.Machine.State",
+    "Pool.P0016.phi_zero",
+    "Pool.P0016.cnt",
+    "Pool.P0001.LossSeq",
+    "Pool.P0016.phi_nonneg",
+    "Pool.P0016.sum_pure_toReal"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (\u2113 : Pool.P0001.LossSeq n) (T : Nat),\n      Real.instLE.le (Pool.P0001.regret (Pool.P0016.machine D \u03b7) \u2113 T)\n        (instHAdd.hAdd (instHDiv.hDiv (Real.log n.cast) \u03b7)\n          (instHMul.hMul T.cast\n            (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul (instHMul.hMul 5 \u03b7) n.cast) 8)\n              (instHDiv.hDiv (instHMul.hMul n.cast (Real.exp (instHMul.hMul (Real.instNeg.neg \u03b7) D.cast))) \u03b7))))",
+   "stmt_deps": [
+    "Pool.P0016.machine",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "2253520085",
+   "value_hash": "2714715946"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.actPMF.congr_simp",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.actPMF",
+    "Pool.P0016.St"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) (\u03b7 \u03b7_1 : Real),\n  Eq \u03b7 \u03b7_1 \u2192 \u2200 (s s_1 : Pool.P0016.St n D), Eq s s_1 \u2192 Eq (Pool.P0016.actPMF D \u03b7 s) (Pool.P0016.actPMF D \u03b7_1 s_1)",
+   "stmt_deps": [
+    "Pool.P0016.actPMF",
+    "Pool.P0016.St"
+   ],
+   "type_hash": "1860276522",
+   "value_hash": "426223796"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.memBits_tuned",
+   "external_refs": 161,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.machine",
+    "Pool.P0016.etaOf",
+    "Pool.P0016.capOf",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0016.memBits_machine",
+    "Pool.P0016.capOf_le"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat},\n  instLENat.le 1 T \u2192\n    Real.instLE.le (Pool.P0016.machine (Pool.P0016.capOf n T) (Pool.P0016.etaOf n T)).memBits\n      (instHMul.hMul n.cast (Real.logb 2 (instHAdd.hAdd (instHPow.hPow (instHMul.hMul n.cast T.cast) 2) 2)))",
+   "stmt_deps": [
+    "Pool.P0016.machine",
+    "Pool.P0016.etaOf",
+    "Pool.P0016.capOf",
+    "Pool.P0001.Machine.memBits"
+   ],
+   "type_hash": "1837291466",
+   "value_hash": "2751035314"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.bern.congr_simp",
+   "external_refs": 14,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.bern"
+   ],
+   "statement": "\u2200 (r r_1 : Real) (e_r : Eq r r_1) (h0 : Real.instLE.le 0 r) (h1 : Real.instLE.le r 1),\n  Eq (Pool.P0016.bern r h0 h1) (Pool.P0016.bern r_1 \u22ef \u22ef)",
+   "stmt_deps": [
+    "Pool.P0016.bern"
+   ],
+   "type_hash": "2241872537",
+   "value_hash": "2838144296"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0016.St",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Type",
+   "stmt_deps": [],
+   "type_hash": "2179427294",
+   "value_hash": "334039806"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.bern_toReal",
+   "external_refs": 131,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.bern"
+   ],
+   "statement": "\u2200 (r : Real) (h0 : Real.instLE.le 0 r) (h1 : Real.instLE.le r 1) (z : Bool),\n  Eq (PMF.instFunLike.coe (Pool.P0016.bern r h0 h1) z).toReal (ite (Eq z Bool.true) r (instHSub.hSub 1 r))",
+   "stmt_deps": [
+    "Pool.P0016.bern"
+   ],
+   "type_hash": "765105877",
+   "value_hash": "3244817895"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.capOf",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0016.etaOf"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "3428505446"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.capOf_le",
+   "external_refs": 339,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.etaOf",
+    "Pool.P0016.capOf",
+    "Pool.P0016.etaOf_pos"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {T : Nat},\n  instLENat.le 1 T \u2192\n    Real.instLE.le (Pool.P0016.capOf n T).cast (instHAdd.hAdd (instHPow.hPow (instHMul.hMul n.cast T.cast) 2) 1)",
+   "stmt_deps": [
+    "Pool.P0016.capOf"
+   ],
+   "type_hash": "715287814",
+   "value_hash": "2637607731"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.actPMF",
+   "external_refs": 35,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 [NeZero n] \u2192 (D : Nat) \u2192 Real \u2192 Pool.P0016.St n D \u2192 PMF (Fin n)",
+   "stmt_deps": [
+    "Pool.P0016.soft",
+    "Pool.P0016.cnt",
+    "Pool.P0016.St",
+    "Pool.P0016.soft_nonneg",
+    "Pool.P0016.sum_soft"
+   ],
+   "type_hash": "1489802269",
+   "value_hash": "20589332"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.frac_le_one",
+   "external_refs": 119,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.frac"
+   ],
+   "statement": "\u2200 (y : Real), Real.instLE.le (Pool.P0016.frac y) 1",
+   "stmt_deps": [
+    "Pool.P0016.frac"
+   ],
+   "type_hash": "244740394",
+   "value_hash": "876641624"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.cnt_normalize",
+   "external_refs": 114,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.cnt",
+    "Pool.P0016.St",
+    "Pool.P0016.normalize"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) (s : Pool.P0016.St n D) (a : Fin n) (X : Nat),\n  Exists fun m =>\n    And (Exists fun j0 => Eq (instHAdd.hAdd (Pool.P0016.cnt D s j0) (ite (Eq j0 a) X.cast 0)) m)\n      (And (\u2200 (j : Fin n), Real.instLE.le m (instHAdd.hAdd (Pool.P0016.cnt D s j) (ite (Eq j a) X.cast 0)))\n        (Eq (Pool.P0016.cnt D (Pool.P0016.normalize D s a X)) fun j =>\n          Real.instMin.min (instHSub.hSub (instHAdd.hAdd (Pool.P0016.cnt D s j) (ite (Eq j a) X.cast 0)) m) D.cast))",
+   "stmt_deps": [
+    "Pool.P0016.cnt",
+    "Pool.P0016.St",
+    "Pool.P0016.normalize"
+   ],
+   "type_hash": "1339343843",
+   "value_hash": "4184446835"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.machine",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 [NeZero n] \u2192 Nat \u2192 Real \u2192 Pool.P0001.Machine n",
+   "stmt_deps": [
+    "Pool.P0001.Machine.mk",
+    "Pool.P0001.Machine",
+    "Pool.P0016.actPMF",
+    "Pool.P0016.St",
+    "Pool.P0016.nextPMF"
+   ],
+   "type_hash": "2933020831",
+   "value_hash": "328848032"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.nextPMF.congr_simp",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.St",
+    "Pool.P0016.nextPMF"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) (\u03b7 \u03b7_1 : Real),\n  Eq \u03b7 \u03b7_1 \u2192\n    \u2200 (s s_1 : Pool.P0016.St n D),\n      Eq s s_1 \u2192\n        \u2200 (a a_1 : Fin n),\n          Eq a a_1 \u2192\n            \u2200 (b b_1 : Bool), Eq b b_1 \u2192 Eq (Pool.P0016.nextPMF D \u03b7 s a b) (Pool.P0016.nextPMF D \u03b7_1 s_1 a_1 b_1)",
+   "stmt_deps": [
+    "Pool.P0016.St",
+    "Pool.P0016.nextPMF"
+   ],
+   "type_hash": "3082377973",
+   "value_hash": "2259254493"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.frac_nonneg",
+   "external_refs": 114,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.frac"
+   ],
+   "statement": "\u2200 {y : Real}, Real.instLE.le 0 y \u2192 Real.instLE.le 0 (Pool.P0016.frac y)",
+   "stmt_deps": [
+    "Pool.P0016.frac"
+   ],
+   "type_hash": "3860759739",
+   "value_hash": "1723567376"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.cnt",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 (D : Nat) \u2192 Pool.P0016.St n D \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0016.St"
+   ],
+   "type_hash": "788304558",
+   "value_hash": "378222707"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.round_moments",
+   "external_refs": 241,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.frac_le_one",
+    "Pool.P0016.frac",
+    "Pool.P0016.frac_nonneg",
+    "Pool.P0016.incr",
+    "Pool.P0016.bern_toReal",
+    "Pool.P0016.bern"
+   ],
+   "statement": "\u2200 {y : Real} (hy : Real.instLE.le 0 y),\n  And\n    (Eq\n      (Finset.univ.sum fun z =>\n        instHMul.hMul (PMF.instFunLike.coe (Pool.P0016.bern (Pool.P0016.frac y) \u22ef \u22ef) z).toReal\n          (Pool.P0016.incr y z).cast)\n      y)\n    (Real.instLE.le\n      (Finset.univ.sum fun z =>\n        instHMul.hMul (PMF.instFunLike.coe (Pool.P0016.bern (Pool.P0016.frac y) \u22ef \u22ef) z).toReal\n          (instHPow.hPow (Pool.P0016.incr y z).cast 2))\n      (instHAdd.hAdd (instHPow.hPow y 2) (1 / 4)))",
+   "stmt_deps": [
+    "Pool.P0016.frac_le_one",
+    "Pool.P0016.frac",
+    "Pool.P0016.frac_nonneg",
+    "Pool.P0016.incr",
+    "Pool.P0016.bern"
+   ],
+   "type_hash": "712108669",
+   "value_hash": "1148434444"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.inner_le",
+   "external_refs": 365,
+   "kind": "theorem",
+   "module": "Pool.P0016.Machine",
+   "proof_deps": [
+    "Pool.P0016.soft_pos",
+    "Pool.P0016.phi_normalize_le",
+    "Pool.P0016.sum_map_toReal",
+    "Pool.P0016.phi",
+    "Pool.P0016.frac_le_one",
+    "Pool.P0016.frac",
+    "Pool.P0016.soft",
+    "Pool.P0016.cnt",
+    "Pool.P0016.St",
+    "Pool.P0016.round_moments",
+    "Pool.P0016.frac_nonneg",
+    "Pool.P0016.nextPMF",
+    "Pool.P0016.incr",
+    "Pool.P0016.soft_nonneg",
+    "Pool.P0016.bern_toReal",
+    "Pool.P0016.bern",
+    "Pool.P0016.normalize"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] (D : Nat) {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (s : Pool.P0016.St n D) (a i : Fin n) (b : Bool),\n      Real.instLE.le\n        (Finset.univ.sum fun s' =>\n          instHMul.hMul (PMF.instFunLike.coe (Pool.P0016.nextPMF D \u03b7 s a b) s').toReal\n            (Pool.P0016.phi \u03b7 (Pool.P0016.cnt D s') i))\n        (instHAdd.hAdd (Pool.P0016.phi \u03b7 (Pool.P0016.cnt D s) i)\n          (ite (Eq b Bool.true)\n            (instHAdd.hAdd\n              (instHAdd.hAdd\n                (instHAdd.hAdd (-1) (ite (Eq a i) (instHDiv.hDiv 1 (Pool.P0016.soft \u03b7 (Pool.P0016.cnt D s) a)) 0))\n                (instHMul.hMul (instHDiv.hDiv \u03b7 2)\n                  (instHAdd.hAdd (instHDiv.hDiv 1 (Pool.P0016.soft \u03b7 (Pool.P0016.cnt D s) a))\n                    (instHDiv.hDiv (Pool.P0016.soft \u03b7 (Pool.P0016.cnt D s) a) 4))))\n              (instHDiv.hDiv (instHMul.hMul n.cast (Real.exp (instHMul.hMul (Real.instNeg.neg \u03b7) D.cast))) \u03b7))\n            0))",
+   "stmt_deps": [
+    "Pool.P0016.phi",
+    "Pool.P0016.soft",
+    "Pool.P0016.cnt",
+    "Pool.P0016.St",
+    "Pool.P0016.nextPMF"
+   ],
+   "type_hash": "301207197",
+   "value_hash": "992334265"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.phi",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 (Fin n \u2192 Real) \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0016.W"
+   ],
+   "type_hash": "624725590",
+   "value_hash": "438288231"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.soft_le_one",
+   "external_refs": 29,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [
+    "Pool.P0016.soft",
+    "Pool.P0016.soft_nonneg",
+    "Pool.P0016.sum_soft"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 : Real) (c : Fin n \u2192 Real) (j : Fin n), Real.instLE.le (Pool.P0016.soft \u03b7 c j) 1",
+   "stmt_deps": [
+    "Pool.P0016.soft"
+   ],
+   "type_hash": "649731883",
+   "value_hash": "3160004637"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.phi_step.exp_neg_le_quadratic_aux",
+   "external_refs": 232,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [],
+   "statement": "\u2200 {x : Real},\n  Real.instLE.le 0 x \u2192\n    Real.instLE.le (Real.exp (Real.instNeg.neg x))\n      (instHAdd.hAdd (instHSub.hSub 1 x) (instHDiv.hDiv (instHPow.hPow x 2) 2))",
+   "stmt_deps": [],
+   "type_hash": "2823140306",
+   "value_hash": "3287683590"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.W",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 (Fin n \u2192 Real) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "972156402",
+   "value_hash": "919772766"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.phi_cap",
+   "external_refs": 297,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [
+    "Pool.P0016.phi",
+    "Pool.P0016.W_pos",
+    "Pool.P0016.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (v : Fin n \u2192 Real),\n      (\u2200 (j : Fin n), Real.instLE.le 0 (v j)) \u2192\n        \u2200 (j0 : Fin n),\n          Eq (v j0) 0 \u2192\n            \u2200 {D : Real},\n              Real.instLE.le 0 D \u2192\n                \u2200 (i : Fin n),\n                  Real.instLE.le (Pool.P0016.phi \u03b7 (fun j => Real.instMin.min (v j) D) i)\n                    (instHAdd.hAdd (Pool.P0016.phi \u03b7 v i)\n                      (instHDiv.hDiv (instHMul.hMul n.cast (Real.exp (instHMul.hMul (Real.instNeg.neg \u03b7) D))) \u03b7))",
+   "stmt_deps": [
+    "Pool.P0016.phi"
+   ],
+   "type_hash": "430218223",
+   "value_hash": "3173362084"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.phi_nonneg",
+   "external_refs": 208,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [
+    "Pool.P0016.phi",
+    "Pool.P0016.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192 \u2200 (c : Fin n \u2192 Real) (i : Fin n), Real.instLE.le 0 (Pool.P0016.phi \u03b7 c i)",
+   "stmt_deps": [
+    "Pool.P0016.phi"
+   ],
+   "type_hash": "3842479163",
+   "value_hash": "1107124834"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.soft",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 (Fin n \u2192 Real) \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0016.W"
+   ],
+   "type_hash": "624725590",
+   "value_hash": "956201903"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.phi_step",
+   "external_refs": 366,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [
+    "Pool.P0016.phi",
+    "Pool.P0016.soft_le_one",
+    "Pool.P0016.soft",
+    "Pool.P0016.W_pos",
+    "Pool.P0016.soft_nonneg",
+    "Pool.P0016.W",
+    "Pool.P0016.phi_step.exp_neg_le_quadratic_aux"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (c : Fin n \u2192 Real) (a i : Fin n) {X : Real},\n      Real.instLE.le 0 X \u2192\n        Real.instLE.le (Pool.P0016.phi \u03b7 (fun j => instHAdd.hAdd (c j) (ite (Eq j a) X 0)) i)\n          (instHAdd.hAdd\n            (instHAdd.hAdd (instHSub.hSub (Pool.P0016.phi \u03b7 c i) (instHMul.hMul (Pool.P0016.soft \u03b7 c a) X))\n              (ite (Eq a i) X 0))\n            (instHMul.hMul (instHMul.hMul (instHDiv.hDiv \u03b7 2) (Pool.P0016.soft \u03b7 c a)) (instHPow.hPow X 2)))",
+   "stmt_deps": [
+    "Pool.P0016.phi",
+    "Pool.P0016.soft"
+   ],
+   "type_hash": "635357142",
+   "value_hash": "3386764003"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.W_pos",
+   "external_refs": 44,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 : Real) (c : Fin n \u2192 Real), Real.instLT.lt 0 (Pool.P0016.W \u03b7 c)",
+   "stmt_deps": [
+    "Pool.P0016.W"
+   ],
+   "type_hash": "2852688338",
+   "value_hash": "997031975"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.soft_nonneg",
+   "external_refs": 34,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [
+    "Pool.P0016.W_pos",
+    "Pool.P0016.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 : Real) (c : Fin n \u2192 Real) (j : Fin n), Real.instLE.le 0 (Pool.P0016.soft \u03b7 c j)",
+   "stmt_deps": [
+    "Pool.P0016.soft"
+   ],
+   "type_hash": "3817101779",
+   "value_hash": "4233838114"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.phi_zero",
+   "external_refs": 72,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [
+    "Pool.P0016.phi",
+    "Pool.P0016.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 : Real),\n  Real.instLT.lt 0 \u03b7 \u2192 \u2200 (i : Fin n), Eq (Pool.P0016.phi \u03b7 (fun x => 0) i) (instHDiv.hDiv (Real.log n.cast) \u03b7)",
+   "stmt_deps": [
+    "Pool.P0016.phi"
+   ],
+   "type_hash": "3966795942",
+   "value_hash": "2168691876"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.sum_soft",
+   "external_refs": 43,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [
+    "Pool.P0016.soft",
+    "Pool.P0016.W_pos",
+    "Pool.P0016.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (\u03b7 : Real) (c : Fin n \u2192 Real), Eq (Finset.univ.sum fun j => Pool.P0016.soft \u03b7 c j) 1",
+   "stmt_deps": [
+    "Pool.P0016.soft"
+   ],
+   "type_hash": "2179144164",
+   "value_hash": "1229330954"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0016.phi_sub_const",
+   "external_refs": 206,
+   "kind": "theorem",
+   "module": "Pool.P0016.Potential",
+   "proof_deps": [
+    "Pool.P0016.phi",
+    "Pool.P0016.W_pos",
+    "Pool.P0016.W"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (v : Fin n \u2192 Real) (m : Real) (i : Fin n),\n      Eq (Pool.P0016.phi \u03b7 (fun j => instHSub.hSub (v j) m) i) (Pool.P0016.phi \u03b7 v i)",
+   "stmt_deps": [
+    "Pool.P0016.phi"
+   ],
+   "type_hash": "288528656",
+   "value_hash": "2428114255"
+  }
+ ],
+ "lines": 585,
+ "modules": [
+  "Pool.P0016.Machine",
+  "Pool.P0016.Potential"
+ ],
+ "pr": "P0016",
+ "replay": {
+  "Pool.P0016.Machine": {
+   "constants": 56,
+   "ok": true,
+   "replay": "Pool.P0016.Machine"
+  },
+  "Pool.P0016.Potential": {
+   "constants": 33,
+   "ok": true,
+   "replay": "Pool.P0016.Potential"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793757424.5213635,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 29.5,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0016-submit-66c101/ws"
+}

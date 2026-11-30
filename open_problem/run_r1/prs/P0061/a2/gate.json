@@ -1,0 +1,578 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 26545,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Chain.lean",
+  "PR.md",
+  "Process.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "c51687be4e6ea43bbd0f6443a0086cc0a11c73416fcae0032201905b5150354a",
+ "head": "988e33a6876d27496fae65c3465d24f3a167339b",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0030",
+   "P0041",
+   "P0042",
+   "P0049",
+   "P0052",
+   "P0009"
+  ],
+  "tags": [
+   "pool",
+   "certificate",
+   "walk",
+   "upper-bound"
+  ],
+  "title": "Good-interval certificates for the K-query P0052 sub-pool process (the K-query case of the half P0048 \u00a73 leaves open; single-query and one-free-query cases remain open): a passive copy dropped by a merge is chain-covered by start-pool copies present since their entry, so in the copy-free run any per-epoch learner within Rh of the pool loses \u2264 \u03b8 + len\u00b7Rh against it; plus per-epoch Hedge and the one-level walk with linear costs",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.hedgeLoss",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0061.Chain",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 Finset \u03b9 \u2192 Real \u2192 Nat \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0009.prob"
+   ],
+   "type_hash": "1957851545",
+   "value_hash": "3885591448"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.hedgeLoss_le",
+   "external_refs": 259,
+   "kind": "theorem",
+   "module": "Pool.P0061.Chain",
+   "proof_deps": [
+    "Pool.P0009.sum_prob",
+    "Pool.P0009.prob",
+    "Pool.P0009.hedge_regret_uniform",
+    "Pool.P0009.cum",
+    "Pool.P0009.prob_nonneg",
+    "Pool.P0061.hedgeLoss"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (P : Finset \u03b9) {\u03b7 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    \u2200 (B : Nat) (x : Nat \u2192 \u03b9 \u2192 Real),\n      (\u2200 (r : Nat) (j : \u03b9), Real.instLE.le 0 (x r j)) \u2192\n        (\u2200 (r : Nat) (j : \u03b9), Real.instLE.le (x r j) 1) \u2192\n          \u2200 {f : \u03b9},\n            SetLike.instMembership.mem P f \u2192\n              Real.instLE.le (Pool.P0061.hedgeLoss P \u03b7 B x)\n                (instHAdd.hAdd\n                  (instHAdd.hAdd ((Finset.range B).sum fun r => x r f) (instHDiv.hDiv (Real.log P.card.cast) \u03b7))\n                  (instHMul.hMul (instHDiv.hDiv \u03b7 2) B.cast))",
+   "stmt_deps": [
+    "Pool.P0061.hedgeLoss"
+   ],
+   "type_hash": "4130636073",
+   "value_hash": "2229872237"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.sum_le_pieceSum",
+   "external_refs": 240,
+   "kind": "theorem",
+   "module": "Pool.P0061.Chain",
+   "proof_deps": [
+    "Pool.P0041.chain_le_t",
+    "Pool.P0061.Lint_cumL",
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.Lint",
+    "Pool.P0061.cumL",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (c : Nat \u2192 \u03b9 \u2192 Real) (A : Nat \u2192 Real) (R : Real) (t : Nat) (ch : List \u03b9)\n  (a : Nat),\n  Pool.P0030.ChainOK E t ch a \u2192\n    (\u2200 (f : \u03b9),\n        List.instMembership.mem ch f \u2192\n          \u2200 (u : Nat), instLENat.le (E f) u \u2192 instLTNat.lt u t \u2192 Real.instLE.le (A u) (instHAdd.hAdd (c u f) R)) \u2192\n      Real.instLE.le ((Finset.Ico a t).sum fun u => A u)\n        (instHAdd.hAdd (Pool.P0030.pieceSum E (Pool.P0061.cumL c) t ch a) (instHMul.hMul (instHSub.hSub t a).cast R))",
+   "stmt_deps": [
+    "Pool.P0030.ChainOK",
+    "Pool.P0061.cumL",
+    "Pool.P0030.pieceSum"
+   ],
+   "type_hash": "2670209569",
+   "value_hash": "2079142231"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.cumL",
+   "external_refs": 5,
+   "kind": "def",
+   "module": "Pool.P0061.Chain",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 \u03b9 \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2326299866",
+   "value_hash": "518469354"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.sum_le_oneLevel",
+   "external_refs": 311,
+   "kind": "theorem",
+   "module": "Pool.P0061.Chain",
+   "proof_deps": [
+    "Pool.P0049.Ev.bad",
+    "Pool.P0049.Ev.casesOn",
+    "Pool.P0049.nb_le_card",
+    "Pool.P0049.Valid",
+    "Pool.P0049.cov",
+    "Pool.P0049.Ev",
+    "Pool.P0049.walk",
+    "Pool.P0049.sum_Ico_eq_walk",
+    "Pool.P0049.valid_of_mem",
+    "Pool.P0049.Hyp",
+    "Pool.P0049.nb",
+    "Pool.P0049.Ev.good"
+   ],
+   "statement": "\u2200 {T : Nat} {ev : Nat \u2192 Nat \u2192 Option Nat},\n  Pool.P0049.Hyp 0 (fun x => 1) T ev \u2192\n    \u2200 (r : Nat \u2192 Real) {\u03b8 R c : Real},\n      Real.instLE.le 0 \u03b8 \u2192\n        Real.instLE.le 0 R \u2192\n          Real.instLE.le 0 c \u2192\n            (\u2200 (a e : Nat),\n                instLTNat.lt a T \u2192\n                  Eq (ev 0 a) (Option.some e) \u2192\n                    Real.instLE.le ((Finset.Ico a e).sum fun u => r u)\n                      (instHAdd.hAdd \u03b8 (instHMul.hMul R (instHSub.hSub e a).cast))) \u2192\n              (\u2200 (a : Nat), instLTNat.lt a T \u2192 Eq (ev 0 a) Option.none \u2192 Real.instLE.le (r a) c) \u2192\n                Real.instLE.le ((Finset.range T).sum fun u => r u)\n                  (instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd \u03b8 R) T.cast)\n                    (instHMul.hMul c (Finset.filter (fun a => Eq (ev 0 a) Option.none) (Finset.range T)).card.cast))",
+   "stmt_deps": [
+    "Pool.P0049.Hyp"
+   ],
+   "type_hash": "2723363217",
+   "value_hash": "3032895842"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.Lint_cumL",
+   "external_refs": 83,
+   "kind": "theorem",
+   "module": "Pool.P0061.Chain",
+   "proof_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0061.cumL"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (c : Nat \u2192 \u03b9 \u2192 Real) (i : \u03b9) {a b : Nat},\n  instLENat.le a b \u2192 Eq (Pool.P0030.Lint (Pool.P0061.cumL c) i a b) ((Finset.Ico a b).sum fun u => c u i)",
+   "stmt_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0061.cumL"
+   ],
+   "type_hash": "4065432542",
+   "value_hash": "4263852646"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.inP_mergeOne",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0042.iter",
+    "Pool.P0042.mstep_sub",
+    "Pool.P0061.InP",
+    "Pool.P0052.mergeOne",
+    "Pool.P0042.iter_sub"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {a \u2113 : Nat} {P : Nat \u2192 Finset \u03b9} {f : \u03b9},\n  Pool.P0061.InP (Pool.P0052.mergeOne E C \u03b8 R K \u03c6 a \u2113 P) f \u2192 Pool.P0061.InP P f",
+   "stmt_deps": [
+    "Pool.P0061.InP",
+    "Pool.P0052.mergeOne"
+   ],
+   "type_hash": "1802241824",
+   "value_hash": "2285939613"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.InP",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (Nat \u2192 Finset \u03b9) \u2192 \u03b9 \u2192 Prop",
+   "stmt_deps": [],
+   "type_hash": "1349057623",
+   "value_hash": "861401137"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.startPool_erase",
+   "external_refs": 23,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0052.pools_erase_of_passive",
+    "Pool.P0052.erase_update",
+    "Pool.P0052.newAt",
+    "Pool.P0052.newAt_erase",
+    "Pool.P0061.startPool",
+    "Pool.P0052.AgreeOff",
+    "Pool.P0052.PassiveRun",
+    "Pool.P0052.pools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  (lev : Nat \u2192 Nat) (c : \u03b9) (\u03c9s \u03c9s' : \u03b9 \u2192 Bool),\n  Pool.P0052.AgreeOff c \u03c9s \u03c9s' \u2192\n    Eq (\u03c9s' c) Bool.false \u2192\n      \u2200 (\u03c6 \u03c6' : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n        Pool.P0052.PassiveRun E C \u03b8 R K lev c \u03c9s \u03c6 \u2192\n          (\u2200 (a \u2113 : Nat) (k : Fin K), Pool.P0052.AgreeOff c (\u03c6 a \u2113 k) (\u03c6' a \u2113 k)) \u2192\n            \u2200 (a j : Nat),\n              Eq ((Pool.P0061.startPool E C \u03b8 R K lev \u03c9s \u03c6 a j).erase c) (Pool.P0061.startPool E C \u03b8 R K lev \u03c9s' \u03c6' a j)",
+   "stmt_deps": [
+    "Pool.P0061.startPool",
+    "Pool.P0052.AgreeOff",
+    "Pool.P0052.PassiveRun"
+   ],
+   "type_hash": "1489437010",
+   "value_hash": "2708452812"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.pools_zero_empty",
+   "external_refs": 18,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0061.InP",
+    "Pool.P0052.pools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  (lev : Nat \u2192 Nat) {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {f : \u03b9},\n  Not (Pool.P0061.InP (Pool.P0052.pools E C \u03b8 R K lev \u03c9s \u03c6 0) f)",
+   "stmt_deps": [
+    "Pool.P0061.InP",
+    "Pool.P0052.pools"
+   ],
+   "type_hash": "2933341283",
+   "value_hash": "1524073232"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.cert_transfer",
+   "external_refs": 194,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0041.chain_le_t",
+    "Pool.P0061.Lint_cumL",
+    "Pool.P0061.inP_interval",
+    "Pool.P0030.Covered",
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.Lint",
+    "Pool.P0061.cover_of_drop",
+    "Pool.P0061.startPool",
+    "Pool.P0061.cumL",
+    "Pool.P0052.AgreeOff",
+    "Pool.P0061.startPool_erase",
+    "Pool.P0052.PassiveRun",
+    "Pool.P0061.InP",
+    "Pool.P0052.pools",
+    "Pool.P0030.pieceSum",
+    "Pool.P0061.sum_le_pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K : Nat) (lev : Nat \u2192 Nat)\n  (ep : Nat \u2192 \u03b9 \u2192 Real) (A : Nat \u2192 Real) (Rh : Real) (c : \u03b9) (\u03c9s \u03c9s' : \u03b9 \u2192 Bool),\n  Pool.P0052.AgreeOff c \u03c9s \u03c9s' \u2192\n    Eq (\u03c9s' c) Bool.false \u2192\n      \u2200 (\u03c6 \u03c6' : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n        Pool.P0052.PassiveRun E (Pool.P0061.cumL ep) \u03b8 R K lev c \u03c9s \u03c6 \u2192\n          (\u2200 (a \u2113 : Nat) (k : Fin K), Pool.P0052.AgreeOff c (\u03c6 a \u2113 k) (\u03c6' a \u2113 k)) \u2192\n            \u2200 {a : Nat},\n              Pool.P0061.InP (Pool.P0061.startPool E (Pool.P0061.cumL ep) \u03b8 R K lev \u03c9s \u03c6 a) c \u2192\n                Not (Pool.P0061.InP (Pool.P0052.pools E (Pool.P0061.cumL ep) \u03b8 R K lev \u03c9s \u03c6 (instHAdd.hAdd a 1)) c) \u2192\n                  (\u2200 (u : Nat) (f : \u03b9),\n                      Pool.P0061.InP (Pool.P0061.startPool E (Pool.P0061.cumL ep) \u03b8 R K lev \u03c9s' \u03c6' u) f \u2192\n                        Real.instLE.le (A u) (instHAdd.hAdd (ep u f) Rh)) \u2192\n                    And (instLENat.le (E c) (instHAdd.hAdd a 1))\n                      (Real.instLE.le ((Finset.Ico (E c) (instHAdd.hAdd a 1)).sum fun u => A u)\n                        (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico (E c) (instHAdd.hAdd a 1)).sum fun u => ep u c) \u03b8)\n                          (instHMul.hMul (instHSub.hSub (instHAdd.hAdd a 1) (E c)).cast Rh)))",
+   "stmt_deps": [
+    "Pool.P0061.startPool",
+    "Pool.P0061.cumL",
+    "Pool.P0052.AgreeOff",
+    "Pool.P0052.PassiveRun",
+    "Pool.P0061.InP",
+    "Pool.P0052.pools"
+   ],
+   "type_hash": "3601907851",
+   "value_hash": "2243757884"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.startPool",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      (\u03b9 \u2192 Nat) \u2192\n        (\u03b9 \u2192 Nat \u2192 Real) \u2192\n          Real \u2192 Nat \u2192 (K : Nat) \u2192 (Nat \u2192 Nat) \u2192 (\u03b9 \u2192 Bool) \u2192 (Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192 Nat \u2192 Nat \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0052.beforeMerge"
+   ],
+   "type_hash": "546408692",
+   "value_hash": "3965871151"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.inP_pools_succ",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0061.inP_mergeUpTo",
+    "Pool.P0061.startPool",
+    "Pool.P0061.InP",
+    "Pool.P0052.pools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  (lev : Nat \u2192 Nat) {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {a : Nat} {f : \u03b9},\n  Pool.P0061.InP (Pool.P0052.pools E C \u03b8 R K lev \u03c9s \u03c6 (instHAdd.hAdd a 1)) f \u2192\n    Pool.P0061.InP (Pool.P0061.startPool E C \u03b8 R K lev \u03c9s \u03c6 a) f",
+   "stmt_deps": [
+    "Pool.P0061.startPool",
+    "Pool.P0061.InP",
+    "Pool.P0052.pools"
+   ],
+   "type_hash": "902238462",
+   "value_hash": "729622336"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.inP_startPool",
+   "external_refs": 47,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0052.newAt",
+    "Pool.P0061.startPool",
+    "Pool.P0061.InP",
+    "Pool.P0052.pools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  (lev : Nat \u2192 Nat) {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {a : Nat} {f : \u03b9},\n  Pool.P0061.InP (Pool.P0061.startPool E C \u03b8 R K lev \u03c9s \u03c6 a) f \u2192\n    Ne (E f) a \u2192 Pool.P0061.InP (Pool.P0052.pools E C \u03b8 R K lev \u03c9s \u03c6 a) f",
+   "stmt_deps": [
+    "Pool.P0061.startPool",
+    "Pool.P0061.InP",
+    "Pool.P0052.pools"
+   ],
+   "type_hash": "1912960915",
+   "value_hash": "4054333594"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.cover_of_evicted",
+   "external_refs": 59,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0030.Covered",
+    "Pool.P0042.iter",
+    "Pool.P0052.PassiveIter",
+    "Pool.P0052.mem_mstep_of_false",
+    "Pool.P0042.mstep_sub",
+    "Pool.P0034.Fof",
+    "Pool.P0042.iter_sub"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R t : Nat) (c : \u03b9)\n  (m : Nat) (\u03c6 : Fin m \u2192 \u03b9 \u2192 Bool) (Q : Finset \u03b9),\n  Pool.P0052.PassiveIter E C t \u03b8 R c Q m \u03c6 \u2192\n    SetLike.instMembership.mem Q c \u2192\n      Not (SetLike.instMembership.mem (Pool.P0042.iter (Pool.P0042.mstep E C t \u03b8 R) Q m \u03c6) c) \u2192\n        Exists fun F =>\n          And (Finset.instPartialOrder.le F Q)\n            (And (Not (SetLike.instMembership.mem F c)) (Pool.P0030.Covered E C t \u03b8 F c R))",
+   "stmt_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0030.Covered",
+    "Pool.P0042.iter",
+    "Pool.P0052.PassiveIter"
+   ],
+   "type_hash": "4187964536",
+   "value_hash": "1657383041"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.inP_mergeUpTo",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0061.InP",
+    "Pool.P0061.inP_mergeOne",
+    "Pool.P0052.mergeUpTo"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {a : Nat} (m : Nat) {P : Nat \u2192 Finset \u03b9} {f : \u03b9},\n  Pool.P0061.InP (Pool.P0052.mergeUpTo E C \u03b8 R K \u03c6 a m P) f \u2192 Pool.P0061.InP P f",
+   "stmt_deps": [
+    "Pool.P0061.InP",
+    "Pool.P0052.mergeUpTo"
+   ],
+   "type_hash": "26795305",
+   "value_hash": "3259502680"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.beforeMerge_succ",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0052.beforeMerge",
+    "Pool.P0052.mergeOne"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  (lev : Nat \u2192 Nat) {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} (a \u2113 : Nat),\n  Eq (Pool.P0052.beforeMerge E C \u03b8 R K lev \u03c9s \u03c6 a (instHAdd.hAdd \u2113 1))\n    (Pool.P0052.mergeOne E C \u03b8 R K \u03c6 a \u2113 (Pool.P0052.beforeMerge E C \u03b8 R K lev \u03c9s \u03c6 a \u2113))",
+   "stmt_deps": [
+    "Pool.P0052.beforeMerge",
+    "Pool.P0052.mergeOne"
+   ],
+   "type_hash": "3602749178",
+   "value_hash": "1556983886"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.inP_beforeMerge",
+   "external_refs": 16,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0061.inP_mergeUpTo",
+    "Pool.P0061.startPool",
+    "Pool.P0052.beforeMerge",
+    "Pool.P0061.InP"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  (lev : Nat \u2192 Nat) {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {a : Nat} (m : Nat) {f : \u03b9},\n  Pool.P0061.InP (Pool.P0052.beforeMerge E C \u03b8 R K lev \u03c9s \u03c6 a m) f \u2192\n    Pool.P0061.InP (Pool.P0061.startPool E C \u03b8 R K lev \u03c9s \u03c6 a) f",
+   "stmt_deps": [
+    "Pool.P0061.startPool",
+    "Pool.P0052.beforeMerge",
+    "Pool.P0061.InP"
+   ],
+   "type_hash": "2944491471",
+   "value_hash": "3461995373"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.cover_of_drop",
+   "external_refs": 106,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0061.beforeMerge_succ",
+    "Pool.P0042.mstep",
+    "Pool.P0030.Covered",
+    "Pool.P0042.iter",
+    "Pool.P0061.exists_drop",
+    "Pool.P0061.inP_beforeMerge",
+    "Pool.P0061.startPool",
+    "Pool.P0052.beforeMerge",
+    "Pool.P0061.cover_of_evicted",
+    "Pool.P0052.PassiveRun",
+    "Pool.P0061.InP",
+    "Pool.P0052.pools",
+    "Pool.P0052.mergeOne"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  (lev : Nat \u2192 Nat) {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {a : Nat} {c : \u03b9},\n  Pool.P0052.PassiveRun E C \u03b8 R K lev c \u03c9s \u03c6 \u2192\n    Pool.P0061.InP (Pool.P0061.startPool E C \u03b8 R K lev \u03c9s \u03c6 a) c \u2192\n      Not (Pool.P0061.InP (Pool.P0052.pools E C \u03b8 R K lev \u03c9s \u03c6 (instHAdd.hAdd a 1)) c) \u2192\n        Exists fun F =>\n          And (\u2200 (f : \u03b9), SetLike.instMembership.mem F f \u2192 Pool.P0061.InP (Pool.P0061.startPool E C \u03b8 R K lev \u03c9s \u03c6 a) f)\n            (And (Not (SetLike.instMembership.mem F c)) (Pool.P0030.Covered E C (instHAdd.hAdd a 1) \u03b8 F c R))",
+   "stmt_deps": [
+    "Pool.P0030.Covered",
+    "Pool.P0061.startPool",
+    "Pool.P0052.PassiveRun",
+    "Pool.P0061.InP",
+    "Pool.P0052.pools"
+   ],
+   "type_hash": "4220372447",
+   "value_hash": "3946139092"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.inP_interval",
+   "external_refs": 98,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [
+    "Pool.P0061.inP_startPool",
+    "Pool.P0061.inP_pools_succ",
+    "Pool.P0061.startPool",
+    "Pool.P0061.InP",
+    "Pool.P0052.pools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (\u03b8 : Real) (R K : Nat)\n  (lev : Nat \u2192 Nat) {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {f : \u03b9} (d a : Nat),\n  Eq (instHSub.hSub a (E f)) d \u2192\n    Pool.P0061.InP (Pool.P0061.startPool E C \u03b8 R K lev \u03c9s \u03c6 a) f \u2192\n      \u2200 (u : Nat),\n        instLENat.le (E f) u \u2192 instLENat.le u a \u2192 Pool.P0061.InP (Pool.P0061.startPool E C \u03b8 R K lev \u03c9s \u03c6 u) f",
+   "stmt_deps": [
+    "Pool.P0061.startPool",
+    "Pool.P0061.InP"
+   ],
+   "type_hash": "61005051",
+   "value_hash": "3941248742"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0061.exists_drop",
+   "external_refs": 73,
+   "kind": "theorem",
+   "module": "Pool.P0061.Process",
+   "proof_deps": [],
+   "statement": "\u2200 (P : Nat \u2192 Prop),\n  P 0 \u2192 \u2200 (N : Nat), Not (P N) \u2192 Exists fun \u2113 => And (instLTNat.lt \u2113 N) (And (P \u2113) (Not (P (instHAdd.hAdd \u2113 1))))",
+   "stmt_deps": [],
+   "type_hash": "2172093549",
+   "value_hash": "1685643752"
+  }
+ ],
+ "lines": 394,
+ "modules": [
+  "Pool.P0061.Chain",
+  "Pool.P0061.Process"
+ ],
+ "pr": "P0061",
+ "replay": {
+  "Pool.P0061.Chain": {
+   "constants": 14,
+   "ok": true,
+   "replay": "Pool.P0061.Chain"
+  },
+  "Pool.P0061.Process": {
+   "constants": 27,
+   "ok": true,
+   "replay": "Pool.P0061.Process"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793762803.4235425,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 39.5,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0061-revision-73b9ed/ws"
+}

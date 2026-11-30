@@ -1,0 +1,213 @@
+=== Gate report for P0052 (pool HEAD ecfa68cf8a; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, PoolProcess.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (32; statements printed without notations; axioms walked):
+  [def] Pool.P0052.mergeUpTo   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          (ι → Nat) →
+            (ι → Nat → Real) →
+              Real → Nat → (K : Nat) → (Nat → Nat → Fin K → ι → Bool) → Nat → Nat → (Nat → Finset ι) → Nat → Finset ι
+  [theorem] Pool.P0052.mem_mstep_of_false   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real) (R : Nat) [Fintype ι]
+        (c : ι) (y y' : ι → Bool),
+        Eq (y c) Bool.false →
+          Pool.P0052.AgreeOff c y y' →
+            ∀ (Q : Finset ι),
+              Iff (SetLike.instMembership.mem (Pool.P0042.mstep E C t θ R Q y) c)
+                (And (SetLike.instMembership.mem Q c) (Not (Pool.P0030.Covered E C t θ (Pool.P0034.Fof (Q.erase c) y') c R)))
+  [theorem] Pool.P0052.mergeUpTo_succ_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [Fintype ι] (K : Nat)
+        (φ : Nat → Nat → Fin K → ι → Bool) (a m : Nat) (P : Nat → Finset ι),
+        Eq (Pool.P0052.mergeUpTo E C θ R K φ a (instHAdd.hAdd m 1) P)
+          (Pool.P0052.mergeOne E C θ R K φ a (instHAdd.hAdd m 1) (Pool.P0052.mergeUpTo E C θ R K φ a m P))
+  [theorem] Pool.P0052.mergeUpTo_erase_of_passive   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [Fintype ι] (K : Nat)
+        (c : ι) (φ φ' : Nat → Nat → Fin K → ι → Bool),
+        (∀ (a ℓ : Nat) (k : Fin K), Pool.P0052.AgreeOff c (φ a ℓ k) (φ' a ℓ k)) →
+          ∀ (a : Nat) (P : Nat → Finset ι) (m : Nat),
+            (∀ (m' : Nat),
+                instLENat.le m' m →
+                  Pool.P0052.PassiveIter E C (instHAdd.hAdd a 1) θ R c
+                    (Finset.instUnion.union (Pool.P0052.stage E C θ R K φ a P m' (instHAdd.hAdd m' 1))
+                      (Pool.P0052.stage E C θ R K φ a P m' m'))
+                    K (φ a m')) →
+              ∀ (j : Nat),
+                Eq ((Pool.P0052.mergeUpTo E C θ R K φ a m P j).erase c)
+                  (Pool.P0052.mergeUpTo E C θ R K φ' a m (fun i => (P i).erase c) j)
+  [def] Pool.P0052.AgreeOff   axioms: none
+      {ι : Type u_1} → ι → (ι → Bool) → (ι → Bool) → Prop
+  [def] Pool.P0052.PassiveRun   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          (ι → Nat) →
+            (ι → Nat → Real) →
+              Real → Nat → [Fintype ι] → (K : Nat) → (Nat → Nat) → ι → (ι → Bool) → (Nat → Nat → Fin K → ι → Bool) → Prop
+  [theorem] Pool.P0052.beforeMerge_eq_stage   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [inst_1 : Fintype ι]
+        (K : Nat) (lev : Nat → Nat) (ωs : ι → Bool) (φ : Nat → Nat → Fin K → ι → Bool) (a ℓ : Nat),
+        Eq (Pool.P0052.beforeMerge E C θ R K lev ωs φ a ℓ)
+          (Pool.P0052.stage E C θ R K φ a
+            (Function.update (Pool.P0052.pools E C θ R K lev ωs φ a) 0
+              (Finset.instUnion.union (Pool.P0052.pools E C θ R K lev ωs φ a 0) (Pool.P0052.newAt E ωs a)))
+            ℓ)
+  [theorem] Pool.P0052.mstep_erase   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real) (R : Nat) (c : ι)
+        (y y' : ι → Bool),
+        Eq (y c) Bool.false →
+          Pool.P0052.AgreeOff c y y' →
+            ∀ (Q : Finset ι), Eq ((Pool.P0042.mstep E C t θ R Q y).erase c) (Pool.P0042.mstep E C t θ R (Q.erase c) y')
+  [theorem] Pool.P0052.passiveIter_of_false   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real) (R : Nat) [Fintype ι]
+        (c : ι) (Q : Finset ι) (m : Nat) (φ : Fin m → ι → Bool),
+        (∀ (k : Fin m), Eq (φ k c) Bool.false) → Pool.P0052.PassiveIter E C t θ R c Q m φ
+  [theorem] Pool.P0052.passiveRun_of_false   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [inst_1 : Fintype ι]
+        (K : Nat) (lev : Nat → Nat) (c : ι) (ωs : ι → Bool) (φ : Nat → Nat → Fin K → ι → Bool),
+        (∀ (a ℓ : Nat) (k : Fin K), Eq (φ a ℓ k c) Bool.false) → Pool.P0052.PassiveRun E C θ R K lev c ωs φ
+  [theorem] Pool.P0052.newAt_erase   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) [inst_1 : Fintype ι] (c : ι) (ωs ωs' : ι → Bool),
+        Pool.P0052.AgreeOff c ωs ωs' →
+          Eq (ωs' c) Bool.false → ∀ (a : Nat), Eq ((Pool.P0052.newAt E ωs a).erase c) (Pool.P0052.newAt E ωs' a)
+  [def] Pool.P0052.GoodRun   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          (ι → Nat) →
+            (ι → Nat → Real) →
+              Real →
+                Nat →
+                  [Fintype ι] →
+                    (K : Nat) → (Nat → Nat) → (ι → Bool) → (Nat → Nat → Fin K → ι → Bool) → Nat → Nat → Real → Real → Prop
+  [theorem] Pool.P0052.iter_erase_of_passive   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real) (R : Nat) [Fintype ι]
+        (c : ι) (m : Nat) (φ φ' : Fin m → ι → Bool) (Q : Finset ι),
+        Pool.P0052.PassiveIter E C t θ R c Q m φ →
+          (∀ (k : Fin m), Pool.P0052.AgreeOff c (φ k) (φ' k)) →
+            Eq ((Pool.P0042.iter (Pool.P0042.mstep E C t θ R) Q m φ).erase c)
+              (Pool.P0042.iter (Pool.P0042.mstep E C t θ R) (Q.erase c) m φ')
+  [theorem] Pool.P0052.erase_update   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : DecidableEq ι] (c : ι) (P : Nat → Finset ι) (j : Nat) (X : Finset ι) (j' : Nat),
+        Eq ((Function.update P j X j').erase c) (Function.update (fun i => (P i).erase c) j (X.erase c) j')
+  [theorem] Pool.P0052.pools_card_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [inst_1 : Fintype ι]
+        (K : Nat) (lev : Nat → Nat) (ωs : ι → Bool) (φ : Nat → Nat → Fin K → ι → Bool) (NE s0 : Nat) (M0 ρ S : Real),
+        Real.instLE.le 0 ρ →
+          Pool.P0052.GoodRun E C θ R K lev ωs φ NE s0 M0 ρ →
+            Real.instLE.le M0 S →
+              Real.instLE.le s0.cast S →
+                Real.instLE.le (instHMul.hMul ρ (instHMul.hMul 2 S)) S →
+                  ∀ (a : Nat),
+                    instLENat.le a NE → ∀ (ℓ : Nat), Real.instLE.le (Pool.P0052.pools E C θ R K lev ωs φ a ℓ).card.cast S
+  [theorem] Pool.P0052.mergeUpTo_erase   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [Fintype ι] (K : Nat)
+        (c : ι) (φ φ' : Nat → Nat → Fin K → ι → Bool),
+        (∀ (a ℓ : Nat) (k : Fin K), Eq (φ a ℓ k c) Bool.false) →
+          (∀ (a ℓ : Nat) (k : Fin K), Pool.P0052.AgreeOff c (φ a ℓ k) (φ' a ℓ k)) →
+            ∀ (a m : Nat) (P : Nat → Finset ι) (j : Nat),
+              Eq ((Pool.P0052.mergeUpTo E C θ R K φ a m P j).erase c)
+                (Pool.P0052.mergeUpTo E C θ R K φ' a m (fun i => (P i).erase c) j)
+  [theorem] Pool.P0052.iter_erase   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real) (R : Nat) (c : ι)
+        (K : Nat) (φ φ' : Fin K → ι → Bool),
+        (∀ (k : Fin K), Eq (φ k c) Bool.false) →
+          (∀ (k : Fin K), Pool.P0052.AgreeOff c (φ k) (φ' k)) →
+            ∀ (Q : Finset ι),
+              Eq ((Pool.P0042.iter (Pool.P0042.mstep E C t θ R) Q K φ).erase c)
+                (Pool.P0042.iter (Pool.P0042.mstep E C t θ R) (Q.erase c) K φ')
+  [def] Pool.P0052.pools   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          (ι → Nat) →
+            (ι → Nat → Real) →
+              Real →
+                Nat →
+                  [Fintype ι] → (K : Nat) → (Nat → Nat) → (ι → Bool) → (Nat → Nat → Fin K → ι → Bool) → Nat → Nat → Finset ι
+  [def] Pool.P0052.mergeOne   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          (ι → Nat) →
+            (ι → Nat → Real) →
+              Real → Nat → (K : Nat) → (Nat → Nat → Fin K → ι → Bool) → Nat → Nat → (Nat → Finset ι) → Nat → Finset ι
+  [theorem] Pool.P0052.mergeOne_erase   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [Fintype ι] (K : Nat)
+        (c : ι) (φ φ' : Nat → Nat → Fin K → ι → Bool),
+        (∀ (a ℓ : Nat) (k : Fin K), Eq (φ a ℓ k c) Bool.false) →
+          (∀ (a ℓ : Nat) (k : Fin K), Pool.P0052.AgreeOff c (φ a ℓ k) (φ' a ℓ k)) →
+            ∀ (a ℓ : Nat) (P : Nat → Finset ι) (j : Nat),
+              Eq ((Pool.P0052.mergeOne E C θ R K φ a ℓ P j).erase c)
+                (Pool.P0052.mergeOne E C θ R K φ' a ℓ (fun i => (P i).erase c) j)
+  [def] Pool.P0052.PassiveIter   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          (ι → Nat) → (ι → Nat → Real) → Nat → Real → Nat → ι → Finset ι → (m : Nat) → (Fin m → ι → Bool) → Prop
+  [theorem] Pool.P0052.pools_erase_of_passive   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [inst_1 : Fintype ι]
+        (K : Nat) (lev : Nat → Nat) (c : ι) (ωs ωs' : ι → Bool),
+        Pool.P0052.AgreeOff c ωs ωs' →
+          Eq (ωs' c) Bool.false →
+            ∀ (φ φ' : Nat → Nat → Fin K → ι → Bool),
+              Pool.P0052.PassiveRun E C θ R K lev c ωs φ →
+                (∀ (a ℓ : Nat) (k : Fin K), Pool.P0052.AgreeOff c (φ a ℓ k) (φ' a ℓ k)) →
+                  ∀ (a ℓ : Nat),
+                    Eq ((Pool.P0052.pools E C θ R K lev ωs φ a ℓ).erase c) (Pool.P0052.pools E C θ R K lev ωs' φ' a ℓ)
+  [def] Pool.P0052.newAt   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → [Fintype ι] → (ι → Bool) → Nat → Finset ι
+  [theorem] Pool.P0052.mstep_erase_of_mem   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real) (R : Nat) [Fintype ι]
+        (c : ι) (y y' : ι → Bool) (Q : Finset ι),
+        (SetLike.instMembership.mem Q c → Eq (y c) Bool.false) →
+          Pool.P0052.AgreeOff c y y' →
+            Eq ((Pool.P0042.mstep E C t θ R Q y).erase c) (Pool.P0042.mstep E C t θ R (Q.erase c) y')
+  [def] Pool.P0052.beforeMerge   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          (ι → Nat) →
+            (ι → Nat → Real) →
+              Real →
+                Nat →
+                  [Fintype ι] →
+                    (K : Nat) → (Nat → Nat) → (ι → Bool) → (Nat → Nat → Fin K → ι → Bool) → Nat → Nat → Nat → Finset ι
+  [theorem] Pool.P0052.mergeOne_erase_of_passive   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [Fintype ι] (K : Nat)
+        (c : ι) (φ φ' : Nat → Nat → Fin K → ι → Bool),
+        (∀ (a ℓ : Nat) (k : Fin K), Pool.P0052.AgreeOff c (φ a ℓ k) (φ' a ℓ k)) →
+          ∀ (a ℓ : Nat) (P : Nat → Finset ι),
+            Pool.P0052.PassiveIter E C (instHAdd.hAdd a 1) θ R c (Finset.instUnion.union (P (instHAdd.hAdd ℓ 1)) (P ℓ)) K
+                (φ a ℓ) →
+              ∀ (j : Nat),
+                Eq ((Pool.P0052.mergeOne E C θ R K φ a ℓ P j).erase c)
+                  (Pool.P0052.mergeOne E C θ R K φ' a ℓ (fun i => (P i).erase c) j)
+  [def] Pool.P0052.stage   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          (ι → Nat) →
+            (ι → Nat → Real) →
+              Real → Nat → (K : Nat) → (Nat → Nat → Fin K → ι → Bool) → Nat → (Nat → Finset ι) → Nat → Nat → Finset ι
+  [theorem] Pool.P0052.update_card_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (P : Nat → Finset ι) (j : Nat) (X : Finset ι) (S : Real),
+        (∀ (i : Nat), Real.instLE.le (P i).card.cast S) →
+          Real.instLE.le X.card.cast S → ∀ (i : Nat), Real.instLE.le (Function.update P j X i).card.cast S
+  [theorem] Pool.P0052.pools_erase   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [inst_1 : Fintype ι]
+        (K : Nat) (lev : Nat → Nat) (c : ι) (ωs ωs' : ι → Bool),
+        Pool.P0052.AgreeOff c ωs ωs' →
+          Eq (ωs' c) Bool.false →
+            ∀ (φ φ' : Nat → Nat → Fin K → ι → Bool),
+              (∀ (a ℓ : Nat) (k : Fin K), Eq (φ a ℓ k c) Bool.false) →
+                (∀ (a ℓ : Nat) (k : Fin K), Pool.P0052.AgreeOff c (φ a ℓ k) (φ' a ℓ k)) →
+                  ∀ (a ℓ : Nat),
+                    Eq ((Pool.P0052.pools E C θ R K lev ωs φ a ℓ).erase c) (Pool.P0052.pools E C θ R K lev ωs' φ' a ℓ)
+  [theorem] Pool.P0052.mergeUpTo_zero_level   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [Fintype ι] (K : Nat)
+        (φ : Nat → Nat → Fin K → ι → Bool) (a m : Nat) (P : Nat → Finset ι),
+        Eq (Pool.P0052.mergeUpTo E C θ R K φ a m P 0) Finset.instEmptyCollection.emptyCollection
+  [theorem] Pool.P0052.Fof_erase   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : DecidableEq ι] (c : ι) (y y' : ι → Bool),
+        Eq (y c) Bool.false →
+          Pool.P0052.AgreeOff c y y' → ∀ (Q : Finset ι), Eq (Pool.P0034.Fof Q y) (Pool.P0034.Fof (Q.erase c) y')
+  [theorem] Pool.P0052.pools_zero_level   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (θ : Real) (R : Nat) [inst_1 : Fintype ι]
+        (K : Nat) (lev : Nat → Nat) (ωs : ι → Bool) (φ : Nat → Nat → Fin K → ι → Bool) (a : Nat),
+        Eq (Pool.P0052.pools E C θ R K lev ωs φ a 0) Finset.instEmptyCollection.emptyCollection
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

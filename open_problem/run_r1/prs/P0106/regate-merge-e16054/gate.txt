@@ -1,0 +1,38 @@
+=== Gate report for P0106 (pool HEAD d631e8d5cc; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: MemThreshold.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (10; statements printed without notations; axioms walked):
+  [theorem] Pool.P0106.exists_regret_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (M : Pool.P0001.Machine n) (T : Nat),
+        Exists fun ℓ =>
+          Real.instLE.le (instHMul.hMul T.cast (instHSub.hSub 1 (instHDiv.hDiv (Fintype.card M.State).cast n.cast)))
+            (Pool.P0001.regret M ℓ T)
+  [theorem] Pool.P0106.cumLoss_oneGood_self   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (j : Fin n) (T : Nat), Eq (Pool.P0001.cumLoss (Pool.P0106.oneGood j) T j) 0
+  [theorem] Pool.P0106.exists_regret_ge_half   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (M : Pool.P0001.Machine n),
+        Real.instLE.le M.memBits (instHSub.hSub (Real.logb 2 n.cast) 1) →
+          ∀ (T : Nat), Exists fun ℓ => Real.instLE.le (instHDiv.hDiv T.cast 2) (Pool.P0001.regret M ℓ T)
+  [theorem] Pool.P0106.armDist_le_sum_act   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (j : Fin n),
+        ENNReal.instLE.le (PMF.instFunLike.coe (M.armDist ℓ t) j) (Finset.univ.sum fun s => PMF.instFunLike.coe (M.act t s) j)
+  [theorem] Pool.P0106.sum_armDist_oneGood_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (t : Nat),
+        Real.instLE.le (Finset.univ.sum fun j => (PMF.instFunLike.coe (M.armDist (Pool.P0106.oneGood j) t) j).toReal)
+          (Fintype.card M.State).cast
+  [theorem] Pool.P0106.sum_toReal_pmf   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (p : PMF α), Eq (Finset.univ.sum fun a => (PMF.instFunLike.coe p a).toReal) 1
+  [theorem] Pool.P0106.sum_regret_oneGood_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat),
+        Real.instLE.le (instHMul.hMul T.cast (instHSub.hSub n.cast (Fintype.card M.State).cast))
+          (Finset.univ.sum fun j => Pool.P0001.regret M (Pool.P0106.oneGood j) T)
+  [def] Pool.P0106.oneGood   axioms: none
+      {n : Nat} → Fin n → Pool.P0001.LossSeq n
+  [theorem] Pool.P0106.bestLoss_oneGood   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (j : Fin n) (T : Nat), Eq (Pool.P0001.bestLoss (Pool.P0106.oneGood j) T) 0
+  [theorem] Pool.P0106.expLoss_oneGood   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (j : Fin n) (t : Nat),
+        Eq (M.expLoss (Pool.P0106.oneGood j) t)
+          (instHSub.hSub 1 (PMF.instFunLike.coe (M.armDist (Pool.P0106.oneGood j) t) j).toReal)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

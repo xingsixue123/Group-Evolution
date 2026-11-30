@@ -1,0 +1,16 @@
+#!/bin/bash
+# Container entry: point the workspace's Lean packages at the prebuilt ones in the image, then run the command.
+# Writes under /opt/proj land in this container's own copy-on-write layer and vanish with it.
+set -e
+if [ -f /workspace/lakefile.toml ]; then
+  mkdir -p /workspace/.lake
+  ln -sfn /opt/proj/.lake/packages /workspace/.lake/packages
+fi
+exec "$@"
+
+total 8
+drwxr-xr-x 2 <uid>  999 4096 Nov  6 02:50 .
+drwxr-xr-x 4 <uid> 1313 4096 Nov  6 02:50 ..
+lrwxrwxrwx 1 <uid>  999   24 Nov  6 02:50 packages -> /opt/proj/.lake/packages
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+Lake version 5.0.0-src+b35cb10 (Lean version 4.36.0-rc2)

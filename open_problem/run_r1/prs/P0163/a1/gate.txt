@@ -1,0 +1,205 @@
+=== Gate report for P0163 (pool HEAD 8e48a0aa80; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: MultiSlot.lean, PR.md, SlotLaw.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (25; statements printed without notations; axioms walked):
+  [theorem] Pool.P0163.mcompat_of_some   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} {s : Nat} [Fintype I] (oA oB : Fin s → Option I),
+        (∀ (x : I),
+            Eq (Finset.filter (fun y => Eq (oA y) (Option.some x)) Finset.univ).card
+              (Finset.filter (fun y => Eq (oB y) (Option.some x)) Finset.univ).card) →
+          Pool.P0163.MCompat oA oB
+  [def] Pool.P0163.MCompat   axioms: propext, Quot.sound, Classical.choice
+      {I : Type u_1} → {s : Nat} → (Fin s → Option I) → (Fin s → Option I) → Prop
+  [theorem] Pool.P0163.sum_run_slots_m   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} {s : Nat} {S : Type u_2} {Z : Type u_3} [inst : Fintype Z] (ν : Z → Real)
+        (next : Nat → S → Option I → Z → S) (oA oB : S → Fin s → Option I),
+        (∀ (st : S), Pool.P0163.MCompat (oA st) (oB st)) →
+          ∀ (s0 : S) (T : Nat) (f : S → Real),
+            Eq
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun yz => instHDiv.hDiv (ν yz.snd) s.cast) ω)
+                  (f (Pool.P0070.run (fun u st yz => next u st (oB st yz.fst) yz.snd) s0 T ω)))
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun yz => instHDiv.hDiv (ν yz.snd) s.cast) ω)
+                  (f (Pool.P0070.run (fun u st yz => next u st (oA st yz.fst) yz.snd) s0 T ω)))
+  [theorem] Pool.P0163.mcompat_of_perm   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} {s : Nat} (oA oB : Fin s → Option I) (π : Equiv.Perm (Fin s)),
+        (∀ (y : Fin s), Eq (oB y) (oA (EquivLike.toFunLike.coe π y))) → Pool.P0163.MCompat oA oB
+  [theorem] Pool.P0163.exists_perm_m   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} {s : Nat} (oA oB : Fin s → Option I),
+        Pool.P0163.MCompat oA oB → Exists fun τ => ∀ (y : Fin s), Eq (oA (EquivLike.toFunLike.coe τ y)) (oB y)
+  [theorem] Pool.P0163.mcompat_of_compat   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_1} {s : Nat} (oA oB : Fin s → Option I), Pool.P0070.Compat oA oB → Pool.P0163.MCompat oA oB
+  [def] Pool.P0163.obsStepG   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              {σ : Type u_2} →
+                                (Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Option ι → Prod (ι → Real) σ) →
+                                  (ι → Bool) →
+                                    (Nat → Nat → Nat → Fin K → ι → Bool) →
+                                      Nat → Pool.P0156.GSt ι σ → Option ι → Pool.P0156.GSt ι σ
+  [def] Pool.P0163.trajG   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              {σ : Type u_2} →
+                                (s : Nat) →
+                                  (Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Option ι → Prod (ι → Real) σ) →
+                                    σ →
+                                      (ι → Bool) →
+                                        (Nat → Nat → Nat → Fin K → ι → Bool) →
+                                          (Nat → Finset ι → Fin s → Option ι) → Nat → (Nat → Fin s) → Nat → Pool.P0156.GSt ι σ
+  [theorem] Pool.P0163.traj_law_m   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) {σ : Type u_2} (s : Nat)
+        (U : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Option ι → Prod (ι → Real) σ) (aux0 : σ) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) (occA occB : Nat → Finset ι → Fin s → Option ι),
+        (∀ (a : Nat) (V : Finset ι), Pool.P0163.MCompat (occA a V) (occB a V)) →
+          ∀ (T : Nat) (f : (Nat → Pool.P0156.GSt ι σ) → Real),
+            Eq
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+                  (f (Pool.P0070.run (Pool.P0163.trStepG E thr0 θ R K D Lv Bt lev s U ωs φ occB) (Pool.P0163.tr0G aux0) T ω)))
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+                  (f (Pool.P0070.run (Pool.P0163.trStepG E thr0 θ R K D Lv Bt lev s U ωs φ occA) (Pool.P0163.tr0G aux0) T ω)))
+  [theorem] Pool.P0163.z_law_cap   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (D Lv s : Nat) (L : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) [inst_2 : NeZero s] (E thr0 : ι → Nat) (θ : Real) (R K : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin K → ι → Bool) (c : ι) (T : Nat)
+        (f : (Nat → Pool.P0156.GSt ι (Finset ι)) → Real),
+        Eq
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+              (f
+                (Pool.P0163.trajG E thr0 θ R K D Lv Bt lev s (Pool.P0163.zU D Lv s L rh)
+                  Finset.instEmptyCollection.emptyCollection ωs φ (fun x => Pool.P0111.capOcc s (Pool.P0095.occSort s)) T
+                  (Pool.P0105.extY s ω))))
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+              (f
+                (Pool.P0163.trajG E thr0 θ R K D Lv Bt lev s (Pool.P0163.zU D Lv s L rh)
+                  Finset.instEmptyCollection.emptyCollection ωs φ (fun x => Pool.P0111.capOcc s (Pool.P0095.occLast s c)) T
+                  (Pool.P0105.extY s ω))))
+  [theorem] Pool.P0163.gRun_congr_y   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) {σ : Type u_2} (s : Nat)
+        (U : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Option ι → Prod (ι → Real) σ) (aux0 : σ) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) (occ : Nat → Finset ι → Fin s → Option ι) {y y' : Nat → Fin s} (a : Nat),
+        (∀ (v : Nat), instLTNat.lt v a → Eq (y v) (y' v)) →
+          Eq (Pool.P0156.gRun E thr0 θ R K D Lv Bt lev (Pool.P0163.sUpd D Lv s U occ y) aux0 ωs φ a)
+            (Pool.P0156.gRun E thr0 θ R K D Lv Bt lev (Pool.P0163.sUpd D Lv s U occ y') aux0 ωs φ a)
+  [def] Pool.P0163.sUpd   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          Nat →
+            Nat →
+              {σ : Type u_2} →
+                (s : Nat) →
+                  (Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Option ι → Prod (ι → Real) σ) →
+                    (Nat → Finset ι → Fin s → Option ι) →
+                      (Nat → Fin s) → Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Prod (ι → Real) σ
+  [theorem] Pool.P0163.run_trStepG   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) {σ : Type u_2} (s : Nat)
+        (U : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Option ι → Prod (ι → Real) σ) (aux0 : σ) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) [inst_2 : NeZero s] (occ : Nat → Finset ι → Fin s → Option ι) (T : Nat)
+        (ω : Fin T → Fin s) (a : Nat),
+        Eq (Pool.P0070.run (Pool.P0163.trStepG E thr0 θ R K D Lv Bt lev s U ωs φ occ) (Pool.P0163.tr0G aux0) T ω a)
+          (Pool.P0156.gRun E thr0 θ R K D Lv Bt lev (Pool.P0163.sUpd D Lv s U occ (Pool.P0105.extY s ω)) aux0 ωs φ
+            (instMinNat.min a T))
+  [theorem] Pool.P0163.zUpd_eq_sUpd   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [Fintype ι] (D Lv s : Nat) (L : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (occ : Finset ι → Fin s → Option ι) (y : Nat → Fin s),
+        Eq (Pool.P0156.zUpd D Lv s L occ y rh) (Pool.P0163.sUpd D Lv s (Pool.P0163.zU D Lv s L rh) (fun x => occ) y)
+  [def] Pool.P0163.tr0G   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → {σ : Type u_2} → σ → Nat → Pool.P0156.GSt ι σ
+  [theorem] Pool.P0163.law_traj_m   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) {σ : Type u_2} (s : Nat)
+        (U : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Option ι → Prod (ι → Real) σ) (aux0 : σ) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) [inst_2 : NeZero s] (occA occB : Nat → Finset ι → Fin s → Option ι),
+        (∀ (a : Nat) (V : Finset ι), Pool.P0163.MCompat (occA a V) (occB a V)) →
+          ∀ (T : Nat) (f : (Nat → Pool.P0156.GSt ι σ) → Real),
+            Eq
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+                  (f (Pool.P0163.trajG E thr0 θ R K D Lv Bt lev s U aux0 ωs φ occB T (Pool.P0105.extY s ω))))
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+                  (f (Pool.P0163.trajG E thr0 θ R K D Lv Bt lev s U aux0 ωs φ occA T (Pool.P0105.extY s ω))))
+  [def] Pool.P0163.trStepG   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              {σ : Type u_2} →
+                                (s : Nat) →
+                                  (Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Option ι → Prod (ι → Real) σ) →
+                                    (ι → Bool) →
+                                      (Nat → Nat → Nat → Fin K → ι → Bool) →
+                                        (Nat → Finset ι → Fin s → Option ι) →
+                                          Nat → (Nat → Pool.P0156.GSt ι σ) → Fin s → Nat → Pool.P0156.GSt ι σ
+  [def] Pool.P0163.zU   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          Nat →
+            Nat →
+              Nat →
+                (Nat → ι → Real) →
+                  (Nat → ι → (Nat → Real) → Bool) →
+                    Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Option ι → Prod (ι → Real) (Finset ι)
+  [theorem] Pool.P0163.gRun_succ_obs   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) {σ : Type u_2} (s : Nat)
+        (U : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → σ → Option ι → Prod (ι → Real) σ) (aux0 : σ) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) (occ : Nat → Finset ι → Fin s → Option ι) (y : Nat → Fin s) (a : Nat),
+        Eq (Pool.P0156.gRun E thr0 θ R K D Lv Bt lev (Pool.P0163.sUpd D Lv s U occ y) aux0 ωs φ (instHAdd.hAdd a 1))
+          (Pool.P0163.obsStepG E thr0 θ R K D Lv Bt lev U ωs φ a
+            (Pool.P0156.gRun E thr0 θ R K D Lv Bt lev (Pool.P0163.sUpd D Lv s U occ y) aux0 ωs φ a)
+            (occ a
+              (Pool.P0095.members D Lv
+                (Pool.P0065.startPools E thr0 D Lv Bt ωs a
+                  (Pool.P0156.gRun E thr0 θ R K D Lv Bt lev (Pool.P0163.sUpd D Lv s U occ y) aux0 ωs φ a).pools))
+              (y a)))
+  [def] Pool.P0163.Tests.oC   axioms: propext
+      Fin 3 → Option Bool
+  [def] Pool.P0163.Tests.oB   axioms: propext
+      Fin 3 → Option Bool
+  [theorem] Pool.P0163.Tests.not_mcompat_AC   axioms: propext, Quot.sound, Classical.choice
+      Not (Pool.P0163.MCompat Pool.P0163.Tests.oA Pool.P0163.Tests.oC)
+  [theorem] Pool.P0163.Tests.mcompat_AB   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0163.MCompat Pool.P0163.Tests.oA Pool.P0163.Tests.oB
+  [def] Pool.P0163.Tests.oA   axioms: propext
+      Fin 3 → Option Bool
+  [theorem] Pool.P0163.Tests.not_compat_AA   axioms: propext
+      Not (Pool.P0070.Compat Pool.P0163.Tests.oA Pool.P0163.Tests.oA)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

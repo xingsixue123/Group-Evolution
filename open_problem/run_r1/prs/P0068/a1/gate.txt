@@ -1,0 +1,60 @@
+=== Gate report for P0068 (pool HEAD 72da7ba6ef; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Locality.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (11; statements printed without notations; axioms walked):
+  [theorem] Pool.P0068.pieceSum_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] {E : ι → Nat} {t : Nat} {C C' : ι → Nat → Real} {F : Finset ι} {S : Set Nat},
+        (∀ (g : ι), SetLike.instMembership.mem F g → Set.instMembership.mem S (E g)) →
+          Set.instMembership.mem S t →
+            Pool.P0068.AgreeOn E C C' F S →
+              ∀ (ch : List ι) (a : Nat),
+                Pool.P0030.ChainOK E t ch a →
+                  Set.instMembership.mem S a →
+                    (∀ (f : ι), List.instMembership.mem ch f → SetLike.instMembership.mem F f) →
+                      Eq (Pool.P0030.pieceSum E C t ch a) (Pool.P0030.pieceSum E C' t ch a)
+  [def] Pool.P0068.bp   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → Nat → Finset ι → Set Nat
+  [theorem] Pool.P0068.AgreeOn.mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] {E : ι → Nat} {C C' : ι → Nat → Real} {Q Q' : Finset ι} {S : Set Nat},
+        Pool.P0068.AgreeOn E C C' Q S → Finset.instPartialOrder.le Q' Q → Pool.P0068.AgreeOn E C C' Q' S
+  [theorem] Pool.P0068.covered_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] {E : ι → Nat} {t : Nat} (θ : Real) {C C' : ι → Nat → Real} {F : Finset ι} {j : ι}
+        {len : Nat} {S : Set Nat},
+        (∀ (g : ι), SetLike.instMembership.mem F g → Set.instMembership.mem S (E g)) →
+          Set.instMembership.mem S (E j) →
+            Set.instMembership.mem S t →
+              Pool.P0068.AgreeOn E C C' F S →
+                Eq (Pool.P0030.Lint C j (E j) t) (Pool.P0030.Lint C' j (E j) t) →
+                  Iff (Pool.P0030.Covered E C t θ F j len) (Pool.P0030.Covered E C' t θ F j len)
+  [theorem] Pool.P0068.AgreeOn.mono_set   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] {E : ι → Nat} {C C' : ι → Nat → Real} {Q : Finset ι} {S S' : Set Nat},
+        Pool.P0068.AgreeOn E C C' Q S → Set.instLE.le S' S → Pool.P0068.AgreeOn E C C' Q S'
+  [theorem] Pool.P0068.filterRound_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] {E : ι → Nat} {t : Nat} (θ : Real) {C C' : ι → Nat → Real} {Q F : Finset ι}
+        {len : Nat},
+        Finset.instPartialOrder.le F Q →
+          Pool.P0068.AgreeOn E C C' Q (Pool.P0068.bp E t Q) →
+            Eq (Pool.P0030.filterRound E C t θ Q F len) (Pool.P0030.filterRound E C' t θ Q F len)
+  [theorem] Pool.P0068.bp_mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] {E : ι → Nat} {t : Nat} {Q Q' : Finset ι},
+        Finset.instPartialOrder.le Q' Q → Set.instLE.le (Pool.P0068.bp E t Q') (Pool.P0068.bp E t Q)
+  [def] Pool.P0068.AgreeOn   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → (ι → Nat → Real) → (ι → Nat → Real) → Finset ι → Set Nat → Prop
+  [theorem] Pool.P0068.iter_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] {E : ι → Nat} {t : Nat} (θ : Real) [Fintype ι] {C C' : ι → Nat → Real} (L : Nat)
+        (Q : Finset ι),
+        Pool.P0068.AgreeOn E C C' Q (Pool.P0068.bp E t Q) →
+          ∀ (K : Nat) (φ : Fin K → ι → Bool),
+            Eq (Pool.P0042.iter (Pool.P0042.mstep E C t θ L) Q K φ) (Pool.P0042.iter (Pool.P0042.mstep E C' t θ L) Q K φ)
+  [theorem] Pool.P0068.mstep_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] {E : ι → Nat} {t : Nat} (θ : Real) [Fintype ι] {C C' : ι → Nat → Real} (L : Nat)
+        {Q : Finset ι} (y : ι → Bool),
+        Pool.P0068.AgreeOn E C C' Q (Pool.P0068.bp E t Q) →
+          Eq (Pool.P0042.mstep E C t θ L Q y) (Pool.P0042.mstep E C' t θ L Q y)
+  [theorem] Pool.P0068.pools_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] {E : ι → Nat} (θ : Real) [inst_1 : Fintype ι] {C C' : ι → Nat → Real},
+        (∀ (c : ι) (e₁ e₂ : Nat), instLENat.le (E c) e₁ → Eq (Pool.P0030.Lint C c e₁ e₂) (Pool.P0030.Lint C' c e₁ e₂)) →
+          ∀ (R K : Nat) (lev : Nat → Nat) (ωs : ι → Bool) (φ : Nat → Nat → Fin K → ι → Bool) (a : Nat),
+            Eq (Pool.P0052.pools E C θ R K lev ωs φ a) (Pool.P0052.pools E C' θ R K lev ωs φ a)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

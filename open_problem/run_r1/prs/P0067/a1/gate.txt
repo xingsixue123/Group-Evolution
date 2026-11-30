@@ -1,0 +1,82 @@
+=== Gate report for P0067 (pool HEAD a99b9dca22; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, SubFixed.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (10; statements printed without notations; axioms walked):
+  [theorem] Pool.P0067.closed_form   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n],
+        Real.instLE.le
+          (instHAdd.hAdd (instHMul.hMul (instHDiv.hDiv 1 (Pool.P0018.eta n T)) (Real.log n.cast))
+            (instHMul.hMul T.cast (Pool.P0018.δc n T)))
+          (instHAdd.hAdd
+            (instHMul.hMul (3 / 2)
+              (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast))
+                  (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1) (instHAdd.hAdd T.cast 1))).sqrt)
+            (1 / 2))
+  [theorem] Pool.P0067.exp3M_regret_prefix_sqrt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] {T : Nat} (ℓ : Pool.P0001.LossSeq n) {m : Nat},
+        instLENat.le m T →
+          Real.instLE.le (Pool.P0001.regret (Pool.P0018.exp3M n T) ℓ m)
+            (instHAdd.hAdd
+              (instHMul.hMul (3 / 2)
+                (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast))
+                    (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1) (instHAdd.hAdd T.cast 1))).sqrt)
+              (1 / 2))
+  [theorem] Pool.P0067.regret_Sub_exp3M   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] {γ : Real} (hγ : Real.instLT.lt 0 γ) (h1 : Real.instLE.le γ 1) (ℓ : Pool.P0001.LossSeq n)
+        (T H : Nat) {x : Real},
+        Real.instLE.le (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul γ T.cast) x)) (instHAdd.hAdd H.cast 1) →
+          Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub (Pool.P0018.exp3M n H) γ ⋯ h1) ℓ T)
+            (instHMul.hMul (instHDiv.hDiv 1 γ)
+              (instHAdd.hAdd
+                (instHAdd.hAdd
+                  (instHMul.hMul (3 / 2)
+                    (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast))
+                        (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1) (instHAdd.hAdd H.cast 1))).sqrt)
+                  (1 / 2))
+                (instHMul.hMul T.cast (Real.exp (Real.instNeg.neg x)))))
+  [theorem] Pool.P0067.regret_Sub_le_fixed   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (A : Pool.P0001.Machine n),
+        A.IsHomogeneous →
+          ∀ {γ : Real} (hγ : Real.instLT.lt 0 γ) (h1 : Real.instLE.le γ 1) (ℓ : Pool.P0001.LossSeq n) (T H : Nat) (ρ : Real),
+            Real.instLE.le 0 ρ →
+              (∀ (ℓ' : Pool.P0001.LossSeq n) (m : Nat),
+                  instLENat.le m T → instLENat.le m H → Real.instLE.le (Pool.P0001.regret A ℓ' m) ρ) →
+                Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub A γ ⋯ h1) ℓ T)
+                  (instHMul.hMul (instHDiv.hDiv 1 γ)
+                    (instHAdd.hAdd ρ
+                      (instHMul.hMul T.cast
+                        (instHDiv.hDiv (instHPow.hPow (instHAdd.hAdd 1 γ) T) (instHPow.hPow 2 (instHAdd.hAdd H 1))))))
+  [theorem] Pool.P0067.δc_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [NeZero n], Real.instLE.le 0 (Pool.P0018.δc n T)
+  [theorem] Pool.P0067.tail_le_exp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {γ : Real},
+        Real.instLE.le 0 γ →
+          ∀ (T H : Nat) {x : Real},
+            Real.instLE.le (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul γ T.cast) x)) (instHAdd.hAdd H.cast 1) →
+              Real.instLE.le (instHDiv.hDiv (instHPow.hPow (instHAdd.hAdd 1 γ) T) (instHPow.hPow 2 (instHAdd.hAdd H 1)))
+                (Real.exp (Real.instNeg.neg x))
+  [theorem] Pool.P0067.exp3M_regret_prefix   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] {T : Nat} (ℓ : Pool.P0001.LossSeq n) {m : Nat},
+        instLENat.le m T →
+          Real.instLE.le (Pool.P0001.regret (Pool.P0018.exp3M n T) ℓ m)
+            (instHAdd.hAdd (instHMul.hMul (instHDiv.hDiv 1 (Pool.P0018.eta n T)) (Real.log n.cast))
+              (instHMul.hMul m.cast (Pool.P0018.δc n T)))
+  [theorem] Pool.P0067.sum_wt_two_pow   axioms: propext, Quot.sound, Classical.choice
+      ∀ (γ : Real) (T : Nat),
+        Eq
+          (Finset.univ.sum fun F => instHMul.hMul (Pool.P0055.wt γ F) (instHPow.hPow 2 (Pool.P0055.cnt (Pool.P0055.ext F) T)))
+          (instHPow.hPow (instHAdd.hAdd 1 γ) T)
+  [theorem] Pool.P0067.sum_wt_cnt_gt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {γ : Real},
+        Real.instLE.le 0 γ →
+          Real.instLE.le γ 1 →
+            ∀ (T H : Nat),
+              Real.instLE.le
+                (Finset.univ.sum fun F =>
+                  instHMul.hMul (Pool.P0055.wt γ F) (ite (instLTNat.lt H (Pool.P0055.cnt (Pool.P0055.ext F) T)) 1 0))
+                (instHDiv.hDiv (instHPow.hPow (instHAdd.hAdd 1 γ) T) (instHPow.hPow 2 (instHAdd.hAdd H 1)))
+  [theorem] Pool.P0067.cnt_congr   axioms: propext, Quot.sound
+      ∀ {f g : Nat → Bool} (t : Nat),
+        (∀ (k : Nat), instLTNat.lt k t → Eq (f k) (g k)) → Eq (Pool.P0055.cnt f t) (Pool.P0055.cnt g t)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

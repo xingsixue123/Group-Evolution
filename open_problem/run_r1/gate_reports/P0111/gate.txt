@@ -1,0 +1,177 @@
+=== Gate report for P0111 (pool HEAD bf3ea0a0ba; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: FOLaw.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (19; statements printed without notations; axioms walked):
+  [theorem] Pool.P0111.wgt_eq_wR   axioms: propext, Quot.sound, Classical.choice
+      ∀ {s : Nat} (ν : PMF (Fin s)),
+        (∀ (z : Fin s), Eq (PMF.instFunLike.coe ν z).toReal (instHDiv.hDiv 1 s.cast)) →
+          ∀ {T : Nat} (ω : Fin T → Fin s), Eq (Pool.P0092.wgt ν ω) (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+  [theorem] Pool.P0111.foRun_succ_obs   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) (s : Nat) (L : Nat → ι → Real) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) (occ : Finset ι → Fin s → Option ι) (y : Nat → Fin s) (a : Nat),
+        Eq (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L occ ωs φ y (instHAdd.hAdd a 1))
+          (Pool.P0111.obsStep E thr0 θ R K D Lv Bt lev s L ωs φ a (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L occ ωs φ y a)
+            (occ (Pool.P0111.Vst E thr0 D Lv Bt ωs a (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L occ ωs φ y a)) (y a)))
+  [def] Pool.P0111.traj   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              (s : Nat) →
+                                (Nat → ι → Real) →
+                                  (ι → Bool) →
+                                    (Nat → Nat → Nat → Fin K → ι → Bool) →
+                                      (Finset ι → Fin s → Option ι) → Nat → (Nat → Fin s) → Nat → Pool.P0095.FOSt ι
+  [def] Pool.P0111.Vst   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] → (ι → Nat) → (ι → Nat) → Nat → Nat → (Nat → Nat) → (ι → Bool) → Nat → Pool.P0095.FOSt ι → Finset ι
+  [theorem] Pool.P0111.traj_cap   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) (s : Nat) (L : Nat → ι → Real) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) (occ : Finset ι → Fin s → Option ι) (T : Nat) (y : Nat → Fin s),
+        And
+          (Iff
+            (Pool.P0111.NoOverflow E thr0 D Lv Bt s ωs T
+              (Pool.P0111.traj E thr0 θ R K D Lv Bt lev s L ωs φ (Pool.P0111.capOcc s occ) T y))
+            (Pool.P0111.NoOverflow E thr0 D Lv Bt s ωs T (Pool.P0111.traj E thr0 θ R K D Lv Bt lev s L ωs φ occ T y)))
+          (Pool.P0111.NoOverflow E thr0 D Lv Bt s ωs T (Pool.P0111.traj E thr0 θ R K D Lv Bt lev s L ωs φ occ T y) →
+            Eq (Pool.P0111.traj E thr0 θ R K D Lv Bt lev s L ωs φ (Pool.P0111.capOcc s occ) T y)
+              (Pool.P0111.traj E thr0 θ R K D Lv Bt lev s L ωs φ occ T y))
+  [theorem] Pool.P0111.listOcc_eq_some   axioms: propext
+      ∀ {α : Type u_2} {s : Nat} {Lst : List α} {y : Fin s} {x : α},
+        Eq (Pool.P0111.listOcc s Lst y) (Option.some x) →
+          Exists fun h' => Eq (List.instGetElemNatLtLength.getElem Lst y.val h') x
+  [theorem] Pool.P0111.law_occSort_occLast   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) (s : Nat) (L : Nat → ι → Real) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) [inst_2 : NeZero s] (c : ι) (T : Nat) (G : (Nat → Pool.P0095.FOSt ι) → Prop),
+        Eq
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+              (ite
+                (And
+                  (Pool.P0111.NoOverflow E thr0 D Lv Bt s ωs T
+                    (Pool.P0111.traj E thr0 θ R K D Lv Bt lev s L ωs φ (Pool.P0095.occSort s) T (Pool.P0105.extY s ω)))
+                  (G (Pool.P0111.traj E thr0 θ R K D Lv Bt lev s L ωs φ (Pool.P0095.occSort s) T (Pool.P0105.extY s ω))))
+                1 0))
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+              (ite
+                (And
+                  (Pool.P0111.NoOverflow E thr0 D Lv Bt s ωs T
+                    (Pool.P0111.traj E thr0 θ R K D Lv Bt lev s L ωs φ (Pool.P0095.occLast s c) T (Pool.P0105.extY s ω)))
+                  (G (Pool.P0111.traj E thr0 θ R K D Lv Bt lev s L ωs φ (Pool.P0095.occLast s c) T (Pool.P0105.extY s ω))))
+                1 0))
+  [theorem] Pool.P0111.foRun_cap_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) (s : Nat) (L : Nat → ι → Real) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) (occ : Finset ι → Fin s → Option ι) (y : Nat → Fin s) (a : Nat),
+        (∀ (u : Nat),
+            instLTNat.lt u a →
+              instLENat.le
+                (Pool.P0111.Vst E thr0 D Lv Bt ωs u (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L occ ωs φ y u)).card s) →
+          Eq (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L (Pool.P0111.capOcc s occ) ωs φ y a)
+            (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L occ ωs φ y a)
+  [theorem] Pool.P0111.foRun_cap_eq'   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) (s : Nat) (L : Nat → ι → Real) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) (occ : Finset ι → Fin s → Option ι) (y : Nat → Fin s) (a : Nat),
+        (∀ (u : Nat),
+            instLTNat.lt u a →
+              instLENat.le
+                (Pool.P0111.Vst E thr0 D Lv Bt ωs u
+                    (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L (Pool.P0111.capOcc s occ) ωs φ y u)).card
+                s) →
+          Eq (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L (Pool.P0111.capOcc s occ) ωs φ y a)
+            (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L occ ωs φ y a)
+  [theorem] Pool.P0111.compat_cap   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (s : Nat) (c : ι) (V : Finset ι),
+        Pool.P0070.Compat (Pool.P0111.capOcc s (Pool.P0095.occLast s c) V) (Pool.P0111.capOcc s (Pool.P0095.occSort s) V)
+  [def] Pool.P0111.listOcc   axioms: none
+      {α : Type u_2} → (s : Nat) → List α → Fin s → Option α
+  [theorem] Pool.P0111.traj_law   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) (s : Nat) (L : Nat → ι → Real) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) (occA occB : Finset ι → Fin s → Option ι),
+        (∀ (V : Finset ι), Pool.P0070.Compat (occA V) (occB V)) →
+          ∀ (T : Nat) (f : (Nat → Pool.P0095.FOSt ι) → Real),
+            Eq
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+                  (f (Pool.P0070.run (Pool.P0111.trStep E thr0 θ R K D Lv Bt lev s L ωs φ occB) Pool.P0111.tr0 T ω)))
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) ω)
+                  (f (Pool.P0070.run (Pool.P0111.trStep E thr0 θ R K D Lv Bt lev s L ωs φ occA) Pool.P0111.tr0 T ω)))
+  [def] Pool.P0111.NoOverflow   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) → (ι → Nat) → Nat → Nat → (Nat → Nat) → Nat → (ι → Bool) → Nat → (Nat → Pool.P0095.FOSt ι) → Prop
+  [theorem] Pool.P0111.run_trStep   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat)
+        (Bt : Nat → Nat) (lev : Nat → Nat → Nat) (s : Nat) (L : Nat → ι → Real) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin K → ι → Bool) [inst_2 : NeZero s] (occ : Finset ι → Fin s → Option ι) (T : Nat)
+        (ω : Fin T → Fin s) (a : Nat),
+        Eq (Pool.P0070.run (Pool.P0111.trStep E thr0 θ R K D Lv Bt lev s L ωs φ occ) Pool.P0111.tr0 T ω a)
+          (Pool.P0095.foRun E thr0 θ R K D Lv Bt lev s L occ ωs φ (Pool.P0105.extY s ω) (instMinNat.min a T))
+  [def] Pool.P0111.capOcc   axioms: propext, Quot.sound
+      {ι : Type u_1} → (s : Nat) → (Finset ι → Fin s → Option ι) → Finset ι → Fin s → Option ι
+  [theorem] Pool.P0111.compat_listOcc   axioms: propext, Quot.sound
+      ∀ {α : Type u_2} {s : Nat} (L1 L2 : List α),
+        L1.Nodup →
+          L2.Nodup →
+            instLENat.le L1.length s →
+              instLENat.le L2.length s →
+                (∀ (x : α), Iff (List.instMembership.mem L1 x) (List.instMembership.mem L2 x)) →
+                  Pool.P0070.Compat (Pool.P0111.listOcc s L1) (Pool.P0111.listOcc s L2)
+  [def] Pool.P0111.obsStep   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              Nat →
+                                (Nat → ι → Real) →
+                                  (ι → Bool) →
+                                    (Nat → Nat → Nat → Fin K → ι → Bool) →
+                                      Nat → Pool.P0095.FOSt ι → Option ι → Pool.P0095.FOSt ι
+  [def] Pool.P0111.trStep   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              (s : Nat) →
+                                (Nat → ι → Real) →
+                                  (ι → Bool) →
+                                    (Nat → Nat → Nat → Fin K → ι → Bool) →
+                                      (Finset ι → Fin s → Option ι) →
+                                        Nat → (Nat → Pool.P0095.FOSt ι) → Fin s → Nat → Pool.P0095.FOSt ι
+  [def] Pool.P0111.tr0   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → Nat → Pool.P0095.FOSt ι
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

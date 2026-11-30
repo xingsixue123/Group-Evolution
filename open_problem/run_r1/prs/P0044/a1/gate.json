@@ -1,0 +1,1172 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 37106,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Bridge.lean",
+  "LowerBound.lean",
+  "Minimax.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "853a2804f550e75e5cf79929f8a8b1541ec53e965d1000bb0aea2b51ec9fd968",
+ "head": "56c5f3423313d5822abb53f5f9bee3d2e8754f6f",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0001",
+   "P0010",
+   "P0035"
+  ],
+  "tags": [
+   "lower-bound",
+   "minimax",
+   "kl",
+   "infrastructure"
+  ],
+  "title": "Classical minimax lower bound for P0001 machines: for 2 \u2264 n \u2264 T every machine (any memory) has regret \u2265 \u221a(nT)/64 on some oblivious loss sequence",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.wt",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 (Fin n \u2192 Real) \u2192 {m : Nat} \u2192 (Fin m \u2192 Fin n \u2192 Bool) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0044.rho"
+   ],
+   "type_hash": "1042367565",
+   "value_hash": "2623605549"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.toReal_bind",
+   "external_refs": 44,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b1 : Type u_2} {\u03b2 : Type u_3} [inst : Fintype \u03b1] (p : PMF \u03b1) (f : \u03b1 \u2192 PMF \u03b2) (b : \u03b2),\n  Eq (PMF.instFunLike.coe (p.bind f) b).toReal\n    (Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe p a).toReal (PMF.instFunLike.coe (f a) b).toReal)",
+   "stmt_deps": [],
+   "type_hash": "1083763770",
+   "value_hash": "3293003373"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0044.ext",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [],
+   "statement": "{n m : Nat} \u2192 (Fin m \u2192 Fin n \u2192 Bool) \u2192 Pool.P0001.LossSeq n",
+   "stmt_deps": [
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "870258895",
+   "value_hash": "591069113"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.rho_marginal",
+   "external_refs": 92,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.rho",
+    "Pool.P0035.bern"
+   ],
+   "statement": "\u2200 {n : Nat} (q : Fin n \u2192 Real) (a : Fin n) (g : Bool \u2192 Real),\n  Eq (Finset.univ.sum fun v => instHMul.hMul (Pool.P0044.rho q v) (g (v a)))\n    (Finset.univ.sum fun b => instHMul.hMul (Pool.P0035.bern (q a) b) (g b))",
+   "stmt_deps": [
+    "Pool.P0044.rho",
+    "Pool.P0035.bern"
+   ],
+   "type_hash": "4184679254",
+   "value_hash": "3655519531"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.sum_snoc",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [],
+   "statement": "\u2200 {V : Type u_1} [inst : Fintype V] {m : Nat} (f : (Fin (instHAdd.hAdd m 1) \u2192 V) \u2192 Real),\n  Eq (Finset.univ.sum fun \u03c9 => f \u03c9) (Finset.univ.sum fun \u03c9 => Finset.univ.sum fun v => f (Fin.snoc \u03c9 v))",
+   "stmt_deps": [],
+   "type_hash": "1795889623",
+   "value_hash": "1762017121"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.sum_wt",
+   "external_refs": 84,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.wt",
+    "Pool.P0044.rho",
+    "Pool.P0044.sum_snoc",
+    "Pool.P0044.wt_snoc",
+    "Pool.P0044.sum_rho"
+   ],
+   "statement": "\u2200 {n : Nat} (q : Fin n \u2192 Real) (m : Nat), Eq (Finset.univ.sum fun \u03c9 => Pool.P0044.wt q \u03c9) 1",
+   "stmt_deps": [
+    "Pool.P0044.wt"
+   ],
+   "type_hash": "2058124667",
+   "value_hash": "1027216090"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.avg_stateDist",
+   "external_refs": 123,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0044.ext_snoc_lt",
+    "Pool.P0044.rho",
+    "Pool.P0001.Machine.next",
+    "Pool.P0035.bern",
+    "Pool.P0044.rho_marginal",
+    "Pool.P0001.Machine.init",
+    "Pool.P0044.sum_snoc",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0044.wt_snoc",
+    "Pool.P0044.envState",
+    "Pool.P0044.ext_snoc_last",
+    "Pool.P0044.envKer",
+    "Pool.P0044.stateDist_congr",
+    "Pool.P0044.toReal_bind",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (q : Fin n \u2192 Real) (m : Nat) (s : M.State),\n  Eq\n    (Finset.univ.sum fun \u03c9 =>\n      instHMul.hMul (Pool.P0044.wt q \u03c9) (PMF.instFunLike.coe (M.stateDist (Pool.P0044.ext \u03c9) m) s).toReal)\n    (Pool.P0044.envState M q m s)",
+   "stmt_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0044.envState"
+   ],
+   "type_hash": "3237590666",
+   "value_hash": "1268638028"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.rho",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 (Fin n \u2192 Real) \u2192 (Fin n \u2192 Bool) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0035.bern"
+   ],
+   "type_hash": "668208294",
+   "value_hash": "2160564282"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.stateDist_congr",
+   "external_refs": 69,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 \u2113' : Pool.P0001.LossSeq n) (t : Nat),\n  (\u2200 (u : Nat), instLTNat.lt u t \u2192 Eq (\u2113 u) (\u2113' u)) \u2192 Eq (M.stateDist \u2113 t) (M.stateDist \u2113' t)",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "3236947351",
+   "value_hash": "1016439692"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.wt_snoc",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.wt",
+    "Pool.P0044.rho"
+   ],
+   "statement": "\u2200 {n : Nat} (q : Fin n \u2192 Real) {m : Nat} (\u03c9 : Fin m \u2192 Fin n \u2192 Bool) (v : Fin n \u2192 Bool),\n  Eq (Pool.P0044.wt q (Fin.snoc \u03c9 v)) (instHMul.hMul (Pool.P0044.wt q \u03c9) (Pool.P0044.rho q v))",
+   "stmt_deps": [
+    "Pool.P0044.wt",
+    "Pool.P0044.rho"
+   ],
+   "type_hash": "4122283108",
+   "value_hash": "873588973"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.ext_snoc_last",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.ext"
+   ],
+   "statement": "\u2200 {n m : Nat} (\u03c9 : Fin m \u2192 Fin n \u2192 Bool) (v : Fin n \u2192 Bool), Eq (Pool.P0044.ext (Fin.snoc \u03c9 v) m) v",
+   "stmt_deps": [
+    "Pool.P0044.ext"
+   ],
+   "type_hash": "3255881238",
+   "value_hash": "3191350992"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.avg_cumLoss",
+   "external_refs": 128,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0044.rho",
+    "Pool.P0044.rho_toNat",
+    "Pool.P0044.sum_snoc",
+    "Pool.P0044.wt_snoc",
+    "Pool.P0001.cumLoss",
+    "Pool.P0001.LossSeq",
+    "Pool.P0044.ext_snoc_last",
+    "Pool.P0044.marginalize",
+    "Pool.P0044.sum_wt"
+   ],
+   "statement": "\u2200 {n : Nat} (q : Fin n \u2192 Real) (T : Nat) (j : Fin n),\n  Eq (Finset.univ.sum fun \u03c9 => instHMul.hMul (Pool.P0044.wt q \u03c9) (Pool.P0001.cumLoss (Pool.P0044.ext \u03c9) T j))\n    (instHMul.hMul T.cast (q j))",
+   "stmt_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0001.cumLoss"
+   ],
+   "type_hash": "4254159541",
+   "value_hash": "3654992606"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.avg_expLoss",
+   "external_refs": 138,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.avg_stateDist",
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0001.Machine.armDist",
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0044.armDist_toReal",
+    "Pool.P0044.ext_snoc_lt",
+    "Pool.P0044.rho",
+    "Pool.P0044.rho_toNat",
+    "Pool.P0044.sum_snoc",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0044.wt_snoc",
+    "Pool.P0044.envState",
+    "Pool.P0001.LossSeq",
+    "Pool.P0044.ext_snoc_last",
+    "Pool.P0001.Machine.expLoss",
+    "Pool.P0044.marginalize",
+    "Pool.P0044.stateDist_congr",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (q : Fin n \u2192 Real) (T t : Nat),\n  instLTNat.lt t T \u2192\n    Eq (Finset.univ.sum fun \u03c9 => instHMul.hMul (Pool.P0044.wt q \u03c9) (M.expLoss (Pool.P0044.ext \u03c9) t))\n      (Finset.univ.sum fun x =>\n        instHMul.hMul (Pool.P0044.envState M q t x)\n          (Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe (M.act t x) a).toReal (q a)))",
+   "stmt_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState",
+    "Pool.P0001.Machine.expLoss",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "1196665835",
+   "value_hash": "1986932511"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.ext_snoc_lt",
+   "external_refs": 82,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.ext"
+   ],
+   "statement": "\u2200 {n m : Nat} (\u03c9 : Fin m \u2192 Fin n \u2192 Bool) (v : Fin n \u2192 Bool) (t : Nat),\n  instLTNat.lt t m \u2192 Eq (Pool.P0044.ext (Fin.snoc \u03c9 v) t) (Pool.P0044.ext \u03c9 t)",
+   "stmt_deps": [
+    "Pool.P0044.ext"
+   ],
+   "type_hash": "632718368",
+   "value_hash": "603062023"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.sum_rho",
+   "external_refs": 71,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.rho",
+    "Pool.P0035.bern"
+   ],
+   "statement": "\u2200 {n : Nat} (q : Fin n \u2192 Real), Eq (Finset.univ.sum fun v => Pool.P0044.rho q v) 1",
+   "stmt_deps": [
+    "Pool.P0044.rho"
+   ],
+   "type_hash": "2606425886",
+   "value_hash": "2066121840"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.rho_toNat",
+   "external_refs": 89,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.rho",
+    "Pool.P0035.bern",
+    "Pool.P0044.rho_marginal"
+   ],
+   "statement": "\u2200 {n : Nat} (q : Fin n \u2192 Real) (a : Fin n),\n  Eq (Finset.univ.sum fun v => instHMul.hMul (Pool.P0044.rho q v) (v a).toNat.cast) (q a)",
+   "stmt_deps": [
+    "Pool.P0044.rho"
+   ],
+   "type_hash": "1311187345",
+   "value_hash": "1325312438"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.marginalize",
+   "external_refs": 112,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0044.ext_snoc_lt",
+    "Pool.P0044.rho",
+    "Pool.P0044.sum_snoc",
+    "Pool.P0044.wt_snoc",
+    "Pool.P0001.LossSeq",
+    "Pool.P0044.sum_rho"
+   ],
+   "statement": "\u2200 {n : Nat} (q : Fin n \u2192 Real) (G : Pool.P0001.LossSeq n \u2192 Real) (m : Nat),\n  (\u2200 (\u2113 \u2113' : Pool.P0001.LossSeq n), (\u2200 (u : Nat), instLTNat.lt u m \u2192 Eq (\u2113 u) (\u2113' u)) \u2192 Eq (G \u2113) (G \u2113')) \u2192\n    \u2200 (T : Nat),\n      instLENat.le m T \u2192\n        Eq (Finset.univ.sum fun \u03c9 => instHMul.hMul (Pool.P0044.wt q \u03c9) (G (Pool.P0044.ext \u03c9)))\n          (Finset.univ.sum fun \u03c9 => instHMul.hMul (Pool.P0044.wt q \u03c9) (G (Pool.P0044.ext \u03c9)))",
+   "stmt_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "1749422025",
+   "value_hash": "2347990967"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.armDist_toReal",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0044.Bridge",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq",
+    "Pool.P0044.toReal_bind",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (a : Fin n),\n  Eq (PMF.instFunLike.coe (M.armDist \u2113 t) a).toReal\n    (Finset.univ.sum fun x =>\n      instHMul.hMul (PMF.instFunLike.coe (M.stateDist \u2113 t) x).toReal (PMF.instFunLike.coe (M.act t x) a).toReal)",
+   "stmt_deps": [
+    "Pool.P0001.Machine.armDist",
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "1479315016",
+   "value_hash": "4041699521"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.envState_ac",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0044.envState_nonneg",
+    "Pool.P0044.envKer_ac",
+    "Pool.P0044.envKer_nonneg",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState",
+    "Pool.P0044.envKer",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192\n      (\u2200 (a : Fin n), Real.instLT.lt 0 (q' a)) \u2192\n        (\u2200 (a : Fin n), Real.instLT.lt (q' a) 1) \u2192\n          \u2200 (j : Fin n),\n            (\u2200 (a : Fin n), Ne a j \u2192 Eq (q a) (q' a)) \u2192\n              \u2200 (t : Nat) (s : M.State), Eq (Pool.P0044.envState M q' t s) 0 \u2192 Eq (Pool.P0044.envState M q t s) 0",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState"
+   ],
+   "type_hash": "1360932132",
+   "value_hash": "3382318688"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.pmf_sum_toReal",
+   "external_refs": 38,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b1 : Type u_1} [inst : Fintype \u03b1] (p : PMF \u03b1), Eq (Finset.univ.sum fun a => (PMF.instFunLike.coe p a).toReal) 1",
+   "stmt_deps": [],
+   "type_hash": "2689425707",
+   "value_hash": "2290505628"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.envKer",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 (M : Pool.P0001.Machine n) \u2192 (Fin n \u2192 Real) \u2192 Nat \u2192 M.State \u2192 M.State \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0035.bern",
+    "Pool.P0001.Machine.State"
+   ],
+   "type_hash": "3072970710",
+   "value_hash": "274395454"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.envKer_sum",
+   "external_refs": 55,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0035.bern",
+    "Pool.P0035.sum_bern",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envKer",
+    "Pool.P0044.pmf_sum_toReal",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192\n      \u2200 (t : Nat) (s : M.State), Eq (Finset.univ.sum fun s' => Pool.P0044.envKer M q t s s') 1",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envKer",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "2288382548",
+   "value_hash": "3595874409"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.envState",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 (M : Pool.P0001.Machine n) \u2192 (Fin n \u2192 Real) \u2192 Nat \u2192 M.State \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.init",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envKer",
+    "Pool.P0035.push",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "1715676451",
+   "value_hash": "3583766852"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.envKer_nonneg",
+   "external_refs": 39,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0035.bern",
+    "Pool.P0001.Machine.State",
+    "Pool.P0035.bern_nonneg"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192\n      \u2200 (t : Nat) (s s' : M.State), Real.instLE.le 0 (Pool.P0044.envKer M q t s s')",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envKer"
+   ],
+   "type_hash": "4010591595",
+   "value_hash": "2678912830"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.envState_nonneg",
+   "external_refs": 35,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.init",
+    "Pool.P0044.envKer_nonneg",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState",
+    "Pool.P0044.envKer",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192 \u2200 (t : Nat) (s : M.State), Real.instLE.le 0 (Pool.P0044.envState M q t s)",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState"
+   ],
+   "type_hash": "2976566022",
+   "value_hash": "3205784519"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.klv_envKer_le",
+   "external_refs": 114,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0035.klv",
+    "Pool.P0001.Machine.next",
+    "Pool.P0035.bern",
+    "Pool.P0035.sum_bern",
+    "Pool.P0035.bern_pos",
+    "Pool.P0001.Machine.State",
+    "Pool.P0035.klv_self",
+    "Pool.P0035.klv_push_le",
+    "Pool.P0044.envKer",
+    "Pool.P0044.pmf_sum_toReal",
+    "Pool.P0035.bern_nonneg",
+    "Pool.P0035.push",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192\n      (\u2200 (a : Fin n), Real.instLT.lt 0 (q' a)) \u2192\n        (\u2200 (a : Fin n), Real.instLT.lt (q' a) 1) \u2192\n          \u2200 (j : Fin n),\n            (\u2200 (a : Fin n), Ne a j \u2192 Eq (q a) (q' a)) \u2192\n              \u2200 (t : Nat) (s : M.State),\n                Real.instLE.le (Pool.P0035.klv (Pool.P0044.envKer M q t s) (Pool.P0044.envKer M q' t s))\n                  (instHMul.hMul (PMF.instFunLike.coe (M.act t s) j).toReal\n                    (Pool.P0035.klv (Pool.P0035.bern (q j)) (Pool.P0035.bern (q' j))))",
+   "stmt_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0035.klv",
+    "Pool.P0035.bern",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envKer",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "1662678181",
+   "value_hash": "2013500441"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.sum_pulls",
+   "external_refs": 71,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.pulls",
+    "Pool.P0044.envState",
+    "Pool.P0044.envState_sum",
+    "Pool.P0044.pmf_sum_toReal",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192 \u2200 (t : Nat), Eq (Finset.univ.sum fun j => Pool.P0044.pulls M q j t) t.cast",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0044.pulls"
+   ],
+   "type_hash": "260240588",
+   "value_hash": "192612353"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.envKer_ac",
+   "external_refs": 71,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0035.bern",
+    "Pool.P0035.bern_pos",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envKer",
+    "Pool.P0035.bern_nonneg"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192\n      (\u2200 (a : Fin n), Real.instLT.lt 0 (q' a)) \u2192\n        (\u2200 (a : Fin n), Real.instLT.lt (q' a) 1) \u2192\n          \u2200 (j : Fin n),\n            (\u2200 (a : Fin n), Ne a j \u2192 Eq (q a) (q' a)) \u2192\n              \u2200 (t : Nat) (s s' : M.State), Eq (Pool.P0044.envKer M q' t s s') 0 \u2192 Eq (Pool.P0044.envKer M q t s s') 0",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envKer"
+   ],
+   "type_hash": "1504642867",
+   "value_hash": "2033350565"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.pulls",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Pool.P0001.Machine n \u2192 (Fin n \u2192 Real) \u2192 Fin n \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "779388281",
+   "value_hash": "2333867582"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.pulls_le",
+   "external_refs": 256,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0035.klv_nonneg",
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0044.envState_nonneg",
+    "Pool.P0035.klv",
+    "Pool.P0044.klv_envState_le",
+    "Pool.P0035.bern",
+    "Pool.P0035.sum_bern",
+    "Pool.P0035.bern_pos",
+    "Pool.P0035.pinsker",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState_ac",
+    "Pool.P0044.pulls",
+    "Pool.P0044.envState",
+    "Pool.P0044.envState_sum",
+    "Pool.P0044.pmf_sum_toReal",
+    "Pool.P0035.bern_nonneg",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192\n      (\u2200 (a : Fin n), Real.instLT.lt 0 (q' a)) \u2192\n        (\u2200 (a : Fin n), Real.instLT.lt (q' a) 1) \u2192\n          \u2200 (j : Fin n),\n            (\u2200 (a : Fin n), Ne a j \u2192 Eq (q a) (q' a)) \u2192\n              \u2200 (t : Nat),\n                Real.instLE.le (Pool.P0044.pulls M q' j t)\n                  (instHAdd.hAdd (Pool.P0044.pulls M q j t)\n                    (instHMul.hMul t.cast\n                      (instHMul.hMul 2\n                          (instHMul.hMul (Pool.P0044.pulls M q j t)\n                            (Pool.P0035.klv (Pool.P0035.bern (q j)) (Pool.P0035.bern (q' j))))).sqrt))",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0035.klv",
+    "Pool.P0035.bern",
+    "Pool.P0044.pulls"
+   ],
+   "type_hash": "2358318691",
+   "value_hash": "3942807502"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.pulls_nonneg",
+   "external_refs": 37,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0044.envState_nonneg",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192 \u2200 (j : Fin n) (t : Nat), Real.instLE.le 0 (Pool.P0044.pulls M q j t)",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0044.pulls"
+   ],
+   "type_hash": "2582364479",
+   "value_hash": "3976859910"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.klv_envState_le",
+   "external_refs": 168,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0044.klv_envKer_le",
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0044.envState_nonneg",
+    "Pool.P0035.klv",
+    "Pool.P0044.envKer_ac",
+    "Pool.P0035.bern",
+    "Pool.P0001.Machine.init",
+    "Pool.P0044.envKer_nonneg",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState_ac",
+    "Pool.P0044.pulls",
+    "Pool.P0044.envState",
+    "Pool.P0035.klv_self",
+    "Pool.P0035.klv_push_le",
+    "Pool.P0044.envKer_sum",
+    "Pool.P0044.envKer",
+    "Pool.P0035.push",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192\n      (\u2200 (a : Fin n), Real.instLT.lt 0 (q' a)) \u2192\n        (\u2200 (a : Fin n), Real.instLT.lt (q' a) 1) \u2192\n          \u2200 (j : Fin n),\n            (\u2200 (a : Fin n), Ne a j \u2192 Eq (q a) (q' a)) \u2192\n              \u2200 (t : Nat),\n                Real.instLE.le (Pool.P0035.klv (Pool.P0044.envState M q t) (Pool.P0044.envState M q' t))\n                  (instHMul.hMul (Pool.P0044.pulls M q j t)\n                    (Pool.P0035.klv (Pool.P0035.bern (q j)) (Pool.P0035.bern (q' j))))",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0035.klv",
+    "Pool.P0035.bern",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.pulls",
+    "Pool.P0044.envState",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "3204310312",
+   "value_hash": "115207598"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.envState_sum",
+   "external_refs": 48,
+   "kind": "theorem",
+   "module": "Pool.P0044.LowerBound",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.init",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState",
+    "Pool.P0044.envKer_sum",
+    "Pool.P0044.envKer",
+    "Pool.P0044.pmf_sum_toReal",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n \u2192 Real},\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192 \u2200 (t : Nat), Eq (Finset.univ.sum fun s => Pool.P0044.envState M q t s) 1",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.envState",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "628734653",
+   "value_hash": "1547719865"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.qj_mem",
+   "external_refs": 195,
+   "kind": "theorem",
+   "module": "Pool.P0044.Minimax",
+   "proof_deps": [
+    "Pool.P0044.qj"
+   ],
+   "statement": "\u2200 {n : Nat} (\u03b5 : Real),\n  Real.instLE.le 0 \u03b5 \u2192\n    Real.instLT.lt \u03b5 (1 / 2) \u2192\n      \u2200 (j a : Fin n), And (Real.instLT.lt 0 (Pool.P0044.qj \u03b5 j a)) (Real.instLT.lt (Pool.P0044.qj \u03b5 j a) 1)",
+   "stmt_deps": [
+    "Pool.P0044.qj"
+   ],
+   "type_hash": "1650690546",
+   "value_hash": "49257492"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.avg_regret_ge",
+   "external_refs": 265,
+   "kind": "theorem",
+   "module": "Pool.P0044.Minimax",
+   "proof_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0044.avg_expLoss",
+    "Pool.P0044.qj",
+    "Pool.P0044.avg_cumLoss",
+    "Pool.P0044.qj_mem",
+    "Pool.P0001.Machine.State",
+    "Pool.P0044.pulls",
+    "Pool.P0044.wt_nonneg",
+    "Pool.P0044.envState",
+    "Pool.P0001.cumLoss",
+    "Pool.P0001.bestLoss_le_cumLoss",
+    "Pool.P0044.envState_sum",
+    "Pool.P0001.Machine.expLoss",
+    "Pool.P0001.regret",
+    "Pool.P0001.bestLoss",
+    "Pool.P0044.pmf_sum_toReal",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (T : Nat) (\u03b5 : Real),\n  Real.instLE.le 0 \u03b5 \u2192\n    Real.instLT.lt \u03b5 (1 / 2) \u2192\n      \u2200 (j : Fin n),\n        Real.instLE.le (instHMul.hMul \u03b5 (instHSub.hSub T.cast (Pool.P0044.pulls M (Pool.P0044.qj \u03b5 j) j T)))\n          (Finset.univ.sum fun \u03c9 =>\n            instHMul.hMul (Pool.P0044.wt (Pool.P0044.qj \u03b5 j) \u03c9) (Pool.P0001.regret M (Pool.P0044.ext \u03c9) T))",
+   "stmt_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0001.Machine",
+    "Pool.P0044.qj",
+    "Pool.P0044.pulls",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "799800028",
+   "value_hash": "3457647258"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.regretBound_ge",
+   "external_refs": 78,
+   "kind": "theorem",
+   "module": "Pool.P0044.Minimax",
+   "proof_deps": [
+    "Pool.P0001.Family",
+    "Pool.P0001.LossSeq",
+    "Pool.P0044.exists_regret_ge",
+    "Pool.P0001.regret",
+    "Pool.P0001.RegretBound"
+   ],
+   "statement": "\u2200 {F : Pool.P0001.Family} {R : Nat \u2192 Nat \u2192 Real},\n  Pool.P0001.RegretBound F R \u2192\n    \u2200 (n T : Nat),\n      instLENat.le 2 n \u2192 instLENat.le n T \u2192 Real.instLE.le (instHDiv.hDiv (instHMul.hMul n.cast T.cast).sqrt 64) (R n T)",
+   "stmt_deps": [
+    "Pool.P0001.Family",
+    "Pool.P0001.RegretBound"
+   ],
+   "type_hash": "2380248871",
+   "value_hash": "998333106"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.wt_nonneg",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0044.Minimax",
+   "proof_deps": [
+    "Pool.P0044.rho",
+    "Pool.P0035.bern",
+    "Pool.P0035.bern_nonneg"
+   ],
+   "statement": "\u2200 {n : Nat} (q : Fin n \u2192 Real),\n  (\u2200 (a : Fin n), Real.instLE.le 0 (q a)) \u2192\n    (\u2200 (a : Fin n), Real.instLE.le (q a) 1) \u2192\n      \u2200 {m : Nat} (\u03c9 : Fin m \u2192 Fin n \u2192 Bool), Real.instLE.le 0 (Pool.P0044.wt q \u03c9)",
+   "stmt_deps": [
+    "Pool.P0044.wt"
+   ],
+   "type_hash": "1334795488",
+   "value_hash": "84584479"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.avg_pulls_le",
+   "external_refs": 429,
+   "kind": "theorem",
+   "module": "Pool.P0044.Minimax",
+   "proof_deps": [
+    "Pool.P0035.klv_nonneg",
+    "Pool.P0001.Machine",
+    "Pool.P0035.klv",
+    "Pool.P0044.qj",
+    "Pool.P0035.bern",
+    "Pool.P0035.sum_bern",
+    "Pool.P0035.bern_pos",
+    "Pool.P0044.pulls",
+    "Pool.P0044.pulls_nonneg",
+    "Pool.P0044.pulls_le",
+    "Pool.P0044.q0",
+    "Pool.P0035.klv_bern_half_le",
+    "Pool.P0044.sum_pulls",
+    "Pool.P0035.bern_nonneg",
+    "Pool.P0044.sqrt_le_amgm"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (T : Nat),\n  instLTNat.lt 0 n \u2192\n    \u2200 (\u03b5 : Real),\n      Real.instLE.le 0 \u03b5 \u2192\n        Real.instLE.le (instHMul.hMul 4 (instHPow.hPow \u03b5 2)) (1 / 2) \u2192\n          Real.instLT.lt \u03b5 (1 / 2) \u2192\n            Real.instLE.le (instHDiv.hDiv (Finset.univ.sum fun j => Pool.P0044.pulls M (Pool.P0044.qj \u03b5 j) j T) n.cast)\n              (instHAdd.hAdd (instHDiv.hDiv T.cast n.cast)\n                (instHMul.hMul T.cast\n                  (instHDiv.hDiv (instHMul.hMul (instHMul.hMul 8 (instHPow.hPow \u03b5 2)) T.cast) n.cast).sqrt))",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0044.qj",
+    "Pool.P0044.pulls"
+   ],
+   "type_hash": "4184240763",
+   "value_hash": "2448880395"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.q0",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0044.Minimax",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Fin n \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "3387071827",
+   "value_hash": "462925892"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.qj",
+   "external_refs": 25,
+   "kind": "def",
+   "module": "Pool.P0044.Minimax",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Real \u2192 Fin n \u2192 Fin n \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "240673771",
+   "value_hash": "4114446707"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.exists_regret_ge",
+   "external_refs": 467,
+   "kind": "theorem",
+   "module": "Pool.P0044.Minimax",
+   "proof_deps": [
+    "Pool.P0044.ext",
+    "Pool.P0044.wt",
+    "Pool.P0001.Machine",
+    "Pool.P0044.qj",
+    "Pool.P0044.qj_mem",
+    "Pool.P0044.pulls",
+    "Pool.P0044.wt_nonneg",
+    "Pool.P0001.LossSeq",
+    "Pool.P0044.avg_regret_ge",
+    "Pool.P0044.avg_pulls_le",
+    "Pool.P0001.regret",
+    "Pool.P0044.sum_wt",
+    "Pool.P0010.exists_regret_ge_of_average"
+   ],
+   "statement": "\u2200 (n T : Nat),\n  instLENat.le 2 n \u2192\n    instLENat.le n T \u2192\n      \u2200 (M : Pool.P0001.Machine n),\n        Exists fun \u2113 => Real.instLE.le (instHDiv.hDiv (instHMul.hMul n.cast T.cast).sqrt 64) (Pool.P0001.regret M \u2113 T)",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "1944033199",
+   "value_hash": "3005738351"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0044.sqrt_le_amgm",
+   "external_refs": 269,
+   "kind": "theorem",
+   "module": "Pool.P0044.Minimax",
+   "proof_deps": [],
+   "statement": "\u2200 {y a : Real},\n  Real.instLE.le 0 y \u2192\n    Real.instLT.lt 0 a \u2192 Real.instLE.le y.sqrt (instHDiv.hDiv (instHAdd.hAdd (instHDiv.hDiv y a) a) 2)",
+   "stmt_deps": [],
+   "type_hash": "2960824253",
+   "value_hash": "2288990284"
+  }
+ ],
+ "lines": 720,
+ "modules": [
+  "Pool.P0044.Bridge",
+  "Pool.P0044.LowerBound",
+  "Pool.P0044.Minimax"
+ ],
+ "pr": "P0044",
+ "replay": {
+  "Pool.P0044.Bridge": {
+   "constants": 35,
+   "ok": true,
+   "replay": "Pool.P0044.Bridge"
+  },
+  "Pool.P0044.LowerBound": {
+   "constants": 23,
+   "ok": true,
+   "replay": "Pool.P0044.LowerBound"
+  },
+  "Pool.P0044.Minimax": {
+   "constants": 24,
+   "ok": true,
+   "replay": "Pool.P0044.Minimax"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793760442.4715083,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 43.3,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0044-submit-0c24b9/ws"
+}

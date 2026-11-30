@@ -1,0 +1,248 @@
+=== Gate report for P0165 (pool HEAD e24b36e1af; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Recursion.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (28; statements printed without notations; axioms walked):
+  [theorem] Pool.P0165.pow_eps_le_two   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n m : Real},
+        Real.instLT.lt 0 n →
+          ∀ (k : Nat),
+            Real.instLE.le n m →
+              Real.instLE.le m (instHMul.hMul n (instHPow.hPow 2 (instHPow.hPow 2 (instHAdd.hAdd k 1)))) →
+                Real.instLE.le (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0165.eps k)) 2
+  [theorem] Pool.P0165.ustar_mem   axioms: propext, Quot.sound, Classical.choice
+      ∀ {C K u0 ε Tp : Real},
+        Real.instLE.le 1 C →
+          Real.instLE.le 1 K →
+            Real.instLT.lt 0 u0 →
+              Real.instLE.le u0 1 →
+                Real.instLE.le (instHDiv.hDiv C K) (instHPow.hPow u0 2) →
+                  Real.instLT.lt 0 ε →
+                    Real.instLE.le ε (1 / 2) →
+                      Real.instLE.le 1 Tp →
+                        And (Real.instLT.lt 0 (Pool.P0165.ustar C K ε Tp)) (Real.instLE.le (Pool.P0165.ustar C K ε Tp) u0)
+  [theorem] Pool.P0165.rate_rec_sqrt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n C K u0 : Real} (R : Nat → Real → Real),
+        Real.instLT.lt 0 n →
+          Real.instLE.le 1 C →
+            Real.instLE.le 1 K →
+              Real.instLT.lt 0 u0 →
+                Real.instLE.le u0 1 →
+                  Real.instLE.le (instHDiv.hDiv C K) (instHPow.hPow u0 2) →
+                    (∀ (k : Nat) (m : Real), Real.instLT.lt 0 m → Real.instLE.le (R k m) m) →
+                      (∀ (k : Nat) (m : Real),
+                          Real.instLT.lt 0 m →
+                            ∀ (u : Real),
+                              Real.instLT.lt 0 u →
+                                Real.instLE.le u u0 →
+                                  Real.instLE.le (R (instHAdd.hAdd k 1) m)
+                                    (instHAdd.hAdd (instHMul.hMul C (instHDiv.hDiv (instHMul.hMul n m) u).sqrt)
+                                      (instHMul.hMul K (R k (instHMul.hMul u m))))) →
+                        ∀ (k : Nat) {m : Real},
+                          Real.instLE.le n m →
+                            Real.instLE.le m (instHMul.hMul n (instHPow.hPow 2 (instHPow.hPow 2 (instHAdd.hAdd k 1)))) →
+                              Real.instLE.le (R k m)
+                                (instHMul.hMul (instHMul.hMul (instHMul.hMul 8 (instHPow.hPow C 2)) K)
+                                  (instHMul.hMul n m).sqrt)
+  [theorem] Pool.P0165.base_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n m : Real},
+        Real.instLT.lt 0 n →
+          Real.instLT.lt 0 m → Eq (instHMul.hMul (instHMul.hMul n m).sqrt (instHPow.hPow (instHDiv.hDiv m n) (1 / 2))) m
+  [theorem] Pool.P0165.eps_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ (k : Nat), Real.instLT.lt 0 (Pool.P0165.eps k)
+  [theorem] Pool.P0165.rate_rec_at   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n C K : Real} (R : Nat → Real → Real),
+        Real.instLT.lt 0 n →
+          Real.instLE.le 1 C →
+            Real.instLE.le 1 K →
+              (∀ (k : Nat) (m : Real), Real.instLT.lt 0 m → Real.instLE.le (R k m) m) →
+                (∀ (k : Nat) (m : Real),
+                    Real.instLE.le n m →
+                      Real.instLE.le (R (instHAdd.hAdd k 1) m)
+                        (instHAdd.hAdd
+                          (instHMul.hMul C
+                            (instHDiv.hDiv (instHMul.hMul n m)
+                                (Pool.P0165.ustar C K (Pool.P0165.eps k) (instHDiv.hDiv m n))).sqrt)
+                          (instHMul.hMul K
+                            (R k (instHMul.hMul (Pool.P0165.ustar C K (Pool.P0165.eps k) (instHDiv.hDiv m n)) m))))) →
+                  ∀ (k : Nat) (m : Real),
+                    Real.instLT.lt 0 m →
+                      Real.instLE.le (R k m)
+                        (instHMul.hMul
+                          (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K) (instHMul.hMul n m).sqrt)
+                          (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0165.eps k)))
+  [theorem] Pool.P0165.rate_rec   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n C K u0 : Real} (R : Nat → Real → Real),
+        Real.instLT.lt 0 n →
+          Real.instLE.le 1 C →
+            Real.instLE.le 1 K →
+              Real.instLT.lt 0 u0 →
+                Real.instLE.le u0 1 →
+                  Real.instLE.le (instHDiv.hDiv C K) (instHPow.hPow u0 2) →
+                    (∀ (k : Nat) (m : Real), Real.instLT.lt 0 m → Real.instLE.le (R k m) m) →
+                      (∀ (k : Nat) (m : Real),
+                          Real.instLT.lt 0 m →
+                            ∀ (u : Real),
+                              Real.instLT.lt 0 u →
+                                Real.instLE.le u u0 →
+                                  Real.instLE.le (R (instHAdd.hAdd k 1) m)
+                                    (instHAdd.hAdd (instHMul.hMul C (instHDiv.hDiv (instHMul.hMul n m) u).sqrt)
+                                      (instHMul.hMul K (R k (instHMul.hMul u m))))) →
+                        ∀ (k : Nat) (m : Real),
+                          Real.instLT.lt 0 m →
+                            Real.instLE.le (R k m)
+                              (instHMul.hMul
+                                (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K)
+                                  (instHMul.hMul n m).sqrt)
+                                (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0165.eps k)))
+  [theorem] Pool.P0165.eps_le_pow   axioms: propext, Quot.sound, Classical.choice
+      ∀ (k : Nat), Real.instLE.le (Pool.P0165.eps k) (instHPow.hPow (1 / 2) (instHAdd.hAdd k 1))
+  [def] Pool.P0165.eps   axioms: propext, Quot.sound, Classical.choice
+      Nat → Real
+  [theorem] Pool.P0165.stepAt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n m C K ε R' : Real} {Rk : Real → Real},
+        Real.instLT.lt 0 n →
+          Real.instLE.le n m →
+            Real.instLE.le 1 C →
+              Real.instLE.le 1 K →
+                Real.instLT.lt 0 ε →
+                  Real.instLE.le ε (1 / 2) →
+                    (∀ (m' : Real),
+                        Real.instLT.lt 0 m' →
+                          Real.instLE.le (Rk m')
+                            (instHMul.hMul
+                              (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K)
+                                (instHMul.hMul n m').sqrt)
+                              (instHPow.hPow (instHDiv.hDiv m' n) ε))) →
+                      Real.instLE.le R'
+                          (instHAdd.hAdd
+                            (instHMul.hMul C
+                              (instHDiv.hDiv (instHMul.hMul n m) (Pool.P0165.ustar C K ε (instHDiv.hDiv m n))).sqrt)
+                            (instHMul.hMul K (Rk (instHMul.hMul (Pool.P0165.ustar C K ε (instHDiv.hDiv m n)) m)))) →
+                        Real.instLE.le R'
+                          (instHMul.hMul
+                            (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K) (instHMul.hMul n m).sqrt)
+                            (instHPow.hPow (instHDiv.hDiv m n) (instHDiv.hDiv ε (instHAdd.hAdd 2 (instHMul.hMul 2 ε)))))
+  [def] Pool.P0165.ustar   axioms: propext, Quot.sound, Classical.choice
+      Real → Real → Real → Real → Real
+  [theorem] Pool.P0165.step   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n m C K u0 ε R' : Real} {Rk : Real → Real},
+        Real.instLT.lt 0 n →
+          Real.instLE.le n m →
+            Real.instLE.le 1 C →
+              Real.instLE.le 1 K →
+                Real.instLT.lt 0 u0 →
+                  Real.instLE.le u0 1 →
+                    Real.instLE.le (instHDiv.hDiv C K) (instHPow.hPow u0 2) →
+                      Real.instLT.lt 0 ε →
+                        Real.instLE.le ε (1 / 2) →
+                          (∀ (m' : Real),
+                              Real.instLT.lt 0 m' →
+                                Real.instLE.le (Rk m')
+                                  (instHMul.hMul
+                                    (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K)
+                                      (instHMul.hMul n m').sqrt)
+                                    (instHPow.hPow (instHDiv.hDiv m' n) ε))) →
+                            (∀ (u : Real),
+                                Real.instLT.lt 0 u →
+                                  Real.instLE.le u u0 →
+                                    Real.instLE.le R'
+                                      (instHAdd.hAdd (instHMul.hMul C (instHDiv.hDiv (instHMul.hMul n m) u).sqrt)
+                                        (instHMul.hMul K (Rk (instHMul.hMul u m))))) →
+                              Real.instLE.le R'
+                                (instHMul.hMul
+                                  (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K)
+                                    (instHMul.hMul n m).sqrt)
+                                  (instHPow.hPow (instHDiv.hDiv m n) (instHDiv.hDiv ε (instHAdd.hAdd 2 (instHMul.hMul 2 ε)))))
+  [theorem] Pool.P0165.eps_le_half   axioms: propext, Quot.sound, Classical.choice
+      ∀ (k : Nat), Real.instLE.le (Pool.P0165.eps k) (1 / 2)
+  [theorem] Pool.P0165.eps_succ_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (k : Nat), Real.instLE.le (Pool.P0165.eps (instHAdd.hAdd k 1)) (instHDiv.hDiv (Pool.P0165.eps k) 2)
+  [theorem] Pool.P0165.small_horizon   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n m ε : Real},
+        Real.instLT.lt 0 m →
+          Real.instLE.le m n →
+            Real.instLT.lt 0 ε →
+              Real.instLE.le ε (1 / 2) →
+                Real.instLE.le m (instHMul.hMul (instHMul.hMul n m).sqrt (instHPow.hPow (instHDiv.hDiv m n) ε))
+  [theorem] Pool.P0165.rate_rec_sqrt_at   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n C K : Real} (R : Nat → Real → Real),
+        Real.instLT.lt 0 n →
+          Real.instLE.le 1 C →
+            Real.instLE.le 1 K →
+              (∀ (k : Nat) (m : Real), Real.instLT.lt 0 m → Real.instLE.le (R k m) m) →
+                (∀ (k : Nat) (m : Real),
+                    Real.instLE.le n m →
+                      Real.instLE.le (R (instHAdd.hAdd k 1) m)
+                        (instHAdd.hAdd
+                          (instHMul.hMul C
+                            (instHDiv.hDiv (instHMul.hMul n m)
+                                (Pool.P0165.ustar C K (Pool.P0165.eps k) (instHDiv.hDiv m n))).sqrt)
+                          (instHMul.hMul K
+                            (R k (instHMul.hMul (Pool.P0165.ustar C K (Pool.P0165.eps k) (instHDiv.hDiv m n)) m))))) →
+                  ∀ (k : Nat) {m : Real},
+                    Real.instLE.le n m →
+                      Real.instLE.le m (instHMul.hMul n (instHPow.hPow 2 (instHPow.hPow 2 (instHAdd.hAdd k 1)))) →
+                        Real.instLE.le (R k m)
+                          (instHMul.hMul (instHMul.hMul (instHMul.hMul 8 (instHPow.hPow C 2)) K) (instHMul.hMul n m).sqrt)
+  [theorem] Pool.P0165.Tests.rate_rec_at_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Real},
+        Real.instLT.lt 0 n →
+          ∀ (k : Nat) (m : Real),
+            Real.instLT.lt 0 m →
+              Real.instLE.le (Pool.P0165.Tests.Rrec n k m)
+                (instHMul.hMul
+                  (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow 1 2)) 1) (instHMul.hMul n m).sqrt)
+                  (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0165.eps k)))
+  [theorem] Pool.P0165.Tests.Rrec_one_not_sqrt   axioms: propext, Quot.sound, Classical.choice
+      Real.instLT.lt (instHMul.hMul 1 64).sqrt (Pool.P0165.Tests.Rrec 1 1 64)
+  [theorem] Pool.P0165.Tests.rate_rec_sqrt_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Real},
+        Real.instLE.le 1 n →
+          ∀ (k : Nat) {m : Real},
+            Real.instLE.le n m →
+              Real.instLE.le m (instHMul.hMul n (instHPow.hPow 2 (instHPow.hPow 2 (instHAdd.hAdd k 1)))) →
+                Real.instLE.le (Pool.P0165.Tests.Rmin n k m)
+                  (instHMul.hMul (instHMul.hMul (instHMul.hMul 8 (instHPow.hPow 1 2)) 1) (instHMul.hMul n m).sqrt)
+  [def] Pool.P0165.Tests.Rrec   axioms: propext, Quot.sound, Classical.choice
+      Real → Nat → Real → Real
+  [theorem] Pool.P0165.Tests.rate_rec_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Real},
+        Real.instLE.le 1 n →
+          ∀ (k : Nat) (m : Real),
+            Real.instLT.lt 0 m →
+              Real.instLE.le (Pool.P0165.Tests.Rmin n k m)
+                (instHMul.hMul
+                  (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow 1 2)) 1) (instHMul.hMul n m).sqrt)
+                  (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0165.eps k)))
+  [theorem] Pool.P0165.Tests.Rrec_step   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n : Real) (k : Nat) (m : Real),
+        Real.instLE.le n m →
+          Real.instLE.le (Pool.P0165.Tests.Rrec n (instHAdd.hAdd k 1) m)
+            (instHAdd.hAdd
+              (instHMul.hMul 1
+                (instHDiv.hDiv (instHMul.hMul n m) (Pool.P0165.ustar 1 1 (Pool.P0165.eps k) (instHDiv.hDiv m n))).sqrt)
+              (instHMul.hMul 1
+                (Pool.P0165.Tests.Rrec n k (instHMul.hMul (Pool.P0165.ustar 1 1 (Pool.P0165.eps k) (instHDiv.hDiv m n)) m))))
+  [theorem] Pool.P0165.Tests.trivial_not_eps1   axioms: propext, Quot.sound, Classical.choice
+      Real.instLT.lt (instHMul.hMul (instHMul.hMul 1 64).sqrt (instHPow.hPow (64 / 1) (1 / 6))) 64
+  [theorem] Pool.P0165.Tests.Rmin_triv   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n : Real) (k : Nat) (m : Real), Real.instLT.lt 0 m → Real.instLE.le (Pool.P0165.Tests.Rmin n k m) m
+  [theorem] Pool.P0165.Tests.Rmin_step   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Real},
+        Real.instLE.le 1 n →
+          ∀ (k : Nat) (m : Real),
+            Real.instLT.lt 0 m →
+              ∀ (u : Real),
+                Real.instLT.lt 0 u →
+                  Real.instLE.le u 1 →
+                    Real.instLE.le (Pool.P0165.Tests.Rmin n (instHAdd.hAdd k 1) m)
+                      (instHAdd.hAdd (instHMul.hMul 1 (instHDiv.hDiv (instHMul.hMul n m) u).sqrt)
+                        (instHMul.hMul 1 (Pool.P0165.Tests.Rmin n k (instHMul.hMul u m))))
+  [theorem] Pool.P0165.Tests.Rrec_triv   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n : Real) (k : Nat) (m : Real), Real.instLT.lt 0 m → Real.instLE.le (Pool.P0165.Tests.Rrec n k m) m
+  [theorem] Pool.P0165.Tests.key_gt   axioms: propext, Quot.sound, Classical.choice
+      ∀ (u : Real), Real.instLT.lt 0 u → Real.instLT.lt 8 (instHAdd.hAdd (instHDiv.hDiv 64 u).sqrt (instHMul.hMul 64 u))
+  [def] Pool.P0165.Tests.Rmin   axioms: propext, Quot.sound, Classical.choice
+      Real → Nat → Real → Real
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

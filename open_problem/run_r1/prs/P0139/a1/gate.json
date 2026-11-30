@@ -1,0 +1,980 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 37399,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "IntervalFreedman.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "30780479874356a60dd14b29c8c1a0c47e8720010a4c69aa22027d1b071c771a",
+ "head": "c5fdc442b04d08fb86d343ea11af0c1cae33ea9d",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0092",
+   "P0100",
+   "P0115",
+   "P0129"
+  ],
+  "tags": [
+   "concentration",
+   "probes",
+   "coin-model",
+   "upper-bound"
+  ],
+  "title": "Interval-uniform Freedman bounds in P0092's coin model (both tails, all intervals, prefix-closed good event failing w.p. \u2264 2(T+1)\u00b2e^{\u2212L}) and P0129's probing-cost bound with its good event discharged: E[probing cost] \u2264 x\u00b7E[\u039b(span) + wid(span) + 1] + x\u00b7T\u00b72(T+1)\u00b2e^{\u2212L}, wid(len) = 2\u221a(c\u00b7len\u00b7L) + 2cL",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.probe_cost_freedman",
+   "external_refs": 257,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Good",
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0139.spanN",
+    "Pool.P0139.Incr",
+    "Pool.P0139.good_prefix",
+    "Pool.P0129.Probe.alive",
+    "Pool.P0129.HasRate.nonneg",
+    "Pool.P0092.wgt",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0139.span_snoc",
+    "Pool.P0129.ag",
+    "Pool.P0129.probe_cost_le",
+    "Pool.P0129.halive_of_rule",
+    "Pool.P0092.wgt_nonneg",
+    "Pool.P0139.span_le_succ",
+    "Pool.P0139.prob_not_good",
+    "Pool.P0139.abs_runSum_gS_lt",
+    "Pool.P0139.gS",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe",
+    "Pool.P0129.HasRate",
+    "Pool.P0139.wid_mono",
+    "Pool.P0139.wid_pos",
+    "Pool.P0139.span"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (P : Pool.P0129.Probe Z) {x : Real},\n  Pool.P0129.HasRate \u03bd P x \u2192\n    \u2200 (T : Nat) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) {c L : Real},\n      Real.instLT.lt 0 c \u2192\n        Real.instLT.lt 0 L \u2192\n          Pool.P0139.Incr \u03bd D c \u2192\n            (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (Real.instNeg.neg c) (D s (Fin.snoc \u03c9 z))) \u2192\n              \u2200 (\u039bf : Nat \u2192 Real),\n                Monotone \u039bf \u2192\n                  (\u2200 (k : Nat), Real.instLE.le 0 (\u039bf k)) \u2192\n                    \u2200 (est : (t : Nat) \u2192 (Fin (instHAdd.hAdd t 1) \u2192 Z) \u2192 Real),\n                      (\u2200 (t : Nat) (\u03c9 : Fin (instHAdd.hAdd t 1) \u2192 Z),\n                          Eq (est t \u03c9)\n                            (instHAdd.hAdd (Pool.P0092.runSum (Pool.P0129.ag P) (instHAdd.hAdd t 1) \u03c9)\n                              (Pool.P0092.runSum (Pool.P0139.gS D P.alive) (instHAdd.hAdd t 1) \u03c9))) \u2192\n                        (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                            Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n                              Eq (P.alive t \u03c9) Bool.true \u2192\n                                Real.instLT.lt (est t (Fin.snoc \u03c9 z)) (\u039bf (Pool.P0139.spanN P.alive t \u03c9))) \u2192\n                          (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                              Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n                                Not (Eq (P.alive t \u03c9) Bool.true) \u2192 Eq (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) 0) \u2192\n                            (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le (abs (P.g t \u03c9)) 1) \u2192\n                              Real.instLE.le (Pool.P0129.expect \u03bd T (Pool.P0092.runSum (Pool.P0129.pc P) T))\n                                (instHAdd.hAdd\n                                  (instHMul.hMul x\n                                    (Pool.P0129.expect \u03bd T fun \u03c9 =>\n                                      instHAdd.hAdd\n                                        (instHAdd.hAdd (\u039bf (Pool.P0139.span P.alive T \u03c9))\n                                          (Pool.P0139.wid c L (Pool.P0139.span P.alive T \u03c9).cast))\n                                        1))\n                                  (instHMul.hMul (instHMul.hMul x T.cast)\n                                    (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2))\n                                      (Real.exp (Real.instNeg.neg L)))))",
+   "stmt_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0139.spanN",
+    "Pool.P0139.Incr",
+    "Pool.P0129.Probe.alive",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0139.gS",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe",
+    "Pool.P0129.HasRate",
+    "Pool.P0139.span"
+   ],
+   "type_hash": "1918559886",
+   "value_hash": "2509014326"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.gD",
+   "external_refs": 24,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  ((s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) \u2192\n    ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192 Nat \u2192 Nat \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "3904176714",
+   "value_hash": "764407533"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Incr.recOn",
+   "external_refs": 31,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  [inst : Fintype Z] \u2192\n    {\u03bd : PMF Z} \u2192\n      {D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real} \u2192\n        {c : Real} \u2192\n          {motive : Pool.P0139.Incr \u03bd D c \u2192 Sort u} \u2192\n            (t : Pool.P0139.Incr \u03bd D c) \u2192\n              ((up : \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (D s (Fin.snoc \u03c9 z)) c) \u2192\n                  (mean :\n                      \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n                        Eq\n                          (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z)))\n                          0) \u2192\n                    (var :\n                        \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n                          Real.instLE.le\n                            (Finset.univ.sum fun z =>\n                              instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (instHPow.hPow (D s (Fin.snoc \u03c9 z)) 2))\n                            c) \u2192\n                      motive \u22ef) \u2192\n                motive t",
+   "stmt_deps": [
+    "Pool.P0139.Incr.mk",
+    "Pool.P0139.Incr.casesOn",
+    "Pool.P0139.Incr"
+   ],
+   "type_hash": "1607036556",
+   "value_hash": "3646317509"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Good",
+   "external_refs": 21,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  ((s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) \u2192\n    ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192 Real \u2192 Real \u2192 (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0139.gD",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum"
+   ],
+   "type_hash": "1262497777",
+   "value_hash": "801721798"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Incr.mean",
+   "external_refs": 24,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Incr"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] {\u03bd : PMF Z} {D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real} {c : Real},\n  Pool.P0139.Incr \u03bd D c \u2192\n    \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n      Eq (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z))) 0",
+   "stmt_deps": [
+    "Pool.P0139.Incr"
+   ],
+   "type_hash": "2311314971",
+   "value_hash": "1238485248"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.good_prefix",
+   "external_refs": 75,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Good",
+    "Pool.P0139.runSum_gD_stable",
+    "Pool.P0139.gD",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum"
+   ],
+   "statement": "\u2200 {Z : Type} (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (c L : Real)\n  (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n  Pool.P0139.Good D gate c L (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192 Pool.P0139.Good D gate c L t \u03c9",
+   "stmt_deps": [
+    "Pool.P0139.Good"
+   ],
+   "type_hash": "2820716194",
+   "value_hash": "1976248263"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Incr.var",
+   "external_refs": 28,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Incr"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] {\u03bd : PMF Z} {D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real} {c : Real},\n  Pool.P0139.Incr \u03bd D c \u2192\n    \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n      Real.instLE.le\n        (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (instHPow.hPow (D s (Fin.snoc \u03c9 z)) 2))\n        c",
+   "stmt_deps": [
+    "Pool.P0139.Incr"
+   ],
+   "type_hash": "1769964858",
+   "value_hash": "2879506999"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.wid_mono",
+   "external_refs": 165,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.wid"
+   ],
+   "statement": "\u2200 {c L : Real},\n  Real.instLT.lt 0 c \u2192\n    Real.instLT.lt 0 L \u2192\n      \u2200 {l\u2081 l\u2082 : Real}, Real.instLE.le l\u2081 l\u2082 \u2192 Real.instLE.le (Pool.P0139.wid c L l\u2081) (Pool.P0139.wid c L l\u2082)",
+   "stmt_deps": [
+    "Pool.P0139.wid"
+   ],
+   "type_hash": "3303483892",
+   "value_hash": "977557979"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.incr_of_unbiased",
+   "external_refs": 236,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Incr.mk",
+    "Pool.P0139.Incr",
+    "Pool.P0092.sum_toReal_one"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (Y : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real)\n  (\u03bc : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) {c : Real},\n  Real.instLE.le 1 c \u2192\n    (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le 0 (Y s (Fin.snoc \u03c9 z))) \u2192\n      (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (Y s (Fin.snoc \u03c9 z)) c) \u2192\n        (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n            Eq (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (Y s (Fin.snoc \u03c9 z))) (\u03bc s \u03c9)) \u2192\n          (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z), Real.instLE.le 0 (\u03bc s \u03c9)) \u2192\n            (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z), Real.instLE.le (\u03bc s \u03c9) 1) \u2192\n              And (Pool.P0139.Incr \u03bd (fun s \u03c9 => instHSub.hSub (Y s \u03c9) (\u03bc s (Fin.init \u03c9))) c)\n                (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z),\n                  Real.instLE.le (Real.instNeg.neg c) (instHSub.hSub (Y s (Fin.snoc \u03c9 z)) (\u03bc s \u03c9)))",
+   "stmt_deps": [
+    "Pool.P0139.Incr"
+   ],
+   "type_hash": "410614840",
+   "value_hash": "3332953025"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.abs_runSum_gS_lt",
+   "external_refs": 91,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.stt",
+    "Pool.P0139.Good",
+    "Pool.P0139.gD",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0139.runSum_gS_eq",
+    "Pool.P0139.stt_inv",
+    "Pool.P0139.gS",
+    "Pool.P0139.span"
+   ],
+   "statement": "\u2200 {Z : Type} (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) {c L : Real}\n  (t : Nat) (\u03c9 : Fin t \u2192 Z),\n  Pool.P0139.Good D gate c L t \u03c9 \u2192\n    Real.instLT.lt (abs (Pool.P0092.runSum (Pool.P0139.gS D gate) t \u03c9))\n      (Pool.P0139.wid c L (Pool.P0139.span gate t \u03c9).cast)",
+   "stmt_deps": [
+    "Pool.P0139.Good",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0139.gS",
+    "Pool.P0139.span"
+   ],
+   "type_hash": "1409554841",
+   "value_hash": "996336226"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0139.span_snoc",
+   "external_refs": 23,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.stt",
+    "Pool.P0139.sttN",
+    "Pool.P0139.stt_snoc",
+    "Pool.P0139.span"
+   ],
+   "statement": "\u2200 {Z : Type} (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n  Eq (Pool.P0139.span gate (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) (Pool.P0139.spanN gate t \u03c9)",
+   "stmt_deps": [
+    "Pool.P0139.spanN",
+    "Pool.P0139.span"
+   ],
+   "type_hash": "232211398",
+   "value_hash": "3574983213"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.runSum_gD_stable",
+   "external_refs": 110,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.gD",
+    "Pool.P0092.runSum",
+    "Pool.P0139.gD_snoc"
+   ],
+   "statement": "\u2200 {Z : Type} (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool)\n  {a b t : Nat},\n  instLENat.le b t \u2192\n    \u2200 (\u03c9 : Fin t \u2192 Z) (z : Z),\n      Eq (Pool.P0092.runSum (Pool.P0139.gD D gate a b) (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))\n        (Pool.P0092.runSum (Pool.P0139.gD D gate a b) t \u03c9)",
+   "stmt_deps": [
+    "Pool.P0139.gD",
+    "Pool.P0092.runSum"
+   ],
+   "type_hash": "773110355",
+   "value_hash": "3979753974"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.prob_not_good",
+   "external_refs": 335,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Good",
+    "Pool.P0139.interval_tail_neg",
+    "Pool.P0139.Incr",
+    "Pool.P0139.gD",
+    "Pool.P0092.wgt",
+    "Pool.P0092.probGe_exists_le",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0092.wgt_nonneg",
+    "Pool.P0092.probGe_mono",
+    "Pool.P0139.interval_tail",
+    "Pool.P0092.probGe"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real)\n  (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) {c L : Real},\n  Real.instLT.lt 0 c \u2192\n    Real.instLT.lt 0 L \u2192\n      Pool.P0139.Incr \u03bd D c \u2192\n        (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (Real.instNeg.neg c) (D s (Fin.snoc \u03c9 z))) \u2192\n          \u2200 (T : Nat),\n            Real.instLE.le\n              (Finset.univ.sum fun \u03c9 => instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9) (ite (Pool.P0139.Good D gate c L T \u03c9) 0 1))\n              (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2))\n                (Real.exp (Real.instNeg.neg L)))",
+   "stmt_deps": [
+    "Pool.P0139.Good",
+    "Pool.P0139.Incr",
+    "Pool.P0092.wgt"
+   ],
+   "type_hash": "3849478304",
+   "value_hash": "2676140702"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0139.stt",
+   "external_refs": 24,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192 (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prod Nat Nat",
+   "stmt_deps": [],
+   "type_hash": "227552976",
+   "value_hash": "3232195287"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Incr.up",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Incr"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] {\u03bd : PMF Z} {D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real} {c : Real},\n  Pool.P0139.Incr \u03bd D c \u2192 \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (D s (Fin.snoc \u03c9 z)) c",
+   "stmt_deps": [
+    "Pool.P0139.Incr"
+   ],
+   "type_hash": "998717012",
+   "value_hash": "2109780582"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.interval_tail_neg",
+   "external_refs": 160,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Incr.mk",
+    "Pool.P0139.Incr.mean",
+    "Pool.P0139.Incr",
+    "Pool.P0139.gD",
+    "Pool.P0092.wgt",
+    "Pool.P0139.gD_neg",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0115.runSum_neg",
+    "Pool.P0139.Incr.var",
+    "Pool.P0139.interval_tail",
+    "Pool.P0092.probGe"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real)\n  (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) {c L : Real},\n  Real.instLT.lt 0 c \u2192\n    Real.instLT.lt 0 L \u2192\n      Pool.P0139.Incr \u03bd D c \u2192\n        (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (Real.instNeg.neg c) (D s (Fin.snoc \u03c9 z))) \u2192\n          \u2200 {a b T : Nat},\n            instLENat.le b T \u2192\n              Real.instLE.le\n                (Pool.P0092.probGe \u03bd T (fun \u03c9 => Real.instNeg.neg (Pool.P0092.runSum (Pool.P0139.gD D gate a b) T \u03c9))\n                  (Pool.P0139.wid c L (instHSub.hSub b a).cast))\n                (Real.exp (Real.instNeg.neg L))",
+   "stmt_deps": [
+    "Pool.P0139.Incr",
+    "Pool.P0139.gD",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0092.probGe"
+   ],
+   "type_hash": "593457560",
+   "value_hash": "2761892733"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.span_le_succ",
+   "external_refs": 106,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.stt",
+    "Pool.P0139.stt_inv",
+    "Pool.P0139.span"
+   ],
+   "statement": "\u2200 {Z : Type} (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n  instLENat.le (Pool.P0139.span gate t \u03c9) (Pool.P0139.span gate (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))",
+   "stmt_deps": [
+    "Pool.P0139.span"
+   ],
+   "type_hash": "1384446276",
+   "value_hash": "723731365"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.interval_tail",
+   "external_refs": 322,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Incr.mean",
+    "Pool.P0139.Incr",
+    "Pool.P0139.gD",
+    "Pool.P0092.wgt",
+    "Pool.P0100.freedman_coins",
+    "Pool.P0139.Incr.up",
+    "Pool.P0139.wid",
+    "Pool.P0115.sum_range_ind",
+    "Pool.P0115.runV_det",
+    "Pool.P0092.runSum",
+    "Pool.P0115.tune_le",
+    "Pool.P0139.Incr.var",
+    "Pool.P0092.probGe_mono",
+    "Pool.P0092.probGe",
+    "Pool.P0139.wid_pos",
+    "Pool.P0139.gD_snoc",
+    "Pool.P0100.runV"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real)\n  (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) {c L : Real},\n  Real.instLT.lt 0 c \u2192\n    Real.instLT.lt 0 L \u2192\n      Pool.P0139.Incr \u03bd D c \u2192\n        \u2200 {a b T : Nat},\n          instLENat.le b T \u2192\n            Real.instLE.le\n              (Pool.P0092.probGe \u03bd T (Pool.P0092.runSum (Pool.P0139.gD D gate a b) T)\n                (Pool.P0139.wid c L (instHSub.hSub b a).cast))\n              (Real.exp (Real.instNeg.neg L))",
+   "stmt_deps": [
+    "Pool.P0139.Incr",
+    "Pool.P0139.gD",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0092.probGe"
+   ],
+   "type_hash": "1297419772",
+   "value_hash": "3980095828"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.wid",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "Real \u2192 Real \u2192 Real \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "3210013240",
+   "value_hash": "661601834"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0139.sttN",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192 (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prod Nat Nat",
+   "stmt_deps": [
+    "Pool.P0139.stt"
+   ],
+   "type_hash": "227552976",
+   "value_hash": "2861748843"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0139.spanN",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192 (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0139.sttN"
+   ],
+   "type_hash": "4203331038",
+   "value_hash": "2254717035"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Incr.rec",
+   "external_refs": 31,
+   "kind": "recursor",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  [inst : Fintype Z] \u2192\n    {\u03bd : PMF Z} \u2192\n      {D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real} \u2192\n        {c : Real} \u2192\n          {motive : Pool.P0139.Incr \u03bd D c \u2192 Sort u} \u2192\n            ((up : \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (D s (Fin.snoc \u03c9 z)) c) \u2192\n                (mean :\n                    \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n                      Eq (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z)))\n                        0) \u2192\n                  (var :\n                      \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n                        Real.instLE.le\n                          (Finset.univ.sum fun z =>\n                            instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (instHPow.hPow (D s (Fin.snoc \u03c9 z)) 2))\n                          c) \u2192\n                    motive \u22ef) \u2192\n              (t : Pool.P0139.Incr \u03bd D c) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0139.Incr.mk",
+    "Pool.P0139.Incr"
+   ],
+   "type_hash": "2480604028",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0139.span",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192 (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0139.stt"
+   ],
+   "type_hash": "4203331038",
+   "value_hash": "1238898059"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.wid_pos",
+   "external_refs": 51,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.wid"
+   ],
+   "statement": "\u2200 {c L : Real}, Real.instLT.lt 0 c \u2192 Real.instLT.lt 0 L \u2192 \u2200 (len : Real), Real.instLT.lt 0 (Pool.P0139.wid c L len)",
+   "stmt_deps": [
+    "Pool.P0139.wid"
+   ],
+   "type_hash": "1764931596",
+   "value_hash": "3110220117"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Incr.mk",
+   "external_refs": 31,
+   "kind": "constructor",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] {\u03bd : PMF Z} {D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real} {c : Real},\n  (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (D s (Fin.snoc \u03c9 z)) c) \u2192\n    (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n        Eq (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z))) 0) \u2192\n      (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n          Real.instLE.le\n            (Finset.univ.sum fun z =>\n              instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (instHPow.hPow (D s (Fin.snoc \u03c9 z)) 2))\n            c) \u2192\n        Pool.P0139.Incr \u03bd D c",
+   "stmt_deps": [
+    "Pool.P0139.Incr"
+   ],
+   "type_hash": "1879075347",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Incr.casesOn",
+   "external_refs": 31,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  [inst : Fintype Z] \u2192\n    {\u03bd : PMF Z} \u2192\n      {D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real} \u2192\n        {c : Real} \u2192\n          {motive : Pool.P0139.Incr \u03bd D c \u2192 Sort u} \u2192\n            (t : Pool.P0139.Incr \u03bd D c) \u2192\n              ((up : \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (D s (Fin.snoc \u03c9 z)) c) \u2192\n                  (mean :\n                      \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n                        Eq\n                          (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D s (Fin.snoc \u03c9 z)))\n                          0) \u2192\n                    (var :\n                        \u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z),\n                          Real.instLE.le\n                            (Finset.univ.sum fun z =>\n                              instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (instHPow.hPow (D s (Fin.snoc \u03c9 z)) 2))\n                            c) \u2192\n                      motive \u22ef) \u2192\n                motive t",
+   "stmt_deps": [
+    "Pool.P0139.Incr.mk",
+    "Pool.P0139.Incr"
+   ],
+   "type_hash": "1607036556",
+   "value_hash": "1064830136"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.runSum_gS_eq",
+   "external_refs": 124,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.stt",
+    "Pool.P0139.gD",
+    "Pool.P0092.runSum",
+    "Pool.P0139.stt_inv",
+    "Pool.P0139.gS"
+   ],
+   "statement": "\u2200 {Z : Type} (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (t : Nat)\n  (\u03c9 : Fin t \u2192 Z) (a b : Nat),\n  Or (Eq (Pool.P0139.stt gate t \u03c9).snd 0)\n      (And (instLENat.le a (Pool.P0139.stt gate t \u03c9).fst) (instLENat.le (Pool.P0139.stt gate t \u03c9).snd b)) \u2192\n    Eq (Pool.P0092.runSum (Pool.P0139.gS D gate) t \u03c9) (Pool.P0092.runSum (Pool.P0139.gD D gate a b) t \u03c9)",
+   "stmt_deps": [
+    "Pool.P0139.stt",
+    "Pool.P0139.gD",
+    "Pool.P0092.runSum",
+    "Pool.P0139.gS"
+   ],
+   "type_hash": "3157290647",
+   "value_hash": "3471201807"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.incr_sub",
+   "external_refs": 218,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.Incr.mk",
+    "Pool.P0139.Incr.mean",
+    "Pool.P0139.Incr",
+    "Pool.P0139.Incr.up",
+    "Pool.P0139.Incr.var"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D\u2081 D\u2082 : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) {c\u2081 c\u2082 : Real},\n  Pool.P0139.Incr \u03bd D\u2081 c\u2081 \u2192\n    Pool.P0139.Incr \u03bd D\u2082 c\u2082 \u2192\n      (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (Real.instNeg.neg c\u2081) (D\u2081 s (Fin.snoc \u03c9 z))) \u2192\n        (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z), Real.instLE.le (Real.instNeg.neg c\u2082) (D\u2082 s (Fin.snoc \u03c9 z))) \u2192\n          Real.instLE.le 0 c\u2081 \u2192\n            Real.instLE.le 0 c\u2082 \u2192\n              And\n                (Pool.P0139.Incr \u03bd (fun s \u03c9 => instHSub.hSub (D\u2081 s \u03c9) (D\u2082 s \u03c9)) (instHMul.hMul 2 (instHAdd.hAdd c\u2081 c\u2082)))\n                (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z),\n                  Real.instLE.le (Real.instNeg.neg (instHMul.hMul 2 (instHAdd.hAdd c\u2081 c\u2082)))\n                    (instHSub.hSub (D\u2081 s (Fin.snoc \u03c9 z)) (D\u2082 s (Fin.snoc \u03c9 z))))",
+   "stmt_deps": [
+    "Pool.P0139.Incr"
+   ],
+   "type_hash": "1023366316",
+   "value_hash": "3453516055"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.gS",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  ((s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) \u2192\n    ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1587348531",
+   "value_hash": "2036928316"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0139.stt_snoc",
+   "external_refs": 29,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.stt"
+   ],
+   "statement": "\u2200 {Z : Type} (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n  Eq (Pool.P0139.stt gate (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) (Pool.P0139.sttN gate t \u03c9)",
+   "stmt_deps": [
+    "Pool.P0139.stt",
+    "Pool.P0139.sttN"
+   ],
+   "type_hash": "2276243393",
+   "value_hash": "511981174"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Incr",
+   "external_refs": 31,
+   "kind": "inductive",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 [Fintype Z] \u2192 PMF Z \u2192 ((s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) \u2192 Real \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0139.Incr.mk"
+   ],
+   "type_hash": "1440084755",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.stt_inv",
+   "external_refs": 145,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.stt"
+   ],
+   "statement": "\u2200 {Z : Type} (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (t : Nat) (\u03c9 : Fin t \u2192 Z),\n  Or (And (Eq (Pool.P0139.stt gate t \u03c9).fst 0) (Eq (Pool.P0139.stt gate t \u03c9).snd 0))\n    (And (instLTNat.lt (Pool.P0139.stt gate t \u03c9).fst (Pool.P0139.stt gate t \u03c9).snd)\n      (instLENat.le (Pool.P0139.stt gate t \u03c9).snd t))",
+   "stmt_deps": [
+    "Pool.P0139.stt"
+   ],
+   "type_hash": "3154954361",
+   "value_hash": "3343624834"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.gD_neg",
+   "external_refs": 46,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.gD"
+   ],
+   "statement": "\u2200 {Z : Type} (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (a b : Nat),\n  Eq (Pool.P0139.gD (fun s \u03c9 => Real.instNeg.neg (D s \u03c9)) gate a b) fun s \u03c9 =>\n    Real.instNeg.neg (Pool.P0139.gD D gate a b s \u03c9)",
+   "stmt_deps": [
+    "Pool.P0139.gD"
+   ],
+   "type_hash": "74975447",
+   "value_hash": "197509590"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.gD_snoc",
+   "external_refs": 35,
+   "kind": "theorem",
+   "module": "Pool.P0139.IntervalFreedman",
+   "proof_deps": [
+    "Pool.P0139.gD"
+   ],
+   "statement": "\u2200 {Z : Type} (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (gate : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool)\n  (a b s : Nat) (\u03c9 : Fin s \u2192 Z) (z : Z),\n  Eq (Pool.P0139.gD D gate a b s (Fin.snoc \u03c9 z))\n    (ite (And (instLENat.le a s) (And (instLTNat.lt s b) (Eq (gate s \u03c9) Bool.true))) (D s (Fin.snoc \u03c9 z)) 0)",
+   "stmt_deps": [
+    "Pool.P0139.gD"
+   ],
+   "type_hash": "2039231431",
+   "value_hash": "1073875302"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Tests.not_good_small_L",
+   "external_refs": 233,
+   "kind": "theorem",
+   "module": "Pool.P0139.Tests",
+   "proof_deps": [
+    "Pool.P0092.Tests.pm",
+    "Pool.P0139.Good",
+    "Pool.P0139.gD",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum"
+   ],
+   "statement": "\u2200 (\u03c9 : Fin 1 \u2192 Bool), Not (Pool.P0139.Good Pool.P0092.Tests.pm (fun x x_1 => Bool.true) 1 (1 / 100) 1 \u03c9)",
+   "stmt_deps": [
+    "Pool.P0092.Tests.pm",
+    "Pool.P0139.Good"
+   ],
+   "type_hash": "3440796025",
+   "value_hash": "573960682"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Tests.good_large_L",
+   "external_refs": 183,
+   "kind": "theorem",
+   "module": "Pool.P0139.Tests",
+   "proof_deps": [
+    "Pool.P0092.Tests.pm",
+    "Pool.P0139.gD",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0092.Tests.pm_bd"
+   ],
+   "statement": "\u2200 (\u03c9 : Fin 1 \u2192 Bool), Pool.P0139.Good Pool.P0092.Tests.pm (fun x x_1 => Bool.true) 1 1 1 \u03c9",
+   "stmt_deps": [
+    "Pool.P0092.Tests.pm",
+    "Pool.P0139.Good"
+   ],
+   "type_hash": "1980672684",
+   "value_hash": "3113432158"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Tests.P0_bound",
+   "external_refs": 236,
+   "kind": "theorem",
+   "module": "Pool.P0139.Tests",
+   "proof_deps": [
+    "Pool.P0092.Tests.pm",
+    "Pool.P0139.Tests.P0",
+    "Pool.P0139.stt",
+    "Pool.P0139.spanN",
+    "Pool.P0139.Incr",
+    "Pool.P0139.sttN",
+    "Pool.P0129.Probe.alive",
+    "Pool.P0139.Tests.incr_pm",
+    "Pool.P0092.runSum",
+    "Pool.P0139.Tests.rate_P0",
+    "Pool.P0129.ag",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0092.Tests.pm_bd",
+    "Pool.P0139.gS",
+    "Pool.P0129.Probe.g",
+    "Pool.P0139.probe_cost_freedman"
+   ],
+   "statement": "\u2200 (T : Nat),\n  Real.instLE.le (Pool.P0129.expect Pool.P0092.Tests.fair T (Pool.P0092.runSum (Pool.P0129.pc Pool.P0139.Tests.P0) T))\n    (instHAdd.hAdd\n      (instHMul.hMul (1 / 2)\n        (Pool.P0129.expect Pool.P0092.Tests.fair T fun \u03c9 =>\n          instHAdd.hAdd\n            (instHAdd.hAdd (instHAdd.hAdd (Pool.P0139.span Pool.P0139.Tests.P0.alive T \u03c9).cast 1)\n              (Pool.P0139.wid 1 1 (Pool.P0139.span Pool.P0139.Tests.P0.alive T \u03c9).cast))\n            1))\n      (instHMul.hMul (instHMul.hMul (1 / 2) T.cast)\n        (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2)) (Real.exp (-1)))))",
+   "stmt_deps": [
+    "Pool.P0139.Tests.P0",
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0129.Probe.alive",
+    "Pool.P0139.wid",
+    "Pool.P0092.runSum",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0139.span"
+   ],
+   "type_hash": "2300368399",
+   "value_hash": "3370111299"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Tests.incr_pm",
+   "external_refs": 109,
+   "kind": "theorem",
+   "module": "Pool.P0139.Tests",
+   "proof_deps": [
+    "Pool.P0092.Tests.pm",
+    "Pool.P0139.Incr.mk",
+    "Pool.P0139.Incr",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0092.Tests.pm_bd",
+    "Pool.P0092.sum_toReal_one",
+    "Pool.P0092.Tests.pm_mean"
+   ],
+   "statement": "And (Pool.P0139.Incr Pool.P0092.Tests.fair Pool.P0092.Tests.pm 1)\n  (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Bool) (z : Bool), Real.instLE.le (-1) (Pool.P0092.Tests.pm s (Fin.snoc \u03c9 z)))",
+   "stmt_deps": [
+    "Pool.P0092.Tests.pm",
+    "Pool.P0139.Incr",
+    "Pool.P0092.Tests.fair"
+   ],
+   "type_hash": "991856418",
+   "value_hash": "3490694732"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Tests.P0",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0139.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0129.Probe Bool",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "1253652560",
+   "value_hash": "1322109668"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0139.Tests.rate_P0",
+   "external_refs": 155,
+   "kind": "theorem",
+   "module": "Pool.P0139.Tests",
+   "proof_deps": [
+    "Pool.P0139.Tests.P0",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Probe.hit"
+   ],
+   "statement": "Pool.P0129.HasRate Pool.P0092.Tests.fair Pool.P0139.Tests.P0 (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0139.Tests.P0",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.HasRate"
+   ],
+   "type_hash": "1212947189",
+   "value_hash": "1490298995"
+  }
+ ],
+ "lines": 577,
+ "modules": [
+  "Pool.P0139.IntervalFreedman",
+  "Pool.P0139.Tests"
+ ],
+ "pr": "P0139",
+ "replay": {
+  "Pool.P0139.IntervalFreedman": {
+   "constants": 76,
+   "ok": true,
+   "replay": "Pool.P0139.IntervalFreedman"
+  },
+  "Pool.P0139.Tests": {
+   "constants": 7,
+   "ok": true,
+   "replay": "Pool.P0139.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793776515.251515,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 34.3,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0139-submit-d0f736/ws"
+}

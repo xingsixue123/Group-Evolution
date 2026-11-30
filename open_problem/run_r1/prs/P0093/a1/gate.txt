@@ -1,0 +1,152 @@
+=== Gate report for P0093 (pool HEAD 2144838625; gate version a4b47974b0d9f0dd) ===
+type: claim; files: PR.md, Proof.lean, Statement.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (19; statements printed without notations; axioms walked):
+  [theorem] Pool.P0093.params_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n NE Bd : Nat) (Λ : Real),
+        Real.instLE.le 1 Λ →
+          Real.instLE.le (Nat.log 2 NE).cast (instHMul.hMul 2 Λ) →
+            Real.instLE.le (Nat.log 2 (instHMul.hMul Bd NE)).cast (instHMul.hMul 2 Λ) →
+              Real.instLE.le (Real.log (instHAdd.hAdd (instHMul.hMul NE.cast n.cast) 1)) (instHMul.hMul 2 Λ) →
+                Real.instLE.le (Real.log (instHAdd.hAdd NE.cast 1)) (instHMul.hMul 2 Λ) →
+                  And (Real.instLE.le (instHAdd.hAdd (Pool.P0079.Lp NE).cast 2) (instHMul.hMul 5 Λ))
+                    (And (Real.instLE.le (Pool.P0079.Kp NE Bd).cast (instHMul.hMul 16 Λ))
+                      (Real.instLE.le (Pool.P0079.Sp n NE Bd).cast (instHMul.hMul 402000 (instHPow.hPow Λ 5))))
+  [theorem] Pool.P0093.smach_memBits   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (hn : instLENat.le 2 n) (h5 : instLENat.le (instHPow.hPow n 5) T),
+        Real.instLE.le (Pool.P0093.smach n T hn h5).memBits
+          (instHMul.hMul 20000000000000 (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) 13))
+  [theorem] Pool.P0093.smach_regret   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (hn : instLENat.le 2 n) (h5 : instLENat.le (instHPow.hPow n 5) T)
+        (ℓ : Pool.P0001.LossSeq n),
+        Real.instLE.le (Pool.P0001.regret (Pool.P0093.smach n T hn h5) ℓ T)
+          (instHMul.hMul (instHMul.hMul 20000000 (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) 6))
+            (instHMul.hMul (instHPow.hPow n.cast (1 / 4)) (instHPow.hPow T.cast (3 / 4))))
+  [theorem] Pool.P0093.quarter_pow4   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Real},
+        Real.instLE.le 0 n →
+          Real.instLE.le 0 T →
+            Eq (instHPow.hPow (instHMul.hMul (instHPow.hPow n (1 / 4)) (instHPow.hPow T (3 / 4))) 4)
+              (instHMul.hMul n (instHPow.hPow T 3))
+  [theorem] Pool.P0093.Bbf_facts   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat},
+        instLENat.le 2 n →
+          instLENat.le (instHPow.hPow n 5) T →
+            And (instLENat.le n (Pool.P0093.Bbf n T))
+              (And (instLENat.le (instHPow.hPow (Pool.P0093.Bbf n T) 4) (instHDiv.hDiv T n))
+                (instLTNat.lt (instHDiv.hDiv T n) (instHPow.hPow (instHAdd.hAdd (Pool.P0093.Bbf n T) 1) 4)))
+  [theorem] Pool.P0093.arith_bound   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L Bb NE n T lg P Ns LK bad slack Q : Real),
+        Real.instLE.le 1 L →
+          Real.instLE.le 2 Bb →
+            Real.instLE.le 2 n →
+              Real.instLE.le 1 NE →
+                Real.instLE.le 0 lg →
+                  Real.instLE.le lg L →
+                    Real.instLE.le 0 P →
+                      Real.instLE.le P (instHMul.hMul 2010005 (instHPow.hPow L 6)) →
+                        Real.instLE.le 0 Ns →
+                          Real.instLE.le Ns (instHMul.hMul 2010000 (instHPow.hPow L 6)) →
+                            Real.instLE.le 0 LK →
+                              Real.instLE.le LK (instHMul.hMul 80 (instHPow.hPow L 2)) →
+                                Real.instLE.le bad
+                                    (instHAdd.hAdd (instHMul.hMul 3 (instHPow.hPow Bb 2))
+                                      (instHMul.hMul (instHMul.hMul 6 (instHPow.hPow Bb 2)) LK)) →
+                                  Real.instLE.le slack (instHPow.hPow Bb 3) →
+                                    Real.instLE.le (instHMul.hMul (instHMul.hMul NE (instHPow.hPow Bb 2)) Bb) T →
+                                      Real.instLE.le T (instHMul.hMul (instHMul.hMul 16 n) (instHPow.hPow Bb 4)) →
+                                        Real.instLE.le (instHMul.hMul n (instHPow.hPow Bb 4)) T →
+                                          Real.instLE.le 0 Q →
+                                            Eq (instHPow.hPow Q 4) (instHMul.hMul n (instHPow.hPow T 3)) →
+                                              Real.instLE.le
+                                                (instHAdd.hAdd
+                                                  (instHAdd.hAdd
+                                                    (instHMul.hMul Bb
+                                                      (instHAdd.hAdd
+                                                        (instHAdd.hAdd
+                                                          (instHAdd.hAdd 1
+                                                            (instHMul.hMul
+                                                              (instHAdd.hAdd 1
+                                                                (instHAdd.hAdd (instHDiv.hDiv lg (instHDiv.hDiv 1 Bb))
+                                                                  (instHMul.hMul (instHDiv.hDiv (instHDiv.hDiv 1 Bb) 2)
+                                                                    (instHPow.hPow Bb 2))))
+                                                              NE))
+   
+  [def] Pool.P0093.fam   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0001.Family
+  [def] Pool.P0093.Bbf   axioms: none
+      Nat → Nat → Nat
+  [theorem] Pool.P0093.NEf_facts   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat},
+        instLENat.le 2 n →
+          instLENat.le (instHPow.hPow n 5) T →
+            And (instLENat.le 1 (Pool.P0093.NEf n T))
+              (And
+                (instLENat.le
+                  (instHMul.hMul (instHAdd.hAdd (instHMul.hMul (Pool.P0093.NEf n T) (instHPow.hPow (Pool.P0093.Bbf n T) 2)) 1)
+                    (Pool.P0093.Bbf n T))
+                  T)
+                (And
+                  (instLENat.le
+                    (instHSub.hSub T
+                      (instHMul.hMul
+                        (instHAdd.hAdd (instHMul.hMul (Pool.P0093.NEf n T) (instHPow.hPow (Pool.P0093.Bbf n T) 2)) 1)
+                        (Pool.P0093.Bbf n T)))
+                    (instHPow.hPow (Pool.P0093.Bbf n T) 3))
+                  (instLENat.le
+                    (instHMul.hMul (instHMul.hMul (Pool.P0093.NEf n T) (instHPow.hPow (Pool.P0093.Bbf n T) 2))
+                      (Pool.P0093.Bbf n T))
+                    T)))
+  [theorem] Pool.P0093.le_of_pow4   axioms: propext, Quot.sound, Classical.choice
+      ∀ {x y : Real},
+        Real.instLE.le 0 x → Real.instLE.le 0 y → Real.instLE.le (instHPow.hPow x 4) (instHPow.hPow y 4) → Real.instLE.le x y
+  [def] Pool.P0093.NEf   axioms: propext
+      Nat → Nat → Nat
+  [theorem] Pool.P0093.quarterRate   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0093.QuarterRate
+  [theorem] Pool.P0093.Bbf_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat}, instLENat.le 2 n → instLENat.le (instHPow.hPow n 5) T → instLTNat.lt 0 (Pool.P0093.Bbf n T)
+  [theorem] Pool.P0093.logs_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T NE : Nat},
+        instLENat.le 2 n →
+          instLENat.le n T →
+            instLENat.le 1 NE →
+              instLENat.le NE T →
+                And (Real.instLE.le (Real.log (instHMul.hMul NE.cast n.cast)) (Real.log (instHMul.hMul n.cast T.cast)))
+                  (And
+                    (Real.instLE.le (Real.log (instHAdd.hAdd (instHMul.hMul NE.cast n.cast) 1))
+                      (instHMul.hMul 2 (Real.log (instHMul.hMul n.cast T.cast))))
+                    (Real.instLE.le (Real.log (instHAdd.hAdd NE.cast 1))
+                      (instHMul.hMul 2 (Real.log (instHMul.hMul n.cast T.cast)))))
+  [def] Pool.P0093.kmach   axioms: propext, Quot.sound, Classical.choice
+      (n T : Nat) →
+        [NeZero n] →
+          Pool.P0015.QMachine n
+            (instHMul.hMul (instHAdd.hAdd (Pool.P0079.Lp (Pool.P0093.NEf n T)) 2)
+              (Pool.P0079.Sp n (Pool.P0093.NEf n T) (instHPow.hPow (Pool.P0093.Bbf n T) 2)))
+  [def] Pool.P0093.smach   axioms: propext, Quot.sound, Classical.choice
+      (n T : Nat) → [NeZero n] → instLENat.le 2 n → instLENat.le (instHPow.hPow n 5) T → Pool.P0001.Machine n
+  [theorem] Pool.P0093.bad_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n NE B : Nat),
+        instLENat.le 1 n →
+          instLENat.le 1 NE →
+            Real.instLE.le
+              (instHMul.hMul (instHMul.hMul (instHMul.hMul 3 NE.cast) B.cast)
+                (instHAdd.hAdd
+                  (instHMul.hMul NE.cast (Real.exp (instHSub.hSub (instHSub.hSub (Real.exp 1) 2) (Pool.P0079.s0p NE).cast)))
+                  (instHMul.hMul
+                    (instHMul.hMul (instHMul.hMul NE.cast (instHAdd.hAdd (Pool.P0079.Lp NE).cast 1))
+                      (Pool.P0079.Kp NE B).cast)
+                    (instHMul.hMul 2
+                      (Real.exp
+                        (Real.instNeg.neg (instHMul.hMul 3 (Real.log (instHAdd.hAdd (instHMul.hMul NE n).cast 1)))))))))
+              (instHAdd.hAdd (instHMul.hMul 3 B.cast)
+                (instHMul.hMul (instHMul.hMul 6 B.cast)
+                  (instHMul.hMul (instHAdd.hAdd (Pool.P0079.Lp NE).cast 1) (Pool.P0079.Kp NE B).cast)))
+  [theorem] Pool.P0093.natLog_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (x : Nat), Real.instLE.le (Nat.log 2 x).cast (instHMul.hMul 2 (Real.log x.cast))
+  [def] Pool.P0093.QuarterRate   axioms: propext, Quot.sound, Classical.choice
+      Prop
+  CLAIM Pool.P0093.quarterRate (upper bound: regret 2·10^7·n^{1/4}·T^{3/4}·(log nT)^6 for n^5 ≤ T (trivial T otherwise), memory 2·10^13·(log nT)^13 bits, homogeneous single-query machines): found
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

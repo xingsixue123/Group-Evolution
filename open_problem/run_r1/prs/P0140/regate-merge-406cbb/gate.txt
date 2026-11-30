@@ -1,0 +1,123 @@
+=== Gate report for P0140 (pool HEAD 60496b3d4a; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Base.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (22; statements printed without notations; axioms walked):
+  [theorem] Pool.P0140.subBase_regret   axioms: propext, Quot.sound, Classical.choice
+      Exists fun F =>
+        And (∀ (n T : Nat) (hn : instLENat.le 1 n), (F n T hn).IsHomogeneous)
+          (And (Exists fun C => Exists fun k => Pool.P0001.MemoryBound F C k)
+            (Exists fun C' =>
+              Exists fun k' =>
+                ∀ (n H : Nat) (hn : instLENat.le 1 n),
+                  instLENat.le n H →
+                    ∀ {γ : Real} (hγ : Real.instLT.lt 0 γ) (h1 : Real.instLE.le γ 1) (ℓ : Pool.P0001.LossSeq n) (T : Nat)
+                      {x : Real},
+                      Real.instLE.le (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul γ T.cast) x)) (instHAdd.hAdd H.cast 1) →
+                        Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub (F n H hn) γ ⋯ h1) ℓ T)
+                          (instHMul.hMul (instHDiv.hDiv 1 γ)
+                            (instHAdd.hAdd
+                              (Real.instMax.max 0
+                                (instHMul.hMul
+                                  (instHMul.hMul C'
+                                    (instHAdd.hAdd
+                                      (instHMul.hMul (instHPow.hPow n.cast (1 / 3)) (instHPow.hPow H.cast (2 / 3)))
+                                      (instHMul.hMul n.cast H.cast.sqrt)))
+                                  (instHPow.hPow (Real.log (instHMul.hMul n.cast H.cast)) k')))
+                              (instHMul.hMul T.cast (Real.exp (Real.instNeg.neg x)))))))
+  [theorem] Pool.P0140.subBase   axioms: propext, Quot.sound, Classical.choice
+      Exists fun F =>
+        Exists fun C =>
+          Exists fun k =>
+            Exists fun C' =>
+              Exists fun k' =>
+                ∀ (n H : Nat) (hn : instLENat.le 1 n),
+                  instLENat.le n H →
+                    ∀ {γ : Real} (hγ : Real.instLT.lt 0 γ) (h1 : Real.instLE.le γ 1),
+                      And (Pool.P0055.Sub (F n H hn) γ ⋯ h1).IsHomogeneous
+                        (And
+                          (Real.instLE.le (Pool.P0055.Sub (F n H hn) γ ⋯ h1).memBits
+                            (instHMul.hMul C (instHPow.hPow (Real.log (instHMul.hMul n.cast H.cast)) k)))
+                          (∀ (ℓ : Pool.P0001.LossSeq n) (T : Nat) {x : Real},
+                            Real.instLE.le (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul γ T.cast) x))
+                                (instHAdd.hAdd H.cast 1) →
+                              Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub (F n H hn) γ ⋯ h1) ℓ T)
+                                (instHMul.hMul (instHDiv.hDiv 1 γ)
+                                  (instHAdd.hAdd
+                                    (Real.instMax.max 0
+                                      (instHMul.hMul
+                                        (instHMul.hMul C'
+                                          (instHAdd.hAdd
+                                            (instHMul.hMul (instHPow.hPow n.cast (1 / 3)) (instHPow.hPow H.cast (2 / 3)))
+                                            (instHMul.hMul n.cast H.cast.sqrt)))
+                                        (instHPow.hPow (Real.log (instHMul.hMul n.cast H.cast)) k')))
+                                    (instHMul.hMul T.cast (Real.exp (Real.instNeg.neg x)))))))
+  [def] Pool.P0140.zeroAfter   axioms: none
+      {n : Nat} → Pool.P0001.LossSeq n → Nat → Pool.P0001.LossSeq n
+  [theorem] Pool.P0140.expLoss_zeroAfter_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) {m t : Nat},
+        instLENat.le m t → Eq (M.expLoss (Pool.P0140.zeroAfter ℓ m) t) 0
+  [theorem] Pool.P0140.regret_zeroAfter   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) {m H : Nat},
+        instLENat.le m H → Eq (Pool.P0001.regret M (Pool.P0140.zeroAfter ℓ m) H) (Pool.P0001.regret M ℓ m)
+  [theorem] Pool.P0140.memBits_Sub   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0001.Machine n) (γ : Real) (h0 : Real.instLE.le 0 γ) (h1 : Real.instLE.le γ 1),
+        Eq (Pool.P0055.Sub A γ h0 h1).memBits A.memBits
+  [theorem] Pool.P0140.expLoss_zeroAfter_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) {m t : Nat},
+        instLTNat.lt t m → Eq (M.expLoss (Pool.P0140.zeroAfter ℓ m) t) (M.expLoss ℓ t)
+  [theorem] Pool.P0140.cumLoss_zeroAfter   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (ℓ : Pool.P0001.LossSeq n) {m H : Nat},
+        instLENat.le m H → ∀ (i : Fin n), Eq (Pool.P0001.cumLoss (Pool.P0140.zeroAfter ℓ m) H i) (Pool.P0001.cumLoss ℓ m i)
+  [theorem] Pool.P0140.regret_prefix_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) {H : Nat} {ρ : Real},
+        (∀ (ℓ : Pool.P0001.LossSeq n), Real.instLE.le (Pool.P0001.regret M ℓ H) ρ) →
+          ∀ (ℓ : Pool.P0001.LossSeq n) {m : Nat}, instLENat.le m H → Real.instLE.le (Pool.P0001.regret M ℓ m) ρ
+  [theorem] Pool.P0140.Tests.best_neg_one   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0001.bestLoss Pool.P0140.Tests.ℓneg 1) 0
+  [theorem] Pool.P0140.Tests.zeroAfter_test_ge   axioms: propext, Quot.sound
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (t : Nat), instLENat.le 3 t → ∀ (a : Fin 2), Eq (Pool.P0140.zeroAfter ℓ 3 t a) Bool.false
+  [theorem] Pool.P0140.Tests.cum_neg_one_one   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0001.cumLoss Pool.P0140.Tests.ℓneg 1 1) 0
+  [theorem] Pool.P0140.Tests.regret_neg_two   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0001.regret (Pool.P0001.constMachine 0) Pool.P0140.Tests.ℓneg 2) 0
+  [theorem] Pool.P0140.Tests.subBase_hyp_example   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul (1 / 2) (Nat.cast 2)) 1)) (instHAdd.hAdd (Nat.cast 3) 1)
+  [theorem] Pool.P0140.Tests.fixed_seq_not_enough   axioms: propext, Quot.sound, Classical.choice
+      And (Real.instLE.le (Pool.P0001.regret (Pool.P0001.constMachine 0) Pool.P0140.Tests.ℓneg 2) 0)
+        (Not (Real.instLE.le (Pool.P0001.regret (Pool.P0001.constMachine 0) Pool.P0140.Tests.ℓneg 1) 0))
+  [theorem] Pool.P0140.Tests.cum_neg_two   axioms: propext, Quot.sound, Classical.choice
+      ∀ (i : Fin 2), Eq (Pool.P0001.cumLoss Pool.P0140.Tests.ℓneg 2 i) 1
+  [theorem] Pool.P0140.Tests.cum_neg_one_zero   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0001.cumLoss Pool.P0140.Tests.ℓneg 1 0) 1
+  [theorem] Pool.P0140.Tests.subBase_instance   axioms: propext, Quot.sound, Classical.choice
+      Exists fun F =>
+        Exists fun C =>
+          Exists fun k =>
+            Exists fun C' =>
+              Exists fun k' =>
+                And (Pool.P0055.Sub (F 1 3 ⋯) (1 / 2) ⋯ ⋯).IsHomogeneous
+                  (And
+                    (Real.instLE.le (Pool.P0055.Sub (F 1 3 ⋯) (1 / 2) ⋯ ⋯).memBits
+                      (instHMul.hMul C (instHPow.hPow (Real.log (instHMul.hMul 1 3)) k)))
+                    (∀ (ℓ : Pool.P0001.LossSeq 1),
+                      Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub (F 1 3 ⋯) (1 / 2) ⋯ ⋯) ℓ 2)
+                        (instHMul.hMul (instHDiv.hDiv 1 (1 / 2))
+                          (instHAdd.hAdd
+                            (Real.instMax.max 0
+                              (instHMul.hMul
+                                (instHMul.hMul C'
+                                  (instHAdd.hAdd
+                                    (instHMul.hMul (instHPow.hPow (Nat.cast 1) (1 / 3)) (instHPow.hPow (Nat.cast 3) (2 / 3)))
+                                    (instHMul.hMul (Nat.cast 1) (Nat.cast 3).sqrt)))
+                                (instHPow.hPow (Real.log (instHMul.hMul (Nat.cast 1) (Nat.cast 3))) k')))
+                            (instHMul.hMul (Nat.cast 2) (Real.exp (-1)))))))
+  [def] Pool.P0140.Tests.ℓneg   axioms: propext
+      Pool.P0001.LossSeq 2
+  [theorem] Pool.P0140.Tests.best_neg_two   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0001.bestLoss Pool.P0140.Tests.ℓneg 2) 1
+  [theorem] Pool.P0140.Tests.regret_neg_one   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0001.regret (Pool.P0001.constMachine 0) Pool.P0140.Tests.ℓneg 1) 1
+  [theorem] Pool.P0140.Tests.zeroAfter_test_lt   axioms: propext
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (t : Nat), instLTNat.lt t 3 → ∀ (a : Fin 2), Eq (Pool.P0140.zeroAfter ℓ 3 t a) (ℓ t a)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,38 @@
+import Pool.P0220.IXD
+import Pool.P0207.Tests
+
+/-!
+# Tests for P0220 (on P0194's test instance `par`: `wB = wE = 1/4`, one slot of weight `1/2`)
+-/
+
+namespace Pool.P0220.Tests
+
+open Pool.P0194 Pool.P0194.Tests Pool.P0212 Pool.P0220
+
+/-- Positive control: the exploitation rounds of `par` carry weight `wE = 1/4`. -/
+theorem exploit_weight : ∑ rc : RC par, wR par rc * ((if isE par rc.1 = true then 1 else 0) * (fun _ => (1 : ℝ)) rc.2.1) =
+    1 / 4 := by
+  have h := sum_wR_exploit par (by decide) (fun _ => (1 : ℝ))
+  convert h.trans ?_ using 1
+  simp
+
+/-- Unit test of the grid rounding: `⌊3·(1/2)⌋₊/3 = 1/3 ≤ 1/2`. -/
+theorem floor_example : ((⌊(3 : ℝ) * (1 / 2)⌋₊ : ℕ) : ℝ) / 3 ≤ 1 / 2 := floor_div_le 3 (by norm_num)
+
+theorem floor_value : ((⌊(3 : ℝ) * (1 / 2)⌋₊ : ℕ) : ℝ) / 3 = 1 / 3 := by
+  have : ⌊(3 : ℝ) * (1 / 2)⌋₊ = 1 := by
+    rw [Nat.floor_eq_iff (by norm_num)]; norm_num
+  rw [this]; norm_num
+
+/-- Joint satisfiability: both probability bounds instantiate on `par` with the concrete ALG (`N = 2`, `γ = 1`,
+`wE = 1/4`). -/
+example (ℓ : Pool.P0001.LossSeq 2) (ωs : Fin 1 → Bool)
+    (φ : ℕ → ℕ → ℕ → Fin (withAlg par 1 1 2 1 1 (1 / 4) (fun _ _ => 0)).K → Fin 1 → Bool)
+    (rc0 : RC (withAlg par 1 1 2 1 1 (1 / 4) (fun _ _ => 0))) (T : ℕ) : True := by
+  have hL : (withAlg par 1 1 2 1 1 (1 / 4) (fun _ _ => 0)).IsLaw := Pool.P0207.Tests.par_isLaw
+  have hN : 0 < (withAlg par 1 1 2 1 1 (1 / 4) (fun _ _ => 0)).N := by decide
+  have h1 := prob_not_ixGood_all par 1 1 2 1 1 (1 / 4) (fun _ _ => 0) ℓ ωs φ rc0 hL hN one_pos (by norm_num) 5 T
+  have h2 := prob_not_ixGood_meta par 1 1 2 1 1 (1 / 4) (fun _ _ => 0) ℓ ωs φ rc0 hL hN one_pos (by norm_num) 5 T
+  trivial
+
+end Pool.P0220.Tests

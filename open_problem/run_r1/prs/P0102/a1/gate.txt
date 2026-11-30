@@ -1,0 +1,219 @@
+=== Gate report for P0102 (pool HEAD b309caaf70; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Learner.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (37; statements printed without notations; axioms walked):
+  [theorem] Pool.P0102.inc_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        (∀ (u : Nat) (f : ι₀), instLENat.le (b u f) 1) →
+          Real.instLE.le 0 η →
+            Real.instLT.lt 0 ε → ∀ (u : Nat), instLENat.le (Pool.P0102.inc L pr b η ε kL lw u) (Nat.floor (instHDiv.hDiv η ε))
+  [def] Pool.P0102.blk   axioms: propext
+      Nat → Nat → Nat
+  [theorem] Pool.P0102.pw_of_never   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : Fintype ι₀] [DecidableEq ι₀] {L : Nat} {η : Real} {q : Pool.P0089.Spec ι₀ L → Real}
+        {c : Nat → Pool.P0089.Spec ι₀ L → Real} {ρ : Nat → Real} {aw' : Nat → Pool.P0089.Spec ι₀ L → Bool}
+        (i : Pool.P0089.Spec ι₀ L) (t : Nat),
+        (∀ (s : Nat), instLTNat.lt s t → Eq (aw' s i) Bool.false) → Eq (Pool.P0089.pw q η aw' c ρ t i) (q i)
+  [theorem] Pool.P0102.blk_le   axioms: propext
+      ∀ (ℓ u : Nat), instLENat.le (Pool.P0102.blk ℓ u) u
+  [theorem] Pool.P0102.Rec.w0   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        Pool.P0102.Rec L pr b η ε kL lw →
+          ∀ (f : ι₀), SetLike.instMembership.mem (pr 0) f → ∀ (ℓ : Nat), Eq (lw 0 f ℓ) { fst := 0, snd := 0 }
+  [theorem] Pool.P0102.blk_succ_of_dvd   axioms: propext, Quot.sound
+      ∀ (ℓ u : Nat),
+        Nat.instDvd.dvd (instHPow.hPow 2 ℓ) (instHAdd.hAdd u 1) →
+          Eq (Pool.P0102.blk ℓ (instHAdd.hAdd u 1)) (instHAdd.hAdd u 1)
+  [theorem] Pool.P0102.logRatio_mem   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        (∀ (u : Nat) (f : ι₀), instLENat.le (b u f) 1) →
+          Real.instLE.le 0 η →
+            ∀ {u : Nat},
+              (pr u).Nonempty →
+                And
+                  (Real.instLE.le 0
+                    (Real.log (instHDiv.hDiv (Pool.P0102.mA L pr η ε kL lw u) (Pool.P0102.mA' L pr b η ε kL lw u))))
+                  (Real.instLE.le
+                    (Real.log (instHDiv.hDiv (Pool.P0102.mA L pr η ε kL lw u) (Pool.P0102.mA' L pr b η ε kL lw u))) η)
+  [def] Pool.P0102.mA'   axioms: propext, Quot.sound, Classical.choice
+      {ι₀ : Type} →
+        Nat → (Nat → Finset ι₀) → (Nat → ι₀ → Nat) → Real → Real → (Nat → Nat) → (Nat → ι₀ → Nat → Prod Nat Nat) → Nat → Real
+  [theorem] Pool.P0102.Rec.k0   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat}, Pool.P0102.Rec L pr b η ε kL lw → Eq (kL 0) 0
+  [constructor] Pool.P0102.Rec.mk   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        Eq (kL 0) 0 →
+          (∀ (u : Nat), Eq (kL (instHAdd.hAdd u 1)) (instHAdd.hAdd (kL u) (Pool.P0102.inc L pr b η ε kL lw u))) →
+            (∀ (f : ι₀), SetLike.instMembership.mem (pr 0) f → ∀ (ℓ : Nat), Eq (lw 0 f ℓ) { fst := 0, snd := 0 }) →
+              (∀ (u : Nat) (f : ι₀),
+                  SetLike.instMembership.mem (pr (instHAdd.hAdd u 1)) f →
+                    ∀ (ℓ : Nat),
+                      Eq (lw (instHAdd.hAdd u 1) f ℓ)
+                        (ite
+                          (And (SetLike.instMembership.mem (pr u) f)
+                            (Not (Nat.instDvd.dvd (instHPow.hPow 2 ℓ) (instHAdd.hAdd u 1))))
+                          { fst := instHAdd.hAdd (lw u f ℓ).fst (b u f), snd := (lw u f ℓ).snd }
+                          { fst := 0, snd := kL (instHAdd.hAdd u 1) })) →
+                Pool.P0102.Rec L pr b η ε kL lw
+  [def] Pool.P0102.inc   axioms: propext, Quot.sound, Classical.choice
+      {ι₀ : Type} →
+        Nat → (Nat → Finset ι₀) → (Nat → ι₀ → Nat) → Real → Real → (Nat → Nat) → (Nat → ι₀ → Nat → Prod Nat Nat) → Nat → Nat
+  [def] Pool.P0102.mw   axioms: propext, Quot.sound, Classical.choice
+      {ι₀ : Type} → Real → Real → (Nat → Nat) → (Nat → ι₀ → Nat → Prod Nat Nat) → Nat → ι₀ → Nat → Real
+  [theorem] Pool.P0102.sum_awake   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {u : Nat}
+        (hu : instLTNat.lt u (instHPow.hPow 2 L)) (F : Pool.P0089.Spec ι₀ L → Real),
+        Eq (Finset.univ.sum fun j => ite (Eq (Pool.P0102.aw L pr u j) Bool.true) (F j) 0)
+          ((pr u).sum fun f => Finset.univ.sum fun ℓ => F (Pool.P0102.spc hu f ℓ))
+  [theorem] Pool.P0102.kL_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [inst : DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        Pool.P0102.Rec L pr b η ε kL lw →
+          (∀ (u : Nat) (f : ι₀), instLENat.le (b u f) 1) →
+            Real.instLE.le 0 η →
+              Real.instLT.lt 0 ε → ∀ (u : Nat), instLENat.le (kL u) (instHMul.hMul u (Nat.floor (instHDiv.hDiv η ε)))
+  [theorem] Pool.P0102.le_mA'   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        (∀ (u : Nat) (f : ι₀), instLENat.le (b u f) 1) →
+          Real.instLE.le 0 η →
+            ∀ (u : Nat),
+              Real.instLE.le (instHMul.hMul (Real.exp (Real.instNeg.neg η)) (Pool.P0102.mA L pr η ε kL lw u))
+                (Pool.P0102.mA' L pr b η ε kL lw u)
+  [theorem] Pool.P0102.dvd_blk   axioms: propext
+      ∀ (ℓ u : Nat), Nat.instDvd.dvd (instHPow.hPow 2 ℓ) (Pool.P0102.blk ℓ u)
+  [theorem] Pool.P0102.pprob_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : Fintype ι₀] [inst_1 : DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat}
+        {η ε : Real} {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        Pool.P0102.Rec L pr b η ε kL lw →
+          (∀ (u : Nat) (f : ι₀),
+              SetLike.instMembership.mem (pr (instHAdd.hAdd u 1)) f →
+                Not (SetLike.instMembership.mem (pr u) f) →
+                  ∀ (u' : Nat), instLENat.le u' u → Not (SetLike.instMembership.mem (pr u') f)) →
+            ∀ {u : Nat},
+              instLTNat.lt u (instHPow.hPow 2 L) →
+                ∀ (j : Pool.P0089.Spec ι₀ L),
+                  Eq
+                    (Pool.P0089.pprob (fun x => 1) η (Pool.P0102.aw L pr) (Pool.P0102.cs L b)
+                      (Pool.P0102.rho L pr b η ε kL lw) u j)
+                    (ite (Eq (Pool.P0102.aw L pr u j) Bool.true)
+                      (instHDiv.hDiv
+                        (Pool.P0089.pw (fun x => 1) η (Pool.P0102.aw L pr) (Pool.P0102.cs L b)
+                          (Pool.P0102.rho L pr b η ε kL lw) u j)
+                        (Pool.P0102.mA L pr η ε kL lw u))
+                      0)
+  [theorem] Pool.P0102.blk_succ   axioms: propext, Quot.sound
+      ∀ (ℓ u : Nat),
+        Not (Nat.instDvd.dvd (instHPow.hPow 2 ℓ) (instHAdd.hAdd u 1)) →
+          Eq (Pool.P0102.blk ℓ (instHAdd.hAdd u 1)) (Pool.P0102.blk ℓ u)
+  [theorem] Pool.P0102.palgLoss_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : Fintype ι₀] [inst_1 : DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat}
+        {η ε : Real} {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        Pool.P0102.Rec L pr b η ε kL lw →
+          (∀ (u : Nat) (f : ι₀),
+              SetLike.instMembership.mem (pr (instHAdd.hAdd u 1)) f →
+                Not (SetLike.instMembership.mem (pr u) f) →
+                  ∀ (u' : Nat), instLENat.le u' u → Not (SetLike.instMembership.mem (pr u') f)) →
+            ∀ {u : Nat},
+              instLTNat.lt u (instHPow.hPow 2 L) →
+                Eq
+                  (Pool.P0089.palgLoss (fun x => 1) η (Pool.P0102.aw L pr) (Pool.P0102.cs L b)
+                    (Pool.P0102.rho L pr b η ε kL lw) u)
+                  (instHDiv.hDiv
+                    ((pr u).sum fun f =>
+                      instHMul.hMul (Finset.univ.sum fun ℓ => Pool.P0102.mw η ε kL lw u f ℓ.val) (b u f).cast)
+                    (Pool.P0102.mA L pr η ε kL lw u))
+  [def] Pool.P0102.cs   axioms: propext, Quot.sound, Classical.choice
+      {ι₀ : Type} → (L : Nat) → (Nat → ι₀ → Nat) → Nat → Pool.P0089.Spec ι₀ L → Real
+  [theorem] Pool.P0102.mw_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {η ε : Real} {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat} (u : Nat)
+        (f : ι₀) (ℓ : Nat), Real.instLT.lt 0 (Pool.P0102.mw η ε kL lw u f ℓ)
+  [theorem] Pool.P0102.mA'_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        Real.instLE.le 0 η → ∀ (u : Nat), Real.instLE.le (Pool.P0102.mA' L pr b η ε kL lw u) (Pool.P0102.mA L pr η ε kL lw u)
+  [theorem] Pool.P0102.Rec.wS   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        Pool.P0102.Rec L pr b η ε kL lw →
+          ∀ (u : Nat) (f : ι₀),
+            SetLike.instMembership.mem (pr (instHAdd.hAdd u 1)) f →
+              ∀ (ℓ : Nat),
+                Eq (lw (instHAdd.hAdd u 1) f ℓ)
+                  (ite
+                    (And (SetLike.instMembership.mem (pr u) f)
+                      (Not (Nat.instDvd.dvd (instHPow.hPow 2 ℓ) (instHAdd.hAdd u 1))))
+                    { fst := instHAdd.hAdd (lw u f ℓ).fst (b u f), snd := (lw u f ℓ).snd }
+                    { fst := 0, snd := kL (instHAdd.hAdd u 1) })
+  [def] Pool.P0102.rho   axioms: propext, Quot.sound, Classical.choice
+      {ι₀ : Type} →
+        Nat → (Nat → Finset ι₀) → (Nat → ι₀ → Nat) → Real → Real → (Nat → Nat) → (Nat → ι₀ → Nat → Prod Nat Nat) → Nat → Real
+  [theorem] Pool.P0102.lt_blk_add   axioms: propext, Quot.sound
+      ∀ (ℓ u : Nat), instLTNat.lt u (instHAdd.hAdd (Pool.P0102.blk ℓ u) (instHPow.hPow 2 ℓ))
+  [theorem] Pool.P0102.aw_iff   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {u : Nat} {i : Pool.P0089.Spec ι₀ L},
+        Iff (Eq (Pool.P0102.aw L pr u i) Bool.true)
+          (And (Eq i.snd.snd.val (Pool.P0102.blk i.snd.fst.val u)) (SetLike.instMembership.mem (pr u) i.fst))
+  [def] Pool.P0102.aw   axioms: propext, Quot.sound, Classical.choice
+      {ι₀ : Type} → (L : Nat) → (Nat → Finset ι₀) → Nat → Pool.P0089.Spec ι₀ L → Bool
+  [theorem] Pool.P0102.mA_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {η ε : Real} {kL : Nat → Nat}
+        {lw : Nat → ι₀ → Nat → Prod Nat Nat} {u : Nat}, (pr u).Nonempty → Real.instLT.lt 0 (Pool.P0102.mA L pr η ε kL lw u)
+  [theorem] Pool.P0102.pw_eq_mw   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : Fintype ι₀] [inst_1 : DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat}
+        {η ε : Real} {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        Pool.P0102.Rec L pr b η ε kL lw →
+          (∀ (u : Nat) (f : ι₀),
+              SetLike.instMembership.mem (pr (instHAdd.hAdd u 1)) f →
+                Not (SetLike.instMembership.mem (pr u) f) →
+                  ∀ (u' : Nat), instLENat.le u' u → Not (SetLike.instMembership.mem (pr u') f)) →
+            ∀ (u : Nat) (hu : instLTNat.lt u (instHPow.hPow 2 L)) (f : ι₀),
+              SetLike.instMembership.mem (pr u) f →
+                ∀ (ℓ : Fin (instHAdd.hAdd L 1)),
+                  Eq
+                    (Pool.P0089.pw (fun x => 1) η (Pool.P0102.aw L pr) (Pool.P0102.cs L b) (Pool.P0102.rho L pr b η ε kL lw) u
+                      (Pool.P0102.spc hu f ℓ))
+                    (Pool.P0102.mw η ε kL lw u f ℓ.val)
+  [theorem] Pool.P0102.Rec.kS   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [inst : DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        Pool.P0102.Rec L pr b η ε kL lw →
+          ∀ (u : Nat), Eq (kL (instHAdd.hAdd u 1)) (instHAdd.hAdd (kL u) (Pool.P0102.inc L pr b η ε kL lw u))
+  [theorem] Pool.P0102.aligned_iff   axioms: propext, Quot.sound
+      ∀ (ℓ u s : Nat),
+        Iff
+          (And (Nat.instDvd.dvd (instHPow.hPow 2 ℓ) s)
+            (And (instLENat.le s u) (instLTNat.lt u (instHAdd.hAdd s (instHPow.hPow 2 ℓ)))))
+          (Eq s (Pool.P0102.blk ℓ u))
+  [theorem] Pool.P0102.factor_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat} {u : Nat},
+        (pr u).Nonempty →
+          Eq
+            (instHMul.hMul (instHDiv.hDiv (Pool.P0102.mA L pr η ε kL lw u) (Pool.P0102.mA' L pr b η ε kL lw u))
+              (Real.exp (Pool.P0102.rho L pr b η ε kL lw u)))
+            (Real.exp (instHMul.hMul ε (Pool.P0102.inc L pr b η ε kL lw u).cast))
+  [inductive] Pool.P0102.Rec   axioms: propext, Quot.sound, Classical.choice
+      {ι₀ : Type} →
+        [DecidableEq ι₀] →
+          Nat → (Nat → Finset ι₀) → (Nat → ι₀ → Nat) → Real → Real → (Nat → Nat) → (Nat → ι₀ → Nat → Prod Nat Nat) → Prop
+  [def] Pool.P0102.mA   axioms: propext, Quot.sound, Classical.choice
+      {ι₀ : Type} → Nat → (Nat → Finset ι₀) → Real → Real → (Nat → Nat) → (Nat → ι₀ → Nat → Prod Nat Nat) → Nat → Real
+  [def] Pool.P0102.spc   axioms: propext
+      {ι₀ : Type} → {L u : Nat} → instLTNat.lt u (instHPow.hPow 2 L) → ι₀ → Fin (instHAdd.hAdd L 1) → Pool.P0089.Spec ι₀ L
+  [theorem] Pool.P0102.mA'_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat} {u : Nat},
+        (pr u).Nonempty → Real.instLT.lt 0 (Pool.P0102.mA' L pr b η ε kL lw u)
+  [theorem] Pool.P0102.rho_abs_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type} [Fintype ι₀] [DecidableEq ι₀] {L : Nat} {pr : Nat → Finset ι₀} {b : Nat → ι₀ → Nat} {η ε : Real}
+        {kL : Nat → Nat} {lw : Nat → ι₀ → Nat → Prod Nat Nat},
+        (∀ (u : Nat) (f : ι₀), instLENat.le (b u f) 1) →
+          Real.instLE.le 0 η → Real.instLT.lt 0 ε → ∀ (u : Nat), Real.instLE.le (abs (Pool.P0102.rho L pr b η ε kL lw u)) ε
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

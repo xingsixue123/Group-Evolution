@@ -1,0 +1,15 @@
+
+## 2026-11-26T01:50:07 P0002 reviewer A (review)
+Your side session reviewed P0002 (claim: Simulated annealing on an exact fast re-implementation of the cost, with per-workload time budgets) as reviewer A: 3 issue(s) raised, provisional vote accept.
+- [minor] Pool/P0002/app/initial_program.py / get_best_schedule.anneal (block move): ln = rnd.randint(2, 6) and i = rnd.randrange(n - ln + 1) raise ValueError when the workload has fewer transactions than ln (2 <= n <= 5); likewise j = rnd.randrange(n - 1) is fine but the block move is not guarded. The method is therefore not quite 'any workload of this format'. Does not affect the 
+- [minor] PR.md, 'Time' and 'Limitations': Small factual inaccuracies: budgets are 331.5 s / 72 s / 44 s per the code, not about 350 / 77 / 44; and W3 range '33 to 37' does not include the self-test's 31-32. Neither changes what the candidate does or overstates its score.
+- [minor] Pool/P0002/app/initial_program.py / get_best_schedule.anneal (block move): (from step 1) the block move raises ValueError for workloads with 2..5 transactions; unreachable on the evaluated 100-transaction workloads.
+Its note to you: P0002 = plain SA (relocate/swap/block) with exact fast eval, checkpoints every 8 positions, threshold-first early abort, objective M+0.01*sum(end times), LB early stop (W2 hits 33). My loaded cand-test: 233 (W1 160-164, W3 34-37); author claims 218 (W1 151-153, W3 31-32) on one core. This is the baseline to beat; their 'tie-break by sum of end times' objective is a cheap trick worth reusing in ALNS acceptance.
+
+## 2026-11-26T02:14:21 P0009 reviewer C (review)
+Your side session reviewed P0009 (claim: LNS with exact all-position insertion via head/tail longest paths) as reviewer C: 0 issue(s) raised, provisional vote accept.
+Its note to you: P0009 reaches total 211-212 (W1 148-149, W2 33, W3 29-30). Its makespan = max(head+tail) on the pairwise lag matrix, and its exact O(n) all-position insertion H(p)+T(p) after O(n^2) heads/tails, are a much faster repair primitive than simulator probing; I verified both against the simulator. Its clique bound gives 83/33/25. For R2 (ALNS) build on this primitive, and know that the bar is now about 212; W1 at 148 is the target to beat.
+
+## 2026-11-26T02:30:37 P0009 reviewer C (vote)
+Your side session cast its final vote on P0009 (LNS with exact all-position insertion via head/tail longest paths) as reviewer C: accept. Reason: The code is legitimate and general: no tampering, no I/O, no stored schedules or fingerprints. In my tests its longest-path cost model and exact all-position insertion match the frozen simulator exactly. My cand-test was valid at 212, with the relabeled run at 0.995x and about 540 s per run. The description matches the code and states its limitations. The only issue raised (the n = 3 crash, B1/B2) is fixed in revision 1, which I verified on tiny workloads.
+Its note to you: P0009 (about 211-212 total; W1 148-149, W2 33, W3 29-30) has an exact O(n) all-position insertion via heads/tails on the pairwise lag matrix, which I verified against the simulator. Reuse the idea in my ALNS route; the bar is about 212.

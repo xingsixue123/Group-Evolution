@@ -1,0 +1,603 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 23668,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "LevelSplit.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "9683552dcc3842f6020cd589567cab6cb7fa333c8ae57b10f10338e243b26608",
+ "head": "ffde1bc0b7dc358ae6253fe33b37b1aebed2fc75",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0207",
+   "P0197",
+   "P0186",
+   "P0135",
+   "P0048",
+   "P0097",
+   "P0200",
+   "P0194"
+  ],
+  "tags": [
+   "assembly",
+   "walk",
+   "counting",
+   "upper-bound"
+  ],
+  "title": "Per-level split of the expected walk right-hand side (P0207's exp_walkRHS_round, sharpened): levels marked coarse are charged pathwise (NE + Bt_{j\u22121})\u00b7a_j, since each has at most one bad point per epoch start below NE (Bt_j\u00b7nBadB_j \u2264 NE + Bt_j); only the other levels need Bt_{j\u22121}\u00b7a_j \u2264 M, so E[RHS] \u2264 NE\u00b7a\u2080 + coarseSum + M\u00b7(P0207's closed count); the \u221a(nT) evaluation for a concrete family is CLAIMED, not proved",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.aFine_zero",
+   "external_refs": 24,
+   "kind": "theorem",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [
+    "Pool.P0259.aFine"
+   ],
+   "statement": "\u2200 (cz : Nat \u2192 Prop) [inst : DecidablePred cz] (a : Nat \u2192 Real), Eq (Pool.P0259.aFine cz a 0) (a 0)",
+   "stmt_deps": [
+    "Pool.P0259.aFine"
+   ],
+   "type_hash": "2256809852",
+   "value_hash": "2783378642"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.nBadB_mul_le",
+   "external_refs": 167,
+   "kind": "theorem",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [
+    "Pool.P0135.instDecidableEqOut",
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0259.card_dvd_range_le",
+    "Pool.P0135.nBadB"
+   ],
+   "statement": "\u2200 (NE : Nat) (B : Nat \u2192 Nat) (t : Nat \u2192 Nat \u2192 Pool.P0135.Out) (j : Nat),\n  instLTNat.lt 0 (B j) \u2192\n    Real.instLE.le (instHMul.hMul (B j).cast (Pool.P0135.nBadB NE B t j).cast) (instHAdd.hAdd NE.cast (B j).cast)",
+   "stmt_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.nBadB"
+   ],
+   "type_hash": "1623027132",
+   "value_hash": "2543804750"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.walkRHS_split",
+   "external_refs": 202,
+   "kind": "theorem",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [
+    "Pool.P0259.aFine_zero",
+    "Pool.P0259.walkRHS",
+    "Pool.P0259.aFine",
+    "Pool.P0259.coarseSum"
+   ],
+   "statement": "\u2200 (NE D : Nat) (Bt nb : Nat \u2192 Nat) (a : Nat \u2192 Real) (c : Real) (cz : Nat \u2192 Prop) [inst : DecidablePred cz],\n  (\u2200 (j : Nat), Real.instLE.le 0 (a j)) \u2192\n    (\u2200 (j : Nat),\n        SetLike.instMembership.mem (Finset.Ico 1 D) j \u2192\n          cz j \u2192\n            Real.instLE.le (instHMul.hMul (Bt (instHSub.hSub j 1)).cast (nb (instHSub.hSub j 1)).cast)\n              (instHAdd.hAdd NE.cast (Bt (instHSub.hSub j 1)).cast)) \u2192\n      Real.instLE.le (Pool.P0259.walkRHS NE D Bt nb a c)\n        (instHAdd.hAdd (Pool.P0259.walkRHS NE D Bt nb (Pool.P0259.aFine cz a) c) (Pool.P0259.coarseSum NE D Bt cz a))",
+   "stmt_deps": [
+    "Pool.P0259.walkRHS",
+    "Pool.P0259.aFine",
+    "Pool.P0259.coarseSum"
+   ],
+   "type_hash": "3397594802",
+   "value_hash": "3303248491"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.walkRHS_nbR_eq",
+   "external_refs": 34,
+   "kind": "theorem",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [
+    "Pool.P0194.ParD.K",
+    "Pool.P0259.nbR",
+    "Pool.P0082.SlotC",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0001.LossSeq",
+    "Pool.P0194.RC",
+    "Pool.P0259.walkRHS",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.D"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0194.ParD n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (Ld NE Lt : Nat) (cstar : Nat \u2192 Nat \u2192 \u03b9) (\u03c9 : Prod (Pool.P0082.SlotC NE P.D Lt P.K) \u03b9 \u2192 Bool)\n  (yy : Fin NE \u2192 Pool.P0194.RC P) (a : Nat \u2192 Real) (c : Real),\n  Eq (Pool.P0259.walkRHS NE P.D P.Bt (Pool.P0259.nbR P \u2113 Ld NE Lt cstar \u03c9 yy) a c)\n    (instHAdd.hAdd\n      (instHAdd.hAdd (instHMul.hMul NE.cast (a 0))\n        ((Finset.Ico 1 P.D).sum fun j =>\n          instHMul.hMul\n            (instHMul.hMul (P.Bt (instHSub.hSub j 1)).cast\n              (Pool.P0135.nBadB NE P.Bt\n                  (fun \u03c4 r =>\n                    Pool.P0186.outMix P.E P.thr0 P.\u03b8 P.R P.K P.D P.Lv P.Bt (Pool.P0085.levTh Ld P.Bt)\n                      (Pool.P0176.dzUpd P.D P.Lv P.sl 1 1 P.xr (Pool.P0194.\u2113r P \u2113)\n                        (Pool.P0207.rhXR P \u2113 (Pool.P0200.extE (Pool.P0207.extR P) Option.none yy))\n                        (Pool.P0176.sortLay P.sl) (Pool.P0200.zE P.sl 1 (Pool.P0207.zOfR P) yy))\n                      Finset.instEmptyCollection.emptyCollection\n                      (fun c' =>\n                        Pool.P0176.dzUpd P.D P.Lv P.sl 1 1 P.xr (Pool.P0194.\u2113r P \u2113)\n                          (Pool.P0207.rhXR P \u2113 (Pool.P0200.extE (Pool.P0207.extR P) Option.none yy))\n                          (Pool.P0176.lastLay P.sl c') (Pool.P0200.zE P.sl 1 (Pool.P0207.zOfR P) yy))\n                      (fun x => Finset.instEmptyCollection.emptyCollection) (instHSub.hSub P.D 1) NE\n                      (Pool.P0082.\u03c9sC P.E NE P.D Lt P.K \u03c9) (Pool.P0082.\u03c6C NE P.D Lt P.K \u03c9) (cstar r \u03c4))\n                  (instHSub.hSub j 1)).cast)\n            (a j)))\n      (instHMul.hMul\n        (Pool.P0135.nBadB NE P.Bt\n            (fun \u03c4 r =>\n              Pool.P0186.outMix P.E P.thr0 P.\u03b8 P.R P.K P.D P.Lv P.Bt (Pool.P0085.levTh Ld P.Bt)\n                (Pool.P0176.dzUpd P.D P.Lv P.sl 1 1 P.xr (Pool.P0194.\u2113r P \u2113)\n                  (Pool.P0207.rhXR P \u2113 (Pool.P0200.extE (Pool.P0207.extR P) Option.none yy)) (Pool.P0176.sortLay P.sl)\n                  (Pool.P0200.zE P.sl 1 (Pool.P0207.zOfR P) yy))\n                Finset.instEmptyCollection.emptyCollection\n                (fun c' =>\n                  Pool.P0176.dzUpd P.D P.Lv P.sl 1 1 P.xr (Pool.P0194.\u2113r P \u2113)\n                    (Pool.P0207.rhXR P \u2113 (Pool.P0200.extE (Pool.P0207.extR P) Option.none yy))\n                    (Pool.P0176.lastLay P.sl c') (Pool.P0200.zE P.sl 1 (Pool.P0207.zOfR P) yy))\n                (fun x => Finset.instEmptyCollection.emptyCollection) (instHSub.hSub P.D 1) NE\n                (Pool.P0082.\u03c9sC P.E NE P.D Lt P.K \u03c9) (Pool.P0082.\u03c6C NE P.D Lt P.K \u03c9) (cstar r \u03c4))\n            (instHSub.hSub P.D 1)).cast\n        c))",
+   "stmt_deps": [
+    "Pool.P0176.dzUpd",
+    "Pool.P0085.levTh",
+    "Pool.P0135.nBadB",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0194.ParD.K",
+    "Pool.P0259.nbR",
+    "Pool.P0082.SlotC",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0194.ParD.AB",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0001.LossSeq",
+    "Pool.P0207.rhXR",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0194.ParD.E",
+    "Pool.P0194.ParD.thr0",
+    "Pool.P0194.RC",
+    "Pool.P0194.ParD.Lv",
+    "Pool.P0259.walkRHS",
+    "Pool.P0176.sortLay",
+    "Pool.P0207.zOfR",
+    "Pool.P0207.extR",
+    "Pool.P0186.outMix",
+    "Pool.P0194.ParD",
+    "Pool.P0200.zE",
+    "Pool.P0200.extE",
+    "Pool.P0194.ParD.R",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0194.ParD.D",
+    "Pool.P0176.lastLay",
+    "Pool.P0194.\u2113r"
+   ],
+   "type_hash": "3073349258",
+   "value_hash": "3662417444"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.aFine_nonneg",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [
+    "Pool.P0259.aFine"
+   ],
+   "statement": "\u2200 (cz : Nat \u2192 Prop) [inst : DecidablePred cz] (a : Nat \u2192 Real),\n  (\u2200 (j : Nat), Real.instLE.le 0 (a j)) \u2192 \u2200 (j : Nat), Real.instLE.le 0 (Pool.P0259.aFine cz a j)",
+   "stmt_deps": [
+    "Pool.P0259.aFine"
+   ],
+   "type_hash": "2798319393",
+   "value_hash": "1543145394"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.exp_walkRHS_split",
+   "external_refs": 326,
+   "kind": "theorem",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0194.Kd",
+    "Pool.P0259.aFine_zero",
+    "Pool.P0176.dzUpd",
+    "Pool.P0048.wtv_nonneg",
+    "Pool.P0207.exp_walkRHS_round",
+    "Pool.P0194.wR",
+    "Pool.P0085.levTh",
+    "Pool.P0135.nBadB",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0194.ParD.K",
+    "Pool.P0194.sum_wR",
+    "Pool.P0065.BtHyp.pos",
+    "Pool.P0259.nbR",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0082.SlotC",
+    "Pool.P0200.wR_nonneg_\u03bc",
+    "Pool.P0065.BtHyp",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0194.ParD.AB",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.wR_nonneg",
+    "Pool.P0259.nBadB_mul_le",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0048.wtv",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0001.LossSeq",
+    "Pool.P0091.pC",
+    "Pool.P0259.walkRHS_split",
+    "Pool.P0048.sum_wtv",
+    "Pool.P0042.delta",
+    "Pool.P0207.rhXR",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0194.ParD.E",
+    "Pool.P0097.sum_wR",
+    "Pool.P0194.ParD.thr0",
+    "Pool.P0194.RC",
+    "Pool.P0194.ParD.Lv",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0259.walkRHS",
+    "Pool.P0070.wR",
+    "Pool.P0176.sortLay",
+    "Pool.P0207.zOfR",
+    "Pool.P0207.extR",
+    "Pool.P0186.outMix",
+    "Pool.P0194.ParD",
+    "Pool.P0200.zE",
+    "Pool.P0200.extE",
+    "Pool.P0194.ParD.R",
+    "Pool.P0259.aFine",
+    "Pool.P0259.coarseSum",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0194.ParD.D",
+    "Pool.P0176.lastLay",
+    "Pool.P0194.ParD.N",
+    "Pool.P0082.coinFintype",
+    "Pool.P0194.\u2113r"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0194.ParD n \u03b9) (\u2113 : Pool.P0001.LossSeq n),\n  P.IsLaw \u2192\n    instLTNat.lt 0 P.N \u2192\n      Pool.P0065.BtHyp P.D P.Bt \u2192\n        \u2200 {Ld NE Lt : Nat},\n          instLENat.le (instHAdd.hAdd Ld 2) P.Lv \u2192\n            instLENat.le Ld Lt \u2192\n              \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9),\n                (\u2200 (j a : Nat),\n                    instLTNat.lt j P.D \u2192 Nat.instDvd.dvd (P.Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (P.E (cstar j a)) a) \u2192\n                  (\u2200 (j a : Nat),\n                      instLTNat.lt j P.D \u2192 Nat.instDvd.dvd (P.Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (P.thr0 (cstar j a)) j) \u2192\n                    \u2200 {ps q : Real},\n                      Real.instLT.lt 0 ps \u2192\n                        Real.instLE.le ps 1 \u2192\n                          Real.instLE.le 0 q \u2192\n                            Real.instLT.lt q 1 \u2192\n                              Monotone P.E \u2192\n                                \u2200 {xmin : Real},\n                                  Real.instLT.lt 0 xmin \u2192\n                                    (\u2200 (j : Fin P.D), Real.instLE.le xmin (P.xr j)) \u2192\n                                      Real.instLE.le 1 (instHDiv.hDiv 1 xmin) \u2192\n                                        instLENat.le 1 P.R \u2192\n                                          Real.instLE.le (instHMul.hMul (instHDiv.hDiv 1 xmin) NE.cast)\n                                              (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub P.R 1)) P.\u03b8) \u2192\n                                            \u2200 (M0 : Real) (kk : Nat),\n                                              Real.instLE.le (instHMul.hMul 16 P.R.cast) M0 \u2192\n                                                Real.instLE.le (instHMul.hMul (instHMul.hMul 4 P.R.cast) kk.cast) M0 \u2192\n                                                  Real.instLE.le (instHMul.hMul q (instHSub.hSub (Real.exp 1) 1))\n                                                      (instHDiv.hDiv 1 (instHMul.hMul 32 P.R.cast)) \u2192\n                                                    \u2200 (s0 : Nat) (\u03b4s : Real),\n                                                      (\u2200 (a r : Nat),\n                                                          instLTNat.lt a NE \u2192\n                                                            instLTNat.lt r P.D \u2192\n                                                              Real.instLE.le\n                                                                ((Finset.filter\n                                                                        (fun c => And (Eq (P.E c) a) (Eq (P.thr0 c) r))\n                                                                        Finset.univ).powerset.sum\n                                                                  fun F =>\n                                                                  instHMul.hMul\n                                                                    (instHMul.hMul (instHPow.hPow ps F.card)\n                                                                      (instHPow.hPow (instHSub.hSub 1 ps)\n                                                                        (instHSub.hSub\n                                                                          (Finset.filter\n                                                                              (fun c =>\n                                                                                And (Eq (P.E c) a) (Eq (P.thr0 c) r))\n                                                                              Finset.univ).card\n                                                                          F.card)))\n                                                                    (ite (instLTNat.lt s0 F.card) 1 0))\n                                                                \u03b4s) \u2192\n                                                        \u2200 (S' : Nat),\n                                                          Real.instLE.le M0 S'.cast \u2192\n                                                            Real.instLE.le\n                    ",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0194.Kd",
+    "Pool.P0194.wR",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0194.ParD.K",
+    "Pool.P0259.nbR",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0082.SlotC",
+    "Pool.P0065.BtHyp",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0194.ParD.AB",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0048.wtv",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0001.LossSeq",
+    "Pool.P0091.pC",
+    "Pool.P0042.delta",
+    "Pool.P0194.ParD.E",
+    "Pool.P0194.ParD.thr0",
+    "Pool.P0194.RC",
+    "Pool.P0194.ParD.Lv",
+    "Pool.P0050.CoinAlg.fZ",
+    "Pool.P0259.walkRHS",
+    "Pool.P0070.wR",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.R",
+    "Pool.P0259.coarseSum",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0194.ParD.D",
+    "Pool.P0194.ParD.N",
+    "Pool.P0082.coinFintype"
+   ],
+   "type_hash": "2360522155",
+   "value_hash": "131612291"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.aFine",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [],
+   "statement": "(cz : Nat \u2192 Prop) \u2192 [DecidablePred cz] \u2192 (Nat \u2192 Real) \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "3413102880",
+   "value_hash": "1190479574"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.nbR",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192\n        (P : Pool.P0194.ParD n \u03b9) \u2192\n          Pool.P0001.LossSeq n \u2192\n            Nat \u2192\n              (NE Lt : Nat) \u2192\n                (Nat \u2192 Nat \u2192 \u03b9) \u2192\n                  (Prod (Pool.P0082.SlotC NE P.D Lt P.K) \u03b9 \u2192 Bool) \u2192 (Fin NE \u2192 Pool.P0194.RC P) \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0176.dzUpd",
+    "Pool.P0085.levTh",
+    "Pool.P0135.nBadB",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0194.ParD.K",
+    "Pool.P0082.SlotC",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0194.ParD.AB",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0001.LossSeq",
+    "Pool.P0207.rhXR",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0194.ParD.E",
+    "Pool.P0194.ParD.thr0",
+    "Pool.P0194.RC",
+    "Pool.P0194.ParD.Lv",
+    "Pool.P0176.sortLay",
+    "Pool.P0207.zOfR",
+    "Pool.P0207.extR",
+    "Pool.P0186.outMix",
+    "Pool.P0194.ParD",
+    "Pool.P0200.zE",
+    "Pool.P0200.extE",
+    "Pool.P0194.ParD.R",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0194.ParD.D",
+    "Pool.P0176.lastLay",
+    "Pool.P0194.\u2113r"
+   ],
+   "type_hash": "642489769",
+   "value_hash": "219526861"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.card_dvd_range_le",
+   "external_refs": 127,
+   "kind": "theorem",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [],
+   "statement": "\u2200 (N b : Nat),\n  instLTNat.lt 0 b \u2192\n    instLENat.le (Finset.filter (fun s => Nat.instDvd.dvd b s) (Finset.range N)).card\n      (instHAdd.hAdd (instHDiv.hDiv N b) 1)",
+   "stmt_deps": [],
+   "type_hash": "896344538",
+   "value_hash": "4155834159"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.walkRHS",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 (Nat \u2192 Nat) \u2192 (Nat \u2192 Nat) \u2192 (Nat \u2192 Real) \u2192 Real \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "4173546835",
+   "value_hash": "3304609132"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.coarseSum",
+   "external_refs": 24,
+   "kind": "def",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 (Nat \u2192 Nat) \u2192 (cz : Nat \u2192 Prop) \u2192 [DecidablePred cz] \u2192 (Nat \u2192 Real) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2869572542",
+   "value_hash": "194238548"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.aFine.congr_simp",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0259.LevelSplit",
+   "proof_deps": [
+    "Pool.P0259.aFine"
+   ],
+   "statement": "\u2200 (cz cz_1 : Nat \u2192 Prop),\n  Eq cz cz_1 \u2192\n    \u2200 {inst : DecidablePred cz} [inst_1 : DecidablePred cz_1] (a a_1 : Nat \u2192 Real),\n      Eq a a_1 \u2192 \u2200 (a_2 a_3 : Nat), Eq a_2 a_3 \u2192 Eq (Pool.P0259.aFine cz a a_2) (Pool.P0259.aFine cz_1 a_1 a_3)",
+   "stmt_deps": [
+    "Pool.P0259.aFine"
+   ],
+   "type_hash": "2332467085",
+   "value_hash": "329513144"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.Tests.split_values",
+   "external_refs": 144,
+   "kind": "theorem",
+   "module": "Pool.P0259.Tests",
+   "proof_deps": [
+    "Pool.P0259.Tests.nb3",
+    "Pool.P0259.Tests.Bt3",
+    "Pool.P0259.walkRHS",
+    "Pool.P0259.Tests.a3",
+    "Pool.P0259.aFine",
+    "Pool.P0259.coarseSum"
+   ],
+   "statement": "And\n  (Eq\n    (Pool.P0259.walkRHS 8 3 Pool.P0259.Tests.Bt3 Pool.P0259.Tests.nb3\n      (Pool.P0259.aFine (fun j => Eq j 1) Pool.P0259.Tests.a3) 1)\n    16)\n  (Eq (Pool.P0259.coarseSum 8 3 Pool.P0259.Tests.Bt3 (fun j => Eq j 1) Pool.P0259.Tests.a3) 1200)",
+   "stmt_deps": [
+    "Pool.P0259.Tests.nb3",
+    "Pool.P0259.Tests.Bt3",
+    "Pool.P0259.walkRHS",
+    "Pool.P0259.Tests.a3",
+    "Pool.P0259.aFine",
+    "Pool.P0259.coarseSum"
+   ],
+   "type_hash": "2505017443",
+   "value_hash": "3946086180"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0259.Tests.Bt3",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0259.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "3671831889"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0259.Tests.nb3",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0259.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "4107268829"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.Tests.cap3",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0259.Tests",
+   "proof_deps": [
+    "Pool.P0259.Tests.nb3",
+    "Pool.P0259.Tests.Bt3"
+   ],
+   "statement": "\u2200 (j : Nat),\n  SetLike.instMembership.mem (Finset.Ico 1 3) j \u2192\n    (fun j => Eq j 1) j \u2192\n      Real.instLE.le\n        (instHMul.hMul (Pool.P0259.Tests.Bt3 (instHSub.hSub j 1)).cast (Pool.P0259.Tests.nb3 (instHSub.hSub j 1)).cast)\n        (instHAdd.hAdd 8 (Pool.P0259.Tests.Bt3 (instHSub.hSub j 1)).cast)",
+   "stmt_deps": [
+    "Pool.P0259.Tests.nb3",
+    "Pool.P0259.Tests.Bt3"
+   ],
+   "type_hash": "3712800800",
+   "value_hash": "1645243267"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.Tests.a3",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0259.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2570800247",
+   "value_hash": "1842232790"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.Tests.walkRHS_a3",
+   "external_refs": 120,
+   "kind": "theorem",
+   "module": "Pool.P0259.Tests",
+   "proof_deps": [
+    "Pool.P0259.Tests.nb3",
+    "Pool.P0259.Tests.Bt3",
+    "Pool.P0259.walkRHS",
+    "Pool.P0259.Tests.a3"
+   ],
+   "statement": "Eq (Pool.P0259.walkRHS 8 3 Pool.P0259.Tests.Bt3 Pool.P0259.Tests.nb3 Pool.P0259.Tests.a3 1) 816",
+   "stmt_deps": [
+    "Pool.P0259.Tests.nb3",
+    "Pool.P0259.Tests.Bt3",
+    "Pool.P0259.walkRHS",
+    "Pool.P0259.Tests.a3"
+   ],
+   "type_hash": "2080655630",
+   "value_hash": "2450219331"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0259.Tests.cap_needed",
+   "external_refs": 156,
+   "kind": "theorem",
+   "module": "Pool.P0259.Tests",
+   "proof_deps": [
+    "Pool.P0259.Tests.nb3",
+    "Pool.P0259.Tests.Bt3",
+    "Pool.P0259.walkRHS",
+    "Pool.P0259.Tests.a3",
+    "Pool.P0259.aFine",
+    "Pool.P0259.coarseSum"
+   ],
+   "statement": "Not\n  (Real.instLE.le\n    (Pool.P0259.walkRHS 8 3 Pool.P0259.Tests.Bt3 (fun j => ite (Eq j 0) 100 (Pool.P0259.Tests.nb3 j))\n      Pool.P0259.Tests.a3 1)\n    (instHAdd.hAdd\n      (Pool.P0259.walkRHS 8 3 Pool.P0259.Tests.Bt3 (fun j => ite (Eq j 0) 100 (Pool.P0259.Tests.nb3 j))\n        (Pool.P0259.aFine (fun j => Eq j 1) Pool.P0259.Tests.a3) 1)\n      (Pool.P0259.coarseSum 8 3 Pool.P0259.Tests.Bt3 (fun j => Eq j 1) Pool.P0259.Tests.a3)))",
+   "stmt_deps": [
+    "Pool.P0259.Tests.nb3",
+    "Pool.P0259.Tests.Bt3",
+    "Pool.P0259.walkRHS",
+    "Pool.P0259.Tests.a3",
+    "Pool.P0259.aFine",
+    "Pool.P0259.coarseSum"
+   ],
+   "type_hash": "3418494560",
+   "value_hash": "777511472"
+  }
+ ],
+ "lines": 301,
+ "modules": [
+  "Pool.P0259.LevelSplit",
+  "Pool.P0259.Tests"
+ ],
+ "pr": "P0259",
+ "replay": {
+  "Pool.P0259.LevelSplit": {
+   "constants": 18,
+   "ok": true,
+   "replay": "Pool.P0259.LevelSplit"
+  },
+  "Pool.P0259.Tests": {
+   "constants": 13,
+   "ok": true,
+   "replay": "Pool.P0259.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793911171.1953418,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 33.1,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0259-revision-bdc307/ws"
+}

@@ -1,0 +1,210 @@
+=== Gate report for P0096 (pool HEAD f1a129a0eb; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, State.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (37; statements printed without notations; axioms walked):
+  [def] Pool.P0096.st   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → Real → Real → (Nat → ι → Bool) → (Nat → ι → Nat) → Nat → ι → Prod Nat Int
+  [theorem] Pool.P0096.wR_stR   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat} {t : Nat}
+        {j : ι},
+        Eq (aw t j) Bool.true →
+          Eq (Pool.P0096.wR q η δ (Pool.P0096.stR q η δ aw b t) j) (Pool.P0096.wOf q η δ (Pool.P0096.st q η δ aw b t) j)
+  [theorem] Pool.P0096.pw_eq_wOf   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (t : Nat),
+            Eq (Pool.P0089.pw q η aw (fun s j => (b s j).cast) (Pool.P0096.ρM q η δ aw b) t)
+              (Pool.P0096.wOf q η δ (Pool.P0096.st q η δ aw b t))
+  [theorem] Pool.P0096.pprob_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (t : Nat) (i : ι),
+            Eq (Pool.P0089.pprob q η aw (fun s j => (b s j).cast) (Pool.P0096.ρM q η δ aw b) t i)
+              (ite (Eq (aw t i) Bool.true)
+                (instHDiv.hDiv (Pool.P0096.wOf q η δ (Pool.P0096.st q η δ aw b t) i)
+                  (Pool.P0019.awakeMass (Pool.P0096.wOf q η δ (Pool.P0096.st q η δ aw b t)) (aw t)))
+                0)
+  [def] Pool.P0096.stepR   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [Fintype ι] →
+          (ι → Real) →
+            Real → Real → (ι → Option (Prod Nat Int)) → (ι → Bool) → (ι → Bool) → (ι → Nat) → ι → Option (Prod Nat Int)
+  [theorem] Pool.P0096.wOf_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} {q : ι → Real} {η δ : Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) → ∀ (σ : ι → Prod Nat Int) (i : ι), Real.instLT.lt 0 (Pool.P0096.wOf q η δ σ i)
+  [theorem] Pool.P0096.abs_ρM_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat},
+        Real.instLT.lt 0 δ → ∀ (t : Nat), Real.instLE.le (abs (Pool.P0096.ρM q η δ aw b t)) (instHDiv.hDiv δ 2)
+  [theorem] Pool.P0096.specAw_noRewake   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type u_2} {L : Nat} (present : Nat → ι₀ → Prop),
+        (∀ (f : ι₀) (s u v : Nat),
+            instLENat.le s u → instLENat.le u v → present s f → Not (present u f) → Not (present v f)) →
+          Pool.P0096.NoRewake (Pool.P0089.specAw present)
+  [theorem] Pool.P0096.ratio_bounds   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {η : Real} {b0 : ι → Nat},
+        Real.instLE.le 0 η →
+          ∀ {bmax : Nat},
+            (∀ (j : ι), instLENat.le (b0 j) bmax) →
+              ∀ (w : ι → Real),
+                (∀ (j : ι), Real.instLT.lt 0 (w j)) →
+                  ∀ (a : ι → Bool) {i : ι},
+                    Eq (a i) Bool.true →
+                      And
+                        (Real.instLE.le 1
+                          (instHDiv.hDiv (Pool.P0019.awakeMass w a) (Pool.P0019.expMass w a η fun j => (b0 j).cast)))
+                        (Real.instLE.le
+                          (instHDiv.hDiv (Pool.P0019.awakeMass w a) (Pool.P0019.expMass w a η fun j => (b0 j).cast))
+                          (Real.exp (instHMul.hMul η bmax.cast)))
+  [theorem] Pool.P0096.awakeMass_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {w w' : ι → Real} {a : ι → Bool},
+        (∀ (j : ι), Eq (a j) Bool.true → Eq (w j) (w' j)) → Eq (Pool.P0019.awakeMass w a) (Pool.P0019.awakeMass w' a)
+  [def] Pool.P0096.stR   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [Fintype ι] → (ι → Real) → Real → Real → (Nat → ι → Bool) → (Nat → ι → Nat) → Nat → ι → Option (Prod Nat Int)
+  [def] Pool.P0096.wOf   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Real) → Real → Real → (ι → Prod Nat Int) → ι → Real
+  [theorem] Pool.P0096.NoRewake.window   axioms: propext, Quot.sound
+      ∀ {ι : Type u_1} (st0 len : ι → Nat),
+        Pool.P0096.NoRewake fun t i =>
+          instDecidableAnd.decide (And (instLENat.le (st0 i) t) (instLTNat.lt t (instHAdd.hAdd (st0 i) (len i))))
+  [theorem] Pool.P0096.st_bounds   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLE.le 0 η →
+            Real.instLT.lt 0 δ →
+              ∀ {bmax : Nat},
+                (∀ (t : Nat) (j : ι), instLENat.le (b t j) bmax) →
+                  ∀ (t : Nat) (i : ι),
+                    And (instLENat.le (Pool.P0096.st q η δ aw b t i).fst (instHMul.hMul t bmax))
+                      (And (Int.instLEInt.le 0 (Pool.P0096.st q η δ aw b t i).snd)
+                        (Real.instLE.le (Pool.P0096.st q η δ aw b t i).snd.cast
+                          (instHMul.hMul t.cast (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul η bmax.cast) δ) (1 / 2)))))
+  [theorem] Pool.P0096.pprob_eq_stR   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (t : Nat) (i : ι),
+            Eq (Pool.P0089.pprob q η aw (fun s j => (b s j).cast) (Pool.P0096.ρM q η δ aw b) t i)
+              (ite (Eq (aw t i) Bool.true)
+                (instHDiv.hDiv (Pool.P0096.wR q η δ (Pool.P0096.stR q η δ aw b t) i)
+                  (Pool.P0019.awakeMass (Pool.P0096.wR q η δ (Pool.P0096.stR q η δ aw b t)) (aw t)))
+                0)
+  [def] Pool.P0096.wR   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Real) → Real → Real → (ι → Option (Prod Nat Int)) → ι → Real
+  [def] Pool.P0096.ρM   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → Real → Real → (Nat → ι → Bool) → (Nat → ι → Nat) → Nat → Real
+  [theorem] Pool.P0096.expMass_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {η : Real} {w w' : ι → Real} {a : ι → Bool} (c : ι → Real),
+        (∀ (j : ι), Eq (a j) Bool.true → Eq (w j) (w' j)) → Eq (Pool.P0019.expMass w a η c) (Pool.P0019.expMass w' a η c)
+  [theorem] Pool.P0096.kinc_stR   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat} (t : Nat)
+        (c : ι → Real),
+        Eq (Pool.P0096.kinc η δ (Pool.P0096.wR q η δ (Pool.P0096.stR q η δ aw b t)) (aw t) c)
+          (Pool.P0096.kinc η δ (Pool.P0096.wOf q η δ (Pool.P0096.st q η δ aw b t)) (aw t) c)
+  [theorem] Pool.P0096.kinc_bounds   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {η δ : Real} {b0 : ι → Nat},
+        Real.instLE.le 0 η →
+          Real.instLT.lt 0 δ →
+            ∀ {bmax : Nat},
+              (∀ (j : ι), instLENat.le (b0 j) bmax) →
+                ∀ (w : ι → Real),
+                  (∀ (j : ι), Real.instLT.lt 0 (w j)) →
+                    ∀ (a : ι → Bool),
+                      And (Int.instLEInt.le 0 (Pool.P0096.kinc η δ w a fun j => (b0 j).cast))
+                        (Real.instLE.le (Pool.P0096.kinc η δ w a fun j => (b0 j).cast).cast
+                          (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul η bmax.cast) δ) (1 / 2)))
+  [def] Pool.P0096.NoRewake   axioms: none
+      {ι : Type u_1} → (Nat → ι → Bool) → Prop
+  [theorem] Pool.P0096.st_of_never   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat} {t : Nat}
+        {i : ι},
+        (∀ (s : Nat), instLTNat.lt s t → Eq (aw s i) Bool.false) → Eq (Pool.P0096.st q η δ aw b t i) { fst := 0, snd := 0 }
+  [theorem] Pool.P0096.machine_regret   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            Real.instLT.lt 0 δ →
+              ∀ (T : Nat) (i : ι),
+                Real.instLE.le
+                  ((Finset.range T).sum fun t =>
+                    ite (Eq (aw t i) Bool.true)
+                      (instHSub.hSub
+                        (Finset.univ.sum fun j =>
+                          instHMul.hMul (Pool.P0089.pprob q η aw (fun s j => (b s j).cast) (Pool.P0096.ρM q η δ aw b) t j)
+                            (b t j).cast)
+                        (b t i).cast)
+                      0)
+                  (instHAdd.hAdd
+                    (instHDiv.hDiv
+                      (instHAdd.hAdd (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q i)))
+                        (instHMul.hMul (instHMul.hMul 2 (instHDiv.hDiv δ 2)) T.cast))
+                      η)
+                    (instHMul.hMul (instHDiv.hDiv η 2)
+                      ((Finset.range T).sum fun t =>
+                        ite (Eq (aw t i) Bool.true)
+                          (Finset.univ.sum fun j =>
+                            instHMul.hMul (Pool.P0089.pprob q η aw (fun s j => (b s j).cast) (Pool.P0096.ρM q η δ aw b) t j)
+                              (instHPow.hPow (b t j).cast 2))
+                          0)))
+  [theorem] Pool.P0096.stR_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η δ : Real} {aw : Nat → ι → Bool} {b : Nat → ι → Nat},
+        Pool.P0096.NoRewake aw →
+          ∀ (t : Nat),
+            Eq (Pool.P0096.stR q η δ aw b (instHAdd.hAdd t 1))
+              (Pool.P0096.stepR q η δ (Pool.P0096.stR q η δ aw b t) (aw t) (aw (instHAdd.hAdd t 1)) (b t))
+  [def] Pool.P0096.kinc   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [Fintype ι] → Real → Real → (ι → Real) → (ι → Bool) → (ι → Real) → Int
+  [theorem] Pool.P0096.NoRewake.and   axioms: propext
+      ∀ {ι : Type u_1} {a a' : Nat → ι → Bool},
+        Pool.P0096.NoRewake a → Pool.P0096.NoRewake a' → Pool.P0096.NoRewake fun t i => (a t i).and (a' t i)
+  [theorem] Pool.P0096.Tests.st_two   axioms: propext, Quot.sound, Classical.choice
+      ∀ (q : Fin 1 → Real) (η δ : Real), Eq (Pool.P0096.st q η δ (fun x x_1 => Bool.true) (fun x x_1 => 1) 2 0).fst 2
+  [def] Pool.P0096.Tests.awR   axioms: none
+      Nat → Fin 1 → Bool
+  [theorem] Pool.P0096.Tests.aw2_noRewake   axioms: propext, Quot.sound
+      Pool.P0096.NoRewake Pool.P0096.Tests.aw2
+  [def] Pool.P0096.Tests.aw2   axioms: none
+      Nat → Fin 2 → Bool
+  [theorem] Pool.P0096.Tests.stR_succ_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ (η δ : Real) (t : Nat),
+        Eq (Pool.P0096.stR (fun x => 1) η δ Pool.P0096.Tests.aw2 Pool.P0096.Tests.b2 (instHAdd.hAdd t 1))
+          (Pool.P0096.stepR (fun x => 1) η δ (Pool.P0096.stR (fun x => 1) η δ Pool.P0096.Tests.aw2 Pool.P0096.Tests.b2 t)
+            (Pool.P0096.Tests.aw2 t) (Pool.P0096.Tests.aw2 (instHAdd.hAdd t 1)) (Pool.P0096.Tests.b2 t))
+  [theorem] Pool.P0096.Tests.rewake_breaks   axioms: propext, Quot.sound, Classical.choice
+      ∀ (q : Fin 1 → Real) (η δ : Real),
+        Ne (Pool.P0096.stR q η δ Pool.P0096.Tests.awR (fun x x_1 => 1) 2)
+          (Pool.P0096.stepR q η δ (Pool.P0096.stR q η δ Pool.P0096.Tests.awR (fun x x_1 => 1) 1) (Pool.P0096.Tests.awR 1)
+            (Pool.P0096.Tests.awR 2) fun x => 1)
+  [theorem] Pool.P0096.Tests.pw_eq_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ (η δ : Real) (t : Nat),
+        Eq
+          (Pool.P0089.pw (fun x => 1) η Pool.P0096.Tests.aw2 (fun s j => (Pool.P0096.Tests.b2 s j).cast)
+            (Pool.P0096.ρM (fun x => 1) η δ Pool.P0096.Tests.aw2 Pool.P0096.Tests.b2) t)
+          (Pool.P0096.wOf (fun x => 1) η δ (Pool.P0096.st (fun x => 1) η δ Pool.P0096.Tests.aw2 Pool.P0096.Tests.b2 t))
+  [theorem] Pool.P0096.Tests.stR_succ_window   axioms: propext, Quot.sound, Classical.choice
+      ∀ (st0 len : Fin 2 → Nat) (η δ : Real) (t : Nat),
+        Eq
+          (Pool.P0096.stR (fun x => 1) η δ
+            (fun s i =>
+              instDecidableAnd.decide (And (instLENat.le (st0 i) s) (instLTNat.lt s (instHAdd.hAdd (st0 i) (len i)))))
+            Pool.P0096.Tests.b2 (instHAdd.hAdd t 1))
+          (Pool.P0096.stepR (fun x => 1) η δ
+            (Pool.P0096.stR (fun x => 1) η δ
+              (fun s i =>
+                instDecidableAnd.decide (And (instLENat.le (st0 i) s) (instLTNat.lt s (instHAdd.hAdd (st0 i) (len i)))))
+              Pool.P0096.Tests.b2 t)
+            (fun i => instDecidableAnd.decide (And (instLENat.le (st0 i) t) (instLTNat.lt t (instHAdd.hAdd (st0 i) (len i)))))
+            (fun i =>
+              instDecidableAnd.decide
+                (And (instLENat.le (st0 i) (instHAdd.hAdd t 1))
+                  (instLTNat.lt (instHAdd.hAdd t 1) (instHAdd.hAdd (st0 i) (len i)))))
+            (Pool.P0096.Tests.b2 t))
+  [def] Pool.P0096.Tests.b2   axioms: none
+      Nat → Fin 2 → Nat
+  [theorem] Pool.P0096.Tests.not_noRewake   axioms: propext, Quot.sound, Classical.choice
+      Not (Pool.P0096.NoRewake Pool.P0096.Tests.awR)
+  [theorem] Pool.P0096.Tests.abs_ρM_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ (η : Real) (t : Nat),
+        Real.instLE.le (abs (Pool.P0096.ρM (fun x => 1) η (1 / 10) Pool.P0096.Tests.aw2 Pool.P0096.Tests.b2 t))
+          (instHDiv.hDiv (1 / 10) 2)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

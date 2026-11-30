@@ -1,0 +1,139 @@
+=== Gate report for P0028 (pool HEAD e1e630473f; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: OneProbe.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (30; statements printed without notations; axioms walked):
+  [theorem] Pool.P0028.sum_block_pulled1_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (ℓ : Pool.P0001.LossSeq n) (q : Nat) (a : Pool.P0015.QAct n 1) (u : Fin B),
+        Real.instLE.le
+          (Finset.univ.sum fun r => Pool.P0015.φ (ℓ (instHAdd.hAdd (instHMul.hMul q B) r.val) (Pool.P0028.pulled1 a u r)))
+          (instHAdd.hAdd (Finset.univ.sum fun r => Pool.P0015.φ (ℓ (instHAdd.hAdd (instHMul.hMul q B) r.val) a.fst)) 1)
+  [def] Pool.P0028.IgnoresPlayed   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → Pool.P0015.QMachine n 1 → Prop
+  [theorem] Pool.P0028.not_memoQ_ignoresPlayed   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n : Nat) [inst : NeZero n], Not (Pool.P0028.IgnoresPlayed (Pool.P0028.memoQ n))
+  [theorem] Pool.P0028.mix_cum1   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (ℓ : Pool.P0001.LossSeq n) (T' b : Nat),
+        instLTNat.lt b T' →
+          ∀ (j : Fin n),
+            Eq (Pool.P0015.E (Pool.P0015.unif B hB0) fun u => Pool.P0015.φ (Pool.P0028.virt1 ℓ b u j))
+              (Pool.P0015.avgW B T' fun w => Pool.P0015.φ (Pool.P0028.ℓw1 ℓ w b j))
+  [theorem] Pool.P0028.avg_step1   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1) (ℓ : Pool.P0001.LossSeq n) (T' b : Nat)
+        (hb : instLTNat.lt b T') (h : A.State → Pool.P0015.QAct n 1 → Fin B → Real),
+        Eq
+          (Pool.P0015.avgW B T' fun w =>
+            Pool.P0015.E (A.stateDist (Pool.P0028.ℓw1 ℓ w) b) fun s =>
+              Pool.P0015.E (A.act b s) fun a => Pool.P0015.E (Pool.P0015.unif B hB0) fun u => h s a u)
+          (Pool.P0015.avgW B T' fun w =>
+            Pool.P0015.E (A.stateDist (Pool.P0028.ℓw1 ℓ w) b) fun s => Pool.P0015.E (A.act b s) fun a => h s a (w ⟨b, hb⟩))
+  [theorem] Pool.P0028.expLoss_probeMachine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1),
+        Pool.P0028.IgnoresPlayed A →
+          ∀ (ℓ : Pool.P0001.LossSeq n) (q : Nat) (r : Fin B),
+            Eq ((Pool.P0028.probeMachine hB0 A).expLoss ℓ (instHAdd.hAdd (instHMul.hMul q B) r.val))
+              (Pool.P0015.E (Pool.P0028.avgA1 hB0 A ℓ q) fun s =>
+                Pool.P0015.E (A.act q s) fun a =>
+                  Pool.P0015.E (Pool.P0015.unif B hB0) fun u =>
+                    Pool.P0015.φ (ℓ (instHAdd.hAdd (instHMul.hMul q B) r.val) (Pool.P0028.pulled1 a u r)))
+  [theorem] Pool.P0028.mix_state1   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1) (ℓ : Pool.P0001.LossSeq n) (T' b : Nat),
+        instLENat.le b T' →
+          ∀ (g : A.State → Real),
+            Eq (Pool.P0015.E (Pool.P0028.avgA1 hB0 A ℓ b) g)
+              (Pool.P0015.avgW B T' fun w => Pool.P0015.E (A.stateDist (Pool.P0028.ℓw1 ℓ w) b) g)
+  [def] Pool.P0028.rep1   axioms: propext, Quot.sound, Classical.choice
+      {n B : Nat} →
+        instLTNat.lt 0 B → (A : Pool.P0015.QMachine n 1) → Pool.P0001.LossSeq n → Nat → Nat → PMF (Pool.P0028.OState A B)
+  [theorem] Pool.P0028.mix_loss1   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1) (ℓ : Pool.P0001.LossSeq n) (T' b : Nat),
+        instLTNat.lt b T' →
+          Eq
+            (Pool.P0015.E (Pool.P0028.avgA1 hB0 A ℓ b) fun s =>
+              Pool.P0015.E (A.act b s) fun a =>
+                Pool.P0015.E (Pool.P0015.unif B hB0) fun u => Pool.P0015.φ (Pool.P0028.virt1 ℓ b u a.fst))
+            (Pool.P0015.avgW B T' fun w => A.expLoss (Pool.P0028.ℓw1 ℓ w) b)
+  [def] Pool.P0028.collect1   axioms: propext
+      {n B : Nat} → Pool.P0001.LossSeq n → Nat → Pool.P0015.QAct n 1 → Fin B → Nat → Bool
+  [theorem] Pool.P0028.regret_probeMachine_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1) [NeZero n],
+        Pool.P0028.IgnoresPlayed A →
+          ∀ (T' : Nat) (R : Real),
+            (∀ (ℓ' : Pool.P0001.LossSeq n), Real.instLE.le (A.regret ℓ' T') R) →
+              ∀ (ℓ : Pool.P0001.LossSeq n),
+                Real.instLE.le (Pool.P0001.regret (Pool.P0028.probeMachine hB0 A) ℓ (instHMul.hMul T' B))
+                  (instHAdd.hAdd (instHMul.hMul B.cast R) T'.cast)
+  [theorem] Pool.P0028.sum_expLoss_probeMachine_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1),
+        Pool.P0028.IgnoresPlayed A →
+          ∀ (ℓ : Pool.P0001.LossSeq n) (T' : Nat),
+            Real.instLE.le ((Finset.range (instHMul.hMul T' B)).sum fun t => (Pool.P0028.probeMachine hB0 A).expLoss ℓ t)
+              ((Finset.range T').sum fun q =>
+                instHAdd.hAdd
+                  (instHMul.hMul B.cast
+                    (Pool.P0015.E (Pool.P0028.avgA1 hB0 A ℓ q) fun s =>
+                      Pool.P0015.E (A.act q s) fun a =>
+                        Pool.P0015.E (Pool.P0015.unif B hB0) fun u => Pool.P0015.φ (Pool.P0028.virt1 ℓ q u a.fst)))
+                  1)
+  [def] Pool.P0028.constQ   axioms: propext, Quot.sound, Classical.choice
+      (n : Nat) → [NeZero n] → Pool.P0015.QMachine n 1
+  [theorem] Pool.P0028.card_probeMachine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1),
+        Eq (Fintype.card (Pool.P0028.probeMachine hB0 A).State)
+          (instHMul.hMul (instHMul.hMul (instHMul.hMul (Fintype.card A.State) (instHMul.hMul n n)) B) 2)
+  [def] Pool.P0028.pulled1   axioms: propext
+      {n B : Nat} → Pool.P0015.QAct n 1 → Fin B → Fin B → Fin n
+  [theorem] Pool.P0028.memBits_probeMachine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1),
+        instLTNat.lt 0 n →
+          Eq (Pool.P0028.probeMachine hB0 A).memBits
+            (instHAdd.hAdd
+              (instHAdd.hAdd (instHAdd.hAdd A.memBits (instHMul.hMul 2 (Real.logb 2 n.cast))) (Real.logb 2 B.cast)) 1)
+  [def] Pool.P0028.fresh1   axioms: propext, Quot.sound, Classical.choice
+      {n B : Nat} → instLTNat.lt 0 B → (A : Pool.P0015.QMachine n 1) → Nat → A.State → PMF (Pool.P0028.OState A B)
+  [def] Pool.P0028.memoQ   axioms: propext, Quot.sound, Classical.choice
+      (n : Nat) → [NeZero n] → Pool.P0015.QMachine n 1
+  [theorem] Pool.P0028.sum_block_eq1   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (ℓ : Pool.P0001.LossSeq n) (q : Nat) (i : Fin n),
+        Eq (Finset.univ.sum fun r => Pool.P0015.φ (ℓ (instHAdd.hAdd (instHMul.hMul q B) r.val) i))
+          (instHMul.hMul B.cast (Pool.P0015.E (Pool.P0015.unif B hB0) fun u => Pool.P0015.φ (Pool.P0028.virt1 ℓ q u i)))
+  [theorem] Pool.P0028.ℓw1_update   axioms: propext, Quot.sound
+      ∀ {n B : Nat} (ℓ : Pool.P0001.LossSeq n) {T' : Nat} (w : Fin T' → Fin B) (b : Nat) (hb : instLTNat.lt b T') (x : Fin B)
+        (t : Nat), instLTNat.lt t b → Eq (Pool.P0028.ℓw1 ℓ (Function.update w ⟨b, hb⟩ x) t) (Pool.P0028.ℓw1 ℓ w t)
+  [theorem] Pool.P0028.ℓw1_of_lt   axioms: propext, Quot.sound
+      ∀ {n B : Nat} (ℓ : Pool.P0001.LossSeq n) {T' : Nat} (w : Fin T' → Fin B) (t : Nat) (h : instLTNat.lt t T'),
+        Eq (Pool.P0028.ℓw1 ℓ w t) (Pool.P0028.virt1 ℓ t (w ⟨t, h⟩))
+  [def] Pool.P0028.probeMachine   axioms: propext, Quot.sound, Classical.choice
+      {n B : Nat} → instLTNat.lt 0 B → Pool.P0015.QMachine n 1 → Pool.P0001.Machine n
+  [def] Pool.P0028.virt1   axioms: none
+      {n B : Nat} → Pool.P0001.LossSeq n → Nat → Fin B → Fin n → Bool
+  [theorem] Pool.P0028.constQ_ignoresPlayed   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n : Nat) [inst : NeZero n], Pool.P0028.IgnoresPlayed (Pool.P0028.constQ n)
+  [theorem] Pool.P0028.stateDist_probeMachine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1),
+        Pool.P0028.IgnoresPlayed A →
+          ∀ (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+            Eq ((Pool.P0028.probeMachine hB0 A).stateDist ℓ t)
+              (Pool.P0028.rep1 hB0 A ℓ (instHDiv.hDiv t B) (instHMod.hMod t B))
+  [theorem] Pool.P0028.collect1_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (ℓ : Pool.P0001.LossSeq n) (b r : Nat) (hr : instLTNat.lt r B) (a : Pool.P0015.QAct n 1) (u : Fin B),
+        Eq
+          (ite (Eq r u.val) (ℓ (instHAdd.hAdd (instHMul.hMul b B) r) (Pool.P0028.pulled1 a u ⟨r, hr⟩))
+            (Pool.P0028.collect1 ℓ b a u r))
+          (Pool.P0028.collect1 ℓ b a u (instHAdd.hAdd r 1))
+  [theorem] Pool.P0028.regret_probeMachine_withClock_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1) [NeZero n],
+        Pool.P0028.IgnoresPlayed A →
+          ∀ (T' : Nat) (R : Real),
+            (∀ (ℓ' : Pool.P0001.LossSeq n), Real.instLE.le (A.regret ℓ' T') R) →
+              ∀ (ℓ : Pool.P0001.LossSeq n),
+                Real.instLE.le
+                  (Pool.P0001.regret ((Pool.P0028.probeMachine hB0 A).withClock (instHMul.hMul T' B)) ℓ (instHMul.hMul T' B))
+                  (instHAdd.hAdd (instHMul.hMul B.cast R) T'.cast)
+  [def] Pool.P0028.avgA1   axioms: propext, Quot.sound, Classical.choice
+      {n B : Nat} → instLTNat.lt 0 B → (A : Pool.P0015.QMachine n 1) → Pool.P0001.LossSeq n → Nat → PMF A.State
+  [def] Pool.P0028.OState   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → Pool.P0015.QMachine n 1 → Nat → Type
+  [def] Pool.P0028.ℓw1   axioms: none
+      {n B : Nat} → Pool.P0001.LossSeq n → {T' : Nat} → (Fin T' → Fin B) → Pool.P0001.LossSeq n
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

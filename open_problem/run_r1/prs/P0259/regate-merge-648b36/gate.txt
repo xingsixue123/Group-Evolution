@@ -1,0 +1,150 @@
+=== Gate report for P0259 (pool HEAD 695b147fad; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: LevelSplit.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (18; statements printed without notations; axioms walked):
+  [theorem] Pool.P0259.aFine_zero   axioms: propext, Quot.sound, Classical.choice
+      ∀ (cz : Nat → Prop) [inst : DecidablePred cz] (a : Nat → Real), Eq (Pool.P0259.aFine cz a 0) (a 0)
+  [theorem] Pool.P0259.nBadB_mul_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (NE : Nat) (B : Nat → Nat) (t : Nat → Nat → Pool.P0135.Out) (j : Nat),
+        instLTNat.lt 0 (B j) →
+          Real.instLE.le (instHMul.hMul (B j).cast (Pool.P0135.nBadB NE B t j).cast) (instHAdd.hAdd NE.cast (B j).cast)
+  [theorem] Pool.P0259.walkRHS_split   axioms: propext, Quot.sound, Classical.choice
+      ∀ (NE D : Nat) (Bt nb : Nat → Nat) (a : Nat → Real) (c : Real) (cz : Nat → Prop) [inst : DecidablePred cz],
+        (∀ (j : Nat), Real.instLE.le 0 (a j)) →
+          (∀ (j : Nat),
+              SetLike.instMembership.mem (Finset.Ico 1 D) j →
+                cz j →
+                  Real.instLE.le (instHMul.hMul (Bt (instHSub.hSub j 1)).cast (nb (instHSub.hSub j 1)).cast)
+                    (instHAdd.hAdd NE.cast (Bt (instHSub.hSub j 1)).cast)) →
+            Real.instLE.le (Pool.P0259.walkRHS NE D Bt nb a c)
+              (instHAdd.hAdd (Pool.P0259.walkRHS NE D Bt nb (Pool.P0259.aFine cz a) c) (Pool.P0259.coarseSum NE D Bt cz a))
+  [theorem] Pool.P0259.walkRHS_nbR_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (ℓ : Pool.P0001.LossSeq n)
+        (Ld NE Lt : Nat) (cstar : Nat → Nat → ι) (ω : Prod (Pool.P0082.SlotC NE P.D Lt P.K) ι → Bool)
+        (yy : Fin NE → Pool.P0194.RC P) (a : Nat → Real) (c : Real),
+        Eq (Pool.P0259.walkRHS NE P.D P.Bt (Pool.P0259.nbR P ℓ Ld NE Lt cstar ω yy) a c)
+          (instHAdd.hAdd
+            (instHAdd.hAdd (instHMul.hMul NE.cast (a 0))
+              ((Finset.Ico 1 P.D).sum fun j =>
+                instHMul.hMul
+                  (instHMul.hMul (P.Bt (instHSub.hSub j 1)).cast
+                    (Pool.P0135.nBadB NE P.Bt
+                        (fun τ r =>
+                          Pool.P0186.outMix P.E P.thr0 P.θ P.R P.K P.D P.Lv P.Bt (Pool.P0085.levTh Ld P.Bt)
+                            (Pool.P0176.dzUpd P.D P.Lv P.sl 1 1 P.xr (Pool.P0194.ℓr P ℓ)
+                              (Pool.P0207.rhXR P ℓ (Pool.P0200.extE (Pool.P0207.extR P) Option.none yy))
+                              (Pool.P0176.sortLay P.sl) (Pool.P0200.zE P.sl 1 (Pool.P0207.zOfR P) yy))
+                            Finset.instEmptyCollection.emptyCollection
+                            (fun c' =>
+                              Pool.P0176.dzUpd P.D P.Lv P.sl 1 1 P.xr (Pool.P0194.ℓr P ℓ)
+                                (Pool.P0207.rhXR P ℓ (Pool.P0200.extE (Pool.P0207.extR P) Option.none yy))
+                                (Pool.P0176.lastLay P.sl c') (Pool.P0200.zE P.sl 1 (Pool.P0207.zOfR P) yy))
+                            (fun x => Finset.instEmptyCollection.emptyCollection) (instHSub.hSub P.D 1) NE
+                            (Pool.P0082.ωsC P.E NE P.D Lt P.K ω) (Pool.P0082.φC NE P.D Lt P.K ω) (cstar r τ))
+                        (instHSub.hSub j 1)).cast)
+                  (a j)))
+            (instHMul.hMul
+              (Pool.P0135.nBadB NE P.Bt
+                  (fun τ r =>
+                    Pool.P0186.outMix P.E P.thr0 P.θ P.R P.K P.D P.Lv P.Bt (Pool.P0085.levTh Ld P.Bt)
+                      (Pool.P0176.dzUpd P.D P.Lv P.sl 1 1 P.xr (Pool.P0194.ℓr P ℓ)
+                        (Pool.P0207.rhXR P ℓ (Pool.P0200.extE (Pool.P0207.extR P) Option.none yy)) (Pool.P0176.sortLay P.sl)
+                        (Pool.P0200.zE P.sl 1 (Pool.P0207.zOfR P) yy))
+                      Finset.instEmptyCollection.emptyCollection
+                      (fun c' =>
+                        Pool.P0176.dzUpd P.D P.Lv P.sl 1 1 P.xr (Pool.P0194.ℓr P ℓ)
+                          (Pool.P0207.rh
+  [theorem] Pool.P0259.aFine_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ (cz : Nat → Prop) [inst : DecidablePred cz] (a : Nat → Real),
+        (∀ (j : Nat), Real.instLE.le 0 (a j)) → ∀ (j : Nat), Real.instLE.le 0 (Pool.P0259.aFine cz a j)
+  [theorem] Pool.P0259.exp_walkRHS_split   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (ℓ : Pool.P0001.LossSeq n),
+        P.IsLaw →
+          instLTNat.lt 0 P.N →
+            Pool.P0065.BtHyp P.D P.Bt →
+              ∀ {Ld NE Lt : Nat},
+                instLENat.le (instHAdd.hAdd Ld 2) P.Lv →
+                  instLENat.le Ld Lt →
+                    ∀ (cstar : Nat → Nat → ι),
+                      (∀ (j a : Nat),
+                          instLTNat.lt j P.D → Nat.instDvd.dvd (P.Bt j) a → instLTNat.lt a NE → Eq (P.E (cstar j a)) a) →
+                        (∀ (j a : Nat),
+                            instLTNat.lt j P.D → Nat.instDvd.dvd (P.Bt j) a → instLTNat.lt a NE → Eq (P.thr0 (cstar j a)) j) →
+                          ∀ {ps q : Real},
+                            Real.instLT.lt 0 ps →
+                              Real.instLE.le ps 1 →
+                                Real.instLE.le 0 q →
+                                  Real.instLT.lt q 1 →
+                                    Monotone P.E →
+                                      ∀ {xmin : Real},
+                                        Real.instLT.lt 0 xmin →
+                                          (∀ (j : Fin P.D), Real.instLE.le xmin (P.xr j)) →
+                                            Real.instLE.le 1 (instHDiv.hDiv 1 xmin) →
+                                              instLENat.le 1 P.R →
+                                                Real.instLE.le (instHMul.hMul (instHDiv.hDiv 1 xmin) NE.cast)
+                                                    (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub P.R 1)) P.θ) →
+                                                  ∀ (M0 : Real) (kk : Nat),
+                                                    Real.instLE.le (instHMul.hMul 16 P.R.cast) M0 →
+                                                      Real.instLE.le (instHMul.hMul (instHMul.hMul 4 P.R.cast) kk.cast) M0 →
+                                                        Real.instLE.le (instHMul.hMul q (instHSub.hSub (Real.exp 1) 1))
+                                                            (instHDiv.hDiv 1 (instHMul.hMul 32 P.R.cast)) →
+                                                          ∀ (s0 : Nat) (δs : Real),
+                                                            (∀ (a r : Nat),
+                                                                instLTNat.lt a NE →
+                                                                  instLTNat.lt r P.D →
+                                  
+  [def] Pool.P0259.aFine   axioms: propext, Quot.sound, Classical.choice
+      (cz : Nat → Prop) → [DecidablePred cz] → (Nat → Real) → Nat → Real
+  [def] Pool.P0259.nbR   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              (P : Pool.P0194.ParD n ι) →
+                Pool.P0001.LossSeq n →
+                  Nat →
+                    (NE Lt : Nat) →
+                      (Nat → Nat → ι) →
+                        (Prod (Pool.P0082.SlotC NE P.D Lt P.K) ι → Bool) → (Fin NE → Pool.P0194.RC P) → Nat → Nat
+  [theorem] Pool.P0259.card_dvd_range_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (N b : Nat),
+        instLTNat.lt 0 b →
+          instLENat.le (Finset.filter (fun s => Nat.instDvd.dvd b s) (Finset.range N)).card
+            (instHAdd.hAdd (instHDiv.hDiv N b) 1)
+  [def] Pool.P0259.walkRHS   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → (Nat → Nat) → (Nat → Nat) → (Nat → Real) → Real → Real
+  [def] Pool.P0259.coarseSum   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → (Nat → Nat) → (cz : Nat → Prop) → [DecidablePred cz] → (Nat → Real) → Real
+  [theorem] Pool.P0259.Tests.split_values   axioms: propext, Quot.sound, Classical.choice
+      And
+        (Eq
+          (Pool.P0259.walkRHS 8 3 Pool.P0259.Tests.Bt3 Pool.P0259.Tests.nb3
+            (Pool.P0259.aFine (fun j => Eq j 1) Pool.P0259.Tests.a3) 1)
+          16)
+        (Eq (Pool.P0259.coarseSum 8 3 Pool.P0259.Tests.Bt3 (fun j => Eq j 1) Pool.P0259.Tests.a3) 1200)
+  [def] Pool.P0259.Tests.Bt3   axioms: none
+      Nat → Nat
+  [def] Pool.P0259.Tests.nb3   axioms: none
+      Nat → Nat
+  [theorem] Pool.P0259.Tests.cap3   axioms: propext, Quot.sound, Classical.choice
+      ∀ (j : Nat),
+        SetLike.instMembership.mem (Finset.Ico 1 3) j →
+          (fun j => Eq j 1) j →
+            Real.instLE.le
+              (instHMul.hMul (Pool.P0259.Tests.Bt3 (instHSub.hSub j 1)).cast (Pool.P0259.Tests.nb3 (instHSub.hSub j 1)).cast)
+              (instHAdd.hAdd 8 (Pool.P0259.Tests.Bt3 (instHSub.hSub j 1)).cast)
+  [def] Pool.P0259.Tests.a3   axioms: propext, Quot.sound, Classical.choice
+      Nat → Real
+  [theorem] Pool.P0259.Tests.walkRHS_a3   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0259.walkRHS 8 3 Pool.P0259.Tests.Bt3 Pool.P0259.Tests.nb3 Pool.P0259.Tests.a3 1) 816
+  [theorem] Pool.P0259.Tests.cap_needed   axioms: propext, Quot.sound, Classical.choice
+      Not
+        (Real.instLE.le
+          (Pool.P0259.walkRHS 8 3 Pool.P0259.Tests.Bt3 (fun j => ite (Eq j 0) 100 (Pool.P0259.Tests.nb3 j))
+            Pool.P0259.Tests.a3 1)
+          (instHAdd.hAdd
+            (Pool.P0259.walkRHS 8 3 Pool.P0259.Tests.Bt3 (fun j => ite (Eq j 0) 100 (Pool.P0259.Tests.nb3 j))
+              (Pool.P0259.aFine (fun j => Eq j 1) Pool.P0259.Tests.a3) 1)
+            (Pool.P0259.coarseSum 8 3 Pool.P0259.Tests.Bt3 (fun j => Eq j 1) Pool.P0259.Tests.a3)))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""selftest-check: run the gate's checks and the run's full check on a DRAFT claim before you submit it.
+
+  selftest-check <id>        queue your draft /workspace/Pool/<id>/ (a copy is taken now); returns at once
+  selftest-check --status    the state of your draft check
+  selftest-check --cancel    cancel your queued or running draft check
+
+The full check is the one a submitted claim gets: the gate's EVOLVE-block check, then runs of the candidate on
+fresh random relabelings of the three workloads, each in a fresh offline container on one core with the 600 s
+limit, judged with the frozen simulator, on the check queue's own cores (`cand-test` runs the same evaluator in
+your own container). One draft check per agent at a time;
+submitted claims are checked first. The result arrives as a message: the gate's report, the check report with the
+score, and the merge rule's verdict. Nothing is reviewed or merged, and a draft check does not count as a
+submission. Content checked before gets its earlier result at once, and a claim you then submit with exactly the
+checked content reuses that check.
+"""
+import sys
+sys.path.insert(0, "/opt/tools")
+from _broker import request, show  # noqa: E402
+
+
+def main(a):
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if a == ["--status"]:
+        return show(request("draft_check", action="status"))
+    if a == ["--cancel"]:
+        return show(request("draft_check", action="cancel"))
+    if len(a) == 1 and not a[0].startswith("-"):
+        return show(request("draft_check", action="queue", pr=a[0].upper()))
+    print(__doc__)
+    return 1
+
+
+sys.exit(main(sys.argv[1:]))

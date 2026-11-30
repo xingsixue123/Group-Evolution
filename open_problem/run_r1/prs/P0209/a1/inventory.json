@@ -1,0 +1,291 @@
+[
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.probe_totalD_le",
+  "external_refs": 254,
+  "kind": "theorem",
+  "module": "Pool.P0209.ProbeD",
+  "proof_deps": [
+   "Pool.P0194.ParD.sl",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0194.ParD.K",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0194.slotVal",
+   "Pool.P0194.ParD.AB",
+   "Pool.P0194.ParD.xr",
+   "Pool.P0209.rateD",
+   "Pool.P0001.LossSeq",
+   "Pool.P0194.ParD.E",
+   "Pool.P0194.RC",
+   "Pool.P0194.ParD.arm",
+   "Pool.P0194.occAtS",
+   "Pool.P0194.ParD.Bmin",
+   "Pool.P0154.isum",
+   "Pool.P0194.bPol",
+   "Pool.P0209.sum_probeD_eq",
+   "Pool.P0194.ParD",
+   "Pool.P0194.sB",
+   "Pool.P0194.ParD.D",
+   "Pool.P0209.member_rate_le",
+   "Pool.P0050.CoinAlg.\u03bc",
+   "Pool.P0194.\u2113r"
+  ],
+  "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0194.ParD n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0194.RC P) (T : Nat) (b : \u03b9 \u2192 Nat)\n  (M : \u03b9 \u2192 Real),\n  instLTNat.lt 0 P.Bmin \u2192\n    (\u2200 (x : \u03b9), Real.instLE.le 0 (M x)) \u2192\n      (\u2200 (x : \u03b9), instLENat.le (P.E x) (b x)) \u2192\n        (\u2200 (x : \u03b9), instLENat.le (b x) T) \u2192\n          (\u2200 (j : Fin P.D), Real.instLE.le 0 (P.xr j)) \u2192\n            (\u2200 (x : \u03b9) (u : Nat),\n                instLTNat.lt u T \u2192\n                  Or (instLTNat.lt u (P.E x)) (instLENat.le (b x) u) \u2192 Eq (Pool.P0209.rateD P \u2113 \u03c9s \u03c6 \u03c9 u x) 0) \u2192\n              (\u2200 (x : \u03b9) (t : Nat),\n                  instLENat.le (instHAdd.hAdd (P.E x) 1) t \u2192\n                    instLTNat.lt t (b x) \u2192\n                      Real.instLE.le (Pool.P0209.rateD P \u2113 \u03c9s \u03c6 \u03c9 (instHSub.hSub t 1) x)\n                        (Pool.P0209.rateD P \u2113 \u03c9s \u03c6 \u03c9 t x)) \u2192\n                (\u2200 (x : \u03b9) (m : Nat),\n                    instLTNat.lt (P.E x) m \u2192\n                      instLTNat.lt m (b x) \u2192\n                        Nat.instDvd.dvd P.Bmin m \u2192\n                          Real.instLE.le\n                            ((Finset.Ico (P.E x) m).sum fun t =>\n                              instHSub.hSub (Pool.P0194.\u2113r P \u2113 t x) (Pool.P0194.bPol P \u2113 \u03c9 t))\n                            (M x)) \u2192\n                  Real.instLE.le\n                    ((Finset.range T).sum fun u =>\n                      Finset.univ.sum fun s =>\n                        instHMul.hMul (P.xr s.fst)\n                          (instHSub.hSub (Pool.P0194.slotVal P \u2113 \u03c9s \u03c6 \u03c9 u s) (Pool.P0194.bPol P \u2113 \u03c9 u)))\n                    (Finset.univ.sum fun x =>\n                      instHAdd.hAdd\n                        (instHMul.hMul (Pool.P0209.rateD P \u2113 \u03c9s \u03c6 \u03c9 (instHSub.hSub (b x) 1) x)\n                          (instHAdd.hAdd (M x) P.Bmin.cast))\n                        ((Finset.Ico (instHAdd.hAdd (P.E x) 1) (b x)).sum fun t =>\n                          instHMul.hMul\n                            (instHSub.hSub (Pool.P0209.rateD P \u2113 \u03c9s \u03c6 \u03c9 t x)\n                              (Pool.P0209.rateD P \u2113 \u03c9s \u03c6 \u03c9 (instHSub.hSub t 1) x))\n                            (Real.instMax.max 0\n                              (Real.instNeg.neg\n                                (Pool.P0154.isum\n                                  (fun t => instHSub.hSub (Pool.P0194.\u2113r P \u2113 t x) (Pool.P0194.bPol P \u2113 \u03c9 t)) (P.E x)\n                                  t)))))",
+  "stmt_deps": [
+   "Pool.P0194.ParD.sl",
+   "Pool.P0194.ParD.K",
+   "Pool.P0194.slotVal",
+   "Pool.P0194.ParD.xr",
+   "Pool.P0209.rateD",
+   "Pool.P0001.LossSeq",
+   "Pool.P0194.ParD.E",
+   "Pool.P0194.RC",
+   "Pool.P0194.ParD.Bmin",
+   "Pool.P0154.isum",
+   "Pool.P0194.bPol",
+   "Pool.P0194.ParD",
+   "Pool.P0194.ParD.D",
+   "Pool.P0194.\u2113r"
+  ],
+  "type_hash": "1236571643",
+  "value_hash": "796625717"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.rateD",
+  "external_refs": 22,
+  "kind": "def",
+  "module": "Pool.P0209.ProbeD",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192\n        (P : Pool.P0194.ParD n \u03b9) \u2192\n          Pool.P0001.LossSeq n \u2192\n            (\u03b9 \u2192 Bool) \u2192 (Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 Pool.P0194.RC P) \u2192 Nat \u2192 \u03b9 \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0194.ParD.sl",
+   "Pool.P0194.ParD.K",
+   "Pool.P0194.ParD.xr",
+   "Pool.P0001.LossSeq",
+   "Pool.P0194.RC",
+   "Pool.P0194.occAtS",
+   "Pool.P0194.ParD",
+   "Pool.P0194.ParD.D"
+  ],
+  "type_hash": "1428815577",
+  "value_hash": "3393485717"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.member_rate_le",
+  "external_refs": 211,
+  "kind": "theorem",
+  "module": "Pool.P0209.ProbeD",
+  "proof_deps": [
+   "Pool.P0154.abel_le",
+   "Pool.P0154.isum",
+   "Pool.P0196.sum_le_of_checks"
+  ],
+  "statement": "\u2200 (r g : Nat \u2192 Real),\n  (\u2200 (t : Nat), Real.instLE.le (g t) 1) \u2192\n    \u2200 (a b Bmin : Nat),\n      instLENat.le a b \u2192\n        instLTNat.lt 0 Bmin \u2192\n          \u2200 (M : Real),\n            Real.instLE.le 0 M \u2192\n              (\u2200 (t : Nat), Real.instLE.le 0 (r t)) \u2192\n                (\u2200 (t : Nat),\n                    instLENat.le (instHAdd.hAdd a 1) t \u2192\n                      instLTNat.lt t b \u2192 Real.instLE.le (r (instHSub.hSub t 1)) (r t)) \u2192\n                  (\u2200 (m : Nat),\n                      instLTNat.lt a m \u2192\n                        instLTNat.lt m b \u2192\n                          Nat.instDvd.dvd Bmin m \u2192 Real.instLE.le ((Finset.Ico a m).sum fun t => g t) M) \u2192\n                    Real.instLE.le ((Finset.Ico a b).sum fun t => instHMul.hMul (r t) (g t))\n                      (instHAdd.hAdd (instHMul.hMul (r (instHSub.hSub b 1)) (instHAdd.hAdd M Bmin.cast))\n                        ((Finset.Ico (instHAdd.hAdd a 1) b).sum fun t =>\n                          instHMul.hMul (instHSub.hSub (r t) (r (instHSub.hSub t 1)))\n                            (Real.instMax.max 0 (Real.instNeg.neg (Pool.P0154.isum g a t)))))",
+  "stmt_deps": [
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "3958719295",
+  "value_hash": "441604582"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.sum_probeD_eq",
+  "external_refs": 102,
+  "kind": "theorem",
+  "module": "Pool.P0209.ProbeD",
+  "proof_deps": [
+   "Pool.P0194.ParD.sl",
+   "Pool.P0194.ParD.K",
+   "Pool.P0194.slotVal",
+   "Pool.P0194.ParD.xr",
+   "Pool.P0209.rateD",
+   "Pool.P0001.LossSeq",
+   "Pool.P0194.RC",
+   "Pool.P0194.ParD.arm",
+   "Pool.P0194.occAtS",
+   "Pool.P0194.bPol",
+   "Pool.P0194.ParD",
+   "Pool.P0194.ParD.D",
+   "Pool.P0194.\u2113r"
+  ],
+  "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0194.ParD n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0194.RC P) (u : Nat),\n  Eq\n    (Finset.univ.sum fun s =>\n      instHMul.hMul (P.xr s.fst) (instHSub.hSub (Pool.P0194.slotVal P \u2113 \u03c9s \u03c6 \u03c9 u s) (Pool.P0194.bPol P \u2113 \u03c9 u)))\n    (Finset.univ.sum fun x =>\n      instHMul.hMul (Pool.P0209.rateD P \u2113 \u03c9s \u03c6 \u03c9 u x) (instHSub.hSub (Pool.P0194.\u2113r P \u2113 u x) (Pool.P0194.bPol P \u2113 \u03c9 u)))",
+  "stmt_deps": [
+   "Pool.P0194.ParD.sl",
+   "Pool.P0194.ParD.K",
+   "Pool.P0194.slotVal",
+   "Pool.P0194.ParD.xr",
+   "Pool.P0209.rateD",
+   "Pool.P0001.LossSeq",
+   "Pool.P0194.RC",
+   "Pool.P0194.bPol",
+   "Pool.P0194.ParD",
+   "Pool.P0194.ParD.D",
+   "Pool.P0194.\u2113r"
+  ],
+  "type_hash": "1236935228",
+  "value_hash": "3187838431"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.Tests.lhs3",
+  "external_refs": 96,
+  "kind": "theorem",
+  "module": "Pool.P0209.Tests",
+  "proof_deps": [
+   "Pool.P0209.Tests.r3",
+   "Pool.P0209.Tests.g3"
+  ],
+  "statement": "Eq ((Finset.Ico 0 3).sum fun t => instHMul.hMul (Pool.P0209.Tests.r3 t) (Pool.P0209.Tests.g3 t)) 2",
+  "stmt_deps": [
+   "Pool.P0209.Tests.r3",
+   "Pool.P0209.Tests.g3"
+  ],
+  "type_hash": "4288925099",
+  "value_hash": "532403859"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.Tests.credit_needed3",
+  "external_refs": 65,
+  "kind": "theorem",
+  "module": "Pool.P0209.Tests",
+  "proof_deps": [
+   "Pool.P0209.Tests.r3",
+   "Pool.P0209.Tests.g3",
+   "Pool.P0209.Tests.lhs3"
+  ],
+  "statement": "Not\n  (Real.instLE.le ((Finset.Ico 0 3).sum fun t => instHMul.hMul (Pool.P0209.Tests.r3 t) (Pool.P0209.Tests.g3 t))\n    (instHMul.hMul (Pool.P0209.Tests.r3 (instHSub.hSub 3 1)) (instHAdd.hAdd 0 1)))",
+  "stmt_deps": [
+   "Pool.P0209.Tests.r3",
+   "Pool.P0209.Tests.g3"
+  ],
+  "type_hash": "840390883",
+  "value_hash": "3620027375"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.Tests.inst3",
+  "external_refs": 188,
+  "kind": "theorem",
+  "module": "Pool.P0209.Tests",
+  "proof_deps": [
+   "Pool.P0209.Tests.r3",
+   "Pool.P0209.Tests.g3",
+   "Pool.P0154.isum",
+   "Pool.P0209.member_rate_le"
+  ],
+  "statement": "Real.instLE.le ((Finset.Ico 0 3).sum fun t => instHMul.hMul (Pool.P0209.Tests.r3 t) (Pool.P0209.Tests.g3 t))\n  (instHAdd.hAdd (instHMul.hMul (Pool.P0209.Tests.r3 (instHSub.hSub 3 1)) (instHAdd.hAdd 0 1))\n    ((Finset.Ico (instHAdd.hAdd 0 1) 3).sum fun t =>\n      instHMul.hMul (instHSub.hSub (Pool.P0209.Tests.r3 t) (Pool.P0209.Tests.r3 (instHSub.hSub t 1)))\n        (Real.instMax.max 0 (Real.instNeg.neg (Pool.P0154.isum Pool.P0209.Tests.g3 0 t)))))",
+  "stmt_deps": [
+   "Pool.P0209.Tests.r3",
+   "Pool.P0209.Tests.g3",
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "1102314872",
+  "value_hash": "3877201670"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.Tests.r3",
+  "external_refs": 11,
+  "kind": "def",
+  "module": "Pool.P0209.Tests",
+  "proof_deps": [],
+  "statement": "Nat \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "2570800247",
+  "value_hash": "4287014720"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.Tests.g3",
+  "external_refs": 11,
+  "kind": "def",
+  "module": "Pool.P0209.Tests",
+  "proof_deps": [],
+  "statement": "Nat \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "2570800247",
+  "value_hash": "580560087"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0209.Tests.rate_par",
+  "external_refs": 117,
+  "kind": "theorem",
+  "module": "Pool.P0209.Tests",
+  "proof_deps": [
+   "Pool.P0194.Tests.cst",
+   "Pool.P0194.Tests.mem0",
+   "Pool.P0194.ParD.sl",
+   "Pool.P0194.ParD.K",
+   "Pool.P0194.pool",
+   "Pool.P0176.blockMem",
+   "Pool.P0194.sp",
+   "Pool.P0194.ParD.xr",
+   "Pool.P0209.rateD",
+   "Pool.P0156.GSt.aux",
+   "Pool.P0001.LossSeq",
+   "Pool.P0194.ParD.mk",
+   "Pool.P0194.RC",
+   "Pool.P0194.ParD.Lv",
+   "Pool.P0194.ParD.lay",
+   "Pool.P0194.occAtS",
+   "Pool.P0095.members",
+   "Pool.P0194.ParD.D",
+   "Pool.P0194.Tests.par"
+  ],
+  "statement": "\u2200 (\u2113 : Pool.P0001.LossSeq 2) (\u03c9 : Nat \u2192 Pool.P0194.RC Pool.P0194.Tests.par)\n  (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin Pool.P0194.Tests.par.K \u2192 Fin 1 \u2192 Bool),\n  Eq (Pool.P0209.rateD Pool.P0194.Tests.par \u2113 (fun x => Bool.true) \u03c6 \u03c9 0 0) (1 / 2)",
+  "stmt_deps": [
+   "Pool.P0194.ParD.K",
+   "Pool.P0209.rateD",
+   "Pool.P0001.LossSeq",
+   "Pool.P0194.RC",
+   "Pool.P0194.Tests.par"
+  ],
+  "type_hash": "1793619053",
+  "value_hash": "950424783"
+ }
+]

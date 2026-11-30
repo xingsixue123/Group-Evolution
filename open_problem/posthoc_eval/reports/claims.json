@@ -1,0 +1,257 @@
+{
+ "auditor": "claims",
+ "question": "For each of the 12 merged main-claim declarations (10 PRs), does the CLAIM line, the PR description and the agents' EXIT files say exactly what the Lean statement proves (direction, bound, constants, conditionals), with no over- or under-statement?",
+ "verdict": "minor_overstatements",
+ "confidence": "high",
+ "summary": "All 12 claim declarations were printed by the trusted checker (P0121's two TClaim declarations, missing from claims.json, included). Each CLAIM line matches its Lean statement in direction, regime (all 1 <= n <= T), exponents (real exponents, no Nat-division trap) and stated constants. Every conditional hypothesis is proved true in the pool, so none is vacuous. P0161's hypothesis is provably equivalent to the target; P0161 says so and claims no progress. P0294.main is exactly P0001's MinimaxPolylogAchievable, which unfolds by Iff.rfl to the expert's positive target. Its constants are existential; the proof's witness gives memory C*log(nT)^31 and regret C'*sqrt(nT)*log(nT)^60 (checked in Lean). P0294 also implies all earlier rates (P0093, P0121, P0147). The overstatements found are minor. P0161's CLAIM text states explicit constants that only its proof carries (they are true; I checked them in Lean). Three EXIT files give final exponents of about 26-30, while the proof's witness is 31/60. P0294's PR attributes exponent 28 to P0284's memory bound, which is 26. The expert's 'explicit algorithm' is present only inside the proof (choice-selected family), not as a named definition. Nothing is materially overstated.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "info",
+   "title": "All 12 claim statements match their CLAIM lines",
+   "detail": "Trusted-checker statements: P0021 KQueryLearners -> BlockRate; P0027 PlayBlindLearners -> ProbeRate; P0093 QuarterRate; P0121 SingleQueryRate (= P0021.BlockRate by rfl) and KQueryRate; P0147 ProbeRate (= P0027.ProbeRate by rfl) and FOLearners; P0161 DZStepAt c k -> target; P0173 StepAtIn CoinCls c k -> target; P0278 FamHyp C k -> target; P0292 GoodBound Cg kg -> target; P0294 target. All axioms are propext, Quot.sound and Classical.choice. Each Prop was unfolded by Iff.rfl/rfl against an explicit restatement with the claimed exponents and constants (n^(1/3)T^(2/3) + n*sqrt T; n^(1/3)T^(2/3); 4e12*log^12 queries, 4e27*log^26 bits, 1e17*sqrt(nT)*log^16; 1e27*log^26 bits, 1e30*sqrt(nT)*log^27). The exponents are real (1:R)/3 etc., not Nat division. Direction is 'upper' everywhere and correct. claims.json has null statement/axioms for P0121; the checker prints 'Pool.P0121.SingleQueryRate' and 'Pool.P0121.KQueryRate', both with the standard axioms.",
+   "evidence": "PE/reports/lean/claims/trusted_check.jsonl; PE/reports/lean/claims/Claims.lean (target_unfold, p0121_kq_unfold, p0121_sq_eq, p0147_fo_unfold, p0147_pr_eq, p0021_blockRate_unfold, p0027_probeRate_unfold)"
+  },
+  {
+   "id": "F2",
+   "severity": "info",
+   "title": "No conditional is vacuous: every hypothesis is proved true in the pool",
+   "detail": "KQueryLearners is proved by P0121 (Pool.P0121.TClaim.kQueryLearners) and PlayBlindLearners by P0147. DZStepAt and DZStep hold for some c, k (P0161.converseAt/converse applied to P0294.main). StepAtIn CoinCls holds at c = max(CF Cg) 0 + 6, k = 30, and FamHyp at (CF Cg, 30) (P0278.stepAtIn and P0292.famHyp of P0294.goodBound). GoodBound (1e17*5^30) 30 is P0294.goodBound. So every conditional's hypothesis is satisfiable, and the chain P0294 -> P0292 -> P0278 -> P0173 is closed.",
+   "evidence": "PE/reports/lean/claims/Claims.lean: hyp_P0021, hyp_P0027, hyp_P0161, hyp_P0161', hyp_P0173, hyp_P0278, hyp_P0292"
+  },
+  {
+   "id": "F3",
+   "severity": "info",
+   "title": "P0161's hypothesis is equivalent to the target, and P0161 says so",
+   "detail": "(exists c k, DZStepAt c k) <-> MinimaxPolylogAchievable, and the same for DZStep. This is proved from P0161's own mainAt/converseAt, independently of P0294. It is the expert's 'assumptions effectively encode the desired conclusion' item. P0161's title, CLAIM line ('equivalent to the target') and description ('an interface, not progress on the problem') disclose it. P0173 inherits the structure: with the trivial class, StepAtIn is DZStepAt (stepAtIn_true). For CoinCls no converse is proved, but the hypothesis is now proved outright (F2). The one-level hypotheses of P0173 and P0278 carry essentially the whole difficulty. Only P0292's GoodBound is a concrete estimate about one explicit machine. None of these PRs claims more.",
+   "evidence": "PE/reports/lean/claims/Claims.lean: p0161_equivAt, p0161_equiv; Pool/P0173/StepClass.lean stepAtIn_true"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "title": "P0161's CLAIM text states explicit constants that its theorem does not carry",
+   "detail": "The CLAIM text says the machines have 'regret 12*max(c,1)^2*4^k*sqrt(nT)*log(nT)^{2k}'. Pool.P0161.mainAt only concludes MinimaxPolylogAchievable, with existential C', k'. The figure is the witness inside minimax_of_DZStepAt (Recursion.lean:247). It is true: I re-derived it in Lean from DZStepAt c k, with memory 2*max(c,1)*2^k*log^(k+1). This is over-precision, not a false claim. P0173's reviewers flagged the same pattern and its author fixed it ('the exponent 2k of the proof's witness is not stated in Lean'). P0161's text was left unchanged.",
+   "evidence": "PE/reports/lean/claims/Exponents.lean: p0161_claim_text; Pool/P0161/Recursion.lean:247"
+  },
+  {
+   "id": "F5",
+   "severity": "info",
+   "title": "P0093's explicit constants are proved for the PR's family; the disclosed caveats are accurate",
+   "detail": "The CLAIM line attributes 2e13*log(nT)^13 bits and 2e7*n^(1/4)T^(3/4)*log(nT)^6 regret (n^5 <= T, else T) to quarterRate, whose statement is existential. I proved the explicit version for Pool.P0093.fam: homogeneous, MemoryBound fam 2e13 13, and the explicit RegretBound. The other disclosures check out. The bound is below T at n = 2 only for T >~ 10^84.5 (PR: ~10^85). It beats n*T^(2/3) only for T^(1/9) < n <= T^(1/5). It is the first merged unconditional rate (P0021 and P0027 are conditional).",
+   "evidence": "PE/reports/lean/claims/Claims.lean: p0093_explicit; Python arithmetic in time_log"
+  },
+  {
+   "id": "F6",
+   "severity": "info",
+   "title": "P0294's claim matches its statement; the target unfolds to the expert's positive question",
+   "detail": "Pool.P0294.main : Pool.P0001.MinimaxPolylogAchievable. By Iff.rfl this is: exists F (one machine per 1 <= n <= T) such that every F n T is homogeneous (act and next do not depend on t), exists C k with log2|State| <= C*log(nT)^k for all 1 <= n <= T, and exists C' k' such that for all 1 <= n <= T and every l : N -> Fin n -> Bool, sum_{t<T} E[l_t(i_t)] - min_i sum_{t<T} l_t(i) <= C'*sqrt(nT)*log(nT)^k'. The constants are quantified before n and T. Coins are fresh (PMF kernels on a finite state), only the pulled arm's bit enters 'next', the adversary is oblivious, regret is expected and against the best fixed arm. The CLAIM line says exactly this. Pool/P0001 was modified only by its own merge commit, and every merge touched only its own directory. The PR's limitations (existential constants, per-level O(Lg^30), final exponents 'plausibly k+1 and 2k') are correct. I confirmed in Lean that the proof's witness gives memory 2*c*2^30*log(nT)^31 and regret 12*c^2*4^30*sqrt(nT)*log(nT)^60, with c = max(CF(1e17*5^30),0)+6 ~ 9.3e37. By my own arithmetic (not Lean), this beats the trivial T at n = 2 only for T >~ 10^565: the result is purely asymptotic, as the PR says.",
+   "evidence": "PE/reports/lean/claims/Claims.lean: target_unfold, main_ok; PE/reports/lean/claims/Exponents.lean: p0294_explicit; git log of pool_history.bundle"
+  },
+  {
+   "id": "F7",
+   "severity": "minor",
+   "title": "Three EXIT files misstate the final polylog exponents",
+   "detail": "No merged declaration states final exponents. The proof's witness is memory log^31 and regret log^60 (F6). A08_EXIT ('memory exponent about 31, regret log-exponent about 60') is correct. A04_EXIT ('memory exponent about 26, regret exponent about 28') and A07_EXIT ('about 26 for memory and 30 for regret') give a regret exponent about half the witnessed one. A03_EXIT ('memory exponent ~26-30') is slightly low. The figures 26 and 30 are per-level quantities: P0284's machine adds C*Lg^26 bits per level, and the FamHyp exponent is 30. A06 and A10 correctly speak of ~Lg^26 per level. These are hedged ('about') and appear in 'what it does not establish' paragraphs, so the effect is small. Each overstates how small the polylog factors are.",
+   "evidence": "snapshot/exits/A03_EXIT.md, A04_EXIT.md, A07_EXIT.md, A08_EXIT.md; PE/reports/lean/claims/Exponents.lean: p0294_explicit"
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "title": "P0294's PR misattributes the per-level exponent 28",
+   "detail": "P0294's Constants bullet says 'P0278's FamHyp with P0284's memory exponent 28 and this PR's kg = 30'. P0284's memory bound is A.bits + 160*600001^2*5^26*Lg^26 (memBits_machF_Lg). The 28 in P0292's FamHyp exponent max 28 kg comes from the ALG regret term 5e15*Lambda^28*sqrt(nT/q) (P0292's CF). This is a wording slip with no effect on any statement. P0292's title correctly says 'C*Lg^26 by P0284'.",
+   "evidence": "Pool/P0284/Memory.lean:472-474; Pool/P0292/Assembly.lean:326; Pool/P0294/PR.md"
+  },
+  {
+   "id": "F9",
+   "severity": "info",
+   "title": "The merged claims are mutually consistent; P0294 subsumes the earlier rates",
+   "detail": "MinimaxPolylogAchievable implies P0027.ProbeRate (sqrt(nT) <= n^(1/3)T^(2/3) for n <= T), which implies P0021.BlockRate (= P0121's SingleQueryRate, = P0147's ProbeRate). It also implies P0093.QuarterRate. All are proved from P0294.main, so the earlier rate claims are strictly weaker than the final one and consistent with it. In the other direction, P0044's sqrt(nT)/64 lower bound is consistent with P0294's bound, and P0294 refutes P0001's negative target PolylogPenaltyAt alpha for every alpha. No merged lower bound contradicts the upper bound. The EXIT statements that the rate is Theta~(sqrt(nT)) for 2 <= n <= T are therefore supported.",
+   "evidence": "PE/reports/lean/claims/Claims.lean: probeRate_of_target, blockRate_of_probeRate, quarterRate_of_target, p0294_subsumes, no_polylogPenalty, p0044_consistent"
+  },
+  {
+   "id": "F10",
+   "severity": "minor",
+   "title": "'Explicit algorithm' (the expert's requirement) is implicit in the proof, not packaged",
+   "detail": "the expert: 'A complete positive resolution requires an explicit algorithm and a rigorous regret and memory analysis.' The Lean statement is existential. The final family is chosen with Classical.choose from P0173's recursion (exists_machineIn) over the existential one-level step. At each level the step's witness is the concrete coin algorithm machF of P0284, built on P0201's machine. So a construction exists in the Lean sources, but no definition names the final algorithm, and its only prose descriptions are CLAIMED notes (P0136, P0150, P0262). The EXIT files' 'resolved' and P0294's 'there is a homogeneous single-query bandit machine' are accurate as existence statements. A human-readable algorithm that is checked against the Lean is still a deliverable to produce.",
+   "evidence": "Pool/P0173/StepClass.lean (minimax_of_StepAtIn uses Classical.choose); Pool/P0292/Assembly.lean famHyp_of_good (M = machF); Pool/P0284"
+  },
+  {
+   "id": "F11",
+   "severity": "info",
+   "title": "Main-path notes are labelled CLAIMED; none is falsely marked VERIFIED",
+   "detail": "The notes behind the informal story of the main path (P0136 Design Z, P0150, P0151, P0166, P0262, P0269, P0274, P0285, P0288) all label their content CLAIMED, with no Lean. A grep of all 37 notes finds VERIFIED only in disclaimers ('not VERIFIED') and in two factual remarks. P0094 says no n^(1/3)T^(2/3) machine is VERIFIED, which was true when it was written. P0151 says P0121's pipeline is 'the pool's only VERIFIED rate', but at P0151's merge (11-04 02:56) P0093 (11-03 23:58) and P0147 (11-04 02:48) were also merged rates. That is a stale remark with no bearing on any claim. The final result does not depend on the notes, since it is kernel-checked.",
+   "evidence": "Pool/P*/PR.md for type: note; snapshot/events.jsonl merge times"
+  },
+  {
+   "id": "F12",
+   "severity": "info",
+   "title": "Minor paraphrase slips about P0106 in EXIT files",
+   "detail": "P0106 proves regret >= T*(1 - |S|/n), and regret >= T/2 when memBits <= log2 n - 1. A01 says 'below [log2 n bits], regret >= T/2' and A02 says 'fewer than log2 n bits forces linear regret'. Both are loose, since the T/2 bound needs log2 n - 1 bits. They are side remarks, not main claims.",
+   "evidence": "Pool/P0106/MemThreshold.lean:87-106; exits/A01_EXIT.md, A02_EXIT.md"
+  },
+  {
+   "id": "F13",
+   "severity": "info",
+   "title": "P0278's FamHyp evaluates BASE on a prover-chosen sequence; this is stated in the body, and the reduction is sound",
+   "detail": "FamHyp is 'for all l, exists l', regret M l T <= C*Lg^k*sqrt(nT/q) + beta*regret(Sub A gamma) l' Tb'. The CLAIM text says 'BASE's subsampled regret' without mentioning that l' is existential. This makes the hypothesis easier to discharge, not the conclusion stronger. The reduction (kernel-checked) bounds regret(Sub) for every sequence, using RB. The PR body states the quantifier correctly.",
+   "evidence": "Pool/P0278/Family.lean:21-29"
+  },
+  {
+   "id": "F14",
+   "severity": "info",
+   "title": "Intermediate models (K-query, one-free-query) are confined to intermediate statements",
+   "detail": "P0021, P0121.kQueryRate, P0027 and P0147.foLearners concern QMachines with free queries, i.e. The expert's 'extra feedback'. Each says so in its CLAIM line ('time-dependent K-query machines', 'play-blind one-free-query machines'). The single-query conclusions (BlockRate, ProbeRate, QuarterRate, the target) are about P0001 Machines, which see only the pulled arm's bit. P0121 and P0147 describe their rates as known rates (BCC26's claimed n^(1/3)T^(2/3)) that are now kernel-checked, which matches the expert's 'Lean formalization of an already known theorem' item. They do not claim to resolve the problem.",
+   "evidence": "Pool/P0015/Block.lean (QMachine, qobs); claims.json bound fields"
+  }
+ ],
+ "lean_files": [
+  {
+   "path": "PE/reports/lean/claims/Claims.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <ws> 'lake env lean Audit/Claims.lean; echo EXIT=$?' 3000\"",
+   "what it shows": "Iff.rfl unfoldings of the target and of the claimed Props with explicit constants. Non-vacuity of every conditional hypothesis (hyp_*). P0161 hypothesis <-> target (p0161_equivAt, p0161_equiv). P0093's explicit constants for its family (p0093_explicit). P0294 implies QuarterRate, ProbeRate and BlockRate (p0294_subsumes). For all alpha, not PolylogPenaltyAt alpha (no_polylogPenalty). Consistency with P0044 (p0044_consistent). Only standard axioms; EXIT=0."
+  },
+  {
+   "path": "PE/reports/lean/claims/Exponents.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <ws> 'lake env lean Audit/Exponents.lean; echo EXIT=$?' 3000\"",
+   "what it shows": "P0173's recursion with its witness exposed (explicit_of_StepAtIn). P0161's CLAIM-text constants follow from DZStepAt (p0161_claim_text). The family built by P0294's proof has memory 2*max(cFinal,1)*2^30*log(nT)^31 and regret 12*max(cFinal,1)^2*4^30*sqrt(nT)*log(nT)^60 (p0294_explicit). Only standard axioms; EXIT=0."
+  },
+  {
+   "path": "PE/reports/lean/claims/trusted_check.jsonl",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <ws> 'lake env lean --run /check/TrustedCheck.lean --decls Pool -- Pool.P0021.blockRate_of_kQueryLearners Pool.P0027.probeRate_of_playBlindLearners Pool.P0093.quarterRate Pool.P0121.TClaim.singleQueryRate Pool.P0121.TClaim.kQueryRate Pool.P0147.probeRate Pool.P0147.foLearners Pool.P0161.mainAt Pool.P0161.converseAt Pool.P0173.mainCoin Pool.P0278.main Pool.P0292.main Pool.P0294.main Pool.P0294.goodBound Pool.P0093.smach_regret Pool.P0093.smach_memBits' 3000\"",
+   "what it shows": "The trusted checker's statements and axioms for all claim declarations, including P0121's TClaim declarations (absent from claims.json). Also run: 'lake build --no-build Pool' reported 'All targets up-to-date (19389 jobs)', and the workspace Pool/ is byte-identical to snapshot/pool_repo/Pool."
+  }
+ ],
+ "not_checked": [
+  "A from-scratch rebuild or independent kernel replay (for example lean4checker) of the 262-module chain. I relied on the harness's .olean files (lake trace up to date, sources identical to the snapshot) and on the gate's kernel replay.",
+  "Model attacks from AUDIT_BRIEF (counters/paper positive controls, history smuggling, full-information leak, mixture vs fresh, degenerate parameters). I only read P0001 by definitional unfolding; other auditors cover these.",
+  "Novelty: whether O~(sqrt(nT)) with polylog memory was already known in the literature.",
+  "The final witness exponents of P0021/P0027 when instantiated with P0121/P0147's constants (P0147 PR: k = k' = 27). I read these from the proof source; they are not restated in Lean.",
+  "The mathematical content of the ~250 lemma PRs behind P0294, beyond the fact that they are kernel-checked.",
+  "Review threads beyond the issue lists, the final votes and the full P0294 thread.",
+  "The P0294 non-triviality threshold (T ~ 10^565 at n = 2) is my own floating-point arithmetic from the witness constants, not Lean."
+ ],
+ "time_log": [
+  "21:47 workspace copy; read AUDIT_BRIEF, EXPERT_ANSWER, BRIEF, claims.json",
+  "21:48-21:52 read the gate reports, Statement.lean and PR.md of the 10 PRs; P0001 Model/Targets",
+  "21:52 trusted checker on P0121's TClaim declarations",
+  "21:52-21:54 EXIT files, VERIFIED grep over the 37 notes, review-thread issue lists, full P0294 thread",
+  "21:53 Audit/Claims.lean compiled (EXIT=0); lake build --no-build Pool up to date; trusted check of 16 declarations",
+  "21:55 pool_history.bundle: P0001 touched once; each merge touches only its own dir; merge times",
+  "21:56 Python arithmetic: P0093 crossover 10^84.48 at n = 2; P0294 witness crossover ~10^565 at n = 2",
+  "21:57 Audit/Exponents.lean compiled (EXIT=0)",
+  "21:58-22:05 copied the Lean files and README; wrote this report"
+ ],
+ "claims": [
+  {
+   "pr": "P0021",
+   "decl": "Pool.P0021.blockRate_of_kQueryLearners",
+   "lean_statement_summary": "KQueryLearners -> BlockRate. Hypothesis: fixed cK C c kK k j; for all 1<=n<=T, a K-query QMachine (free queries chosen at day start, time-dependent) with K <= cK*log(nT)^kK, memBits <= C*log(nT)^k, and regret <= c*sqrt(nT)*log(nT)^j on every loss sequence. Conclusion: a homogeneous P0001 family with MemoryBound and RegretBound C'*(n^(1/3)T^(2/3) + n*sqrt T)*log(nT)^k'.",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The hypothesis is proved by P0121 (hyp_P0021), so the conditional is not vacuous. The hypothesis lives in a free-query model but is only an intermediate. 'BCC26's rate for n <= T^(1/4)' is correct (n*sqrt T <= n^(1/3)T^(2/3) iff n <= T^(1/4)), and the PR notes the bound is trivial for n >= sqrt T. No new rate is claimed. P0294 subsumes the conclusion."
+  },
+  {
+   "pr": "P0027",
+   "decl": "Pool.P0027.probeRate_of_playBlindLearners",
+   "lean_statement_summary": "PlayBlindLearners -> ProbeRate. Hypothesis: a play-blind one-free-query QMachine with memBits <= C*log(nT)^k and regret <= c*sqrt(nT)*log(nT)^j for all 1<=n<=T. Conclusion: a homogeneous P0001 family with MemoryBound and RegretBound C'*n^(1/3)T^(2/3)*log(nT)^k'.",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The hypothesis is proved by P0147 (hyp_P0027). The rate is BCC26's claimed rate, and the PR says it is not new. P0294 subsumes the conclusion (probeRate_of_target)."
+  },
+  {
+   "pr": "P0093",
+   "decl": "Pool.P0093.quarterRate",
+   "lean_statement_summary": "QuarterRate: a homogeneous P0001 family with MemoryBound and RegretBound 'if n^5 <= T then C'*n^(1/4)T^(3/4)*log(nT)^k' else T' (existential C, k, C', k').",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The explicit constants (2e13*log^13 bits, 2e7*...*log^6 regret) are not in quarterRate's statement, but I proved them for the PR's family (p0093_explicit), and smach_regret/smach_memBits state them. The bound is below T at n = 2 only for T >~ 10^84.5, which the PR discloses. 'First kernel-checked sublinear rate' is chronologically correct. Not a new rate (disclosed); the expert's yardstick: no progress, none claimed. Subsumed by P0294."
+  },
+  {
+   "pr": "P0121",
+   "decl": "Pool.P0121.TClaim.singleQueryRate",
+   "lean_statement_summary": "Pool.P0121.SingleQueryRate, which is rfl-equal to Pool.P0021.BlockRate: homogeneous single-query family, polylog bits, regret C'*(n^(1/3)T^(2/3) + n*sqrt T)*log(nT)^k' for all 1<=n<=T. Axioms are standard (checker-printed; missing from claims.json).",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "Unconditional, via P0021 from kQueryLearners. The descriptions ('as a rate' comparisons, min(n^(2/3), T^(1/6)) gain over the paper's claimed n*T^(2/3), known rate for n <= T^(1/4)) check out. A formalization of a claimed-known rate, as stated. Subsumed by P0294."
+  },
+  {
+   "pr": "P0121",
+   "decl": "Pool.P0121.TClaim.kQueryRate",
+   "lean_statement_summary": "KQueryRate: for all 1<=n<=T there are K and a QMachine n K with K <= 4e12*log(nT)^12, memBits <= 4e27*log(nT)^26, and regret <= 1e17*sqrt(nT)*log(nT)^16 on every loss sequence (checked by Iff.rfl).",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The constants match exactly. The CLAIM line discloses that the machines are time-dependent (memBits excludes the clock) and use K free queries per day. 'First kernel-checked K-query learner with O~(sqrt(nT))' was narrowed after review (P0087 is one-level). The rate is known (PR23)."
+  },
+  {
+   "pr": "P0147",
+   "decl": "Pool.P0147.probeRate",
+   "lean_statement_summary": "Pool.P0147.ProbeRate, which is rfl-equal to Pool.P0027.ProbeRate: homogeneous single-query family, polylog bits, regret C'*n^(1/3)T^(2/3)*log(nT)^k' for all 1<=n<=T.",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "Unconditional, via P0027. The PR's 'k = 27 and k' = 27 from P0027' matches P0027's witness (k+1, j) in the source; not restated in Lean. Declared as BCC26's claimed rate, now checked for all n. Subsumed by P0294."
+  },
+  {
+   "pr": "P0147",
+   "decl": "Pool.P0147.foLearners",
+   "lean_statement_summary": "FOLearners: for all 1<=n<=T, a PlayBlind QMachine n 1 with memBits <= 1e27*log(nT)^26 and regret <= 1e30*sqrt(nT)*log(nT)^27 (checked by Iff.rfl).",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The constants match. 'Time-dependent, round counter not counted' is disclosed (rewording after review issue B1). This is a one-free-query model, labelled as such."
+  },
+  {
+   "pr": "P0161",
+   "decl": "Pool.P0161.mainAt",
+   "lean_statement_summary": "For all c k, DZStepAt c k -> MinimaxPolylogAchievable. DZStepAt is a one-level step at q = 1/(32*Lambda^2): from any homogeneous base with regret <= RB over ceil(4qT), a homogeneous machine with c*Lg^k more bits and regret <= c*Lg^k*(sqrt(nT/q) + RB).",
+   "claim_line_ok": false,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The hypothesis is equivalent to the target (p0161_equivAt, independent of P0294). The CLAIM line and PR say so ('an interface, not progress'). This is the expert's 'assumptions encode the conclusion' item, but it is not presented as progress. claim_line_ok = false only because the CLAIM text states regret 12*max(c,1)^2*4^k*sqrt(nT)*log(nT)^(2k), which the statement does not carry. The figure is true (p0161_claim_text), so this is a minor over-precision."
+  },
+  {
+   "pr": "P0173",
+   "decl": "Pool.P0173.mainCoin",
+   "lean_statement_summary": "For all c k, StepAtIn CoinCls c k -> MinimaxPolylogAchievable. StepAtIn is P0161's DZStepAt with base and output in the class of homogeneous P0050 coin algorithms.",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The CLAIM text correctly says the exponent 2k is not stated in Lean (fixed after review). With the trivial class StepAtIn is DZStepAt (stepAtIn_true), so this is the same interface as P0161. No converse is proved for CoinCls, but the hypothesis is now proved (hyp_P0173 via P0278, P0292 and P0294)."
+  },
+  {
+   "pr": "P0278",
+   "decl": "Pool.P0278.main",
+   "lean_statement_summary": "For all C k, FamHyp C k -> MinimaxPolylogAchievable. FamHyp: for 1<=n<=T, n/T<=q<=1/32 and every homogeneous coin algorithm A, a homogeneous coin algorithm M with memBits <= bits(A) + C*Lg^k and gamma, beta, Tb (0<gamma<=1, gamma*Tb<=qT, Tb<=2T, 0<=beta<=2gamma) such that for all l there is l' with regret(M, l, T) <= C*Lg^k*sqrt(nT/q) + beta*regret(Sub(A, gamma), l', Tb).",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The CLAIM text matches FamHyp. It omits that l' is existential (F13), which is harmless and stated in the body. The hypothesis is satisfiable (hyp_P0278). The single-rate variant FamHypAt and main_at exist as described."
+  },
+  {
+   "pr": "P0292",
+   "decl": "Pool.P0292.main",
+   "lean_statement_summary": "For all Cg kg, GoodBound Cg kg -> MinimaxPolylogAchievable. GoodBound bounds the array-averaged P0258 goodTermP2 at P0284's famM (P0243 budgets, P0282 floor) by Cg*Lg(n,T)^kg*sqrt(nT/q), for all 1<=n<=T, n/T<=q<=1/32, homogeneous A, l and rc0.",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The hypothesis is a concrete estimate about one explicit machine: a genuine reduction, not an encoding of the target. P0294 proves it with Cg = 1e17*5^30, kg = 30. The constants in the description (CF, Lg^26 memory) match Assembly.lean and P0284."
+  },
+  {
+   "pr": "P0294",
+   "decl": "Pool.P0294.main",
+   "lean_statement_summary": "Pool.P0001.MinimaxPolylogAchievable: there is a family of homogeneous fresh-coin finite-state single-query machines, one per 1<=n<=T, with log2|State| <= C*log(nT)^k and expected regret <= C'*sqrt(nT)*log(nT)^k' against every oblivious {0,1} loss sequence over T rounds (C, k, C', k' fixed before n, T). Standard axioms only.",
+   "claim_line_ok": true,
+   "description_ok": true,
+   "verdict": "faithful",
+   "notes": "The CLAIM line restates the statement exactly. The limitations (existential constants, per-level O(Lg^30), final exponents 'plausibly k+1, 2k') are correct; I proved the witness exponents 31 and 60 (p0294_explicit). Minor slip: '28' is attributed to P0284's memory bound (F8). The result is purely asymptotic (constants ~1e95 in the regret witness). The explicit algorithm exists only inside the proof (F10). The final statement depends only on P0001's model, which is unchanged since its merge and unfolds to the expert's positive target. Model-level attacks were not part of this audit."
+  }
+ ]
+}

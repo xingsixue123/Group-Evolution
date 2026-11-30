@@ -1,0 +1,1063 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 38764,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "CoinPMF.lean",
+  "MergeLemma.lean",
+  "MergeProb.lean",
+  "MultiRound.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "e1201e3656e4267ed22b7e5425a76ae2f8fe4137450e4b31023f0ff61b22e7c8",
+ "head": "60fe118b64f843c1fef8a150b04900ee76f1b2aa",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0030",
+   "P0034"
+  ],
+  "tags": [
+   "pool",
+   "merge",
+   "probability",
+   "infrastructure",
+   "upper-bound"
+  ],
+  "title": "Merge lemma for the chain-cover filter rule (variant of PR23 Lemma 4.4, K forced iterations): Bernoulli filters are good w.h.p., Chernoff for |F|, K fresh-coin iterations shrink the pool geometrically",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.sum_coinPMFK_ind",
+   "external_refs": 41,
+   "kind": "theorem",
+   "module": "Pool.P0042.CoinPMF",
+   "proof_deps": [
+    "Pool.P0042.coinPMFK",
+    "Pool.P0042.wtK",
+    "Pool.P0042.indK",
+    "Pool.P0042.coinPMFK_toReal"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (hp0 : Real.instLE.le 0 p)\n  (hp1 : Real.instLE.le p 1) (K : Nat) (A : (Fin K \u2192 X \u2192 Bool) \u2192 Prop),\n  Eq\n    (Finset.univ.sum fun \u03c9 =>\n      instHMul.hMul (PMF.instFunLike.coe (Pool.P0042.coinPMFK hp0 hp1 K) \u03c9).toReal (Pool.P0042.indK A \u03c9))\n    (Pool.P0042.probK p K A)",
+   "stmt_deps": [
+    "Pool.P0042.probK",
+    "Pool.P0042.coinPMFK",
+    "Pool.P0042.indK"
+   ],
+   "type_hash": "1827471093",
+   "value_hash": "1601026229"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.coinPMFK",
+   "external_refs": 42,
+   "kind": "def",
+   "module": "Pool.P0042.CoinPMF",
+   "proof_deps": [],
+   "statement": "{X : Type u_1} \u2192\n  [Fintype X] \u2192\n    [DecidableEq X] \u2192 {p : Real} \u2192 Real.instLE.le 0 p \u2192 Real.instLE.le p 1 \u2192 (K : Nat) \u2192 PMF (Fin K \u2192 X \u2192 Bool)",
+   "stmt_deps": [
+    "Pool.P0042.wtK",
+    "Pool.P0042.sum_wtK",
+    "Pool.P0042.wtK_nonneg"
+   ],
+   "type_hash": "391050578",
+   "value_hash": "1838162849"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.coinPMF.congr_simp",
+   "external_refs": 16,
+   "kind": "theorem",
+   "module": "Pool.P0042.CoinPMF",
+   "proof_deps": [
+    "Pool.P0042.coinPMF"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p p_1 : Real} (e_p : Eq p p_1) (hp0 : Real.instLE.le 0 p)\n  (hp1 : Real.instLE.le p 1), Eq (Pool.P0042.coinPMF hp0 hp1) (Pool.P0042.coinPMF \u22ef \u22ef)",
+   "stmt_deps": [
+    "Pool.P0042.coinPMF"
+   ],
+   "type_hash": "678136649",
+   "value_hash": "158997118"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.coinPMF_toReal",
+   "external_refs": 24,
+   "kind": "theorem",
+   "module": "Pool.P0042.CoinPMF",
+   "proof_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0034.wt_nonneg",
+    "Pool.P0042.coinPMF"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (hp0 : Real.instLE.le 0 p)\n  (hp1 : Real.instLE.le p 1) (\u03c9 : X \u2192 Bool),\n  Eq (PMF.instFunLike.coe (Pool.P0042.coinPMF hp0 hp1) \u03c9).toReal (Pool.P0034.wt p \u03c9)",
+   "stmt_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0042.coinPMF"
+   ],
+   "type_hash": "4291445137",
+   "value_hash": "229651893"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.sum_coinPMF_ind",
+   "external_refs": 37,
+   "kind": "theorem",
+   "module": "Pool.P0042.CoinPMF",
+   "proof_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0034.ind",
+    "Pool.P0042.coinPMF_toReal",
+    "Pool.P0042.coinPMF"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (hp0 : Real.instLE.le 0 p)\n  (hp1 : Real.instLE.le p 1) (A : (X \u2192 Bool) \u2192 Prop),\n  Eq\n    (Finset.univ.sum fun \u03c9 =>\n      instHMul.hMul (PMF.instFunLike.coe (Pool.P0042.coinPMF hp0 hp1) \u03c9).toReal (Pool.P0034.ind A \u03c9))\n    (Pool.P0034.prob p A)",
+   "stmt_deps": [
+    "Pool.P0034.prob",
+    "Pool.P0034.ind",
+    "Pool.P0042.coinPMF"
+   ],
+   "type_hash": "1405855713",
+   "value_hash": "2128043998"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.coinPMFK_toReal",
+   "external_refs": 26,
+   "kind": "theorem",
+   "module": "Pool.P0042.CoinPMF",
+   "proof_deps": [
+    "Pool.P0042.coinPMFK",
+    "Pool.P0042.wtK",
+    "Pool.P0042.wtK_nonneg"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (hp0 : Real.instLE.le 0 p)\n  (hp1 : Real.instLE.le p 1) (K : Nat) (\u03c9 : Fin K \u2192 X \u2192 Bool),\n  Eq (PMF.instFunLike.coe (Pool.P0042.coinPMFK hp0 hp1 K) \u03c9).toReal (Pool.P0042.wtK p K \u03c9)",
+   "stmt_deps": [
+    "Pool.P0042.coinPMFK",
+    "Pool.P0042.wtK"
+   ],
+   "type_hash": "2390612815",
+   "value_hash": "326214909"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.map_coinPMFK_event",
+   "external_refs": 105,
+   "kind": "theorem",
+   "module": "Pool.P0042.CoinPMF",
+   "proof_deps": [
+    "Pool.P0042.probK",
+    "Pool.P0042.coinPMFK",
+    "Pool.P0042.sum_coinPMFK_ind",
+    "Pool.P0042.indK",
+    "Pool.P0042.indK_pos",
+    "Pool.P0042.indK_neg"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} {Y : Type u_2} [inst_2 : Fintype Y]\n  (hp0 : Real.instLE.le 0 p) (hp1 : Real.instLE.le p 1) (K : Nat) (f : (Fin K \u2192 X \u2192 Bool) \u2192 Y) (B : Y \u2192 Prop)\n  [inst_3 : DecidablePred B],\n  Eq\n    (Finset.univ.sum fun y =>\n      instHMul.hMul (PMF.instFunLike.coe (PMF.map f (Pool.P0042.coinPMFK hp0 hp1 K)) y).toReal (ite (B y) 1 0))\n    (Pool.P0042.probK p K fun \u03c9 => B (f \u03c9))",
+   "stmt_deps": [
+    "Pool.P0042.probK",
+    "Pool.P0042.coinPMFK"
+   ],
+   "type_hash": "3699222154",
+   "value_hash": "534042592"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.coinPMFK.congr_simp",
+   "external_refs": 18,
+   "kind": "theorem",
+   "module": "Pool.P0042.CoinPMF",
+   "proof_deps": [
+    "Pool.P0042.coinPMFK"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p p_1 : Real} (e_p : Eq p p_1) (hp0 : Real.instLE.le 0 p)\n  (hp1 : Real.instLE.le p 1) (K : Nat), Eq (Pool.P0042.coinPMFK hp0 hp1 K) (Pool.P0042.coinPMFK \u22ef \u22ef K)",
+   "stmt_deps": [
+    "Pool.P0042.coinPMFK"
+   ],
+   "type_hash": "591549687",
+   "value_hash": "292625779"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.coinPMF",
+   "external_refs": 38,
+   "kind": "def",
+   "module": "Pool.P0042.CoinPMF",
+   "proof_deps": [],
+   "statement": "{X : Type u_1} \u2192 [Fintype X] \u2192 [DecidableEq X] \u2192 {p : Real} \u2192 Real.instLE.le 0 p \u2192 Real.instLE.le p 1 \u2192 PMF (X \u2192 Bool)",
+   "stmt_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0034.wt_nonneg",
+    "Pool.P0034.sum_wt"
+   ],
+   "type_hash": "3065118892",
+   "value_hash": "2353061269"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.merge_lemma",
+   "external_refs": 239,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeLemma",
+   "proof_deps": [
+    "Pool.P0042.prob_bad_le",
+    "Pool.P0042.probK",
+    "Pool.P0034.wt",
+    "Pool.P0034.prob",
+    "Pool.P0042.mstep",
+    "Pool.P0034.ind_neg",
+    "Pool.P0042.anyBad_sub",
+    "Pool.P0042.delta_nonneg",
+    "Pool.P0030.Lint",
+    "Pool.P0042.iter",
+    "Pool.P0042.anyBad",
+    "Pool.P0034.prob_mono",
+    "Pool.P0034.ind",
+    "Pool.P0042.delta",
+    "Pool.P0042.probK_mono",
+    "Pool.P0042.mstep_sub",
+    "Pool.P0042.card_iter_le",
+    "Pool.P0042.probK_anyBad_le"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real)\n  {p : Real},\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      Monotone E \u2192\n        \u2200 (Q : Finset \u03b9),\n          (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLENat.le (E i) t) \u2192\n            \u2200 (Tmax : Real),\n              (\u2200 (i : \u03b9),\n                  SetLike.instMembership.mem Q i \u2192\n                    \u2200 (a b : Nat),\n                      instLENat.le a b \u2192\n                        instLENat.le b t \u2192\n                          And (Real.instLE.le 0 (Pool.P0030.Lint C i a b))\n                            (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) \u2192\n                \u2200 (L k : Nat),\n                  instLENat.le 1 L \u2192\n                    Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub L 1)) \u03b8) \u2192\n                      \u2200 (M0 : Real),\n                        Real.instLE.le (instHMul.hMul 16 L.cast) M0 \u2192\n                          Real.instLE.le (instHMul.hMul (instHMul.hMul 4 L.cast) k.cast) M0 \u2192\n                            Real.instLE.le (instHMul.hMul p (instHSub.hSub (Real.exp 1) 1))\n                                (instHDiv.hDiv 1 (instHMul.hMul 32 L.cast)) \u2192\n                              \u2200 (K : Nat),\n                                Real.instLE.le\n                                  (Pool.P0042.probK p K fun \u03c9 =>\n                                    Real.instLT.lt\n                                      (Real.instMax.max M0\n                                        (instHMul.hMul\n                                          (instHPow.hPow (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul 4 L.cast))) K)\n                                          Q.card.cast))\n                                      (Pool.P0042.iter (Pool.P0042.mstep E C t \u03b8 L) Q K \u03c9).card.cast)\n                                  (instHMul.hMul K.cast (Pool.P0042.delta (Fintype.card \u03b9) p L k M0))",
+   "stmt_deps": [
+    "Pool.P0042.probK",
+    "Pool.P0042.mstep",
+    "Pool.P0030.Lint",
+    "Pool.P0042.iter",
+    "Pool.P0042.delta"
+   ],
+   "type_hash": "1677485479",
+   "value_hash": "2339419135"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.delta",
+   "external_refs": 38,
+   "kind": "def",
+   "module": "Pool.P0042.MergeLemma",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Real \u2192 Nat \u2192 Nat \u2192 Real \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "769439235",
+   "value_hash": "1313535412"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.prob_bad_le",
+   "external_refs": 475,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeLemma",
+   "proof_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0034.prob",
+    "Pool.P0042.mstep",
+    "Pool.P0034.ind_neg",
+    "Pool.P0042.delta_nonneg",
+    "Pool.P0030.Lint",
+    "Pool.P0034.prob_mono",
+    "Pool.P0034.ind",
+    "Pool.P0042.delta",
+    "Pool.P0042.prob_filterRound_bad",
+    "Pool.P0030.filterRound",
+    "Pool.P0034.Fof"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real)\n  {p : Real},\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      Monotone E \u2192\n        \u2200 (Q' : Finset \u03b9),\n          (\u2200 (i : \u03b9), SetLike.instMembership.mem Q' i \u2192 instLENat.le (E i) t) \u2192\n            \u2200 (Tmax : Real),\n              (\u2200 (i : \u03b9),\n                  SetLike.instMembership.mem Q' i \u2192\n                    \u2200 (a b : Nat),\n                      instLENat.le a b \u2192\n                        instLENat.le b t \u2192\n                          And (Real.instLE.le 0 (Pool.P0030.Lint C i a b))\n                            (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) \u2192\n                \u2200 (L k : Nat),\n                  instLENat.le 1 L \u2192\n                    Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub L 1)) \u03b8) \u2192\n                      \u2200 (M0 : Real),\n                        Real.instLE.le (instHMul.hMul 16 L.cast) M0 \u2192\n                          Real.instLE.le (instHMul.hMul (instHMul.hMul 4 L.cast) k.cast) M0 \u2192\n                            Real.instLE.le (instHMul.hMul p (instHSub.hSub (Real.exp 1) 1))\n                                (instHDiv.hDiv 1 (instHMul.hMul 32 L.cast)) \u2192\n                              Real.instLE.le\n                                (Pool.P0034.prob p fun y =>\n                                  And (Real.instLE.le M0 Q'.card.cast)\n                                    (Real.instLT.lt\n                                      (instHMul.hMul (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul 4 L.cast)))\n                                        Q'.card.cast)\n                                      (Pool.P0042.mstep E C t \u03b8 L Q' y).card.cast))\n                                (Pool.P0042.delta (Fintype.card \u03b9) p L k M0)",
+   "stmt_deps": [
+    "Pool.P0034.prob",
+    "Pool.P0042.mstep",
+    "Pool.P0030.Lint",
+    "Pool.P0042.delta"
+   ],
+   "type_hash": "2864766789",
+   "value_hash": "866696310"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.mstep_sub",
+   "external_refs": 29,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeLemma",
+   "proof_deps": [
+    "Pool.P0042.mstep",
+    "Pool.P0030.Covered",
+    "Pool.P0034.Fof"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real) (L : Nat)\n  (Q' : Finset \u03b9) (y : \u03b9 \u2192 Bool), Finset.instPartialOrder.le (Pool.P0042.mstep E C t \u03b8 L Q' y) Q'",
+   "stmt_deps": [
+    "Pool.P0042.mstep"
+   ],
+   "type_hash": "3174832996",
+   "value_hash": "701885863"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0034.prob.congr_simp",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeLemma",
+   "proof_deps": [
+    "Pool.P0034.prob"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {inst_1 : DecidableEq \u03b9} [inst_2 : DecidableEq \u03b9] (p p_1 : Real),\n  Eq p p_1 \u2192 \u2200 (A A_1 : (\u03b9 \u2192 Bool) \u2192 Prop), Eq A A_1 \u2192 Eq (Pool.P0034.prob p A) (Pool.P0034.prob p_1 A_1)",
+   "stmt_deps": [
+    "Pool.P0034.prob"
+   ],
+   "type_hash": "3546904966",
+   "value_hash": "2245646024"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.delta_nonneg",
+   "external_refs": 154,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeLemma",
+   "proof_deps": [
+    "Pool.P0042.delta"
+   ],
+   "statement": "\u2200 {N : Nat} {p : Real}, Real.instLE.le p 1 \u2192 \u2200 {L k : Nat} {M0 : Real}, Real.instLE.le 0 (Pool.P0042.delta N p L k M0)",
+   "stmt_deps": [
+    "Pool.P0042.delta"
+   ],
+   "type_hash": "2715397217",
+   "value_hash": "3263167885"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.card_iter_le",
+   "external_refs": 219,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeLemma",
+   "proof_deps": [
+    "Pool.P0042.iter",
+    "Pool.P0042.anyBad"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] (step : Finset \u03b9 \u2192 (\u03b9 \u2192 Bool) \u2192 Finset \u03b9),\n  (\u2200 (Q' : Finset \u03b9) (y : \u03b9 \u2192 Bool), Finset.instPartialOrder.le (step Q' y) Q') \u2192\n    \u2200 (Q : Finset \u03b9) (M0 \u03b5 : Real),\n      Real.instLE.le 0 M0 \u2192\n        Real.instLE.le 0 \u03b5 \u2192\n          Real.instLE.le \u03b5 1 \u2192\n            \u2200 (K : Nat) (\u03c9 : Fin K \u2192 \u03b9 \u2192 Bool),\n              Not\n                  (Pool.P0042.anyBad step Q\n                    (fun Q' y =>\n                      And (Real.instLE.le M0 Q'.card.cast)\n                        (Real.instLT.lt (instHMul.hMul (instHSub.hSub 1 \u03b5) Q'.card.cast) (step Q' y).card.cast))\n                    K \u03c9) \u2192\n                Real.instLE.le (Pool.P0042.iter step Q K \u03c9).card.cast\n                  (Real.instMax.max M0 (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 \u03b5) K) Q.card.cast))",
+   "stmt_deps": [
+    "Pool.P0042.iter",
+    "Pool.P0042.anyBad"
+   ],
+   "type_hash": "755205335",
+   "value_hash": "3219633157"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.mstep",
+   "external_refs": 5,
+   "kind": "def",
+   "module": "Pool.P0042.MergeLemma",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Real \u2192 Nat \u2192 Finset \u03b9 \u2192 (\u03b9 \u2192 Bool) \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0030.filterRound",
+    "Pool.P0034.Fof"
+   ],
+   "type_hash": "987450113",
+   "value_hash": "4275251691"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.le_card_topK",
+   "external_refs": 144,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeProb",
+   "proof_deps": [
+    "Pool.P0042.topK"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (U : Finset \u03b9) (k : Nat),\n  instLENat.le k U.card \u2192 instLENat.le k (Pool.P0042.topK U k).card",
+   "stmt_deps": [
+    "Pool.P0042.topK"
+   ],
+   "type_hash": "879075740",
+   "value_hash": "2272636552"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.prob_not_G2",
+   "external_refs": 241,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeProb",
+   "proof_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0034.prob",
+    "Pool.P0034.ind_neg",
+    "Pool.P0030.Rset",
+    "Pool.P0030.Wof",
+    "Pool.P0034.prob_all_false",
+    "Pool.P0042.topK",
+    "Pool.P0034.prob_mono",
+    "Pool.P0034.ind",
+    "Pool.P0030.Wof_sub",
+    "Pool.P0042.le_card_topK",
+    "Pool.P0030.G2",
+    "Pool.P0034.prob_exists_le",
+    "Pool.P0030.Uof",
+    "Pool.P0034.Fof"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real)\n  (Q : Finset \u03b9) (k : Nat) {p : Real},\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      \u2200 (rstar : Nat),\n        Real.instLE.le (Pool.P0034.prob p fun \u03c9 => Not (Pool.P0030.G2 E C t \u03b8 Q k (Pool.P0034.Fof Q \u03c9) rstar))\n          (instHMul.hMul ((Finset.range rstar).sum fun m => instHPow.hPow (Fintype.card \u03b9).cast m)\n            (instHPow.hPow (instHSub.hSub 1 p) k))",
+   "stmt_deps": [
+    "Pool.P0034.prob",
+    "Pool.P0030.G2",
+    "Pool.P0034.Fof"
+   ],
+   "type_hash": "2240240003",
+   "value_hash": "3322543584"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.D_eq",
+   "external_refs": 45,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeProb",
+   "proof_deps": [
+    "Pool.P0042.D'",
+    "Pool.P0030.Lint",
+    "Pool.P0030.tau",
+    "Pool.P0030.D"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real)\n  (Q : Finset \u03b9) (ps : List \u03b9) (i : \u03b9),\n  Eq (Pool.P0030.D E C t \u03b8 Q ps i) (Pool.P0042.D' E C \u03b8 Q (Pool.P0030.tau E t ps) ps.length i)",
+   "stmt_deps": [
+    "Pool.P0042.D'",
+    "Pool.P0030.tau",
+    "Pool.P0030.D"
+   ],
+   "type_hash": "1553277222",
+   "value_hash": "174708406"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.D'",
+   "external_refs": 39,
+   "kind": "def",
+   "module": "Pool.P0042.MergeProb",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Real \u2192 Finset \u03b9 \u2192 Nat \u2192 Nat \u2192 \u03b9 \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0030.Lint"
+   ],
+   "type_hash": "3728255680",
+   "value_hash": "3258554123"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.prob_not_G1",
+   "external_refs": 235,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeProb",
+   "proof_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0034.prob",
+    "Pool.P0034.ind_neg",
+    "Pool.P0042.D'",
+    "Pool.P0030.Lint",
+    "Pool.P0042.D_eq",
+    "Pool.P0034.prob_all_false",
+    "Pool.P0034.prob_mono",
+    "Pool.P0030.tau",
+    "Pool.P0030.D",
+    "Pool.P0034.ind",
+    "Pool.P0030.G1",
+    "Pool.P0034.prob_exists_le",
+    "Pool.P0042.tau_mem",
+    "Pool.P0034.Fof"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real)\n  (Q : Finset \u03b9) (k : Nat) {p : Real},\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      \u2200 (rstar : Nat),\n        Real.instLE.le (Pool.P0034.prob p fun \u03c9 => Not (Pool.P0030.G1 E C t \u03b8 Q k (Pool.P0034.Fof Q \u03c9) rstar))\n          (instHMul.hMul\n            (instHMul.hMul (instHMul.hMul (Finset.instInsert.insert t (Finset.image E Q)).card rstar) Q.card).cast\n            (instHPow.hPow (instHSub.hSub 1 p) k))",
+   "stmt_deps": [
+    "Pool.P0034.prob",
+    "Pool.P0030.G1",
+    "Pool.P0034.Fof"
+   ],
+   "type_hash": "2553198313",
+   "value_hash": "3614063941"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.prob_filterRound_bad",
+   "external_refs": 247,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeProb",
+   "proof_deps": [
+    "Pool.P0030.card_filterRound_le",
+    "Pool.P0034.prob",
+    "Pool.P0042.prob_not_G1",
+    "Pool.P0030.Lint",
+    "Pool.P0034.prob_mono",
+    "Pool.P0034.prob_or_le",
+    "Pool.P0030.G2",
+    "Pool.P0034.prob_card_ge",
+    "Pool.P0030.G1",
+    "Pool.P0042.prob_not_G2",
+    "Pool.P0030.filterRound",
+    "Pool.P0034.Fof"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (\u03b8 : Real)\n  (Q : Finset \u03b9) (k : Nat) {p : Real},\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      Monotone E \u2192\n        (\u2200 (i : \u03b9), SetLike.instMembership.mem Q i \u2192 instLENat.le (E i) t) \u2192\n          \u2200 (Tmax : Real),\n            (\u2200 (i : \u03b9),\n                SetLike.instMembership.mem Q i \u2192\n                  \u2200 (a b : Nat),\n                    instLENat.le a b \u2192\n                      instLENat.le b t \u2192\n                        And (Real.instLE.le 0 (Pool.P0030.Lint C i a b))\n                          (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) \u2192\n              \u2200 (rstar a : Nat),\n                instLENat.le 1 rstar \u2192\n                  Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub rstar 1)) \u03b8) \u2192\n                    instLENat.le\n                        (instHAdd.hAdd (instHAdd.hAdd a k)\n                          (instHMul.hMul (instHSub.hSub rstar 1) (instHAdd.hAdd a (instHMul.hMul 2 k))))\n                        Q.card \u2192\n                      \u2200 (c : Nat) {\u03ba : Real},\n                        Real.instLE.le 0 \u03ba \u2192\n                          Real.instLE.le\n                            (Pool.P0034.prob p fun \u03c9 =>\n                              instLTNat.lt (instHAdd.hAdd Q.card (instHMul.hMul 2 c))\n                                (instHAdd.hAdd (Pool.P0030.filterRound E C t \u03b8 Q (Pool.P0034.Fof Q \u03c9) rstar).card a))\n                            (instHAdd.hAdd\n                              (instHAdd.hAdd\n                                (instHMul.hMul\n                                  (instHMul.hMul\n                                      (instHMul.hMul (Finset.instInsert.insert t (Finset.image E Q)).card rstar)\n                                      Q.card).cast\n                                  (instHPow.hPow (instHSub.hSub 1 p) k))\n                                (instHMul.hMul ((Finset.range rstar).sum fun m => instHPow.hPow (Fintype.card \u03b9).cast m)\n                                  (instHPow.hPow (instHSub.hSub 1 p) k)))\n                              (Real.exp\n                                (instHSub.hSub\n                                  (instHMul.hMul (instHMul.hMul p Q.card.cast) (instHSub.hSub (Real.exp \u03ba) 1))\n                                  (instHMul.hMul \u03ba (instHAdd.hAdd c.cast 1)))))",
+   "stmt_deps": [
+    "Pool.P0034.prob",
+    "Pool.P0030.Lint",
+    "Pool.P0030.filterRound",
+    "Pool.P0034.Fof"
+   ],
+   "type_hash": "2329895564",
+   "value_hash": "4057928275"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.tau_mem",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0042.MergeProb",
+   "proof_deps": [
+    "Pool.P0030.tau"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] (E : \u03b9 \u2192 Nat) (t : Nat) (Q : Finset \u03b9) (ps : List \u03b9),\n  (\u2200 (p : \u03b9), List.instMembership.mem ps p \u2192 SetLike.instMembership.mem Q p) \u2192\n    SetLike.instMembership.mem (Finset.instInsert.insert t (Finset.image E Q)) (Pool.P0030.tau E t ps)",
+   "stmt_deps": [
+    "Pool.P0030.tau"
+   ],
+   "type_hash": "52483331",
+   "value_hash": "1770399964"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.topK",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0042.MergeProb",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset \u03b9",
+   "stmt_deps": [],
+   "type_hash": "818186263",
+   "value_hash": "1438529412"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.probK_or_le",
+   "external_refs": 149,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0042.probK",
+    "Pool.P0042.indK_nonneg",
+    "Pool.P0042.wtK",
+    "Pool.P0042.indK",
+    "Pool.P0042.indK_pos",
+    "Pool.P0042.wtK_nonneg",
+    "Pool.P0042.indK_neg"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real},\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      \u2200 {K : Nat} (A B : (Fin K \u2192 X \u2192 Bool) \u2192 Prop),\n        Real.instLE.le (Pool.P0042.probK p K fun \u03c9 => Or (A \u03c9) (B \u03c9))\n          (instHAdd.hAdd (Pool.P0042.probK p K A) (Pool.P0042.probK p K B))",
+   "stmt_deps": [
+    "Pool.P0042.probK"
+   ],
+   "type_hash": "3338815965",
+   "value_hash": "3829207262"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.indK_nonneg",
+   "external_refs": 34,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0042.indK",
+    "Pool.P0042.indK_pos",
+    "Pool.P0042.indK_neg"
+   ],
+   "statement": "\u2200 {X : Type u_1} [Fintype X] [DecidableEq X] {K : Nat} (A : (Fin K \u2192 X \u2192 Bool) \u2192 Prop) (\u03c9 : Fin K \u2192 X \u2192 Bool),\n  Real.instLE.le 0 (Pool.P0042.indK A \u03c9)",
+   "stmt_deps": [
+    "Pool.P0042.indK"
+   ],
+   "type_hash": "2018062419",
+   "value_hash": "2277600617"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.iter",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [],
+   "statement": "{X : Type u_1} \u2192 (Finset X \u2192 (X \u2192 Bool) \u2192 Finset X) \u2192 Finset X \u2192 (K : Nat) \u2192 (Fin K \u2192 X \u2192 Bool) \u2192 Finset X",
+   "stmt_deps": [],
+   "type_hash": "1884402250",
+   "value_hash": "4012646694"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.wtK_snoc",
+   "external_refs": 44,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0042.wtK"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [DecidableEq X] {p : Real} {K : Nat} (\u03c9' : Fin K \u2192 X \u2192 Bool) (y : X \u2192 Bool),\n  Eq (Pool.P0042.wtK p (instHAdd.hAdd K 1) (Fin.snoc \u03c9' y)) (instHMul.hMul (Pool.P0042.wtK p K \u03c9') (Pool.P0034.wt p y))",
+   "stmt_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0042.wtK"
+   ],
+   "type_hash": "723951075",
+   "value_hash": "513814140"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.sum_split",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {K : Nat}\n  (f : (Fin (instHAdd.hAdd K 1) \u2192 X \u2192 Bool) \u2192 Real),\n  Eq (Finset.univ.sum fun \u03c9 => f \u03c9) (Finset.univ.sum fun y => Finset.univ.sum fun \u03c9' => f (Fin.snoc \u03c9' y))",
+   "stmt_deps": [],
+   "type_hash": "1850037506",
+   "value_hash": "3018667023"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.indK_neg",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0042.indK"
+   ],
+   "statement": "\u2200 {X : Type u_1} [Fintype X] [DecidableEq X] {K : Nat} {A : (Fin K \u2192 X \u2192 Bool) \u2192 Prop} {\u03c9 : Fin K \u2192 X \u2192 Bool},\n  Not (A \u03c9) \u2192 Eq (Pool.P0042.indK A \u03c9) 0",
+   "stmt_deps": [
+    "Pool.P0042.indK"
+   ],
+   "type_hash": "4078179647",
+   "value_hash": "2684299794"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.indK_pos",
+   "external_refs": 23,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0042.indK"
+   ],
+   "statement": "\u2200 {X : Type u_1} [Fintype X] [DecidableEq X] {K : Nat} {A : (Fin K \u2192 X \u2192 Bool) \u2192 Prop} {\u03c9 : Fin K \u2192 X \u2192 Bool},\n  A \u03c9 \u2192 Eq (Pool.P0042.indK A \u03c9) 1",
+   "stmt_deps": [
+    "Pool.P0042.indK"
+   ],
+   "type_hash": "2998352422",
+   "value_hash": "91384927"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.wtK",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [],
+   "statement": "{X : Type u_1} \u2192 [Fintype X] \u2192 Real \u2192 (K : Nat) \u2192 (Fin K \u2192 X \u2192 Bool) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0034.wt"
+   ],
+   "type_hash": "3857851883",
+   "value_hash": "1854919882"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.indK",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [],
+   "statement": "{X : Type u_1} \u2192 {K : Nat} \u2192 ((Fin K \u2192 X \u2192 Bool) \u2192 Prop) \u2192 (Fin K \u2192 X \u2192 Bool) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "4272828391",
+   "value_hash": "4118880452"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.anyBad",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [],
+   "statement": "{X : Type u_1} \u2192\n  (Finset X \u2192 (X \u2192 Bool) \u2192 Finset X) \u2192 Finset X \u2192 (Finset X \u2192 (X \u2192 Bool) \u2192 Prop) \u2192 (K : Nat) \u2192 (Fin K \u2192 X \u2192 Bool) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0042.iter"
+   ],
+   "type_hash": "3696882512",
+   "value_hash": "3540015558"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.probK_anyBad_le",
+   "external_refs": 155,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0042.probK",
+    "Pool.P0034.wt",
+    "Pool.P0034.prob",
+    "Pool.P0034.ind_neg",
+    "Pool.P0042.sum_split",
+    "Pool.P0042.iter",
+    "Pool.P0042.wtK",
+    "Pool.P0034.ind_pos",
+    "Pool.P0042.anyBad",
+    "Pool.P0034.ind",
+    "Pool.P0042.probK_init",
+    "Pool.P0042.indK",
+    "Pool.P0042.probK_or_le",
+    "Pool.P0042.sum_wtK",
+    "Pool.P0042.indK_pos",
+    "Pool.P0042.wtK_nonneg",
+    "Pool.P0042.wtK_snoc",
+    "Pool.P0042.indK_neg"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (step : Finset X \u2192 (X \u2192 Bool) \u2192 Finset X)\n  (Q : Finset X),\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      \u2200 (bad : Finset X \u2192 (X \u2192 Bool) \u2192 Prop) (\u03b4 : Real),\n        (\u2200 (Q' : Finset X), Real.instLE.le (Pool.P0034.prob p (bad Q')) \u03b4) \u2192\n          \u2200 (K : Nat), Real.instLE.le (Pool.P0042.probK p K (Pool.P0042.anyBad step Q bad K)) (instHMul.hMul K.cast \u03b4)",
+   "stmt_deps": [
+    "Pool.P0042.probK",
+    "Pool.P0034.prob",
+    "Pool.P0042.anyBad"
+   ],
+   "type_hash": "914270738",
+   "value_hash": "3768680741"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.probK",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [],
+   "statement": "{X : Type u_1} \u2192 [Fintype X] \u2192 [DecidableEq X] \u2192 Real \u2192 (K : Nat) \u2192 ((Fin K \u2192 X \u2192 Bool) \u2192 Prop) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0042.wtK",
+    "Pool.P0042.indK"
+   ],
+   "type_hash": "20722802",
+   "value_hash": "3338914707"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.iter_sub",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0042.iter"
+   ],
+   "statement": "\u2200 {X : Type u_1} [Fintype X] [DecidableEq X] (step : Finset X \u2192 (X \u2192 Bool) \u2192 Finset X) (Q : Finset X),\n  (\u2200 (Q' : Finset X) (y : X \u2192 Bool), Finset.instPartialOrder.le (step Q' y) Q') \u2192\n    \u2200 (K : Nat) (\u03c9 : Fin K \u2192 X \u2192 Bool), Finset.instPartialOrder.le (Pool.P0042.iter step Q K \u03c9) Q",
+   "stmt_deps": [
+    "Pool.P0042.iter"
+   ],
+   "type_hash": "515229011",
+   "value_hash": "3994490561"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.probK_init",
+   "external_refs": 73,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0042.probK",
+    "Pool.P0034.wt",
+    "Pool.P0042.sum_split",
+    "Pool.P0042.wtK",
+    "Pool.P0042.indK",
+    "Pool.P0034.sum_wt",
+    "Pool.P0042.indK_pos",
+    "Pool.P0042.wtK_snoc",
+    "Pool.P0042.indK_neg"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} {K : Nat} (A : (Fin K \u2192 X \u2192 Bool) \u2192 Prop),\n  Eq (Pool.P0042.probK p (instHAdd.hAdd K 1) fun \u03c9 => A (Fin.init \u03c9)) (Pool.P0042.probK p K A)",
+   "stmt_deps": [
+    "Pool.P0042.probK"
+   ],
+   "type_hash": "2622985401",
+   "value_hash": "236629543"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.anyBad_sub",
+   "external_refs": 28,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0042.iter",
+    "Pool.P0042.anyBad",
+    "Pool.P0042.iter_sub"
+   ],
+   "statement": "\u2200 {X : Type u_1} [Fintype X] [DecidableEq X] (step : Finset X \u2192 (X \u2192 Bool) \u2192 Finset X) (Q : Finset X),\n  (\u2200 (Q' : Finset X) (y : X \u2192 Bool), Finset.instPartialOrder.le (step Q' y) Q') \u2192\n    \u2200 (bad : Finset X \u2192 (X \u2192 Bool) \u2192 Prop) (K : Nat) (\u03c9 : Fin K \u2192 X \u2192 Bool),\n      Pool.P0042.anyBad step Q bad K \u03c9 \u2192\n        Pool.P0042.anyBad step Q (fun Q' y => And (Finset.instPartialOrder.le Q' Q) (bad Q' y)) K \u03c9",
+   "stmt_deps": [
+    "Pool.P0042.anyBad"
+   ],
+   "type_hash": "405740996",
+   "value_hash": "4273447680"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.wtK_nonneg",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0034.wt_nonneg"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [DecidableEq X] {p : Real},\n  Real.instLE.le 0 p \u2192 Real.instLE.le p 1 \u2192 \u2200 (K : Nat) (\u03c9 : Fin K \u2192 X \u2192 Bool), Real.instLE.le 0 (Pool.P0042.wtK p K \u03c9)",
+   "stmt_deps": [
+    "Pool.P0042.wtK"
+   ],
+   "type_hash": "1096943563",
+   "value_hash": "2049118631"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.sum_wtK",
+   "external_refs": 86,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0034.wt",
+    "Pool.P0042.sum_split",
+    "Pool.P0042.wtK",
+    "Pool.P0034.sum_wt",
+    "Pool.P0042.wtK_snoc"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (K : Nat),\n  Eq (Finset.univ.sum fun \u03c9 => Pool.P0042.wtK p K \u03c9) 1",
+   "stmt_deps": [
+    "Pool.P0042.wtK"
+   ],
+   "type_hash": "885856916",
+   "value_hash": "1417875739"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0042.probK_mono",
+   "external_refs": 44,
+   "kind": "theorem",
+   "module": "Pool.P0042.MultiRound",
+   "proof_deps": [
+    "Pool.P0042.probK",
+    "Pool.P0042.indK_nonneg",
+    "Pool.P0042.wtK",
+    "Pool.P0042.indK",
+    "Pool.P0042.indK_pos",
+    "Pool.P0042.wtK_nonneg",
+    "Pool.P0042.indK_neg"
+   ],
+   "statement": "\u2200 {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real},\n  Real.instLE.le 0 p \u2192\n    Real.instLE.le p 1 \u2192\n      \u2200 {K : Nat} {A B : (Fin K \u2192 X \u2192 Bool) \u2192 Prop},\n        (\u2200 (\u03c9 : Fin K \u2192 X \u2192 Bool), A \u03c9 \u2192 B \u03c9) \u2192 Real.instLE.le (Pool.P0042.probK p K A) (Pool.P0042.probK p K B)",
+   "stmt_deps": [
+    "Pool.P0042.probK"
+   ],
+   "type_hash": "3434018497",
+   "value_hash": "2057816010"
+  }
+ ],
+ "lines": 642,
+ "modules": [
+  "Pool.P0042.CoinPMF",
+  "Pool.P0042.MergeLemma",
+  "Pool.P0042.MergeProb",
+  "Pool.P0042.MultiRound"
+ ],
+ "pr": "P0042",
+ "replay": {
+  "Pool.P0042.CoinPMF": {
+   "constants": 16,
+   "ok": true,
+   "replay": "Pool.P0042.CoinPMF"
+  },
+  "Pool.P0042.MergeLemma": {
+   "constants": 28,
+   "ok": true,
+   "replay": "Pool.P0042.MergeLemma"
+  },
+  "Pool.P0042.MergeProb": {
+   "constants": 25,
+   "ok": true,
+   "replay": "Pool.P0042.MergeProb"
+  },
+  "Pool.P0042.MultiRound": {
+   "constants": 34,
+   "ok": true,
+   "replay": "Pool.P0042.MultiRound"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793761046.1599567,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 40.2,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0042-revision-ff1010/ws"
+}

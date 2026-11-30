@@ -1,0 +1,1123 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 23713,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "ProbeCost.lean",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "9d8c323b14b21b5bd1329730a63b5bcaf8dda8ee00207f1d67ee3702b0928af8",
+ "head": "d1fbc61333f547c2cdeb4d77aa90b7ba7da6b013",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0092",
+   "P0064",
+   "P0014",
+   "P0117"
+  ],
+  "tags": [
+   "probes",
+   "exploration",
+   "coin-model",
+   "upper-bound"
+  ],
+  "title": "Probing-cost identity (P0014 \u00a73.1) and the stopped-gap bound of rule (b\u2032) (P0117 \u00a71), in P0092's coin model: a probe played on its slot event (rate x after every past, slot may move) pays in expectation exactly x\u00b7E[its alive gap against ALG]; if, on a prefix-closed good event, the gap stays \u2264 \u03a8 while alive (e.g. rule (b\u2032) with estimates within W, \u03a8 \u2265 \u039b + W), then E[probing cost] \u2264 x\u00b7E[if good then \u03a8 + 1 else T]; concentration (the good event's probability) and any concrete design are NOT included",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.casesOn",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  {motive : Pool.P0129.Probe Z \u2192 Sort u} \u2192\n    (t : Pool.P0129.Probe Z) \u2192\n      ((alive : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192\n          (g : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) \u2192\n            (hit : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) \u2192 motive { alive := alive, g := g, hit := hit }) \u2192\n        motive t",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.rec",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "95022956",
+   "value_hash": "4197787293"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.mk.sizeOf_spec",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "\u2200 {Z : Type} [inst : SizeOf Z] (alive : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (g : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real)\n  (hit : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool),\n  Eq ((Pool.P0129.Probe._sizeOf_inst Z).sizeOf { alive := alive, g := g, hit := hit }) 1",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.rec",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "854640587",
+   "value_hash": "1497268500"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.g",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 Pool.P0129.Probe Z \u2192 (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "4080992317",
+   "value_hash": "3044325959"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.ag",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 Pool.P0129.Probe Z \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "3190770613",
+   "value_hash": "4022135512"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.expect_runSum_mul",
+   "external_refs": 122,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.expect_runSum_succ",
+    "Pool.P0129.expect",
+    "Pool.P0092.wgt",
+    "Pool.P0092.runSum",
+    "Pool.P0092.sum_toReal_one"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (A : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) (h : Z \u2192 Real) (t : Nat),\n  Eq (Pool.P0129.expect \u03bd t (Pool.P0092.runSum (fun s \u03c9 => instHMul.hMul (A s (Fin.init \u03c9)) (h (\u03c9 (Fin.last s)))) t))\n    (instHMul.hMul (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (h z))\n      (Pool.P0129.expect \u03bd t (Pool.P0092.runSum (fun s \u03c9 => A s (Fin.init \u03c9)) t)))",
+   "stmt_deps": [
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum"
+   ],
+   "type_hash": "3691814872",
+   "value_hash": "3927020935"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.ctorIdx",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 Pool.P0129.Probe Z \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "3536119587",
+   "value_hash": "1029093405"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.noConfusionType",
+   "external_refs": 5,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "Sort u \u2192 {Z : Type} \u2192 Pool.P0129.Probe Z \u2192 {Z' : Type} \u2192 Pool.P0129.Probe Z' \u2192 Sort u",
+   "stmt_deps": [
+    "Pool.P0129.Probe.casesOn",
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "2072705097",
+   "value_hash": "3435572613"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.alive",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 Pool.P0129.Probe Z \u2192 (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "2683713083",
+   "value_hash": "559040759"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.mk",
+   "external_refs": 4,
+   "kind": "constructor",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192\n    ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) \u2192 ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) \u2192 Pool.P0129.Probe Z",
+   "stmt_deps": [
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "1390686962",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.abs_runSum_ag_le",
+   "external_refs": 110,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe"
+   ],
+   "statement": "\u2200 {Z : Type} (P : Pool.P0129.Probe Z),\n  (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le (abs (P.g t \u03c9)) 1) \u2192\n    \u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le (abs (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9)) t.cast",
+   "stmt_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "1968426568",
+   "value_hash": "2058275983"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.mk.inj",
+   "external_refs": 9,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk.noConfusion",
+    "Pool.P0129.Probe.mk"
+   ],
+   "statement": "\u2200 {Z : Type} {alive : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool} {g : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real}\n  {hit : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool} {alive_1 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool}\n  {g_1 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real} {hit_1 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool},\n  Eq { alive := alive, g := g, hit := hit } { alive := alive_1, g := g_1, hit := hit_1 } \u2192\n    And (Eq alive alive_1) (And (Eq g g_1) (Eq hit hit_1))",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "3995441219",
+   "value_hash": "1580556257"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.mk.noConfusion",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  {P : Sort u} \u2192\n    {alive : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool} \u2192\n      {g : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real} \u2192\n        {hit : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool} \u2192\n          {alive' : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool} \u2192\n            {g' : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real} \u2192\n              {hit' : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool} \u2192\n                Eq { alive := alive, g := g, hit := hit } { alive := alive', g := g', hit := hit' } \u2192\n                  (HEq alive alive' \u2192 HEq g g' \u2192 HEq hit hit' \u2192 P) \u2192 P",
+   "stmt_deps": [
+    "Pool.P0129.Probe.noConfusion",
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "2921999579",
+   "value_hash": "3343062096"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.runSum_ag_le",
+   "external_refs": 127,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe"
+   ],
+   "statement": "\u2200 {Z : Type} (P : Pool.P0129.Probe Z) (G : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prop) (\u03a8 : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real),\n  (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), G (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192 G t \u03c9) \u2192\n    (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), Real.instLE.le (\u03a8 t \u03c9) (\u03a8 (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))) \u2192\n      (\u2200 (\u03c9 : Fin 0 \u2192 Z), Real.instLE.le 0 (instHAdd.hAdd (\u03a8 0 \u03c9) 1)) \u2192\n        (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z),\n            G t \u03c9 \u2192 Eq (P.alive t \u03c9) Bool.true \u2192 Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) (\u03a8 t \u03c9)) \u2192\n          (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le (P.g t \u03c9) 1) \u2192\n            \u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z),\n              G t \u03c9 \u2192 Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) (instHAdd.hAdd (\u03a8 t \u03c9) 1)",
+   "stmt_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "2714054833",
+   "value_hash": "1139330902"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.mk.injEq",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.Probe.mk.inj",
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk"
+   ],
+   "statement": "\u2200 {Z : Type} (alive : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) (g : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real)\n  (hit : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) (alive_1 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool)\n  (g_1 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) (hit_1 : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool),\n  Eq (Eq { alive := alive, g := g, hit := hit } { alive := alive_1, g := g_1, hit := hit_1 })\n    (And (Eq alive alive_1) (And (Eq g g_1) (Eq hit hit_1)))",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "3675364766",
+   "value_hash": "687326166"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.noConfusion",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{P : Sort u} \u2192\n  {Z : Type} \u2192\n    {t : Pool.P0129.Probe Z} \u2192\n      {Z' : Type} \u2192 {t' : Pool.P0129.Probe Z'} \u2192 Eq Z Z' \u2192 HEq t t' \u2192 Pool.P0129.Probe.noConfusionType P t t'",
+   "stmt_deps": [
+    "Pool.P0129.Probe.casesOn",
+    "Pool.P0129.Probe.noConfusionType",
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "171712614",
+   "value_hash": "3435757403"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.recOn",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  {motive : Pool.P0129.Probe Z \u2192 Sort u} \u2192\n    (t : Pool.P0129.Probe Z) \u2192\n      ((alive : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192\n          (g : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) \u2192\n            (hit : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) \u2192 motive { alive := alive, g := g, hit := hit }) \u2192\n        motive t",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.rec",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "95022956",
+   "value_hash": "1279768411"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.expect_runSum_succ",
+   "external_refs": 103,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.expect",
+    "Pool.P0092.wgt",
+    "Pool.P0092.runSum",
+    "Pool.P0092.sum_toReal_one",
+    "Pool.P0064.sum_split",
+    "Pool.P0092.wgt_snoc"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (D : (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real) (t : Nat),\n  Eq (Pool.P0129.expect \u03bd (instHAdd.hAdd t 1) (Pool.P0092.runSum D (instHAdd.hAdd t 1)))\n    (instHAdd.hAdd (Pool.P0129.expect \u03bd t (Pool.P0092.runSum D t))\n      (Finset.univ.sum fun \u03c9' =>\n        instHMul.hMul (Pool.P0092.wgt \u03bd \u03c9')\n          (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe \u03bd z).toReal (D t (Fin.snoc \u03c9' z)))))",
+   "stmt_deps": [
+    "Pool.P0129.expect",
+    "Pool.P0092.wgt",
+    "Pool.P0092.runSum"
+   ],
+   "type_hash": "2160197048",
+   "value_hash": "1538126463"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.probe_cost_le",
+   "external_refs": 75,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0129.Probe.alive",
+    "Pool.P0129.HasRate.nonneg",
+    "Pool.P0092.wgt",
+    "Pool.P0129.abs_runSum_ag_le",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.runSum_ag_le",
+    "Pool.P0092.wgt_nonneg",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.probe_cost_identity",
+    "Pool.P0129.Probe",
+    "Pool.P0129.HasRate"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (P : Pool.P0129.Probe Z) {x : Real},\n  Pool.P0129.HasRate \u03bd P x \u2192\n    \u2200 (T : Nat) (G : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prop) [inst_1 : (t : Nat) \u2192 (\u03c9 : Fin t \u2192 Z) \u2192 Decidable (G t \u03c9)]\n      (\u03a8 : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real),\n      (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), G (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192 G t \u03c9) \u2192\n        (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), Real.instLE.le (\u03a8 t \u03c9) (\u03a8 (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))) \u2192\n          (\u2200 (\u03c9 : Fin 0 \u2192 Z), Real.instLE.le 0 (instHAdd.hAdd (\u03a8 0 \u03c9) 1)) \u2192\n            (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z),\n                G t \u03c9 \u2192 Eq (P.alive t \u03c9) Bool.true \u2192 Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) (\u03a8 t \u03c9)) \u2192\n              (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le (abs (P.g t \u03c9)) 1) \u2192\n                Real.instLE.le (Pool.P0129.expect \u03bd T (Pool.P0092.runSum (Pool.P0129.pc P) T))\n                  (instHMul.hMul x (Pool.P0129.expect \u03bd T fun \u03c9 => ite (G T \u03c9) (instHAdd.hAdd (\u03a8 T \u03c9) 1) T.cast))",
+   "stmt_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe",
+    "Pool.P0129.HasRate"
+   ],
+   "type_hash": "1571252048",
+   "value_hash": "2255904019"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.halive_of_rule",
+   "external_refs": 132,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe"
+   ],
+   "statement": "\u2200 {Z : Type} (P : Pool.P0129.Probe Z) (G : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prop) (\u03a8 : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real)\n  (est : (t : Nat) \u2192 (Fin (instHAdd.hAdd t 1) \u2192 Z) \u2192 Real) (\u039b W : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real),\n  (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n      Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n        Eq (P.alive t \u03c9) Bool.true \u2192 Real.instLT.lt (est t (Fin.snoc \u03c9 z)) (\u039b t \u03c9)) \u2192\n    (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n        Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n          Not (Eq (P.alive t \u03c9) Bool.true) \u2192 Eq (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) 0) \u2192\n      (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n          G (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192\n            Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))\n              (instHAdd.hAdd (est t (Fin.snoc \u03c9 z)) (W t \u03c9))) \u2192\n        (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n            Real.instLE.le (instHAdd.hAdd (\u039b t \u03c9) (W t \u03c9)) (\u03a8 (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))) \u2192\n          (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le 0 (\u03a8 t \u03c9)) \u2192\n            \u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z),\n              G t \u03c9 \u2192 Eq (P.alive t \u03c9) Bool.true \u2192 Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) (\u03a8 t \u03c9)",
+   "stmt_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "1481564897",
+   "value_hash": "31032410"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.pc",
+   "external_refs": 22,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 Pool.P0129.Probe Z \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe.hit",
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "3190770613",
+   "value_hash": "780674875"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.expect",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 [Fintype Z] \u2192 PMF Z \u2192 (t : Nat) \u2192 ((Fin t \u2192 Z) \u2192 Real) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0092.wgt"
+   ],
+   "type_hash": "544414609",
+   "value_hash": "3172107382"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.rec",
+   "external_refs": 4,
+   "kind": "recursor",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192\n  {motive : Pool.P0129.Probe Z \u2192 Sort u} \u2192\n    ((alive : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Bool) \u2192\n        (g : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) \u2192\n          (hit : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool) \u2192 motive { alive := alive, g := g, hit := hit }) \u2192\n      (t : Pool.P0129.Probe Z) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "2968464187",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.HasRate",
+   "external_refs": 25,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 [Fintype Z] \u2192 PMF Z \u2192 Pool.P0129.Probe Z \u2192 Real \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0129.Probe.hit",
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "882449973",
+   "value_hash": "2425246791"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.HasRate.nonneg",
+   "external_refs": 61,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.Probe.hit",
+    "Pool.P0129.Probe",
+    "Pool.P0129.HasRate"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (P : Pool.P0129.Probe Z) {x : Real},\n  Pool.P0129.HasRate \u03bd P x \u2192 Real.instLE.le 0 x",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.HasRate"
+   ],
+   "type_hash": "3321094033",
+   "value_hash": "1477742978"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe",
+   "external_refs": 4,
+   "kind": "inductive",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "Type \u2192 Type",
+   "stmt_deps": [
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "2330190150",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Probe.hit",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [],
+   "statement": "{Z : Type} \u2192 Pool.P0129.Probe Z \u2192 (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Z \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0129.Probe"
+   ],
+   "type_hash": "2719759159",
+   "value_hash": "1755666188"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.probe_cost_identity",
+   "external_refs": 123,
+   "kind": "theorem",
+   "module": "Pool.P0129.ProbeCost",
+   "proof_deps": [
+    "Pool.P0129.expect_runSum_succ",
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.wgt",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe.hit",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe",
+    "Pool.P0092.sum_toReal_one",
+    "Pool.P0129.HasRate"
+   ],
+   "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (P : Pool.P0129.Probe Z) {x : Real},\n  Pool.P0129.HasRate \u03bd P x \u2192\n    \u2200 (T : Nat),\n      Eq (Pool.P0129.expect \u03bd T (Pool.P0092.runSum (Pool.P0129.pc P) T))\n        (instHMul.hMul x (Pool.P0129.expect \u03bd T (Pool.P0092.runSum (Pool.P0129.ag P) T)))",
+   "stmt_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Probe",
+    "Pool.P0129.HasRate"
+   ],
+   "type_hash": "3798560576",
+   "value_hash": "4240209763"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.fair_false",
+   "external_refs": 121,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.Tests.half_nn",
+    "Pool.P0092.Tests.fair"
+   ],
+   "statement": "Eq (PMF.instFunLike.coe Pool.P0092.Tests.fair Bool.false).toReal (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0092.Tests.fair"
+   ],
+   "type_hash": "1739441871",
+   "value_hash": "1472153268"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.bound_P0",
+   "external_refs": 148,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.probe_cost_le",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.P0",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Tests.runSum_ag_P0",
+    "Pool.P0129.Tests.rate_P0"
+   ],
+   "statement": "\u2200 (T : Nat),\n  Real.instLE.le (Pool.P0129.expect Pool.P0092.Tests.fair T (Pool.P0092.runSum (Pool.P0129.pc Pool.P0129.Tests.P0) T))\n    (instHMul.hMul (1 / 2)\n      (Pool.P0129.expect Pool.P0092.Tests.fair T fun \u03c9 =>\n        ite ((fun x x_1 => True) T \u03c9) (instHAdd.hAdd ((fun t x => t.cast) T \u03c9) 1) T.cast))",
+   "stmt_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.P0"
+   ],
+   "type_hash": "3362529374",
+   "value_hash": "1180845064"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.P0",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0129.Probe Bool",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "1253652560",
+   "value_hash": "1021102362"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.expect_const",
+   "external_refs": 39,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.expect",
+    "Pool.P0092.wgt",
+    "Pool.P0092.sum_wgt",
+    "Pool.P0092.Tests.fair"
+   ],
+   "statement": "\u2200 (t : Nat) (c : Real), Eq (Pool.P0129.expect Pool.P0092.Tests.fair t fun x => c) c",
+   "stmt_deps": [
+    "Pool.P0129.expect",
+    "Pool.P0092.Tests.fair"
+   ],
+   "type_hash": "548704982",
+   "value_hash": "2453424599"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.cost_P1_le",
+   "external_refs": 204,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0129.Tests.expect_const",
+    "Pool.P0129.probe_cost_le",
+    "Pool.P0129.Tests.rate_P1",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Tests.halive_P1",
+    "Pool.P0129.Probe",
+    "Pool.P0129.Tests.P1",
+    "Pool.P0129.Probe.mk"
+   ],
+   "statement": "\u2200 (T : Nat),\n  Real.instLE.le (Pool.P0129.expect Pool.P0092.Tests.fair T (Pool.P0092.runSum (Pool.P0129.pc Pool.P0129.Tests.P1) T))\n    (3 / 2)",
+   "stmt_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.P1"
+   ],
+   "type_hash": "3519574826",
+   "value_hash": "3492236777"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.cost_P0",
+   "external_refs": 95,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0129.Tests.expect_const",
+    "Pool.P0129.ag",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.P0",
+    "Pool.P0129.probe_cost_identity",
+    "Pool.P0129.Tests.runSum_ag_P0",
+    "Pool.P0129.Tests.rate_P0"
+   ],
+   "statement": "\u2200 (T : Nat),\n  Eq (Pool.P0129.expect Pool.P0092.Tests.fair T (Pool.P0092.runSum (Pool.P0129.pc Pool.P0129.Tests.P0) T))\n    (instHDiv.hDiv T.cast 2)",
+   "stmt_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.P0"
+   ],
+   "type_hash": "3160960312",
+   "value_hash": "47585977"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.runSum_ag_P0",
+   "external_refs": 83,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Tests.P0",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe.mk"
+   ],
+   "statement": "\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Bool), Eq (Pool.P0092.runSum (Pool.P0129.ag Pool.P0129.Tests.P0) t \u03c9) t.cast",
+   "stmt_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Tests.P0"
+   ],
+   "type_hash": "3805444146",
+   "value_hash": "1597148413"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.P1",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0129.Probe Bool",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "1253652560",
+   "value_hash": "767488552"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.halive_P1",
+   "external_refs": 152,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.halive_of_rule",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe",
+    "Pool.P0129.Tests.P1",
+    "Pool.P0129.Probe.mk"
+   ],
+   "statement": "\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Bool),\n  True \u2192\n    Eq (Pool.P0129.Tests.P1.alive t \u03c9) Bool.true \u2192\n      Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag Pool.P0129.Tests.P1) t \u03c9) ((fun x x_1 => 2) t \u03c9)",
+   "stmt_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Tests.P1"
+   ],
+   "type_hash": "1573720673",
+   "value_hash": "784933472"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.rate_P0",
+   "external_refs": 93,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.Tests.fair_true",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.P0",
+    "Pool.P0129.Probe.hit",
+    "Pool.P0129.Tests.fair_false"
+   ],
+   "statement": "Pool.P0129.HasRate Pool.P0092.Tests.fair Pool.P0129.Tests.P0 (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.P0",
+    "Pool.P0129.HasRate"
+   ],
+   "type_hash": "2228172284",
+   "value_hash": "1640376870"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.rate_P1",
+   "external_refs": 93,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.Tests.fair_true",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Probe.hit",
+    "Pool.P0129.Tests.P1",
+    "Pool.P0129.Tests.fair_false"
+   ],
+   "statement": "Pool.P0129.HasRate Pool.P0092.Tests.fair Pool.P0129.Tests.P1 (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.HasRate",
+    "Pool.P0129.Tests.P1"
+   ],
+   "type_hash": "3376711584",
+   "value_hash": "835717309"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.rate_P2",
+   "external_refs": 86,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.Tests.fair_true",
+    "Pool.P0129.Tests.P2",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Probe.hit",
+    "Pool.P0129.Tests.fair_false"
+   ],
+   "statement": "Pool.P0129.HasRate Pool.P0092.Tests.fair Pool.P0129.Tests.P2 (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0129.Tests.P2",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.HasRate"
+   ],
+   "type_hash": "2583866579",
+   "value_hash": "3351571162"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.cost_P0_ne_alive_rounds",
+   "external_refs": 59,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.P0",
+    "Pool.P0129.Tests.cost_P0"
+   ],
+   "statement": "Ne (Pool.P0129.expect Pool.P0092.Tests.fair 1 (Pool.P0092.runSum (Pool.P0129.pc Pool.P0129.Tests.P0) 1)) 1",
+   "stmt_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.P0"
+   ],
+   "type_hash": "604612487",
+   "value_hash": "2137626033"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.P2",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0129.Probe Bool",
+   "stmt_deps": [
+    "Pool.P0129.Probe",
+    "Pool.P0129.Probe.mk"
+   ],
+   "type_hash": "1253652560",
+   "value_hash": "126432168"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.half_nn",
+   "external_refs": 62,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [],
+   "statement": "Eq (instHSub.hSub 1 (1 / 2)) (1 / 2)",
+   "stmt_deps": [],
+   "type_hash": "1965479464",
+   "value_hash": "813665332"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.fair_true",
+   "external_refs": 116,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0092.Tests.fair"
+   ],
+   "statement": "Eq (PMF.instFunLike.coe Pool.P0092.Tests.fair Bool.true).toReal (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0092.Tests.fair"
+   ],
+   "type_hash": "3298954539",
+   "value_hash": "4201805333"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.cost_P2",
+   "external_refs": 95,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.Tests.rate_P2",
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0129.Tests.expect_const",
+    "Pool.P0129.ag",
+    "Pool.P0129.Tests.P2",
+    "Pool.P0092.Tests.fair",
+    "Pool.P0129.Tests.runSum_ag_P2",
+    "Pool.P0129.probe_cost_identity"
+   ],
+   "statement": "\u2200 (T : Nat),\n  Eq (Pool.P0129.expect Pool.P0092.Tests.fair T (Pool.P0092.runSum (Pool.P0129.pc Pool.P0129.Tests.P2) T))\n    (instHDiv.hDiv T.cast 2)",
+   "stmt_deps": [
+    "Pool.P0129.pc",
+    "Pool.P0129.expect",
+    "Pool.P0092.runSum",
+    "Pool.P0129.Tests.P2",
+    "Pool.P0092.Tests.fair"
+   ],
+   "type_hash": "1994016066",
+   "value_hash": "1780303398"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0129.Tests.runSum_ag_P2",
+   "external_refs": 88,
+   "kind": "theorem",
+   "module": "Pool.P0129.Tests",
+   "proof_deps": [
+    "Pool.P0129.Probe.alive",
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Tests.P2",
+    "Pool.P0129.Probe.g",
+    "Pool.P0129.Probe.mk"
+   ],
+   "statement": "\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Bool), Eq (Pool.P0092.runSum (Pool.P0129.ag Pool.P0129.Tests.P2) t \u03c9) t.cast",
+   "stmt_deps": [
+    "Pool.P0092.runSum",
+    "Pool.P0129.ag",
+    "Pool.P0129.Tests.P2"
+   ],
+   "type_hash": "452129984",
+   "value_hash": "2333660762"
+  }
+ ],
+ "lines": 364,
+ "modules": [
+  "Pool.P0129.ProbeCost",
+  "Pool.P0129.Tests"
+ ],
+ "pr": "P0129",
+ "replay": {
+  "Pool.P0129.ProbeCost": {
+   "constants": 33,
+   "ok": true,
+   "replay": "Pool.P0129.ProbeCost"
+  },
+  "Pool.P0129.Tests": {
+   "constants": 23,
+   "ok": true,
+   "replay": "Pool.P0129.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793774125.9556532,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 31.1,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0129-revision-241aaf/ws"
+}

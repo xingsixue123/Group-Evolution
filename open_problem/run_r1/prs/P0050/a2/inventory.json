@@ -1,0 +1,969 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.expLoss_eq_coins",
+  "external_refs": 89,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0012.expLoss_eq_expect",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0012.expect",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0050.expect_eq_coins",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0050.CoinAlg.runFin",
+   "Pool.P0050.CoinAlg.toMachine"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0050.CoinAlg n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat),\n  Eq (A.toMachine.expLoss \u2113 t)\n    (Finset.univ.sum fun \u03c9 =>\n      instHMul.hMul (A.W \u03c9) (\u2113 t (A.act t (A.runFin \u2113 t (Fin.init \u03c9)) (\u03c9 (Fin.last t)).fst)).toNat.cast)",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0050.CoinAlg.runFin",
+   "Pool.P0050.CoinAlg.toMachine"
+  ],
+  "type_hash": "3571783839",
+  "value_hash": "3530566141"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.noConfusion",
+  "external_refs": 11,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{P : Sort u} \u2192\n  {n : Nat} \u2192\n    {t : Pool.P0050.CoinAlg n} \u2192\n      {n' : Nat} \u2192 {t' : Pool.P0050.CoinAlg n'} \u2192 Eq n n' \u2192 HEq t t' \u2192 Pool.P0050.CoinAlg.noConfusionType P t t'",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.noConfusionType",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.casesOn"
+  ],
+  "type_hash": "3848364565",
+  "value_hash": "418979440"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.\u03bc",
+  "external_refs": 2,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (self : Pool.P0050.CoinAlg n) \u2192 PMF self.Y",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y"
+  ],
+  "type_hash": "1019441595",
+  "value_hash": "1147448443"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.sum_split",
+  "external_refs": 33,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "\u2200 {X : Type} [inst : Fintype X] {t : Nat} (f : (Fin (instHAdd.hAdd t 1) \u2192 X) \u2192 Real),\n  Eq (Finset.univ.sum fun \u03c9 => f \u03c9) (Finset.univ.sum fun x => Finset.univ.sum fun \u03c9' => f (Fin.snoc \u03c9' x))",
+  "stmt_deps": [],
+  "type_hash": "3087972438",
+  "value_hash": "3354726875"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.S",
+  "external_refs": 1,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 Pool.P0050.CoinAlg n \u2192 Type",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg"
+  ],
+  "type_hash": "2145214058",
+  "value_hash": "2282997523"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.casesOn",
+  "external_refs": 5,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192\n  {motive : Pool.P0050.CoinAlg n \u2192 Sort u} \u2192\n    (t : Pool.P0050.CoinAlg n) \u2192\n      ((S : Type) \u2192\n          [fS : Fintype S] \u2192\n            (Y : Type) \u2192\n              [fY : Fintype Y] \u2192\n                (Z : Type) \u2192\n                  [fZ : Fintype Z] \u2192\n                    (\u03bc : PMF Y) \u2192\n                      (\u03bd : PMF Z) \u2192\n                        (s0 : S) \u2192\n                          (act : Nat \u2192 S \u2192 Y \u2192 Fin n) \u2192\n                            (upd : Nat \u2192 S \u2192 Y \u2192 Bool \u2192 Z \u2192 S) \u2192\n                              motive\n                                { S := S, fS := fS, Y := Y, fY := fY, Z := Z, fZ := fZ, \u03bc := \u03bc, \u03bd := \u03bd, s0 := s0,\n                                  act := act, upd := upd }) \u2192\n        motive t",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.rec",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.mk"
+  ],
+  "type_hash": "3418559339",
+  "value_hash": "3289662997"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.s0",
+  "external_refs": 1,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (self : Pool.P0050.CoinAlg n) \u2192 self.S",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg"
+  ],
+  "type_hash": "142078294",
+  "value_hash": "4151208415"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.mk.noConfusion",
+  "external_refs": 10,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192\n  {P : Sort u} \u2192\n    {S : Type} \u2192\n      {fS : Fintype S} \u2192\n        {Y : Type} \u2192\n          {fY : Fintype Y} \u2192\n            {Z : Type} \u2192\n              {fZ : Fintype Z} \u2192\n                {\u03bc : PMF Y} \u2192\n                  {\u03bd : PMF Z} \u2192\n                    {s0 : S} \u2192\n                      {act : Nat \u2192 S \u2192 Y \u2192 Fin n} \u2192\n                        {upd : Nat \u2192 S \u2192 Y \u2192 Bool \u2192 Z \u2192 S} \u2192\n                          {S' : Type} \u2192\n                            {fS' : Fintype S'} \u2192\n                              {Y' : Type} \u2192\n                                {fY' : Fintype Y'} \u2192\n                                  {Z' : Type} \u2192\n                                    {fZ' : Fintype Z'} \u2192\n                                      {\u03bc' : PMF Y'} \u2192\n                                        {\u03bd' : PMF Z'} \u2192\n                                          {s0' : S'} \u2192\n                                            {act' : Nat \u2192 S' \u2192 Y' \u2192 Fin n} \u2192\n                                              {upd' : Nat \u2192 S' \u2192 Y' \u2192 Bool \u2192 Z' \u2192 S'} \u2192\n                                                Eq\n                                                    { S := S, fS := fS, Y := Y, fY := fY, Z := Z, fZ := fZ, \u03bc := \u03bc,\n                                                      \u03bd := \u03bd, s0 := s0, act := act, upd := upd }\n                                                    { S := S', fS := fS', Y := Y', fY := fY', Z := Z', fZ := fZ',\n                                                      \u03bc := \u03bc', \u03bd := \u03bd', s0 := s0', act := act', upd := upd' } \u2192\n                                                  (Eq S S' \u2192\n                                                      HEq fS fS' \u2192\n                                                        Eq Y Y' \u2192\n                                                          HEq fY fY' \u2192\n                                                            Eq Z Z' \u2192\n                                                              HEq fZ fZ' \u2192\n                                                                HEq \u03bc \u03bc' \u2192\n                                                                  HEq \u03bd \u03bd' \u2192\n                                                                    HEq s0 s0' \u2192 HEq act act' \u2192 HEq upd upd' \u2192 P) \u2192\n                                                    P",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.noConfusion",
+   "Pool.P0050.CoinAlg.mk"
+  ],
+  "type_hash": "847775338",
+  "value_hash": "3774473517"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.fS",
+  "external_refs": 2,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (self : Pool.P0050.CoinAlg n) \u2192 Fintype self.S",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg"
+  ],
+  "type_hash": "4136290535",
+  "value_hash": "3429741155"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.upd",
+  "external_refs": 2,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (self : Pool.P0050.CoinAlg n) \u2192 Nat \u2192 self.S \u2192 self.Y \u2192 Bool \u2192 self.Z \u2192 self.S",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.Z"
+  ],
+  "type_hash": "4045362571",
+  "value_hash": "4015718970"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.ctorIdx",
+  "external_refs": 1,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 Pool.P0050.CoinAlg n \u2192 Nat",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg"
+  ],
+  "type_hash": "1281677363",
+  "value_hash": "1035527089"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.fZ",
+  "external_refs": 2,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (self : Pool.P0050.CoinAlg n) \u2192 Fintype self.Z",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Z"
+  ],
+  "type_hash": "2670028760",
+  "value_hash": "2515461957"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg",
+  "external_refs": 5,
+  "kind": "inductive",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "Nat \u2192 Type 1",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.mk"
+  ],
+  "type_hash": "888224850",
+  "value_hash": "0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.noConfusionType",
+  "external_refs": 7,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "Sort u \u2192 {n : Nat} \u2192 Pool.P0050.CoinAlg n \u2192 {n' : Nat} \u2192 Pool.P0050.CoinAlg n' \u2192 Sort u",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.casesOn"
+  ],
+  "type_hash": "1446490936",
+  "value_hash": "3367179412"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.\u03bd",
+  "external_refs": 2,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (self : Pool.P0050.CoinAlg n) \u2192 PMF self.Z",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Z"
+  ],
+  "type_hash": "3048203247",
+  "value_hash": "2283252592"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.Y",
+  "external_refs": 1,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 Pool.P0050.CoinAlg n \u2192 Type",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg"
+  ],
+  "type_hash": "2145214058",
+  "value_hash": "2634933987"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.run",
+  "external_refs": 13,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (A : Pool.P0050.CoinAlg n) \u2192 Pool.P0001.LossSeq n \u2192 (Nat \u2192 Prod A.Y A.Z) \u2192 Nat \u2192 A.S",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg.upd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.s0"
+  ],
+  "type_hash": "3414837888",
+  "value_hash": "2497581700"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.W",
+  "external_refs": 18,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (A : Pool.P0050.CoinAlg n) \u2192 {t : Nat} \u2192 (Fin t \u2192 Prod A.Y A.Z) \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0050.CoinAlg.\u03bc"
+  ],
+  "type_hash": "1757418192",
+  "value_hash": "1648795230"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.mk.sizeOf_spec",
+  "external_refs": 16,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "\u2200 {n : Nat} (S : Type) [fS : Fintype S] (Y : Type) [fY : Fintype Y] (Z : Type) [fZ : Fintype Z] (\u03bc : PMF Y) (\u03bd : PMF Z)\n  (s0 : S) (act : Nat \u2192 S \u2192 Y \u2192 Fin n) (upd : Nat \u2192 S \u2192 Y \u2192 Bool \u2192 Z \u2192 S),\n  Eq\n    ((Pool.P0050.CoinAlg._sizeOf_inst n).sizeOf\n      { S := S, fS := fS, Y := Y, fY := fY, Z := Z, fZ := fZ, \u03bc := \u03bc, \u03bd := \u03bd, s0 := s0, act := act, upd := upd })\n    (instHAdd.hAdd\n      (instHAdd.hAdd\n        (instHAdd.hAdd\n          (instHAdd.hAdd\n            (instHAdd.hAdd\n              (instHAdd.hAdd\n                (instHAdd.hAdd\n                  (instHAdd.hAdd (instHAdd.hAdd 1 ((instSizeOfDefault Type).sizeOf S))\n                    ((instSizeOfDefault (Fintype S)).sizeOf fS))\n                  ((instSizeOfDefault Type).sizeOf Y))\n                ((instSizeOfDefault (Fintype Y)).sizeOf fY))\n              ((instSizeOfDefault Type).sizeOf Z))\n            ((instSizeOfDefault (Fintype Z)).sizeOf fZ))\n          ((instSizeOfDefault (PMF Y)).sizeOf \u03bc))\n        ((instSizeOfDefault (PMF Z)).sizeOf \u03bd))\n      ((instSizeOfDefault S).sizeOf s0))",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.rec",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.mk"
+  ],
+  "type_hash": "2101889251",
+  "value_hash": "524935428"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.toMachine",
+  "external_refs": 11,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 Pool.P0050.CoinAlg n \u2192 Pool.P0001.Machine n",
+  "stmt_deps": [
+   "Pool.P0001.Machine.mk",
+   "Pool.P0050.CoinAlg.fS",
+   "Pool.P0001.Machine",
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg.upd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0050.CoinAlg.s0",
+   "Pool.P0050.CoinAlg.\u03bc"
+  ],
+  "type_hash": "1309753774",
+  "value_hash": "3461686285"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.mk",
+  "external_refs": 5,
+  "kind": "constructor",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192\n  (S : Type) \u2192\n    [fS : Fintype S] \u2192\n      (Y : Type) \u2192\n        [fY : Fintype Y] \u2192\n          (Z : Type) \u2192\n            [fZ : Fintype Z] \u2192\n              PMF Y \u2192 PMF Z \u2192 S \u2192 (Nat \u2192 S \u2192 Y \u2192 Fin n) \u2192 (Nat \u2192 S \u2192 Y \u2192 Bool \u2192 Z \u2192 S) \u2192 Pool.P0050.CoinAlg n",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg"
+  ],
+  "type_hash": "2069545147",
+  "value_hash": "0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.W_snoc",
+  "external_refs": 49,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0050.CoinAlg.\u03bc"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0050.CoinAlg n) {t : Nat} (\u03c9 : Fin t \u2192 Prod A.Y A.Z) (x : Prod A.Y A.Z),\n  Eq (A.W (Fin.snoc \u03c9 x))\n    (instHMul.hMul (A.W \u03c9)\n      (instHMul.hMul (PMF.instFunLike.coe A.\u03bc x.fst).toReal (PMF.instFunLike.coe A.\u03bd x.snd).toReal))",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0050.CoinAlg.\u03bc"
+  ],
+  "type_hash": "3193718541",
+  "value_hash": "4094392951"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.runFin_eq_run",
+  "external_refs": 22,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg.upd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.run",
+   "Pool.P0050.CoinAlg.runFin"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0050.CoinAlg n) (\u2113 : Pool.P0001.LossSeq n) (\u03c9 : Nat \u2192 Prod A.Y A.Z) (t : Nat),\n  Eq (A.runFin \u2113 t fun j => \u03c9 j.val) (A.run \u2113 \u03c9 t)",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.run",
+   "Pool.P0050.CoinAlg.runFin"
+  ],
+  "type_hash": "3102733184",
+  "value_hash": "2811750534"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.runFin",
+  "external_refs": 18,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (A : Pool.P0050.CoinAlg n) \u2192 Pool.P0001.LossSeq n \u2192 (t : Nat) \u2192 (Fin t \u2192 Prod A.Y A.Z) \u2192 A.S",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg.upd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.s0"
+  ],
+  "type_hash": "1190472153",
+  "value_hash": "1642219088"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.sum_W",
+  "external_refs": 95,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.W_snoc",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0050.sum_split",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0050.pmf_sum_toReal",
+   "Pool.P0050.CoinAlg.\u03bc"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0050.CoinAlg n) (t : Nat), Eq (Finset.univ.sum fun \u03c9 => A.W \u03c9) 1",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0050.CoinAlg.fZ"
+  ],
+  "type_hash": "2548110971",
+  "value_hash": "2397701422"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.sum_W_last",
+  "external_refs": 98,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.W_snoc",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0050.sum_split",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0050.pmf_sum_toReal",
+   "Pool.P0050.CoinAlg.\u03bc"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0050.CoinAlg n) {t : Nat} (G : (Fin t \u2192 Prod A.Y A.Z) \u2192 A.Y \u2192 A.Z \u2192 Real),\n  Eq (Finset.univ.sum fun \u03c9 => instHMul.hMul (A.W \u03c9) (G (Fin.init \u03c9) (\u03c9 (Fin.last t)).fst (\u03c9 (Fin.last t)).snd))\n    (Finset.univ.sum fun \u03c9 =>\n      instHMul.hMul (A.W \u03c9)\n        (Finset.univ.sum fun z =>\n          instHMul.hMul (PMF.instFunLike.coe A.\u03bd z).toReal (G (Fin.init \u03c9) (\u03c9 (Fin.last t)).fst z)))",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0050.CoinAlg.fZ"
+  ],
+  "type_hash": "3032720720",
+  "value_hash": "3848506452"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.expect_eq_coins",
+  "external_refs": 122,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0050.CoinAlg.runFin.eq_def",
+   "Pool.P0050.sum_map_toReal",
+   "Pool.P0050.CoinAlg.fS",
+   "Pool.P0050.sum_W_last",
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg.upd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0012.expect",
+   "Pool.P0050.W_snoc",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.Machine.State",
+   "Pool.P0050.sum_split",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0050.stepExp_toMachine",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0050.CoinAlg.s0",
+   "Pool.P0050.pmf_sum_toReal",
+   "Pool.P0012.expect_succ",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0050.CoinAlg.runFin",
+   "Pool.P0050.CoinAlg.\u03bc",
+   "Pool.P0050.CoinAlg.toMachine"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0050.CoinAlg n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (f : Prod A.S A.Y \u2192 Real),\n  Eq (Pool.P0012.expect A.toMachine \u2113 t f)\n    (Finset.univ.sum fun \u03c9 =>\n      instHMul.hMul (A.W \u03c9) (f { fst := A.runFin \u2113 t (Fin.init \u03c9), snd := (\u03c9 (Fin.last t)).fst }))",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0012.expect",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0050.CoinAlg.runFin",
+   "Pool.P0050.CoinAlg.toMachine"
+  ],
+  "type_hash": "1947334484",
+  "value_hash": "4191851451"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.rec",
+  "external_refs": 5,
+  "kind": "recursor",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192\n  {motive : Pool.P0050.CoinAlg n \u2192 Sort u} \u2192\n    ((S : Type) \u2192\n        [fS : Fintype S] \u2192\n          (Y : Type) \u2192\n            [fY : Fintype Y] \u2192\n              (Z : Type) \u2192\n                [fZ : Fintype Z] \u2192\n                  (\u03bc : PMF Y) \u2192\n                    (\u03bd : PMF Z) \u2192\n                      (s0 : S) \u2192\n                        (act : Nat \u2192 S \u2192 Y \u2192 Fin n) \u2192\n                          (upd : Nat \u2192 S \u2192 Y \u2192 Bool \u2192 Z \u2192 S) \u2192\n                            motive\n                              { S := S, fS := fS, Y := Y, fY := fY, Z := Z, fZ := fZ, \u03bc := \u03bc, \u03bd := \u03bd, s0 := s0,\n                                act := act, upd := upd }) \u2192\n      (t : Pool.P0050.CoinAlg n) \u2192 motive t",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.mk"
+  ],
+  "type_hash": "3969734376",
+  "value_hash": "0"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.act",
+  "external_refs": 2,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (self : Pool.P0050.CoinAlg n) \u2192 Nat \u2192 self.S \u2192 self.Y \u2192 Fin n",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y"
+  ],
+  "type_hash": "3551817647",
+  "value_hash": "1154616976"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.pmf_sum_toReal",
+  "external_refs": 34,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (q : PMF \u03b1), Eq (Finset.univ.sum fun a => (PMF.instFunLike.coe q a).toReal) 1",
+  "stmt_deps": [],
+  "type_hash": "3063131035",
+  "value_hash": "3071509708"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.sum_map_toReal",
+  "external_refs": 88,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "\u2200 {\u03b1 \u03b2 : Type} [inst : Fintype \u03b1] [inst_1 : Fintype \u03b2] (q : PMF \u03b1) (\u03c6 : \u03b1 \u2192 \u03b2) (F : \u03b2 \u2192 Real),\n  Eq (Finset.univ.sum fun b => instHMul.hMul (PMF.instFunLike.coe (PMF.map \u03c6 q) b).toReal (F b))\n    (Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe q a).toReal (F (\u03c6 a)))",
+  "stmt_deps": [],
+  "type_hash": "2614918641",
+  "value_hash": "2580254249"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.mk.inj",
+  "external_refs": 9,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.mk.noConfusion",
+   "Pool.P0050.CoinAlg.mk"
+  ],
+  "statement": "\u2200 {n : Nat} {S : Type} {fS : Fintype S} {Y : Type} {fY : Fintype Y} {Z : Type} {fZ : Fintype Z} {\u03bc : PMF Y} {\u03bd : PMF Z}\n  {s0 : S} {act : Nat \u2192 S \u2192 Y \u2192 Fin n} {upd : Nat \u2192 S \u2192 Y \u2192 Bool \u2192 Z \u2192 S} {S_1 : Type} {fS_1 : Fintype S_1} {Y_1 : Type}\n  {fY_1 : Fintype Y_1} {Z_1 : Type} {fZ_1 : Fintype Z_1} {\u03bc_1 : PMF Y_1} {\u03bd_1 : PMF Z_1} {s0_1 : S_1}\n  {act_1 : Nat \u2192 S_1 \u2192 Y_1 \u2192 Fin n} {upd_1 : Nat \u2192 S_1 \u2192 Y_1 \u2192 Bool \u2192 Z_1 \u2192 S_1},\n  Eq { S := S, fS := fS, Y := Y, fY := fY, Z := Z, fZ := fZ, \u03bc := \u03bc, \u03bd := \u03bd, s0 := s0, act := act, upd := upd }\n      { S := S_1, fS := fS_1, Y := Y_1, fY := fY_1, Z := Z_1, fZ := fZ_1, \u03bc := \u03bc_1, \u03bd := \u03bd_1, s0 := s0_1, act := act_1,\n        upd := upd_1 } \u2192\n    And (Eq S S_1)\n      (And (HEq fS fS_1)\n        (And (Eq Y Y_1)\n          (And (HEq fY fY_1)\n            (And (Eq Z Z_1)\n              (And (HEq fZ fZ_1)\n                (And (HEq \u03bc \u03bc_1) (And (HEq \u03bd \u03bd_1) (And (HEq s0 s0_1) (And (HEq act act_1) (HEq upd upd_1))))))))))",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.mk"
+  ],
+  "type_hash": "3556512429",
+  "value_hash": "3104599978"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.fY",
+  "external_refs": 2,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (self : Pool.P0050.CoinAlg n) \u2192 Fintype self.Y",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y"
+  ],
+  "type_hash": "2547858149",
+  "value_hash": "1231916361"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.recOn",
+  "external_refs": 5,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192\n  {motive : Pool.P0050.CoinAlg n \u2192 Sort u} \u2192\n    (t : Pool.P0050.CoinAlg n) \u2192\n      ((S : Type) \u2192\n          [fS : Fintype S] \u2192\n            (Y : Type) \u2192\n              [fY : Fintype Y] \u2192\n                (Z : Type) \u2192\n                  [fZ : Fintype Z] \u2192\n                    (\u03bc : PMF Y) \u2192\n                      (\u03bd : PMF Z) \u2192\n                        (s0 : S) \u2192\n                          (act : Nat \u2192 S \u2192 Y \u2192 Fin n) \u2192\n                            (upd : Nat \u2192 S \u2192 Y \u2192 Bool \u2192 Z \u2192 S) \u2192\n                              motive\n                                { S := S, fS := fS, Y := Y, fY := fY, Z := Z, fZ := fZ, \u03bc := \u03bc, \u03bd := \u03bd, s0 := s0,\n                                  act := act, upd := upd }) \u2192\n        motive t",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.rec",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.mk"
+  ],
+  "type_hash": "3418559339",
+  "value_hash": "4086179163"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.runFin.eq_def",
+  "external_refs": 32,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg.upd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.s0",
+   "Pool.P0050.CoinAlg.runFin"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0050.CoinAlg n) (\u2113 : Pool.P0001.LossSeq n) (x : Nat) (x_1 : Fin x \u2192 Prod A.Y A.Z),\n  Eq (A.runFin \u2113 x x_1)\n    (Pool.P0050.CoinAlg.runFin.match_1 A (fun x x_2 => A.S) x x_1 (fun x => A.s0) fun t \u03c9 =>\n      A.upd t (A.runFin \u2113 t (Fin.init \u03c9)) (\u03c9 (Fin.last t)).fst\n        (\u2113 t (A.act t (A.runFin \u2113 t (Fin.init \u03c9)) (\u03c9 (Fin.last t)).fst)) (\u03c9 (Fin.last t)).snd)",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg.upd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.s0",
+   "Pool.P0050.CoinAlg.runFin"
+  ],
+  "type_hash": "3665230885",
+  "value_hash": "3815416879"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.stepExp_toMachine",
+  "external_refs": 109,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0050.sum_map_toReal",
+   "Pool.P0050.CoinAlg.fS",
+   "Pool.P0001.Machine.act",
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg.upd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0001.Machine.next",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0012.bind_toReal",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0050.CoinAlg.\u03bc",
+   "Pool.P0050.CoinAlg.toMachine"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0050.CoinAlg n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (p : Prod A.S A.Y)\n  (f : Prod A.S A.Y \u2192 Real),\n  Eq (Pool.P0012.stepExp A.toMachine \u2113 t p f)\n    (Finset.univ.sum fun z =>\n      instHMul.hMul (PMF.instFunLike.coe A.\u03bd z).toReal\n        (Finset.univ.sum fun y' =>\n          instHMul.hMul (PMF.instFunLike.coe A.\u03bc y').toReal\n            (f { fst := A.upd t p.fst p.snd (\u2113 t (A.act t p.fst p.snd)) z, snd := y' })))",
+  "stmt_deps": [
+   "Pool.P0012.stepExp",
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg.\u03bd",
+   "Pool.P0050.CoinAlg.upd",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0050.CoinAlg.\u03bc",
+   "Pool.P0050.CoinAlg.toMachine"
+  ],
+  "type_hash": "2357323514",
+  "value_hash": "2598929528"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.mk.injEq",
+  "external_refs": 13,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.mk",
+   "Pool.P0050.CoinAlg.mk.inj"
+  ],
+  "statement": "\u2200 {n : Nat} (S : Type) [fS : Fintype S] (Y : Type) [fY : Fintype Y] (Z : Type) [fZ : Fintype Z] (\u03bc : PMF Y) (\u03bd : PMF Z)\n  (s0 : S) (act : Nat \u2192 S \u2192 Y \u2192 Fin n) (upd : Nat \u2192 S \u2192 Y \u2192 Bool \u2192 Z \u2192 S) (S_1 : Type) (fS_1 : Fintype S_1) (Y_1 : Type)\n  (fY_1 : Fintype Y_1) (Z_1 : Type) (fZ_1 : Fintype Z_1) (\u03bc_1 : PMF Y_1) (\u03bd_1 : PMF Z_1) (s0_1 : S_1)\n  (act_1 : Nat \u2192 S_1 \u2192 Y_1 \u2192 Fin n) (upd_1 : Nat \u2192 S_1 \u2192 Y_1 \u2192 Bool \u2192 Z_1 \u2192 S_1),\n  Eq\n    (Eq { S := S, fS := fS, Y := Y, fY := fY, Z := Z, fZ := fZ, \u03bc := \u03bc, \u03bd := \u03bd, s0 := s0, act := act, upd := upd }\n      { S := S_1, fS := fS_1, Y := Y_1, fY := fY_1, Z := Z_1, fZ := fZ_1, \u03bc := \u03bc_1, \u03bd := \u03bd_1, s0 := s0_1, act := act_1,\n        upd := upd_1 })\n    (And (Eq S S_1)\n      (And (HEq fS fS_1)\n        (And (Eq Y Y_1)\n          (And (HEq fY fY_1)\n            (And (Eq Z Z_1)\n              (And (HEq fZ fZ_1)\n                (And (HEq \u03bc \u03bc_1) (And (HEq \u03bd \u03bd_1) (And (HEq s0 s0_1) (And (HEq act act_1) (HEq upd upd_1)))))))))))",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.mk"
+  ],
+  "type_hash": "2385648989",
+  "value_hash": "1847412679"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.CoinAlg.Z",
+  "external_refs": 1,
+  "kind": "def",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 Pool.P0050.CoinAlg n \u2192 Type",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg"
+  ],
+  "type_hash": "2145214058",
+  "value_hash": "4140786564"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0050.expLoss_eq_coins_run",
+  "external_refs": 101,
+  "kind": "theorem",
+  "module": "Pool.P0050.CoinAlg",
+  "proof_deps": [
+   "Pool.P0050.CoinAlg.S",
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0050.CoinAlg.run",
+   "Pool.P0050.runFin_eq_run",
+   "Pool.P0050.expLoss_eq_coins",
+   "Pool.P0050.CoinAlg.runFin",
+   "Pool.P0050.CoinAlg.toMachine"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0050.CoinAlg n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (\u03c9\u2080 : Nat \u2192 Prod A.Y A.Z),\n  Eq (A.toMachine.expLoss \u2113 t)\n    (Finset.univ.sum fun \u03c9 =>\n      instHMul.hMul (A.W \u03c9)\n        (\u2113 t\n              (A.act t (A.run \u2113 (fun j => if h : instLTNat.lt j (instHAdd.hAdd t 1) then \u03c9 \u27e8j, h\u27e9 else \u03c9\u2080 j) t)\n                (\u03c9 (Fin.last t)).fst)).toNat.cast)",
+  "stmt_deps": [
+   "Pool.P0050.CoinAlg",
+   "Pool.P0050.CoinAlg.Y",
+   "Pool.P0050.CoinAlg.act",
+   "Pool.P0050.CoinAlg.fY",
+   "Pool.P0050.CoinAlg.Z",
+   "Pool.P0001.LossSeq",
+   "Pool.P0050.CoinAlg.W",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0050.CoinAlg.fZ",
+   "Pool.P0050.CoinAlg.run",
+   "Pool.P0050.CoinAlg.toMachine"
+  ],
+  "type_hash": "3648532060",
+  "value_hash": "2220029850"
+ }
+]

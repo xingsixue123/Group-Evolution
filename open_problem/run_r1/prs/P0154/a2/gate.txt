@@ -1,0 +1,160 @@
+=== Gate report for P0154 (pool HEAD c2cb757e1a; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Credit.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (18; statements printed without notations; axioms walked):
+  [theorem] Pool.P0154.absorb   axioms: Quot.sound, propext, Classical.choice
+      ∀ (Reg RA RB P E c κ : Real),
+        Eq Reg (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul (instHSub.hSub 1 c) RA) (instHMul.hMul c RB)) P) →
+          Real.instLE.le P (instHAdd.hAdd E (instHMul.hMul κ (instHSub.hSub RB RA))) →
+            Real.instLE.le Reg
+              (instHAdd.hAdd
+                (instHAdd.hAdd (instHMul.hMul (instHSub.hSub (instHSub.hSub 1 c) κ) RA)
+                  (instHMul.hMul (instHAdd.hAdd c κ) RB))
+                E)
+  [theorem] Pool.P0154.jump_cost   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type u_1} (W : Finset ι) (s e : ι → Nat) (f v : Nat → Real) (ρ₀ S xbar : Real) (T : Nat),
+        (∀ (u : Nat), Real.instLE.le 0 (v u)) →
+          Real.instLE.le 0 ρ₀ →
+            (∀ (a b : Nat),
+                instLENat.le a b →
+                  instLENat.le b T →
+                    Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd ρ₀ (Pool.P0154.isum v a b))) →
+              (∀ (i : ι), SetLike.instMembership.mem W i → instLENat.le (e i) T) →
+                (∀ (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) →
+                  Real.instLE.le 0 xbar →
+                    ∀ (Δ lead r : ι → Real),
+                      (∀ (i : ι), SetLike.instMembership.mem W i → And (Real.instLE.le 0 (Δ i)) (Real.instLE.le (Δ i) xbar)) →
+                        (∀ (i : ι),
+                            SetLike.instMembership.mem W i →
+                              Real.instLE.le (lead i) (instHAdd.hAdd (Pool.P0154.isum f (s i) (e i)) (r i))) →
+                          Real.instLE.le (W.sum fun i => instHMul.hMul (Δ i) (Real.instMax.max 0 (lead i)))
+                            (instHMul.hMul xbar
+                              (instHAdd.hAdd
+                                (instHAdd.hAdd
+                                  (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))
+                                    (instHMul.hMul (instHMul.hMul S ρ₀) (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))
+                                  (instHMul.hMul S (Pool.P0154.isum v 0 T)))
+                                (W.sum fun i => Real.instMax.max 0 (r i))))
+  [theorem] Pool.P0154.sum_windows_eq   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type u_1} (W : Finset ι) (s e : ι → Nat) (f : Nat → Real) (T : Nat),
+        (∀ (i : ι), SetLike.instMembership.mem W i → instLENat.le (e i) T) →
+          Eq (W.sum fun i => Pool.P0154.isum f (s i) (e i))
+            ((Finset.range T).sum fun u => instHMul.hMul (Pool.P0154.mult W s e u).cast (f u))
+  [theorem] Pool.P0154.abel_le   axioms: Quot.sound, propext, Classical.choice
+      ∀ (x g : Nat → Real) (s D : Nat),
+        instLTNat.lt s D →
+          (∀ (t : Nat),
+              instLENat.le (instHAdd.hAdd s 1) t → instLTNat.lt t D → Real.instLE.le (x (instHSub.hSub t 1)) (x t)) →
+            Real.instLE.le ((Finset.Ico s D).sum fun t => instHMul.hMul (x t) (g t))
+              (instHAdd.hAdd (instHMul.hMul (x (instHSub.hSub D 1)) (Pool.P0154.isum g s D))
+                ((Finset.Ico (instHAdd.hAdd s 1) D).sum fun t =>
+                  instHMul.hMul (instHSub.hSub (x t) (x (instHSub.hSub t 1)))
+                    (Real.instMax.max 0 (Real.instNeg.neg (Pool.P0154.isum g s t)))))
+  [theorem] Pool.P0154.credit   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type u_1} (W : Finset ι) (s e : ι → Nat) (f v : Nat → Real) (ρ₀ S : Real) (T : Nat),
+        (∀ (u : Nat), Real.instLE.le 0 (v u)) →
+          Real.instLE.le 0 ρ₀ →
+            (∀ (a b : Nat),
+                instLENat.le a b →
+                  instLENat.le b T →
+                    Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd ρ₀ (Pool.P0154.isum v a b))) →
+              (∀ (i : ι), SetLike.instMembership.mem W i → instLENat.le (e i) T) →
+                (∀ (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) →
+                  ∀ (lead r : ι → Real),
+                    (∀ (i : ι),
+                        SetLike.instMembership.mem W i →
+                          Real.instLE.le (lead i) (instHAdd.hAdd (Pool.P0154.isum f (s i) (e i)) (r i))) →
+                      Real.instLE.le (W.sum fun i => lead i)
+                        (instHAdd.hAdd
+                          (instHAdd.hAdd
+                            (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))
+                              (instHMul.hMul (instHMul.hMul S ρ₀) (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))
+                            (instHMul.hMul S (Pool.P0154.isum v 0 T)))
+                          (W.sum fun i => r i))
+  [theorem] Pool.P0154.isum_succ   axioms: Quot.sound, propext, Classical.choice
+      ∀ (f : Nat → Real) {a b : Nat},
+        instLENat.le a b → Eq (Pool.P0154.isum f a (instHAdd.hAdd b 1)) (instHAdd.hAdd (Pool.P0154.isum f a b) (f b))
+  [def] Pool.P0154.chg   axioms: Quot.sound, propext, Classical.choice
+      (Nat → Real) → Nat → Nat
+  [theorem] Pool.P0154.pieces_aux   axioms: Quot.sound, propext, Classical.choice
+      ∀ (f v : Nat → Real) (ρ₀ S : Real) (Tm : Nat),
+        (∀ (u : Nat), Real.instLE.le 0 (v u)) →
+          Real.instLE.le 0 ρ₀ →
+            (∀ (a b : Nat),
+                instLENat.le a b →
+                  instLENat.le b Tm →
+                    Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd ρ₀ (Pool.P0154.isum v a b))) →
+              ∀ (h : Nat → Real),
+                (∀ (u : Nat), Real.instLE.le 0 (h u)) →
+                  (∀ (u : Nat), Real.instLE.le (h u) S) →
+                    ∀ (T : Nat),
+                      instLENat.le 1 T →
+                        instLENat.le T Tm →
+                          Exists fun a =>
+                            And (instLTNat.lt a T)
+                              (And (∀ (u : Nat), instLENat.le a u → instLTNat.lt u T → Eq (h u) (h a))
+                                (Real.instLE.le ((Finset.range T).sum fun u => instHMul.hMul (h u) (Real.instNeg.neg (f u)))
+                                  (instHAdd.hAdd
+                                    (instHAdd.hAdd (instHMul.hMul (instHMul.hMul S ρ₀) (Pool.P0154.chg h T).cast)
+                                      (instHMul.hMul S (Pool.P0154.isum v 0 a)))
+                                    (instHMul.hMul (h a) (Real.instNeg.neg (Pool.P0154.isum f a T))))))
+  [theorem] Pool.P0154.abel   axioms: Quot.sound, propext, Classical.choice
+      ∀ (x g : Nat → Real) (s D : Nat),
+        instLTNat.lt s D →
+          Eq ((Finset.Ico s D).sum fun t => instHMul.hMul (x t) (g t))
+            (instHSub.hSub (instHMul.hMul (x (instHSub.hSub D 1)) (Pool.P0154.isum g s D))
+              ((Finset.Ico (instHAdd.hAdd s 1) D).sum fun t =>
+                instHMul.hMul (instHSub.hSub (x t) (x (instHSub.hSub t 1))) (Pool.P0154.isum g s t)))
+  [theorem] Pool.P0154.isum_split   axioms: Quot.sound, propext, Classical.choice
+      ∀ (f : Nat → Real) {a b c : Nat},
+        instLENat.le a b →
+          instLENat.le b c → Eq (Pool.P0154.isum f a c) (instHAdd.hAdd (Pool.P0154.isum f a b) (Pool.P0154.isum f b c))
+  [theorem] Pool.P0154.pieces   axioms: Quot.sound, propext, Classical.choice
+      ∀ (f v : Nat → Real) (ρ₀ S : Real) (T : Nat),
+        (∀ (u : Nat), Real.instLE.le 0 (v u)) →
+          Real.instLE.le 0 ρ₀ →
+            (∀ (a b : Nat),
+                instLENat.le a b →
+                  instLENat.le b T →
+                    Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd ρ₀ (Pool.P0154.isum v a b))) →
+              ∀ (h : Nat → Real),
+                (∀ (u : Nat), Real.instLE.le 0 (h u)) →
+                  (∀ (u : Nat), Real.instLE.le (h u) S) →
+                    Real.instLE.le ((Finset.range T).sum fun u => instHMul.hMul (h u) (Real.instNeg.neg (f u)))
+                      (instHAdd.hAdd (instHMul.hMul (instHMul.hMul S ρ₀) (instHAdd.hAdd (Pool.P0154.chg h T).cast 1))
+                        (instHMul.hMul S (Pool.P0154.isum v 0 T)))
+  [theorem] Pool.P0154.lead_le   axioms: Quot.sound, propext, Classical.choice
+      ∀ (b a ℓ : Nat → Real) (τ t : Nat) (r : Real),
+        Real.instLE.le (Pool.P0154.isum a τ t) (instHAdd.hAdd (Pool.P0154.isum ℓ τ t) r) →
+          Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum (fun u => instHSub.hSub (ℓ u) (b u)) τ t))
+            (instHAdd.hAdd (Pool.P0154.isum (fun u => instHSub.hSub (b u) (a u)) τ t) r)
+  [def] Pool.P0154.mult   axioms: Quot.sound, propext
+      {ι : Type u_1} → Finset ι → (ι → Nat) → (ι → Nat) → Nat → Nat
+  [def] Pool.P0154.isum   axioms: Quot.sound, propext, Classical.choice
+      (Nat → Real) → Nat → Nat → Real
+  [theorem] Pool.P0154.isum_nonneg   axioms: Quot.sound, propext, Classical.choice
+      ∀ (v : Nat → Real), (∀ (u : Nat), Real.instLE.le 0 (v u)) → ∀ (a b : Nat), Real.instLE.le 0 (Pool.P0154.isum v a b)
+  [theorem] Pool.P0154.windows   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type u_1} (W : Finset ι) (s e : ι → Nat) (f v : Nat → Real) (ρ₀ S : Real) (T : Nat),
+        (∀ (u : Nat), Real.instLE.le 0 (v u)) →
+          Real.instLE.le 0 ρ₀ →
+            (∀ (a b : Nat),
+                instLENat.le a b →
+                  instLENat.le b T →
+                    Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd ρ₀ (Pool.P0154.isum v a b))) →
+              (∀ (i : ι), SetLike.instMembership.mem W i → instLENat.le (e i) T) →
+                (∀ (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) →
+                  Real.instLE.le (W.sum fun i => Pool.P0154.isum f (s i) (e i))
+                    (instHAdd.hAdd
+                      (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))
+                        (instHMul.hMul (instHMul.hMul S ρ₀) (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))
+                      (instHMul.hMul S (Pool.P0154.isum v 0 T)))
+  [theorem] Pool.P0154.mult_eq_zero   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type u_1} (W : Finset ι) (s e : ι → Nat) (T : Nat),
+        (∀ (i : ι), SetLike.instMembership.mem W i → instLENat.le (e i) T) →
+          ∀ (u : Nat), instLENat.le T u → Eq (Pool.P0154.mult W s e u) 0
+  [theorem] Pool.P0154.chg_le   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type u_1} (W : Finset ι) (s e : ι → Nat) (S : Real) (T : Nat),
+        instLENat.le (Pool.P0154.chg (fun u => instHSub.hSub S (Pool.P0154.mult W s e u).cast) T) (instHMul.hMul 2 W.card)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

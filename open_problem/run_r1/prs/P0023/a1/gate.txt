@@ -1,0 +1,93 @@
+=== Gate report for P0023 (pool HEAD fef6d6a9a7; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Concentration.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (14; statements printed without notations; axioms walked):
+  [theorem] Pool.P0023.expect_exp_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (Z : Nat → M.State → Real) (κ : Real),
+        (∀ (t : Nat) (s : M.State),
+            Real.instLE.le (Pool.P0012.stepExp M ℓ t s fun s' => Real.exp (instHMul.hMul κ (Z (instHAdd.hAdd t 1) s')))
+              (Real.exp (instHMul.hMul κ (Z t s)))) →
+          ∀ (T : Nat),
+            Real.instLE.le (Pool.P0012.expect M ℓ T fun s => Real.exp (instHMul.hMul κ (Z T s)))
+              (Pool.P0012.expect M ℓ 0 fun s => Real.exp (instHMul.hMul κ (Z 0 s)))
+  [def] Pool.P0023.probGe   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (M : Pool.P0001.Machine n) → Pool.P0001.LossSeq n → Nat → (M.State → Real) → Real → Real
+  [def] Pool.P0023.augment   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        (M : Pool.P0001.Machine n) →
+          (G : Type) → [Fintype G] → G → (Nat → M.State → G → Fin n → Bool → M.State → G) → Pool.P0001.Machine n
+  [theorem] Pool.P0023.azuma   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (Z : Nat → M.State → Real) (c : Real),
+        (∀ (s : M.State), Real.instLE.le (Z 0 s) c) →
+          (∀ (t : Nat) (s : M.State) (a : Fin n) (s' : M.State),
+              Ne (PMF.instFunLike.coe (M.act t s) a) 0 →
+                Ne (PMF.instFunLike.coe (M.next t s a (ℓ t a)) s') 0 →
+                  Real.instLE.le (abs (instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s))) 1) →
+            (∀ (t : Nat) (s : M.State),
+                Real.instLE.le (Pool.P0012.stepExp M ℓ t s fun s' => instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s)) 0) →
+              ∀ {T : Nat},
+                instLTNat.lt 0 T →
+                  ∀ {x : Real},
+                    Real.instLE.le 0 x →
+                      Real.instLE.le x (instHMul.hMul 2 T.cast) →
+                        Real.instLE.le (Pool.P0023.probGe M ℓ T (Z T) (instHAdd.hAdd c x))
+                          (Real.exp (instHDiv.hDiv (Real.instNeg.neg (instHPow.hPow x 2)) (instHMul.hMul 4 T.cast)))
+  [theorem] Pool.P0023.augment_regret   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (G : Type) [inst : Fintype G] (g0 : G)
+        (gnext : Nat → M.State → G → Fin n → Bool → M.State → G) (ℓ : Pool.P0001.LossSeq n) (T : Nat),
+        Eq (Pool.P0001.regret (Pool.P0023.augment M G g0 gnext) ℓ T) (Pool.P0001.regret M ℓ T)
+  [theorem] Pool.P0023.map_fst_bind   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (G : Type) [Fintype G] (μ : PMF (Prod M.State G)) (ℓ : Pool.P0001.LossSeq n)
+        (t : Nat) (h : Prod M.State G → Fin n → M.State → G),
+        Eq
+          (PMF.map Prod.fst
+            (μ.bind fun p =>
+              (M.act t p.fst).bind fun a => PMF.map (fun s' => { fst := s', snd := h p a s' }) (M.next t p.fst a (ℓ t a))))
+          ((PMF.map Prod.fst μ).bind fun s => (M.act t s).bind fun a => M.next t s a (ℓ t a))
+  [theorem] Pool.P0023.exp_le_one_add_add_sq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {x : Real}, Real.instLE.le x 1 → Real.instLE.le (Real.exp x) (instHAdd.hAdd (instHAdd.hAdd 1 x) (instHPow.hPow x 2))
+  [theorem] Pool.P0023.stepExp_eq_sum_pair   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (s : M.State) (f : M.State → Real),
+        Eq (Pool.P0012.stepExp M ℓ t s f)
+          (Finset.univ.sum fun q =>
+            instHMul.hMul
+              (instHMul.hMul (PMF.instFunLike.coe (M.act t s) q.fst).toReal
+                (PMF.instFunLike.coe (M.next t s q.fst (ℓ t q.fst)) q.snd).toReal)
+              (f q.snd))
+  [theorem] Pool.P0023.sum_pair_prob   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (s : M.State),
+        Eq
+          (Finset.univ.sum fun q =>
+            instHMul.hMul (PMF.instFunLike.coe (M.act t s) q.fst).toReal
+              (PMF.instFunLike.coe (M.next t s q.fst (ℓ t q.fst)) q.snd).toReal)
+          1
+  [theorem] Pool.P0023.augment_expLoss   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (G : Type) [inst : Fintype G] (g0 : G)
+        (gnext : Nat → M.State → G → Fin n → Bool → M.State → G) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq ((Pool.P0023.augment M G g0 gnext).expLoss ℓ t) (M.expLoss ℓ t)
+  [theorem] Pool.P0023.augment_stateDist_fst   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (G : Type) [inst : Fintype G] (g0 : G)
+        (gnext : Nat → M.State → G → Fin n → Bool → M.State → G) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq (PMF.map Prod.fst ((Pool.P0023.augment M G g0 gnext).stateDist ℓ t)) (M.stateDist ℓ t)
+  [theorem] Pool.P0023.probGe_le_expect_exp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (f : M.State → Real) (c : Real) {κ : Real},
+        Real.instLE.le 0 κ →
+          Real.instLE.le (Pool.P0023.probGe M ℓ t f c)
+            (Pool.P0012.expect M ℓ t fun s => Real.exp (instHMul.hMul κ (instHSub.hSub (f s) c)))
+  [theorem] Pool.P0023.sum_exp_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (p : α → Real),
+        (∀ (a : α), Real.instLE.le 0 (p a)) →
+          Eq (Finset.univ.sum fun a => p a) 1 →
+            ∀ (x : α → Real) {κ : Real},
+              (∀ (a : α), Ne (p a) 0 → Real.instLE.le (instHMul.hMul κ (x a)) 1) →
+                Real.instLE.le (Finset.univ.sum fun a => instHMul.hMul (p a) (Real.exp (instHMul.hMul κ (x a))))
+                  (Real.exp
+                    (instHAdd.hAdd (instHMul.hMul κ (Finset.univ.sum fun a => instHMul.hMul (p a) (x a)))
+                      (instHMul.hMul (instHPow.hPow κ 2)
+                        (Finset.univ.sum fun a => instHMul.hMul (p a) (instHPow.hPow (x a) 2)))))
+  [theorem] Pool.P0023.augment_armDist   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (G : Type) [inst : Fintype G] (g0 : G)
+        (gnext : Nat → M.State → G → Fin n → Bool → M.State → G) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq ((Pool.P0023.augment M G g0 gnext).armDist ℓ t) (M.armDist ℓ t)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

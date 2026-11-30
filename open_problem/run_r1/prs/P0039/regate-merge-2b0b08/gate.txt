@@ -1,0 +1,126 @@
+=== Gate report for P0039 (pool HEAD 41660abef4; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Freedman.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (15; statements printed without notations; axioms walked):
+  [theorem] Pool.P0039.freedman_delta   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (Z V v : Nat → M.State → Real) (c κ δ : Real)
+        {T : Nat},
+        Real.instLT.lt 0 κ →
+          Real.instLT.lt 0 δ →
+            (∀ (s : M.State),
+                Ne (PMF.instFunLike.coe M.init s) 0 → Real.instLE.le (instHSub.hSub (Z 0 s) (instHMul.hMul κ (V 0 s))) c) →
+              (∀ (t : Nat),
+                  instLTNat.lt t T →
+                    ∀ (s : M.State),
+                      Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 →
+                        ∀ (a : Fin n) (s' : M.State),
+                          Ne (PMF.instFunLike.coe (M.act t s) a) 0 →
+                            Ne (PMF.instFunLike.coe (M.next t s a (ℓ t a)) s') 0 →
+                              Real.instLE.le (instHMul.hMul κ (instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s))) 1) →
+                (∀ (t : Nat),
+                    instLTNat.lt t T →
+                      ∀ (s : M.State),
+                        Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 →
+                          ∀ (a : Fin n) (s' : M.State),
+                            Ne (PMF.instFunLike.coe (M.act t s) a) 0 →
+                              Ne (PMF.instFunLike.coe (M.next t s a (ℓ t a)) s') 0 →
+                                Real.instLE.le (v t s) (instHSub.hSub (V (instHAdd.hAdd t 1) s') (V t s))) →
+                  (∀ (t : Nat),
+                      instLTNat.lt t T →
+                        ∀ (s : M.State),
+                          Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 →
+                            Real.instLE.le
+                              (Pool.P0012.stepExp M ℓ t s fun s' => instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s)) 0) →
+                    (∀ (t : Nat),
+                        instLTNat.lt t T →
+                          ∀ (s : M.State),
+                            Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 →
+                              Real.instLE.le
+                                (Pool.P0012.stepExp M ℓ t s fun s' =>
+                                  instHPow.hPow (instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s)) 2)
+                                (v t s)) →
+                      Real.instLE.le
+                        (Pool.P0023.probGe M ℓ T (fun s => instHSub.hSub (Z T s) (instHMul.hMul κ (V T s)))
+                          (instHAdd.hAdd c (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 δ)) κ)))
+                        δ
+  [theorem] Pool.P0039.freedman   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (Z V v : Nat → M.State → Real) (c κ x : Real)
+        {T : Nat},
+        Real.instLT.lt 0 κ →
+          (∀ (s : M.State),
+              Ne (PMF.instFunLike.coe M.init s) 0 → Real.instLE.le (instHSub.hSub (Z 0 s) (instHMul.hMul κ (V 0 s))) c) →
+            (∀ (t : Nat),
+                instLTNat.lt t T →
+                  ∀ (s : M.State),
+                    Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 →
+                      ∀ (a : Fin n) (s' : M.State),
+                        Ne (PMF.instFunLike.coe (M.act t s) a) 0 →
+                          Ne (PMF.instFunLike.coe (M.next t s a (ℓ t a)) s') 0 →
+                            Real.instLE.le (instHMul.hMul κ (instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s))) 1) →
+              (∀ (t : Nat),
+                  instLTNat.lt t T →
+                    ∀ (s : M.State),
+                      Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 →
+                        ∀ (a : Fin n) (s' : M.State),
+                          Ne (PMF.instFunLike.coe (M.act t s) a) 0 →
+                            Ne (PMF.instFunLike.coe (M.next t s a (ℓ t a)) s') 0 →
+                              Real.instLE.le (v t s) (instHSub.hSub (V (instHAdd.hAdd t 1) s') (V t s))) →
+                (∀ (t : Nat),
+                    instLTNat.lt t T →
+                      ∀ (s : M.State),
+                        Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 →
+                          Real.instLE.le
+                            (Pool.P0012.stepExp M ℓ t s fun s' => instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s)) 0) →
+                  (∀ (t : Nat),
+                      instLTNat.lt t T →
+                        ∀ (s : M.State),
+                          Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 →
+                            Real.instLE.le
+                              (Pool.P0012.stepExp M ℓ t s fun s' =>
+                                instHPow.hPow (instHSub.hSub (Z (instHAdd.hAdd t 1) s') (Z t s)) 2)
+                              (v t s)) →
+                    Real.instLE.le
+                      (Pool.P0023.probGe M ℓ T (fun s => instHSub.hSub (Z T s) (instHMul.hMul κ (V T s)))
+                        (instHAdd.hAdd c (instHDiv.hDiv x κ)))
+                      (Real.exp (Real.instNeg.neg x))
+  [theorem] Pool.P0039.coin12_toReal   axioms: propext, Classical.choice, Quot.sound
+      ∀ (i : Fin 3), Eq (PMF.instFunLike.coe Pool.P0039.coin12 i).toReal (ite (Eq i 0) 0 (1 / 2))
+  [theorem] Pool.P0039.stepExp_walk   axioms: propext, Classical.choice, Quot.sound
+      ∀ (ℓ : Pool.P0001.LossSeq 1) (t : Nat) (s : Pool.P0039.walkMachine.State) (f : Pool.P0039.walkMachine.State → Real),
+        Eq (Pool.P0012.stepExp Pool.P0039.walkMachine ℓ t s f)
+          (ite (Eq (Pool.P0039.toFin s) 0) (instHDiv.hDiv (instHAdd.hAdd (f (Pool.P0039.ofFin 1)) (f (Pool.P0039.ofFin 2))) 2)
+            (f s))
+  [def] Pool.P0039.Zw   axioms: propext, Classical.choice, Quot.sound
+      Nat → Pool.P0039.walkMachine.State → Real
+  [def] Pool.P0039.coin12   axioms: propext, Classical.choice, Quot.sound
+      PMF (Fin 3)
+  [theorem] Pool.P0039.init_ne_zero   axioms: propext, Classical.choice, Quot.sound
+      ∀ (s : Pool.P0039.walkMachine.State),
+        Ne (PMF.instFunLike.coe Pool.P0039.walkMachine.init s) 0 → Eq (Pool.P0039.toFin s) 0
+  [def] Pool.P0039.val   axioms: propext, Classical.choice, Quot.sound
+      Fin 3 → Real
+  [theorem] Pool.P0039.toFin_ofFin   axioms: propext, Classical.choice, Quot.sound
+      ∀ (i : Fin 3), Eq (Pool.P0039.toFin (Pool.P0039.ofFin i)) i
+  [def] Pool.P0039.toFin   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0039.walkMachine.State → Fin 3
+  [theorem] Pool.P0039.val_cases   axioms: propext, Classical.choice, Quot.sound
+      ∀ (i : Fin 3),
+        Or (And (Eq i 0) (Eq (Pool.P0039.val i) 0))
+          (Or (And (Eq i 1) (Eq (Pool.P0039.val i) 1)) (And (Eq i 2) (Eq (Pool.P0039.val i) (-1))))
+  [def] Pool.P0039.ofFin   axioms: propext, Classical.choice, Quot.sound
+      Fin 3 → Pool.P0039.walkMachine.State
+  [theorem] Pool.P0039.freedman_nonvacuous   axioms: propext, Classical.choice, Quot.sound
+      ∀ (ℓ : Pool.P0001.LossSeq 1) (T : Nat) (x : Real),
+        Real.instLE.le
+          (Pool.P0023.probGe Pool.P0039.walkMachine ℓ T
+            (fun s => instHSub.hSub (Pool.P0039.Zw T s) (instHMul.hMul (1 / 2) T.cast))
+            (instHAdd.hAdd 0 (instHDiv.hDiv x (1 / 2))))
+          (Real.exp (Real.instNeg.neg x))
+  [def] Pool.P0039.walkMachine   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0001.Machine 1
+  [theorem] Pool.P0039.next_support   axioms: propext, Classical.choice, Quot.sound
+      ∀ (t : Nat) (s s' : Pool.P0039.walkMachine.State) (a : Fin 1) (b : Bool),
+        Ne (PMF.instFunLike.coe (Pool.P0039.walkMachine.next t s a b) s') 0 →
+          Or (And (Eq (Pool.P0039.toFin s) 0) (Ne (Pool.P0039.toFin s') 0)) (And (Ne (Pool.P0039.toFin s) 0) (Eq s' s))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

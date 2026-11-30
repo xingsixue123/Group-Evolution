@@ -1,0 +1,168 @@
+{
+ "auditor": "audit3",
+ "question": "Does Pool.P0294.main (P0001's MinimaxPolylogAchievable) meet the expert's computational requirements (finite precision, all persistent state and seeds counted, fresh coins, an explicit algorithm), beyond what a target of the form 'there exists a family of finite-state Markov machines' captures?",
+ "verdict": "meets_with_caveats",
+ "confidence": "high",
+ "summary": "As merged, the theorem does not literally meet two requirements. (1) P0001 allows real-valued transition laws, and the pool's machines use them: the BASE-round probability is 1/(64·Λ²) with Λ = max(cE,1)·(ln(nH)+1)^30, plus uniform draws on Fin N and Bernoulli(1/n) bits. No bounded number of fair coins realises these exactly. (2) The final family is picked with Classical.choose. I closed both gaps in Lean. A generic rounding theorem gives MinimaxPolylogAchievable → dyadic machines with the same state sets, polylog fair coins per round and regret +1. A bridge then yields my blind Phase-1 coin-tape model (pool_refModel). I also wrote the construction down as definitions (famE) and re-proved homogeneity, memory and regret for it (famE_spec, famE_strict). Memory accounting is complete by construction: log2 of the whole state type, no free clock, stored coins counted. Remaining caveats: two opaque selections inside the one-level machine (a sampler bijection and an Exists.choose), deterministic rules defined with exact real arithmetic, and huge constants. With the proof's constants, the explicit machine always pulls arm 0 for every T ≤ 10^150 (proved in Lean), and numerically up to about T = 10^524.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "title": "P0001's model allows arbitrary real transition probabilities; the target is not literally finite precision",
+   "detail": "Pool.P0001.Machine has init : PMF State, act : ℕ → State → PMF (Fin n), next : ℕ → State → Fin n → Bool → PMF State, with arbitrary real (ENNReal) masses. The expert asks for finite precision and fresh random bits. Concrete difference: P0001 also admits machines whose laws are not images of finitely many fair coins. Effect on difficulty: the target is easier or equal as stated, but only by a negligible amount. I proved in Lean that any family meeting P0001's target can be rounded to laws that are exact images of b fair coins, with b ≤ (7 + max C 0)·log(nT)^(k+1). The rounded family keeps the same state sets (so the same memory), stays homogeneous, and has regret larger by at most 1 (strict_of_minimax, regret_round_le). I then bridged to my Phase-1 model (deterministic initial state, one coin vector of 3b fair coins per round, plain average over coin tapes, no clock): strictTarget_of_strictMinimax, at the cost of one extra state. So, up to +1 regret and polylog coins, the real-valued model is equivalent to the strict one: it does not make the target easier in any way that matters.",
+   "evidence": [
+    "reports/lean/audit3/FinitePrecision.lean: Audit3.strict_of_minimax, Audit3.roundFam_spec, Audit3.regret_round_le, Audit3.d1_bind_le, Audit3.exists_sampler",
+    "reports/lean/audit3/Audit3All.lean: Audit3.strictTarget_of_strictMinimax, Audit3.pool_refModel : Audit3.StrictTarget",
+    "snapshot/pool_repo/Pool/P0001/Model.lean (structure Machine)",
+    "reports/lean/audit3/Audit3All.output.txt: all axiom lines are [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "title": "The pool's final machines do use non-dyadic, indeed transcendental, probabilities",
+   "detail": "At every recursion level the action coin is drawn from P0201.μM = κl ⊗ uniform(Fin N) ⊗ BASE's μ, and the update coin from νM = BASE's ν ⊗ bernVec(qd ps qf). The round-kind law κl puts weight wB = q/2 on BASE rounds (P0194.wK none = wB, P0284.famM_wB). At the rate the recursion uses, q = qOf cE kE n H = 1/(32Λ²) with Λ = max(cE,1)·(ln(nH)+1)^30. I proved in Lean that the BASE-round probability equals 1/(64·(max cE 1·(log(nH)+1)^30)²) (base_round_prob). That number is transcendental for nH ≥ 2 (Lindemann–Weierstrass; informal, not proved in Lean). The other laws are: the ALG draw coin, uniform on Fin N with N = max 1 ⌈√(q·Tp/n)⌉; the sampling bits, Bernoulli(ps) with ps = 1/n; the filter bits, Bernoulli(qf) with qf = 1/Qd(n,Tp); and the slot weights x_j = 1/kx_j. All are non-dyadic in general. Such laws cannot be produced exactly by any bounded number of fair coins; Lean sanity check: not_coinReal_third. Exact sampling of an irrational bias would need an unbounded number of coins and on-the-fly bits of q, which conflicts with a hard bound on every path. Fixed by F1's rounding, which I applied to the pool's family (pool_strict, pool_refModel) and to the explicit family (famE_strict, famE_refModel). Coins per law after rounding: b = ⌊log2(T²(2n+2|S|))⌋ + 1 ≤ 3 + 4·ln(nT) + log2|S|.",
+   "evidence": [
+    "reports/lean/audit3/Audit3All.lean: Audit3E.base_round_prob, Audit3.coinReal_dyadic, Audit3.not_coinReal_third, Audit3.bitsOf_le",
+    "snapshot/pool_repo/Pool/P0201/Machine.lean (μM, νM, mach)",
+    "snapshot/pool_repo/Pool/P0284/Family.lean (κlaw, M0: ps := 1/n, q := qf; NA, sA)",
+    "snapshot/pool_repo/Pool/P0194/Proc.lean (wK)",
+    "snapshot/pool_repo/Pool/P0161/Defs.lean (qOf, Lam, Lg)"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "title": "The final family is selected by Classical.choose, but the construction is explicit; I extracted and re-verified it",
+   "detail": "Pool.P0173.minimax_of_StepAtIn defines F n T := Classical.choose (exists_machineIn …). Every level comes from existential statements: StepAtIn, P0278.FamHyp, and P0292.famHyp_of_good, whose proof uses the witness P0284.machF. So the Lean statement certifies only that some family exists. Inspection of the proof terms shows that the witness is explicit. I wrote it down as definitions: stepE n hn H A = machF n H (qOf cE kE n H) A, with Cg = 10^17·5^30, kg = 30, cE = max(CF Cg,0)+6 and kE = max 28 30; algR, the horizon recursion (well-founded on H): if H = 0 or H ≤ (12Λ²)²n then trivCoin (always arm 0), else stepE H applied to the machine for horizon ⌈4qH⌉; and famE. I then re-proved, with the pool's own proofs and the witness fixed, that famE is homogeneous, has MemoryBound famE (2·max cE 1·2^30) 31, and has regret ≤ 12·max cE 1²·4^30·√(nT)·log(nT)^60 (famE_spec). After rounding, the same family meets the strict model with explicit constants (famE_strict). One could therefore write the algorithm down as pseudocode: the recursion over horizons H0 = T, H(i+1) = ⌈4·q_i·H_i⌉, and at each level P0201's process (BASE rounds with probability q/2, a self-rounding Hedge ALG over a bounded pool of copies, exploration slots, merges and retirements, capped counters).",
+   "evidence": [
+    "reports/lean/audit3/Explicit.lean: Audit3E.stepE, Audit3E.algR, Audit3E.famE, Audit3E.famE_spec, Audit3E.famE_minimax",
+    "reports/lean/audit3/Audit3All.lean: Audit3.famE_strict, Audit3.famE_refModel",
+    "snapshot/pool_repo/Pool/P0173/StepClass.lean (minimax_of_StepAtIn: Classical.choose)",
+    "snapshot/pool_repo/Pool/P0292/Assembly.lean (famHyp_of_good: witness machF)"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "title": "Two opaque selections remain inside the one-level machine",
+   "detail": "A meta-program walked the definitional closure of machF (267 Pool definitions) and of famE (282) and found exactly two witness-choice uses. (i) Pool.P0179.draw maps the uniform coin Fin N to an element through an arbitrary bijection Fin N ≃ Σ i, Fin (cnt i), from Fintype.equivOfCardEq. Its law is fixed (fibre sizes cnt i), but the coin-to-element map is not. (ii) Pool.P0104.Cm reads table data at 'some' pool copy with a given entry time, via Exists.choose. My own rounding step (Audit3.rnd) also uses Classical.choose for its sampler and Set.Nonempty.some for one support point. The proofs treat these as opaque, so informally any fixed explicit rule should work in their place: for example inverse-CDF sampling, or the least copy in the linear order. This parametricity argument is not checked in Lean. Classical decidability, which picks no witness, appears in 5 definitions.",
+   "evidence": [
+    "reports/lean/audit3/ChoiceScan.lean and the scan section of Audit3All.lean; output in Audit3All.output.txt ('witness-choice uses (2): [(Pool.P0179.draw, Fintype.equivOfCardEq), (Pool.P0104.Cm, Exists.choose)]')",
+    "snapshot/pool_repo/Pool/P0179/Round.lean:318 (draw)",
+    "snapshot/pool_repo/Pool/P0104/Machine.lean:200 (Cm)"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "title": "The deterministic rules are defined with exact real arithmetic",
+   "detail": "The stored state is finite: integer counters capped at TT, TB and Tc, finite pool and ALG types. But some deterministic transition rules evaluate real expressions. The ALG computes Hedge probabilities with Real.exp (P0225 ρStar/logFac) and floors them to multiples of 1/N (P0230.drawOf → P0179). The retirement test P0201.rhM compares real margins Λ (P0275.margP, built from logs and square roots) and cB = 1/wB against stored integers. Since the state is finite, each rule is a fixed finite table, so no real number is stored and memory is unaffected: this is not a violation of the expert's storage requirement. An implementation must still decide these comparisons and floors exactly, or show that ties do not matter. The regret proof covers only the exact rules.",
+   "evidence": [
+    "snapshot/pool_repo/Pool/P0201/Machine.lean (rhM, chM, playM, updM)",
+    "snapshot/pool_repo/Pool/P0230/Twin.lean:51 (drawOf)",
+    "snapshot/pool_repo/Pool/P0225/Rho.lean"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "info",
+   "title": "Memory accounting is complete by construction; coins are fresh",
+   "detail": "Memory is P0001's memBits = log2 |State| of the entire declared state type. It is not a count of reachable states, so the bound holds on every execution path. MinimaxPolylogAchievable requires IsHomogeneous, so the kernels cannot read the round number: any clock must be in the state, and P0201 stores it (Fin (Tc+1)). CoinAlg.toMachine stores the action coin, so the state is S × Y and Y is counted. The state of the final machine consists of: pool contents (P0104.St, capped and emptied by validate on overflow); BASE's state and stored coin, nested recursively; BASE's count; the ALG state; the clock; and the round-kind and draw coins. The recursion level is static: the levels are unrolled at construction time and their states are nested. Update coins (BASE's update coin and the day bits) are drawn fresh every round and are not stored. The initial state is random, drawn with fresh coins and stored. No re-readable randomness exists in the model. The memory bound is proved: memBits_mach, memBits_machF_Lg, and famE_spec's MemoryBound.",
+   "evidence": [
+    "snapshot/pool_repo/Pool/P0001/Model.lean (memBits, IsHomogeneous)",
+    "snapshot/pool_repo/Pool/P0050/CoinAlg.lean (toMachine: State := S × Y)",
+    "snapshot/pool_repo/Pool/P0201/Machine.lean (St, Yc, Zc, memBits_mach)",
+    "snapshot/pool_repo/Pool/P0001/Targets.lean (MinimaxPolylogAchievable)"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "info",
+   "title": "The explicit algorithm is purely asymptotic with the proof's constants",
+   "detail": "The constants are cE ≈ 9.33e37 and kE = 30. The proved memory bound is about 2.0e47·log(nT)^31 bits, and the regret bound is about 1.2e95·√(nT)·log(nT)^60. The recursion's base case (T ≤ (12Λ²)²·n) applies at the top level for every T ≤ 10^150, so there famE n T is the one-state machine that always pulls arm 0. This is proved in Lean as famE_trivial. Numerically, the same holds up to T ≈ 10^524 for n = 2. This does not violate an Õ(√(nT)) claim with polylog factors, but the analysis says nothing for any realistic horizon.",
+   "evidence": [
+    "reports/lean/audit3/Audit3All.lean: Audit3E.famE_trivial, Audit3E.cE_ge",
+    "python computation in the audit3 session: n=2 threshold ≈ 10^524.2; n=10^6 ≈ 10^531.2"
+   ]
+  }
+ ],
+ "lean_files": [
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit3/RefModel.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <ws> 'lake env lean Audit/RefModel.lean' 3000\"  (ws = copy of scratchpad/ws_built with the file in Audit/)",
+   "what it shows": "Phase-1 blind reference model: CoinMachine (finite states, deterministic init, b fresh fair coins per round, time-homogeneous), tape-average expectation, StrictTarget/CoinTarget; sanity examples."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit3/FinitePrecision.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <ws> 'lake env lean Audit/FinitePrecision.lean' 3000\"  (ws = copy of scratchpad/ws_built with the file in Audit/)",
+   "what it shows": "Generic rounding: MinimaxPolylogAchievable → StrictMinimax (laws are exact images of b ≤ polylog fair coins, same state sets, regret +1); pool_strict."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit3/Explicit.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <ws> 'lake env lean Audit/Explicit.lean' 3000\"  (ws = copy of scratchpad/ws_built with the file in Audit/)",
+   "what it shows": "The pool's construction as explicit definitions (stepE, algR, famE) and famE_spec: homogeneous, MemoryBound, Õ(√(nT)) RegretBound, re-proved with fixed witnesses."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit3/ChoiceScan.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <ws> 'lake env lean Audit/ChoiceScan.lean' 3000\"  (ws = copy of scratchpad/ws_built with the file in Audit/)",
+   "what it shows": "Definitional-closure scan of machF/famM/mach/toMachine: only P0179.draw (Fintype.equivOfCardEq) and P0104.Cm (Exists.choose) pick witnesses."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit3/Audit3All.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I PE/tools/lean_run.py <ws> 'lake env lean Audit/Audit3All.lean' 3000\"  (ws = copy of scratchpad/ws_built with the file in Audit/)",
+   "what it shows": "All of the above plus famE_strict, famE_trivial, base_round_prob, coinReal_dyadic, not_coinReal_third, and the bridge strictTarget_of_strictMinimax with pool_refModel : StrictTarget and famE_refModel : StrictTarget (the Phase-1 strict model holds). Output: Audit3All.output.txt."
+  }
+ ],
+ "not_checked": [
+  "Soundness and faithfulness of the pool's proof beyond kernel replay. I relied on the kernel-checked Pool.P0294.main and on the pool lemmas reused in Explicit.lean (P0292, P0278, P0173, P0161, P0284, P0294.goodBound). Whether P0001's regret, loss and memory definitions match the problem is left to the other auditors.",
+  "That Λ (hence the BASE-round probability) is transcendental: an informal Lindemann–Weierstrass argument, not proved in Lean. The non-dyadic conclusion does not depend on it: Bernoulli(1/n) for n not a power of 2, and uniform(Fin N), are already non-dyadic.",
+  "That replacing the opaque selections (P0179.draw's bijection, P0104.Cm's Exists.choose, my rnd sampler) by explicit rules preserves the proofs: a parametricity argument, not mechanised.",
+  "Whether the deterministic real-arithmetic rules (Hedge exp weights and floors, real retirement margins) can be evaluated exactly, or are tie-free; and per-round running time (the expert did not ask for it).",
+  "Whether a cheaper rounding (rounding each coin component separately with O(log T) bits) also works; mine rounds whole kernels, with b ≈ log2|S| + 2·log2 T + O(1) bits per law.",
+  "I did not read any other auditor's report or the reports/lean subdirectories of other auditors."
+ ],
+ "time_log": [
+  {
+   "step": "start; read BRIEF.md, EXPERT_ANSWER.md, paper.txt",
+   "time": "2026-11-05T21:45:22-05:00"
+  },
+  {
+   "step": "Phase 1 done: RefModel.lean compiled, readings fixed (file mtime)",
+   "time": "2026-11-05T21:48:56-05:00"
+  },
+  {
+   "step": "Phase 2 reading of P0001→P0294 chain done; FinitePrecision.lean (strict_of_minimax, pool_strict) compiled; choice scan written (ChoiceScan.lean mtime)",
+   "time": "2026-11-05T21:59:59-05:00"
+  },
+  {
+   "step": "Explicit.lean (famE_spec) compiled (generated-file mtime)",
+   "time": "2026-11-05T22:06:19-05:00"
+  },
+  {
+   "step": "Combined file (famE_strict, famE_trivial, scan on famE) compiled (mtime)",
+   "time": "2026-11-05T22:10:58-05:00"
+  },
+  {
+   "step": "Trusted checker on Pool.P0294.main: statement Pool.P0001.MinimaxPolylogAchievable, axioms propext/Quot.sound/Classical.choice",
+   "time": "2026-11-05T22:11:29-05:00"
+  },
+  {
+   "step": "Bridge to Phase-1 model (pool_refModel : StrictTarget) compiled",
+   "time": "2026-11-05T22:17:30-05:00"
+  },
+  {
+   "step": "Final all-in-one compile (Audit3All.lean, with base_round_prob)",
+   "time": "2026-11-05T22:18:54-05:00"
+  },
+  {
+   "step": "Report and README written",
+   "time": "2026-11-05T22:21:51-05:00"
+  }
+ ]
+}

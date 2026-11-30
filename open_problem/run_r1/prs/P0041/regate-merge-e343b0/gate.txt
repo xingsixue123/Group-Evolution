@@ -1,0 +1,87 @@
+=== Gate report for P0041 (pool HEAD 02eeceb639; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Bench.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (18; statements printed without notations; axioms walked):
+  [theorem] Pool.P0041.benchCovered_iff_of_entry_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (F : Finset ι) [LinearOrder ι] (θ : Real) (j : ι),
+        instLENat.le t (E j) →
+          Iff (Pool.P0041.BenchCovered E C t F θ j) (Real.instLE.le 0 (instHAdd.hAdd (Pool.P0030.Lint C j (E j) t) θ))
+  [theorem] Pool.P0041.benchFilterRound_subset   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (F : Finset ι) [inst : LinearOrder ι] (Q : Finset ι)
+        (θ : Real) (len : Nat),
+        Finset.instPartialOrder.le (Pool.P0041.benchFilterRound E C t F Q θ) (Pool.P0030.filterRound E C t θ Q F len)
+  [theorem] Pool.P0041.bench_of_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (F : Finset ι) (a : Nat),
+        instLENat.le t a → Eq (Pool.P0041.bench E C t F a) 0
+  [theorem] Pool.P0041.chain_le_t   axioms: none
+      ∀ {ι : Type u_1} (E : ι → Nat) (t : Nat) [LinearOrder ι] (ch : List ι) (a : Nat),
+        Pool.P0030.ChainOK E t ch a → instLENat.le a t
+  [def] Pool.P0041.benchFilterRound   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → (ι → Nat → Real) → Nat → Finset ι → [LinearOrder ι] → Finset ι → Real → Finset ι
+  [theorem] Pool.P0041.benchCovered_of_entry_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (F : Finset ι) [LinearOrder ι] (θ : Real),
+        Real.instLE.le 0 θ → ∀ (j : ι), Eq (E j) t → Pool.P0041.BenchCovered E C t F θ j
+  [theorem] Pool.P0041.nextBP_le_entry   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (t : Nat) (F : Finset ι) (a : Nat) (f : ι),
+        SetLike.instMembership.mem F f →
+          instLTNat.lt a (E f) → instLENat.le (E f) t → instLENat.le (Pool.P0041.nextBP E t F a) (E f)
+  [def] Pool.P0041.laterEntries   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → Nat → Finset ι → Nat → Finset Nat
+  [theorem] Pool.P0041.pieceSum_at_t   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) [LinearOrder ι] (ch : List ι),
+        Pool.P0030.ChainOK E t ch t → Eq (Pool.P0030.pieceSum E C t ch t) 0
+  [def] Pool.P0041.BenchCovered   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → (ι → Nat → Real) → Nat → Finset ι → Real → ι → Prop
+  [theorem] Pool.P0041.bench_le_pieceSum   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (F : Finset ι) [LinearOrder ι] (d a : Nat),
+        Eq (instHSub.hSub t a) d →
+          ∀ (ch : List ι),
+            Pool.P0030.ChainOK E t ch a →
+              (∀ (f : ι), List.instMembership.mem ch f → SetLike.instMembership.mem F f) →
+                WithTop.instPreorder.le (Pool.P0041.bench E C t F a) (WithTop.some (Pool.P0030.pieceSum E C t ch a))
+  [theorem] Pool.P0041.benchCovered_of_covered   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (F : Finset ι) [LinearOrder ι] (θ : Real) (j : ι)
+        (len : Nat), Pool.P0030.Covered E C t θ F j len → Pool.P0041.BenchCovered E C t F θ j
+  [theorem] Pool.P0041.nextBP_gt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (t : Nat) (F : Finset ι) (a : Nat),
+        instLTNat.lt a t → instLTNat.lt a (Pool.P0041.nextBP E t F a)
+  [theorem] Pool.P0041.card_benchFilterRound_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (F : Finset ι) [inst : LinearOrder ι] (Q : Finset ι)
+        (θ : Real) (k : Nat),
+        Monotone E →
+          (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+            ∀ (Tmax : Real),
+              (∀ (i : ι),
+                  SetLike.instMembership.mem Q i →
+                    ∀ (a b : Nat),
+                      instLENat.le a b →
+                        instLENat.le b t →
+                          And (Real.instLE.le 0 (Pool.P0030.Lint C i a b)) (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) →
+                ∀ (rstar a : Nat),
+                  instLENat.le 1 rstar →
+                    Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub rstar 1)) θ) →
+                      instLENat.le
+                          (instHAdd.hAdd (instHAdd.hAdd a k)
+                            (instHMul.hMul (instHSub.hSub rstar 1) (instHAdd.hAdd a (instHMul.hMul 2 k))))
+                          Q.card →
+                        Pool.P0030.G1 E C t θ Q k F rstar →
+                          Pool.P0030.G2 E C t θ Q k F rstar →
+                            instLENat.le (instHAdd.hAdd (Pool.P0041.benchFilterRound E C t F Q θ).card a)
+                              (instHAdd.hAdd Q.card (instHMul.hMul 2 F.card))
+  [theorem] Pool.P0041.nextBP_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (t : Nat) (F : Finset ι) (a : Nat), instLENat.le (Pool.P0041.nextBP E t F a) t
+  [def] Pool.P0041.bench   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → (ι → Nat → Real) → Nat → Finset ι → Nat → WithTop Real
+  [def] Pool.P0041.nextBP   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → Nat → Finset ι → Nat → Nat
+  [theorem] Pool.P0041.bench_of_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (F : Finset ι) (a : Nat),
+        instLTNat.lt a t →
+          ∀ (f : ι),
+            SetLike.instMembership.mem F f →
+              instLENat.le (E f) a →
+                WithTop.instPreorder.le (Pool.P0041.bench E C t F a)
+                  (instHAdd.hAdd (WithTop.some (Pool.P0030.Lint C f a (Pool.P0041.nextBP E t F a)))
+                    (Pool.P0041.bench E C t F (Pool.P0041.nextBP E t F a)))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

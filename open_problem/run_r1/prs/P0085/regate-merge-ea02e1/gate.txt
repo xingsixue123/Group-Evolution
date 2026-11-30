@@ -1,0 +1,85 @@
+=== Gate report for P0085 (pool HEAD b6d1384d03; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Count.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (9; statements printed without notations; axioms walked):
+  [theorem] Pool.P0085.tl_step_same   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat}
+        {c : ι} {x : Nat},
+        instLENat.le (E c) x →
+          Eq (Pool.P0065.curT E thr0 D Bt c (instHAdd.hAdd x 1)) (Pool.P0065.curT E thr0 D Bt c x) →
+            Eq (Pool.P0081.tl E thr0 D Bt lev c (instHAdd.hAdd x 1))
+              (ite (Nat.instDvd.dvd (Bt (Pool.P0065.curT E thr0 D Bt c x)) (instHAdd.hAdd x 1))
+                (Nat.instMax.max (Pool.P0081.tl E thr0 D Bt lev c x)
+                  (instHAdd.hAdd (lev (Pool.P0065.curT E thr0 D Bt c x) x) 1))
+                (Pool.P0081.tl E thr0 D Bt lev c x))
+  [theorem] Pool.P0085.tl_entry   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat}
+        (c : ι), Eq (Pool.P0081.tl E thr0 D Bt lev c (E c)) 0
+  [theorem] Pool.P0085.tpools_erase_of_slotsT   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat}
+        {C : ι → Nat → Real} {θ : Real} {R K Lv L NE : Nat} (c : ι) (ωs ωs' : ι → Bool),
+        Pool.P0052.AgreeOff c ωs ωs' →
+          Eq (ωs' c) Bool.false →
+            ∀ (φ φ' : Nat → Nat → Nat → Fin K → ι → Bool),
+              (∀ (p : Prod Nat Nat),
+                  SetLike.instMembership.mem (Pool.P0085.slotsT E thr0 D Bt L NE c) p →
+                    ∀ (k : Fin K), Eq (φ (Pool.P0065.curT E thr0 D Bt c p.fst) p.fst p.snd k c) Bool.false) →
+                (∀ (r a ℓ : Nat) (k : Fin K), Pool.P0052.AgreeOff c (φ r a ℓ k) (φ' r a ℓ k)) →
+                  ∀ (a : Nat),
+                    instLENat.le a NE →
+                      ∀ (r ℓ : Nat),
+                        Eq ((Pool.P0065.tpools E thr0 C θ R K D Lv Bt (Pool.P0085.levTh L Bt) ωs φ a r ℓ).erase c)
+                          (Pool.P0065.tpools E thr0 C θ R K D Lv Bt (Pool.P0085.levTh L Bt) ωs' φ' a r ℓ)
+  [theorem] Pool.P0085.tl_eq_lvl   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} {L : Nat} {c : ι}
+        {r s : Nat},
+        instLTNat.lt 0 (Bt r) →
+          Nat.instDvd.dvd (Bt r) s →
+            instLENat.le (E c) s →
+              Eq (Pool.P0081.tl E thr0 D Bt (Pool.P0085.levTh L Bt) c s) 0 →
+                ∀ (d : Nat),
+                  (∀ (y : Nat),
+                      instLENat.le s y → instLENat.le y (instHAdd.hAdd s d) → Eq (Pool.P0065.curT E thr0 D Bt c y) r) →
+                    Eq (Pool.P0081.tl E thr0 D Bt (Pool.P0085.levTh L Bt) c (instHAdd.hAdd s d))
+                      (Pool.P0062.lvl (Pool.P0062.levPR L) (instHDiv.hDiv s (Bt r))
+                        (instHDiv.hDiv (instHAdd.hAdd s d) (Bt r)))
+  [theorem] Pool.P0085.card_slotsT_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} {L NE : Nat},
+        Pool.P0065.BtHyp D Bt →
+          ∀ {c : ι},
+            Nat.instDvd.dvd (Bt (thr0 c)) (E c) →
+              instLTNat.lt (thr0 c) D →
+                instLENat.le (Pool.P0085.slotsT E thr0 D Bt L NE c).card
+                  (instHMul.hMul D
+                    (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 L) (instHDiv.hDiv NE (instHPow.hPow 2 L))) 1))
+  [theorem] Pool.P0085.visit_start   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} {L : Nat},
+        Pool.P0065.BtHyp D Bt →
+          ∀ {c : ι},
+            Nat.instDvd.dvd (Bt (thr0 c)) (E c) →
+              instLTNat.lt (thr0 c) D →
+                ∀ {r NE : Nat},
+                  (Exists fun x =>
+                      And (instLENat.le (E c) x) (And (instLTNat.lt x NE) (Eq (Pool.P0065.curT E thr0 D Bt c x) r))) →
+                    Exists fun s =>
+                      And (instLENat.le (E c) s)
+                        (And (Nat.instDvd.dvd (Bt r) s)
+                          (And (Eq (Pool.P0081.tl E thr0 D Bt (Pool.P0085.levTh L Bt) c s) 0)
+                            (∀ (x : Nat),
+                              instLENat.le (E c) x →
+                                instLTNat.lt x NE →
+                                  Eq (Pool.P0065.curT E thr0 D Bt c x) r →
+                                    And (instLENat.le s x)
+                                      (∀ (y : Nat),
+                                        instLENat.le s y → instLENat.le y x → Eq (Pool.P0065.curT E thr0 D Bt c y) r))))
+  [def] Pool.P0085.levTh   axioms: propext, Quot.sound, Classical.choice
+      Nat → (Nat → Nat) → Nat → Nat → Nat
+  [theorem] Pool.P0085.mem_slotsT   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} {L NE x ℓ : Nat} {c : ι},
+        instLTNat.lt x NE →
+          Pool.P0081.InSlotsT E thr0 D Bt (Pool.P0085.levTh L Bt) c x ℓ →
+            SetLike.instMembership.mem (Pool.P0085.slotsT E thr0 D Bt L NE c) { fst := x, snd := ℓ }
+  [def] Pool.P0085.slotsT   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → (ι → Nat) → Nat → (Nat → Nat) → Nat → Nat → ι → Finset (Prod Nat Nat)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

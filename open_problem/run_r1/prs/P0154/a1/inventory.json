@@ -1,0 +1,372 @@
+[
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.absorb",
+  "external_refs": 120,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [],
+  "statement": "\u2200 (Reg RA RB P E c \u03ba : Real),\n  Eq Reg (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul (instHSub.hSub 1 c) RA) (instHMul.hMul c RB)) P) \u2192\n    Real.instLE.le P (instHAdd.hAdd E (instHMul.hMul \u03ba (instHSub.hSub RB RA))) \u2192\n      Real.instLE.le Reg\n        (instHAdd.hAdd\n          (instHAdd.hAdd (instHMul.hMul (instHSub.hSub (instHSub.hSub 1 c) \u03ba) RA)\n            (instHMul.hMul (instHAdd.hAdd c \u03ba) RB))\n          E)",
+  "stmt_deps": [],
+  "type_hash": "3388964921",
+  "value_hash": "263691606"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.jump_cost",
+  "external_refs": 209,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.credit",
+   "Pool.P0154.mult",
+   "Pool.P0154.isum"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} (W : Finset \u03b9) (s e : \u03b9 \u2192 Nat) (f v : Nat \u2192 Real) (\u03c1\u2080 S xbar : Real) (T : Nat),\n  (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192\n    Real.instLE.le 0 \u03c1\u2080 \u2192\n      Real.instLE.le 0 S \u2192\n        (\u2200 (a b : Nat),\n            instLENat.le a b \u2192\n              instLENat.le b T \u2192\n                Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd \u03c1\u2080 (Pool.P0154.isum v a b))) \u2192\n          (\u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLENat.le (e i) T) \u2192\n            (\u2200 (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) \u2192\n              Real.instLE.le 0 xbar \u2192\n                \u2200 (\u0394 lead r : \u03b9 \u2192 Real),\n                  (\u2200 (i : \u03b9),\n                      SetLike.instMembership.mem W i \u2192 And (Real.instLE.le 0 (\u0394 i)) (Real.instLE.le (\u0394 i) xbar)) \u2192\n                    (\u2200 (i : \u03b9),\n                        SetLike.instMembership.mem W i \u2192\n                          Real.instLE.le (lead i) (instHAdd.hAdd (Pool.P0154.isum f (s i) (e i)) (r i))) \u2192\n                      Real.instLE.le (W.sum fun i => instHMul.hMul (\u0394 i) (Real.instMax.max 0 (lead i)))\n                        (instHMul.hMul xbar\n                          (instHAdd.hAdd\n                            (instHAdd.hAdd\n                              (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))\n                                (instHMul.hMul (instHMul.hMul S \u03c1\u2080) (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))\n                              (instHMul.hMul S (Pool.P0154.isum v 0 T)))\n                            (W.sum fun i => Real.instMax.max 0 (r i))))",
+  "stmt_deps": [
+   "Pool.P0154.mult",
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "2527332471",
+  "value_hash": "3962221664"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.sum_windows_eq",
+  "external_refs": 129,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.mult",
+   "Pool.P0154.isum"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} (W : Finset \u03b9) (s e : \u03b9 \u2192 Nat) (f : Nat \u2192 Real) (T : Nat),\n  (\u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLENat.le (e i) T) \u2192\n    Eq (W.sum fun i => Pool.P0154.isum f (s i) (e i))\n      ((Finset.range T).sum fun u => instHMul.hMul (Pool.P0154.mult W s e u).cast (f u))",
+  "stmt_deps": [
+   "Pool.P0154.mult",
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "3884754356",
+  "value_hash": "3730274164"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.abel_le",
+  "external_refs": 150,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.abel",
+   "Pool.P0154.isum"
+  ],
+  "statement": "\u2200 (x g : Nat \u2192 Real) (s D : Nat),\n  instLTNat.lt s D \u2192\n    (\u2200 (t : Nat),\n        instLENat.le (instHAdd.hAdd s 1) t \u2192 instLTNat.lt t D \u2192 Real.instLE.le (x (instHSub.hSub t 1)) (x t)) \u2192\n      Real.instLE.le ((Finset.Ico s D).sum fun t => instHMul.hMul (x t) (g t))\n        (instHAdd.hAdd (instHMul.hMul (x (instHSub.hSub D 1)) (Pool.P0154.isum g s D))\n          ((Finset.Ico (instHAdd.hAdd s 1) D).sum fun t =>\n            instHMul.hMul (instHSub.hSub (x t) (x (instHSub.hSub t 1)))\n              (Real.instMax.max 0 (Real.instNeg.neg (Pool.P0154.isum g s t)))))",
+  "stmt_deps": [
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "1413766489",
+  "value_hash": "1937055695"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.credit",
+  "external_refs": 142,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.windows",
+   "Pool.P0154.mult",
+   "Pool.P0154.isum"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} (W : Finset \u03b9) (s e : \u03b9 \u2192 Nat) (f v : Nat \u2192 Real) (\u03c1\u2080 S : Real) (T : Nat),\n  (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192\n    Real.instLE.le 0 \u03c1\u2080 \u2192\n      (\u2200 (a b : Nat),\n          instLENat.le a b \u2192\n            instLENat.le b T \u2192\n              Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd \u03c1\u2080 (Pool.P0154.isum v a b))) \u2192\n        (\u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLENat.le (e i) T) \u2192\n          (\u2200 (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) \u2192\n            \u2200 (lead r : \u03b9 \u2192 Real),\n              (\u2200 (i : \u03b9),\n                  SetLike.instMembership.mem W i \u2192\n                    Real.instLE.le (lead i) (instHAdd.hAdd (Pool.P0154.isum f (s i) (e i)) (r i))) \u2192\n                Real.instLE.le (W.sum fun i => lead i)\n                  (instHAdd.hAdd\n                    (instHAdd.hAdd\n                      (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))\n                        (instHMul.hMul (instHMul.hMul S \u03c1\u2080) (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))\n                      (instHMul.hMul S (Pool.P0154.isum v 0 T)))\n                    (W.sum fun i => r i))",
+  "stmt_deps": [
+   "Pool.P0154.mult",
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "2797145131",
+  "value_hash": "4139255204"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.isum_succ",
+  "external_refs": 36,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.isum_split",
+   "Pool.P0154.isum"
+  ],
+  "statement": "\u2200 (f : Nat \u2192 Real) {a b : Nat},\n  instLENat.le a b \u2192 Eq (Pool.P0154.isum f a (instHAdd.hAdd b 1)) (instHAdd.hAdd (Pool.P0154.isum f a b) (f b))",
+  "stmt_deps": [
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "2061736779",
+  "value_hash": "2996092861"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.chg",
+  "external_refs": 16,
+  "kind": "def",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [],
+  "statement": "(Nat \u2192 Real) \u2192 Nat \u2192 Nat",
+  "stmt_deps": [],
+  "type_hash": "434296138",
+  "value_hash": "488657907"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.pieces_aux",
+  "external_refs": 336,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.isum_split",
+   "Pool.P0154.isum_succ",
+   "Pool.P0154.chg",
+   "Pool.P0154.isum",
+   "Pool.P0154.isum_nonneg"
+  ],
+  "statement": "\u2200 (f v : Nat \u2192 Real) (\u03c1\u2080 S : Real) (Tm : Nat),\n  (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192\n    Real.instLE.le 0 \u03c1\u2080 \u2192\n      (\u2200 (a b : Nat),\n          instLENat.le a b \u2192\n            instLENat.le b Tm \u2192\n              Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd \u03c1\u2080 (Pool.P0154.isum v a b))) \u2192\n        \u2200 (h : Nat \u2192 Real),\n          (\u2200 (u : Nat), Real.instLE.le 0 (h u)) \u2192\n            (\u2200 (u : Nat), Real.instLE.le (h u) S) \u2192\n              \u2200 (T : Nat),\n                instLENat.le 1 T \u2192\n                  instLENat.le T Tm \u2192\n                    Exists fun a =>\n                      And (instLTNat.lt a T)\n                        (And (\u2200 (u : Nat), instLENat.le a u \u2192 instLTNat.lt u T \u2192 Eq (h u) (h a))\n                          (Real.instLE.le ((Finset.range T).sum fun u => instHMul.hMul (h u) (Real.instNeg.neg (f u)))\n                            (instHAdd.hAdd\n                              (instHAdd.hAdd (instHMul.hMul (instHMul.hMul S \u03c1\u2080) (Pool.P0154.chg h T).cast)\n                                (instHMul.hMul S (Pool.P0154.isum v 0 a)))\n                              (instHMul.hMul (h a) (Real.instNeg.neg (Pool.P0154.isum f a T))))))",
+  "stmt_deps": [
+   "Pool.P0154.chg",
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "3055892589",
+  "value_hash": "1989194690"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.abel",
+  "external_refs": 210,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.isum_succ",
+   "Pool.P0154.isum"
+  ],
+  "statement": "\u2200 (x g : Nat \u2192 Real) (s D : Nat),\n  instLTNat.lt s D \u2192\n    Eq ((Finset.Ico s D).sum fun t => instHMul.hMul (x t) (g t))\n      (instHSub.hSub (instHMul.hMul (x (instHSub.hSub D 1)) (Pool.P0154.isum g s D))\n        ((Finset.Ico (instHAdd.hAdd s 1) D).sum fun t =>\n          instHMul.hMul (instHSub.hSub (x t) (x (instHSub.hSub t 1))) (Pool.P0154.isum g s t)))",
+  "stmt_deps": [
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "4047918117",
+  "value_hash": "1827477518"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.isum_split",
+  "external_refs": 22,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.isum"
+  ],
+  "statement": "\u2200 (f : Nat \u2192 Real) {a b c : Nat},\n  instLENat.le a b \u2192\n    instLENat.le b c \u2192 Eq (Pool.P0154.isum f a c) (instHAdd.hAdd (Pool.P0154.isum f a b) (Pool.P0154.isum f b c))",
+  "stmt_deps": [
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "1540019412",
+  "value_hash": "3054815074"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.pieces",
+  "external_refs": 263,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.isum_split",
+   "Pool.P0154.chg",
+   "Pool.P0154.isum",
+   "Pool.P0154.pieces_aux",
+   "Pool.P0154.isum_nonneg"
+  ],
+  "statement": "\u2200 (f v : Nat \u2192 Real) (\u03c1\u2080 S : Real) (T : Nat),\n  (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192\n    Real.instLE.le 0 \u03c1\u2080 \u2192\n      (\u2200 (a b : Nat),\n          instLENat.le a b \u2192\n            instLENat.le b T \u2192\n              Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd \u03c1\u2080 (Pool.P0154.isum v a b))) \u2192\n        \u2200 (h : Nat \u2192 Real),\n          (\u2200 (u : Nat), Real.instLE.le 0 (h u)) \u2192\n            (\u2200 (u : Nat), Real.instLE.le (h u) S) \u2192\n              Real.instLE.le ((Finset.range T).sum fun u => instHMul.hMul (h u) (Real.instNeg.neg (f u)))\n                (instHAdd.hAdd (instHMul.hMul (instHMul.hMul S \u03c1\u2080) (instHAdd.hAdd (Pool.P0154.chg h T).cast 1))\n                  (instHMul.hMul S (Pool.P0154.isum v 0 T)))",
+  "stmt_deps": [
+   "Pool.P0154.chg",
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "3605105718",
+  "value_hash": "558597889"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.lead_le",
+  "external_refs": 125,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.isum"
+  ],
+  "statement": "\u2200 (b a \u2113 : Nat \u2192 Real) (\u03c4 t : Nat) (r : Real),\n  Real.instLE.le (Pool.P0154.isum a \u03c4 t) (instHAdd.hAdd (Pool.P0154.isum \u2113 \u03c4 t) r) \u2192\n    Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum (fun u => instHSub.hSub (\u2113 u) (b u)) \u03c4 t))\n      (instHAdd.hAdd (Pool.P0154.isum (fun u => instHSub.hSub (b u) (a u)) \u03c4 t) r)",
+  "stmt_deps": [
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "1171030621",
+  "value_hash": "1700098393"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ],
+  "const": "Pool.P0154.mult",
+  "external_refs": 12,
+  "kind": "def",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [],
+  "statement": "{\u03b9 : Type u_1} \u2192 Finset \u03b9 \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 Nat",
+  "stmt_deps": [],
+  "type_hash": "3649187444",
+  "value_hash": "3017853996"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.isum",
+  "external_refs": 7,
+  "kind": "def",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [],
+  "statement": "(Nat \u2192 Real) \u2192 Nat \u2192 Nat \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "601098306",
+  "value_hash": "3094579125"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.isum_nonneg",
+  "external_refs": 19,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [],
+  "statement": "\u2200 (v : Nat \u2192 Real), (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192 \u2200 (a b : Nat), Real.instLE.le 0 (Pool.P0154.isum v a b)",
+  "stmt_deps": [
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "759549516",
+  "value_hash": "2169153590"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.windows",
+  "external_refs": 187,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.pieces",
+   "Pool.P0154.chg_le",
+   "Pool.P0154.sum_windows_eq",
+   "Pool.P0154.chg",
+   "Pool.P0154.mult",
+   "Pool.P0154.isum"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} (W : Finset \u03b9) (s e : \u03b9 \u2192 Nat) (f v : Nat \u2192 Real) (\u03c1\u2080 S : Real) (T : Nat),\n  (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192\n    Real.instLE.le 0 \u03c1\u2080 \u2192\n      (\u2200 (a b : Nat),\n          instLENat.le a b \u2192\n            instLENat.le b T \u2192\n              Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b)) (instHAdd.hAdd \u03c1\u2080 (Pool.P0154.isum v a b))) \u2192\n        (\u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLENat.le (e i) T) \u2192\n          (\u2200 (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) \u2192\n            Real.instLE.le (W.sum fun i => Pool.P0154.isum f (s i) (e i))\n              (instHAdd.hAdd\n                (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))\n                  (instHMul.hMul (instHMul.hMul S \u03c1\u2080) (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))\n                (instHMul.hMul S (Pool.P0154.isum v 0 T)))",
+  "stmt_deps": [
+   "Pool.P0154.mult",
+   "Pool.P0154.isum"
+  ],
+  "type_hash": "4236050088",
+  "value_hash": "2105785418"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.mult_eq_zero",
+  "external_refs": 80,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.mult"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} (W : Finset \u03b9) (s e : \u03b9 \u2192 Nat) (T : Nat),\n  (\u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLENat.le (e i) T) \u2192\n    \u2200 (u : Nat), instLENat.le T u \u2192 Eq (Pool.P0154.mult W s e u) 0",
+  "stmt_deps": [
+   "Pool.P0154.mult"
+  ],
+  "type_hash": "1712123844",
+  "value_hash": "1411717458"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0154.chg_le",
+  "external_refs": 180,
+  "kind": "theorem",
+  "module": "Pool.P0154.Credit",
+  "proof_deps": [
+   "Pool.P0154.chg",
+   "Pool.P0154.mult"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} (W : Finset \u03b9) (s e : \u03b9 \u2192 Nat) (S : Real) (T : Nat),\n  instLENat.le (Pool.P0154.chg (fun u => instHSub.hSub S (Pool.P0154.mult W s e u).cast) T) (instHMul.hMul 2 W.card)",
+  "stmt_deps": [
+   "Pool.P0154.chg",
+   "Pool.P0154.mult"
+  ],
+  "type_hash": "996963325",
+  "value_hash": "2527451211"
+ }
+]

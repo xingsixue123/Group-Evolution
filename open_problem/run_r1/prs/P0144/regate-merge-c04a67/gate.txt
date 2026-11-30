@@ -1,0 +1,103 @@
+=== Gate report for P0144 (pool HEAD 3f6953383b; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: AnyBase.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (22; statements printed without notations; axioms walked):
+  [theorem] Pool.P0144.card_le_two_rpow   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) {b : Real},
+        Real.instLE.le M.memBits b → Real.instLE.le (Fintype.card M.State).cast (instHPow.hPow 2 b)
+  [def] Pool.P0144.SubBaseRate   axioms: propext, Quot.sound, Classical.choice
+      Prop
+  [def] Pool.P0144.rate   axioms: propext, Quot.sound, Classical.choice
+      Real → Real → Real
+  [theorem] Pool.P0144.anyM_regret_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (F : Pool.P0001.Family) (C' : Real) (k' : Nat),
+        (Pool.P0001.RegretBound F fun n T =>
+            instHMul.hMul (instHMul.hMul C' (Pool.P0144.rate n.cast T.cast))
+              (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k')) →
+          ∀ (n T : Nat) (hn : instLENat.le 1 n),
+            instLENat.le n T →
+              ∀ (ℓ : Pool.P0001.LossSeq n) (m : Nat),
+                instLENat.le m T →
+                  Real.instLE.le (Pool.P0001.regret (Pool.P0144.anyM F n T hn) ℓ m)
+                    (instHMul.hMul (instHAdd.hAdd (Nat.log 2 T).cast 1)
+                      (instHAdd.hAdd
+                        (instHMul.hMul (instHMul.hMul (Real.instMax.max C' 0) (Pool.P0144.rate n.cast m.cast))
+                          (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k'))
+                        n.cast))
+  [theorem] Pool.P0144.regret_padZ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) {m H : Nat},
+        instLENat.le m H → Eq (Pool.P0001.regret M ℓ m) (Pool.P0001.regret M (Pool.P0144.padZ ℓ m) H)
+  [theorem] Pool.P0144.rate_mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n a b : Real},
+        Real.instLE.le 0 n →
+          Real.instLE.le 0 a → Real.instLE.le a b → Real.instLE.le (Pool.P0144.rate n a) (Pool.P0144.rate n b)
+  [theorem] Pool.P0144.regret_zero_seq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat), Eq (Pool.P0001.regret M (fun x x_1 => Bool.false) T) 0
+  [def] Pool.P0144.anyM   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0001.Family → (n : Nat) → Nat → instLENat.le 1 n → Pool.P0001.Machine n
+  [def] Pool.P0144.padZ   axioms: none
+      {n : Nat} → Pool.P0001.LossSeq n → Nat → Pool.P0001.LossSeq n
+  [theorem] Pool.P0144.cumLoss_padZ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (ℓ : Pool.P0001.LossSeq n) {m H : Nat},
+        instLENat.le m H → ∀ (i : Fin n), Eq (Pool.P0001.cumLoss (Pool.P0144.padZ ℓ m) H i) (Pool.P0001.cumLoss ℓ m i)
+  [def] Pool.P0144.epM   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0001.Family → (n : Nat) → instLENat.le 1 n → Nat → Pool.P0001.Machine n
+  [theorem] Pool.P0144.anyM_memBits_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (F : Pool.P0001.Family) (C : Real) (k : Nat),
+        Pool.P0001.MemoryBound F C k →
+          ∀ (n T : Nat) (hn : instLENat.le 1 n),
+            instLENat.le n T →
+              Real.instLE.le (Pool.P0144.anyM F n T hn).memBits
+                (instHAdd.hAdd
+                  (instHAdd.hAdd (Real.logb 2 (instHAdd.hAdd (Nat.log 2 T).cast 1))
+                    (instHMul.hMul (Real.instMax.max C 0) (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k)))
+                  (Real.logb 2 (instHAdd.hAdd T.cast 1)))
+  [theorem] Pool.P0144.subBaseRate   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0144.SubBaseRate
+  [theorem] Pool.P0144.anyM_isHomogeneous   axioms: propext, Quot.sound, Classical.choice
+      ∀ (F : Pool.P0001.Family) (n T : Nat) (hn : instLENat.le 1 n), (Pool.P0144.anyM F n T hn).IsHomogeneous
+  [theorem] Pool.P0144.rate_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n m : Real}, Real.instLE.le 0 n → Real.instLE.le 0 m → Real.instLE.le 0 (Pool.P0144.rate n m)
+  [theorem] Pool.P0144.natLog_add_one_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat),
+        instLENat.le 1 n →
+          instLENat.le n T →
+            Real.instLE.le (instHAdd.hAdd (Nat.log 2 T).cast 1)
+              (instHMul.hMul 2 (instHAdd.hAdd (Real.log (instHMul.hMul n.cast T.cast)) 1))
+  [theorem] Pool.P0144.rate_concave   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Real}, Real.instLE.le 0 n → ConcaveOn Real (Set.Ici 0) (Pool.P0144.rate n)
+  [theorem] Pool.P0144.logb_succ_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat),
+        instLENat.le 1 n →
+          instLENat.le n T →
+            Real.instLE.le (Real.logb 2 (instHAdd.hAdd T.cast 1))
+              (instHMul.hMul 2 (instHAdd.hAdd (Real.log (instHMul.hMul n.cast T.cast)) 1))
+  [theorem] Pool.P0144.expLoss_padZ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (m t : Nat),
+        Eq (M.expLoss (Pool.P0144.padZ ℓ m) t) (ite (instLTNat.lt t m) (M.expLoss ℓ t) 0)
+  [theorem] Pool.P0144.sub_anyM_regret_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (F : Pool.P0001.Family) (C' : Real) (k' : Nat),
+        (Pool.P0001.RegretBound F fun n T =>
+            instHMul.hMul (instHMul.hMul C' (Pool.P0144.rate n.cast T.cast))
+              (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k')) →
+          ∀ (n T : Nat) (hn : instLENat.le 1 n),
+            instLENat.le n T →
+              ∀ {γ : Real} (hγ : Real.instLT.lt 0 γ) (h1 : Real.instLE.le γ 1) (ℓ : Pool.P0001.LossSeq n),
+                Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub (Pool.P0144.anyM F n T hn) γ ⋯ h1) ℓ T)
+                  (instHMul.hMul (instHDiv.hDiv 1 γ)
+                    (instHMul.hMul (instHAdd.hAdd (Nat.log 2 T).cast 1)
+                      (instHAdd.hAdd
+                        (instHMul.hMul
+                          (instHMul.hMul (Real.instMax.max C' 0) (Pool.P0144.rate n.cast (instHMul.hMul γ T.cast)))
+                          (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k'))
+                        n.cast)))
+  [theorem] Pool.P0144.regret_prefix_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) {H : Nat} {b : Real},
+        (∀ (ℓ : Pool.P0001.LossSeq n), Real.instLE.le (Pool.P0001.regret M ℓ H) b) →
+          ∀ (ℓ : Pool.P0001.LossSeq n) {m : Nat}, instLENat.le m H → Real.instLE.le (Pool.P0001.regret M ℓ m) b
+  [theorem] Pool.P0144.logb_two_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat),
+        instLENat.le 1 n →
+          instLENat.le n T → Real.instLE.le (Real.logb 2 T.cast) (instHMul.hMul 2 (Real.log (instHMul.hMul n.cast T.cast)))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

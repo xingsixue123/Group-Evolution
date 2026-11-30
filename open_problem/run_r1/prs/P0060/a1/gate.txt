@@ -1,0 +1,59 @@
+=== Gate report for P0060 (pool HEAD 0acb84dc8c; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: HedgeLower.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (7; statements printed without notations; axioms walked):
+  [theorem] Pool.P0060.log_weight_succ_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (c : Nat → ι → Real) (t : Nat),
+            Real.instLE.le
+              (instHSub.hSub (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q η c t j))
+                (instHMul.hMul η (Pool.P0060.hedgeLoss q η c t)))
+              (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q η c (instHAdd.hAdd t 1) j))
+  [theorem] Pool.P0060.cum_le_hedge_of_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            ∀ (c : Nat → ι → Real) (T : Nat) (m : Real),
+              (∀ (i : ι), Real.instLE.le m (Pool.P0009.cum c T i)) →
+                Real.instLE.le m ((Finset.range T).sum fun t => Pool.P0060.hedgeLoss q η c t)
+  [def] Pool.P0060.hedgeLoss   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → Real → (Nat → ι → Real) → Nat → Real
+  [theorem] Pool.P0060.restart_sum_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {η : Real} (K : Nat) (κ : Nat → Type u_2) [inst : (k : Nat) → Fintype (κ k)] [∀ (k : Nat), Nonempty (κ k)]
+        (qk : (k : Nat) → κ k → Real),
+        (∀ (k : Nat) (i : κ k), Real.instLT.lt 0 (qk k i)) →
+          Real.instLT.lt 0 η →
+            ∀ (ck : (k : Nat) → Nat → κ k → Real) (len : Nat → Nat),
+              Exists fun choice =>
+                Real.instLE.le ((Finset.range K).sum fun k => Pool.P0009.cum (ck k) (len k) (choice k))
+                  ((Finset.range K).sum fun k => (Finset.range (len k)).sum fun s => Pool.P0060.hedgeLoss (qk k) η (ck k) s)
+  [theorem] Pool.P0060.mix_le_hedge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            ∀ (c : Nat → ι → Real) (T : Nat),
+              Real.instLE.le
+                (instHDiv.hDiv
+                  (Real.instNeg.neg
+                    (instHSub.hSub (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q η c T j))
+                      (Real.log (Finset.univ.sum fun j => q j))))
+                  η)
+                ((Finset.range T).sum fun t => Pool.P0060.hedgeLoss q η c t)
+  [theorem] Pool.P0060.min_cum_le_hedge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            ∀ (c : Nat → ι → Real) (T : Nat),
+              Exists fun i =>
+                Real.instLE.le (Pool.P0009.cum c T i) ((Finset.range T).sum fun t => Pool.P0060.hedgeLoss q η c t)
+  [theorem] Pool.P0060.behind_hedge_imp_behind_min   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            ∀ (c : Nat → ι → Real) (T : Nat) (x : ι) (θ : Real),
+              Real.instLT.lt (instHAdd.hAdd ((Finset.range T).sum fun t => Pool.P0060.hedgeLoss q η c t) θ)
+                  (Pool.P0009.cum c T x) →
+                Exists fun i => Real.instLT.lt (instHAdd.hAdd (Pool.P0009.cum c T i) θ) (Pool.P0009.cum c T x)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

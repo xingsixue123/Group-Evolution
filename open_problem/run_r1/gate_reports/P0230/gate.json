@@ -1,0 +1,2451 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 39194,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Core.lean",
+  "Corr.lean",
+  "PR.md",
+  "Tests.lean",
+  "Twin.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "bde5c3f034710dcbc440e773686a2026826c97417cb82f4973ec2c862fd4abaa",
+ "head": "be6da42ee725b9480360ed3e65a5fc9ba67cd8e1",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0225",
+   "P0212",
+   "P0102",
+   "P0089",
+   "P0134",
+   "P0179",
+   "P0019"
+  ],
+  "tags": [
+   "learner",
+   "finite-state",
+   "design-z",
+   "hedge",
+   "upper-bound"
+  ],
+  "title": "An integer twin of P0225's self-rounding ALG (abstract, still unbounded numbers): state = learner time, grid index kL, last present experts and per level (integer IX loss since wake, kL at wake); its marginal EQUALS the ALG's marginal and its integer IX losses are G \u00d7 the ALG's, and one exploitation round preserves the correspondence, given that new active copies were never present before and learner time < 2^L; no finite type, no process, no memory bound yet",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.scale_eq",
+   "external_refs": 116,
+   "kind": "theorem",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0102.cs",
+    "Pool.P0089.specLoss",
+    "Pool.P0230.cR"
+   ],
+   "statement": "\u2200 {\u03ba : Type} [Fintype \u03ba] [DecidableEq \u03ba] (L : Nat) (b : Nat \u2192 \u03ba \u2192 Nat) (G : Nat) (\u03b7 : Real),\n  instLTNat.lt 0 G \u2192\n    \u2200 (t : Nat) (i : Pool.P0089.Spec \u03ba L),\n      Eq (instHMul.hMul \u03b7 (Pool.P0089.specLoss (Pool.P0230.cR b G) t i))\n        (instHMul.hMul (instHDiv.hDiv \u03b7 G.cast) (Pool.P0102.cs L b t i))",
+   "stmt_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0102.cs",
+    "Pool.P0089.specLoss",
+    "Pool.P0230.cR"
+   ],
+   "type_hash": "583940988",
+   "value_hash": "2186083531"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.lwr",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [],
+   "statement": "{\u03ba : Type} \u2192\n  [DecidableEq \u03ba] \u2192 Nat \u2192 (Nat \u2192 Finset \u03ba) \u2192 (Nat \u2192 \u03ba \u2192 Nat) \u2192 Nat \u2192 Real \u2192 Real \u2192 Nat \u2192 \u03ba \u2192 Nat \u2192 Prod Nat Nat",
+   "stmt_deps": [
+    "Pool.P0102.stS"
+   ],
+   "type_hash": "2655239083",
+   "value_hash": "3009743264"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.cR",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [],
+   "statement": "{\u03ba : Type} \u2192 (Nat \u2192 \u03ba \u2192 Nat) \u2192 Nat \u2192 Nat \u2192 \u03ba \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1814226329",
+   "value_hash": "1936153988"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.kLr.congr_simp",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [
+    "Pool.P0230.kLr"
+   ],
+   "statement": "\u2200 {\u03ba : Type} {inst : DecidableEq \u03ba} [inst_1 : DecidableEq \u03ba] (L L_1 : Nat),\n  Eq L L_1 \u2192\n    \u2200 (pr pr_1 : Nat \u2192 Finset \u03ba),\n      Eq pr pr_1 \u2192\n        \u2200 (b b_1 : Nat \u2192 \u03ba \u2192 Nat),\n          Eq b b_1 \u2192\n            \u2200 (G G_1 : Nat),\n              Eq G G_1 \u2192\n                \u2200 (\u03b7 \u03b7_1 : Real),\n                  Eq \u03b7 \u03b7_1 \u2192\n                    \u2200 (\u03b5 \u03b5_1 : Real),\n                      Eq \u03b5 \u03b5_1 \u2192\n                        \u2200 (u u_1 : Nat),\n                          Eq u u_1 \u2192 Eq (Pool.P0230.kLr L pr b G \u03b7 \u03b5 u) (Pool.P0230.kLr L_1 pr_1 b_1 G_1 \u03b7_1 \u03b5_1 u_1)",
+   "stmt_deps": [
+    "Pool.P0230.kLr"
+   ],
+   "type_hash": "3325107650",
+   "value_hash": "1768309015"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.stS_congr",
+   "external_refs": 128,
+   "kind": "theorem",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [
+    "Pool.P0102.mA'",
+    "Pool.P0102.mw",
+    "Pool.P0102.mA",
+    "Pool.P0102.stS",
+    "Pool.P0102.inc"
+   ],
+   "statement": "\u2200 {\u03ba : Type} [Fintype \u03ba] [inst : DecidableEq \u03ba] {L : Nat} {pr pr' : Nat \u2192 Finset \u03ba} {b b' : Nat \u2192 \u03ba \u2192 Nat} (\u03b7 \u03b5 : Real)\n  (u : Nat),\n  (\u2200 (s : Nat), instLTNat.lt s u \u2192 And (Eq (pr s) (pr' s)) (Eq (b s) (b' s))) \u2192\n    Eq (Pool.P0102.stS L pr b \u03b7 \u03b5 u) (Pool.P0102.stS L pr' b' \u03b7 \u03b5 u)",
+   "stmt_deps": [
+    "Pool.P0102.stS"
+   ],
+   "type_hash": "1781224202",
+   "value_hash": "2833377672"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.kLr",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [],
+   "statement": "{\u03ba : Type} \u2192 [DecidableEq \u03ba] \u2192 Nat \u2192 (Nat \u2192 Finset \u03ba) \u2192 (Nat \u2192 \u03ba \u2192 Nat) \u2192 Nat \u2192 Real \u2192 Real \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0102.stS"
+   ],
+   "type_hash": "2966761816",
+   "value_hash": "3457791008"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.selfRound_eq",
+   "external_refs": 183,
+   "kind": "theorem",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [
+    "Pool.P0102.Rec",
+    "Pool.P0102.sum_awake",
+    "Pool.P0102.pw_eq_mw",
+    "Pool.P0230.lwr",
+    "Pool.P0089.Spec",
+    "Pool.P0102.cs",
+    "Pool.P0230.pw_scale",
+    "Pool.P0102.mA'",
+    "Pool.P0102.mw",
+    "Pool.P0134.pw_congr",
+    "Pool.P0225.logFac",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0102.rec_stS",
+    "Pool.P0230.kLr",
+    "Pool.P0102.spc",
+    "Pool.P0019.awakeMass",
+    "Pool.P0102.mA",
+    "Pool.P0102.stS",
+    "Pool.P0102.rho",
+    "Pool.P0102.inc",
+    "Pool.P0230.cR",
+    "Pool.P0019.expMass",
+    "Pool.P0102.aw",
+    "Pool.P0230.scale_eq"
+   ],
+   "statement": "\u2200 {\u03ba : Type} [inst : Fintype \u03ba] [inst_1 : DecidableEq \u03ba] {L : Nat} {pr : Nat \u2192 Finset \u03ba} {b : Nat \u2192 \u03ba \u2192 Nat} {G : Nat}\n  {\u03b7 \u03b5 : Real},\n  instLTNat.lt 0 G \u2192\n    (\u2200 (u : Nat) (f : \u03ba),\n        SetLike.instMembership.mem (pr (instHAdd.hAdd u 1)) f \u2192\n          Not (SetLike.instMembership.mem (pr u) f) \u2192\n            \u2200 (u' : Nat), instLENat.le u' u \u2192 Not (SetLike.instMembership.mem (pr u') f)) \u2192\n      \u2200 (\u03c1 : Nat \u2192 Real) (K : Nat),\n        instLENat.le K (instHPow.hPow 2 L) \u2192\n          (\u2200 (t : Nat),\n              instLTNat.lt t K \u2192\n                Eq (\u03c1 t)\n                  (Pool.P0225.selfRho \u03b5\n                    (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L pr) (Pool.P0089.specLoss (Pool.P0230.cR b G)) \u03c1 t)\n                    (Pool.P0102.aw L pr t) \u03b7 (Pool.P0089.specLoss (Pool.P0230.cR b G) t))) \u2192\n            \u2200 (t : Nat),\n              instLTNat.lt t K \u2192\n                Eq (\u03c1 t)\n                  (Pool.P0102.rho L pr b (instHDiv.hDiv \u03b7 G.cast) \u03b5 (Pool.P0230.kLr L pr b G \u03b7 \u03b5)\n                    (Pool.P0230.lwr L pr b G \u03b7 \u03b5) t)",
+   "stmt_deps": [
+    "Pool.P0230.lwr",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.kLr",
+    "Pool.P0102.rho",
+    "Pool.P0230.cR",
+    "Pool.P0102.aw"
+   ],
+   "type_hash": "2837525680",
+   "value_hash": "1454167391"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.pw_scale",
+   "external_refs": 59,
+   "kind": "theorem",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [
+    "Pool.P0089.pw",
+    "Pool.P0019.awakeMass",
+    "Pool.P0019.expMass"
+   ],
+   "statement": "\u2200 {\u03ba : Type} [inst : Fintype \u03ba] (q : \u03ba \u2192 Real) {\u03b7 \u03b7' : Real} (aw : Nat \u2192 \u03ba \u2192 Bool) {c c' : Nat \u2192 \u03ba \u2192 Real}\n  (\u03c1 : Nat \u2192 Real),\n  (\u2200 (t : Nat) (i : \u03ba), Eq (instHMul.hMul \u03b7 (c t i)) (instHMul.hMul \u03b7' (c' t i))) \u2192\n    \u2200 (t : Nat), Eq (Pool.P0089.pw q \u03b7 aw c \u03c1 t) (Pool.P0089.pw q \u03b7' aw c' \u03c1 t)",
+   "stmt_deps": [
+    "Pool.P0089.pw"
+   ],
+   "type_hash": "2706980414",
+   "value_hash": "2054510511"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.selfRound_pw",
+   "external_refs": 99,
+   "kind": "theorem",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [
+    "Pool.P0102.Rec",
+    "Pool.P0102.pw_eq_mw",
+    "Pool.P0230.lwr",
+    "Pool.P0089.Spec",
+    "Pool.P0230.selfRound_eq",
+    "Pool.P0102.cs",
+    "Pool.P0230.pw_scale",
+    "Pool.P0102.mw",
+    "Pool.P0134.pw_congr",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0102.rec_stS",
+    "Pool.P0230.kLr",
+    "Pool.P0102.spc",
+    "Pool.P0102.stS",
+    "Pool.P0102.rho",
+    "Pool.P0230.cR",
+    "Pool.P0102.aw",
+    "Pool.P0230.scale_eq"
+   ],
+   "statement": "\u2200 {\u03ba : Type} [inst : Fintype \u03ba] [inst_1 : DecidableEq \u03ba] {L : Nat} {pr : Nat \u2192 Finset \u03ba} {b : Nat \u2192 \u03ba \u2192 Nat} {G : Nat}\n  {\u03b7 \u03b5 : Real},\n  instLTNat.lt 0 G \u2192\n    (\u2200 (u : Nat) (f : \u03ba),\n        SetLike.instMembership.mem (pr (instHAdd.hAdd u 1)) f \u2192\n          Not (SetLike.instMembership.mem (pr u) f) \u2192\n            \u2200 (u' : Nat), instLENat.le u' u \u2192 Not (SetLike.instMembership.mem (pr u') f)) \u2192\n      \u2200 (\u03c1 : Nat \u2192 Real) (K : Nat),\n        instLENat.le K (instHPow.hPow 2 L) \u2192\n          (\u2200 (t : Nat),\n              instLTNat.lt t K \u2192\n                Eq (\u03c1 t)\n                  (Pool.P0225.selfRho \u03b5\n                    (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L pr) (Pool.P0089.specLoss (Pool.P0230.cR b G)) \u03c1 t)\n                    (Pool.P0102.aw L pr t) \u03b7 (Pool.P0089.specLoss (Pool.P0230.cR b G) t))) \u2192\n            \u2200 (t : Nat),\n              instLENat.le t K \u2192\n                \u2200 (htL : instLTNat.lt t (instHPow.hPow 2 L)) (f : \u03ba),\n                  SetLike.instMembership.mem (pr t) f \u2192\n                    \u2200 (\u2113 : Fin (instHAdd.hAdd L 1)),\n                      Eq\n                        (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L pr) (Pool.P0089.specLoss (Pool.P0230.cR b G)) \u03c1 t\n                          (Pool.P0102.spc htL f \u2113))\n                        (Pool.P0102.mw (instHDiv.hDiv \u03b7 G.cast) \u03b5 (Pool.P0230.kLr L pr b G \u03b7 \u03b5)\n                          (Pool.P0230.lwr L pr b G \u03b7 \u03b5) t f \u2113.val)",
+   "stmt_deps": [
+    "Pool.P0230.lwr",
+    "Pool.P0089.Spec",
+    "Pool.P0102.mw",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.kLr",
+    "Pool.P0102.spc",
+    "Pool.P0230.cR",
+    "Pool.P0102.aw"
+   ],
+   "type_hash": "2216180357",
+   "value_hash": "2507126525"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.selfRound_awakeMass",
+   "external_refs": 51,
+   "kind": "theorem",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [
+    "Pool.P0102.sum_awake",
+    "Pool.P0230.lwr",
+    "Pool.P0089.Spec",
+    "Pool.P0102.mw",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0230.selfRound_pw",
+    "Pool.P0089.pw",
+    "Pool.P0230.kLr",
+    "Pool.P0102.spc",
+    "Pool.P0019.awakeMass",
+    "Pool.P0102.mA",
+    "Pool.P0230.cR",
+    "Pool.P0102.aw"
+   ],
+   "statement": "\u2200 {\u03ba : Type} [inst : Fintype \u03ba] [inst_1 : DecidableEq \u03ba] {L : Nat} {pr : Nat \u2192 Finset \u03ba} {b : Nat \u2192 \u03ba \u2192 Nat} {G : Nat}\n  {\u03b7 \u03b5 : Real},\n  instLTNat.lt 0 G \u2192\n    (\u2200 (u : Nat) (f : \u03ba),\n        SetLike.instMembership.mem (pr (instHAdd.hAdd u 1)) f \u2192\n          Not (SetLike.instMembership.mem (pr u) f) \u2192\n            \u2200 (u' : Nat), instLENat.le u' u \u2192 Not (SetLike.instMembership.mem (pr u') f)) \u2192\n      \u2200 (\u03c1 : Nat \u2192 Real) (K : Nat),\n        instLENat.le K (instHPow.hPow 2 L) \u2192\n          (\u2200 (t : Nat),\n              instLTNat.lt t K \u2192\n                Eq (\u03c1 t)\n                  (Pool.P0225.selfRho \u03b5\n                    (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L pr) (Pool.P0089.specLoss (Pool.P0230.cR b G)) \u03c1 t)\n                    (Pool.P0102.aw L pr t) \u03b7 (Pool.P0089.specLoss (Pool.P0230.cR b G) t))) \u2192\n            \u2200 (t : Nat),\n              instLENat.le t K \u2192\n                instLTNat.lt t (instHPow.hPow 2 L) \u2192\n                  Eq\n                    (Pool.P0019.awakeMass\n                      (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L pr) (Pool.P0089.specLoss (Pool.P0230.cR b G)) \u03c1 t)\n                      (Pool.P0102.aw L pr t))\n                    (Pool.P0102.mA L pr (instHDiv.hDiv \u03b7 G.cast) \u03b5 (Pool.P0230.kLr L pr b G \u03b7 \u03b5)\n                      (Pool.P0230.lwr L pr b G \u03b7 \u03b5) t)",
+   "stmt_deps": [
+    "Pool.P0230.lwr",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.kLr",
+    "Pool.P0019.awakeMass",
+    "Pool.P0102.mA",
+    "Pool.P0230.cR",
+    "Pool.P0102.aw"
+   ],
+   "type_hash": "497094170",
+   "value_hash": "1547608116"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.lwr.congr_simp",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0230.Core",
+   "proof_deps": [
+    "Pool.P0230.lwr"
+   ],
+   "statement": "\u2200 {\u03ba : Type} {inst : DecidableEq \u03ba} [inst_1 : DecidableEq \u03ba] (L L_1 : Nat),\n  Eq L L_1 \u2192\n    \u2200 (pr pr_1 : Nat \u2192 Finset \u03ba),\n      Eq pr pr_1 \u2192\n        \u2200 (b b_1 : Nat \u2192 \u03ba \u2192 Nat),\n          Eq b b_1 \u2192\n            \u2200 (G G_1 : Nat),\n              Eq G G_1 \u2192\n                \u2200 (\u03b7 \u03b7_1 : Real),\n                  Eq \u03b7 \u03b7_1 \u2192\n                    \u2200 (\u03b5 \u03b5_1 : Real),\n                      Eq \u03b5 \u03b5_1 \u2192\n                        \u2200 (u u_1 : Nat),\n                          Eq u u_1 \u2192\n                            \u2200 (a a_1 : \u03ba),\n                              Eq a a_1 \u2192\n                                \u2200 (a_2 a_3 : Nat),\n                                  Eq a_2 a_3 \u2192\n                                    Eq (Pool.P0230.lwr L pr b G \u03b7 \u03b5 u a a_2)\n                                      (Pool.P0230.lwr L_1 pr_1 b_1 G_1 \u03b7_1 \u03b5_1 u_1 a_1 a_3)",
+   "stmt_deps": [
+    "Pool.P0230.lwr"
+   ],
+   "type_hash": "1247950212",
+   "value_hash": "823983503"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Inv.rec",
+   "external_refs": 37,
+   "kind": "recursor",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    {\u03b7 \u03b5 : Real} \u2192\n      {L G : Nat} \u2192\n        {\u03c3 : Pool.P0212.AState \u03b9} \u2192\n          {motive : Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192 Sort u} \u2192\n            ((grid :\n                  \u2200 (t : Nat),\n                    instLTNat.lt t \u03c3.k \u2192\n                      \u2200 (f : Option \u03b9), Eq (\u03c3.c t f) (instHDiv.hDiv (Pool.P0230.bH G \u03c3 t f).cast G.cast)) \u2192\n                (self :\n                    \u2200 (t : Nat),\n                      instLTNat.lt t \u03c3.k \u2192\n                        Eq (\u03c3.\u03c1 t)\n                          (Pool.P0225.selfRho \u03b5\n                            (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L (Pool.P0230.prH \u03c3))\n                              (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G)) \u03c3.\u03c1 t)\n                            (Pool.P0102.aw L (Pool.P0230.prH \u03c3) t) \u03b7\n                            (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G) t))) \u2192\n                  (ent :\n                      \u2200 (u : Nat),\n                        instLTNat.lt (instHAdd.hAdd u 1) \u03c3.k \u2192\n                          \u2200 (f : Option \u03b9),\n                            SetLike.instMembership.mem (Pool.P0230.prH \u03c3 (instHAdd.hAdd u 1)) f \u2192\n                              Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u) f) \u2192\n                                \u2200 (u' : Nat),\n                                  instLENat.le u' u \u2192 Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u') f)) \u2192\n                    motive \u22ef) \u2192\n              (t : Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0230.Inv.mk",
+    "Pool.P0212.AState.c",
+    "Pool.P0230.cR",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "type_hash": "1035460277",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.cR_bH_lt",
+   "external_refs": 30,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0212.AState.c",
+    "Pool.P0230.cR",
+    "Pool.P0230.Inv.grid"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat} {\u03c3 : Pool.P0212.AState \u03b9},\n  Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n    \u2200 {t : Nat},\n      instLTNat.lt t \u03c3.k \u2192 Eq (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G) t) (Pool.P0089.specLoss \u03c3.c t)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0212.AState.c",
+    "Pool.P0230.cR"
+   ],
+   "type_hash": "3577225777",
+   "value_hash": "212551131"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.prH_upd_lt",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0212.presOf",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0212.AState.pr",
+    "Pool.P0225.updAG",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L N G : Nat} {\u03b3 wE : Real}\n  {\u03c3 : Pool.P0212.AState \u03b9} {V : Finset \u03b9} {d : Fin N} {ch : Option \u03b9} {bit : Bool} {t : Nat},\n  instLTNat.lt t \u03c3.k \u2192\n    Eq (Pool.P0230.prH (Pool.P0225.updAG \u03b7 L N G \u03b3 wE (Pool.P0225.\u03c1Star \u03b7 L N G \u03b3 wE \u03b5) \u03c3 V d ch bit) t)\n      (Pool.P0230.prH \u03c3 t)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0225.updAG",
+    "Pool.P0230.prH"
+   ],
+   "type_hash": "533046012",
+   "value_hash": "484140280"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.bH_upd_lt",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.bH",
+    "Pool.P0212.AState.c",
+    "Pool.P0225.updAG",
+    "Pool.P0212.ixA"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L N G : Nat} {\u03b3 wE : Real}\n  {\u03c3 : Pool.P0212.AState \u03b9} {V : Finset \u03b9} {d : Fin N} {ch : Option \u03b9} {bit : Bool} {t : Nat},\n  instLTNat.lt t \u03c3.k \u2192\n    Eq (Pool.P0230.bH G (Pool.P0225.updAG \u03b7 L N G \u03b3 wE (Pool.P0225.\u03c1Star \u03b7 L N G \u03b3 wE \u03b5) \u03c3 V d ch bit) t)\n      (Pool.P0230.bH G \u03c3 t)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.bH",
+    "Pool.P0225.updAG"
+   ],
+   "type_hash": "4186165566",
+   "value_hash": "3575665367"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Rel",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 [DecidableEq \u03b9] \u2192 Real \u2192 Real \u2192 Nat \u2192 Nat \u2192 Pool.P0212.AState \u03b9 \u2192 Pool.P0230.TS \u03b9 \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.TS",
+    "Pool.P0230.lwr",
+    "Pool.P0230.TS.k",
+    "Pool.P0230.lwOf",
+    "Pool.P0230.bH",
+    "Pool.P0230.kLr",
+    "Pool.P0230.TS.kL",
+    "Pool.P0230.prH"
+   ],
+   "type_hash": "3821903050",
+   "value_hash": "594710256"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.floor_mul_div",
+   "external_refs": 120,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "\u2200 {G : Nat}, instLTNat.lt 0 G \u2192 \u2200 (m : Nat), Eq (Nat.floor (instHMul.hMul G.cast (instHDiv.hDiv m.cast G.cast))) m",
+   "stmt_deps": [],
+   "type_hash": "2070292536",
+   "value_hash": "3538974263"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.bT.congr_simp",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.bT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {inst_1 : DecidableEq \u03b9} [inst_2 : DecidableEq \u03b9] (\u03b7 \u03b7_1 : Real),\n  Eq \u03b7 \u03b7_1 \u2192\n    \u2200 (\u03b5 \u03b5_1 : Real),\n      Eq \u03b5 \u03b5_1 \u2192\n        \u2200 (L L_1 : Nat),\n          Eq L L_1 \u2192\n            \u2200 (N N_1 : Nat),\n              Eq N N_1 \u2192\n                \u2200 (G G_1 : Nat),\n                  Eq G G_1 \u2192\n                    \u2200 (\u03b3 \u03b3_1 : Real),\n                      Eq \u03b3 \u03b3_1 \u2192\n                        \u2200 (wE wE_1 : Real),\n                          Eq wE wE_1 \u2192\n                            \u2200 (\u03c4 \u03c4_1 : Pool.P0230.TS \u03b9),\n                              Eq \u03c4 \u03c4_1 \u2192\n                                \u2200 (V V_1 : Finset \u03b9),\n                                  Eq V V_1 \u2192\n                                    \u2200 (ch ch_1 : Option \u03b9),\n                                      Eq ch ch_1 \u2192\n                                        \u2200 (bit bit_1 : Bool),\n                                          Eq bit bit_1 \u2192\n                                            \u2200 (f f_1 : Option \u03b9),\n                                              Eq f f_1 \u2192\n                                                Eq (Pool.P0230.bT \u03b7 \u03b5 L N G \u03b3 wE \u03c4 V ch bit f)\n                                                  (Pool.P0230.bT \u03b7_1 \u03b5_1 L_1 N_1 G_1 \u03b3_1 wE_1 \u03c4_1 V_1 ch_1 bit_1 f_1)",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.bT"
+   ],
+   "type_hash": "199769434",
+   "value_hash": "2243714107"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.prH",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 Pool.P0212.AState \u03b9 \u2192 Nat \u2192 Finset (Option \u03b9)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.pr"
+   ],
+   "type_hash": "3071299005",
+   "value_hash": "2116944326"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.rel_upd",
+   "external_refs": 117,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.updT",
+    "Pool.P0230.Pk",
+    "Pool.P0230.TS",
+    "Pool.P0230.incT",
+    "Pool.P0230.lwr",
+    "Pool.P0230.TS.k",
+    "Pool.P0230.lwOf",
+    "Pool.P0230.bH_upd_k",
+    "Pool.P0230.prH_upd_lt",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0102.mA'",
+    "Pool.P0102.mw",
+    "Pool.P0102.stepS",
+    "Pool.P0230.prH_upd_k",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0230.stS_congr",
+    "Pool.P0230.kLr",
+    "Pool.P0102.mA",
+    "Pool.P0225.updAG",
+    "Pool.P0230.mwT",
+    "Pool.P0102.stS",
+    "Pool.P0102.inc",
+    "Pool.P0230.TS.kL",
+    "Pool.P0230.mAT",
+    "Pool.P0230.bH_upd_lt",
+    "Pool.P0230.bT",
+    "Pool.P0230.mA'T",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L N G : Nat} {\u03b3 wE : Real}\n  {\u03c3 : Pool.P0212.AState \u03b9} {\u03c4 : Pool.P0230.TS \u03b9} {V : Finset \u03b9} {d : Fin N} {ch : Option \u03b9} {bit : Bool},\n  instLTNat.lt 0 G \u2192\n    Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n      Pool.P0230.Rel \u03b7 \u03b5 L G \u03c3 \u03c4 \u2192\n        Pool.P0230.HentV \u03c3 V \u2192\n          instLTNat.lt \u03c3.k (instHPow.hPow 2 L) \u2192\n            Pool.P0230.Rel \u03b7 \u03b5 L G (Pool.P0225.updAG \u03b7 L N G \u03b3 wE (Pool.P0225.\u03c1Star \u03b7 L N G \u03b3 wE \u03b5) \u03c3 V d ch bit)\n              (Pool.P0230.updT \u03b7 \u03b5 L N G \u03b3 wE \u03c4 V ch bit)",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.updT",
+    "Pool.P0230.TS",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.Inv",
+    "Pool.P0225.updAG"
+   ],
+   "type_hash": "1275922696",
+   "value_hash": "1817294682"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.prX",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 [DecidableEq \u03b9] \u2192 Pool.P0212.AState \u03b9 \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset (Option \u03b9)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Pk",
+    "Pool.P0230.prH"
+   ],
+   "type_hash": "512281349",
+   "value_hash": "1743621803"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.inv_upd",
+   "external_refs": 158,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.Pk",
+    "Pool.P0230.TS",
+    "Pool.P0089.Spec",
+    "Pool.P0212.presOf",
+    "Pool.P0230.prH_upd_lt",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0134.pw_congr",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0230.prH_upd_k",
+    "Pool.P0089.pw",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0212.prAt",
+    "Pool.P0230.Inv.mk",
+    "Pool.P0225.ccS",
+    "Pool.P0230.Inv.self",
+    "Pool.P0212.AState.pr",
+    "Pool.P0225.awS",
+    "Pool.P0212.AState.c",
+    "Pool.P0230.c_upd_k",
+    "Pool.P0225.updAG",
+    "Pool.P0230.mem_Pk",
+    "Pool.P0230.cR",
+    "Pool.P0212.ixA",
+    "Pool.P0230.bH_upd_lt",
+    "Pool.P0230.Inv.ent",
+    "Pool.P0230.Inv.grid",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L N G : Nat} {\u03b3 wE : Real}\n  {\u03c3 : Pool.P0212.AState \u03b9} {\u03c4 : Pool.P0230.TS \u03b9} {V : Finset \u03b9} {d : Fin N} {ch : Option \u03b9} {bit : Bool},\n  instLTNat.lt 0 G \u2192\n    Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n      Pool.P0230.Rel \u03b7 \u03b5 L G \u03c3 \u03c4 \u2192\n        Pool.P0230.HentV \u03c3 V \u2192\n          instLTNat.lt \u03c3.k (instHPow.hPow 2 L) \u2192\n            Pool.P0230.Inv \u03b7 \u03b5 L G (Pool.P0225.updAG \u03b7 L N G \u03b3 wE (Pool.P0225.\u03c1Star \u03b7 L N G \u03b3 wE \u03b5) \u03c3 V d ch bit)",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.Inv",
+    "Pool.P0225.updAG"
+   ],
+   "type_hash": "3013371144",
+   "value_hash": "19998185"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.bH",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Nat \u2192 Pool.P0212.AState \u03b9 \u2192 Nat \u2192 Option \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.c"
+   ],
+   "type_hash": "1764208222",
+   "value_hash": "1003168389"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Inv.ent",
+   "external_refs": 18,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0230.Inv"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat} {\u03c3 : Pool.P0212.AState \u03b9},\n  Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n    \u2200 (u : Nat),\n      instLTNat.lt (instHAdd.hAdd u 1) \u03c3.k \u2192\n        \u2200 (f : Option \u03b9),\n          SetLike.instMembership.mem (Pool.P0230.prH \u03c3 (instHAdd.hAdd u 1)) f \u2192\n            Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u) f) \u2192\n              \u2200 (u' : Nat), instLENat.le u' u \u2192 Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u') f)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Inv",
+    "Pool.P0230.prH"
+   ],
+   "type_hash": "4263172973",
+   "value_hash": "3240454702"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.self_prX",
+   "external_refs": 86,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0134.pw_congr",
+    "Pool.P0089.specLoss",
+    "Pool.P0230.prX",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.aw_prX_lt",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0230.Inv.self",
+    "Pool.P0230.cR",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat} {\u03c3 : Pool.P0212.AState \u03b9}\n  {V : Finset \u03b9},\n  Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n    \u2200 (t : Nat),\n      instLTNat.lt t \u03c3.k \u2192\n        Eq (\u03c3.\u03c1 t)\n          (Pool.P0225.selfRho \u03b5\n            (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L (Pool.P0230.prX \u03c3 V))\n              (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G)) \u03c3.\u03c1 t)\n            (Pool.P0102.aw L (Pool.P0230.prX \u03c3 V) t) \u03b7 (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G) t))",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0230.prX",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0230.cR",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "type_hash": "1581816762",
+   "value_hash": "443336099"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.aw_prX_lt",
+   "external_refs": 52,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0230.prX_lt",
+    "Pool.P0230.prX",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {L : Nat} {\u03c3 : Pool.P0212.AState \u03b9} {V : Finset \u03b9} {t : Nat},\n  instLTNat.lt t \u03c3.k \u2192 Eq (Pool.P0102.aw L (Pool.P0230.prX \u03c3 V) t) (Pool.P0102.aw L (Pool.P0230.prH \u03c3) t)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0230.prX",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw"
+   ],
+   "type_hash": "2622988928",
+   "value_hash": "1709985479"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.mAT.congr_simp",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.mAT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} {inst : DecidableEq \u03b9} [inst_1 : DecidableEq \u03b9] (\u03b7 \u03b7_1 : Real),\n  Eq \u03b7 \u03b7_1 \u2192\n    \u2200 (\u03b5 \u03b5_1 : Real),\n      Eq \u03b5 \u03b5_1 \u2192\n        \u2200 (L L_1 : Nat),\n          Eq L L_1 \u2192\n            \u2200 (G G_1 : Nat),\n              Eq G G_1 \u2192\n                \u2200 (\u03c4 \u03c4_1 : Pool.P0230.TS \u03b9),\n                  Eq \u03c4 \u03c4_1 \u2192\n                    \u2200 (V V_1 : Finset \u03b9),\n                      Eq V V_1 \u2192 Eq (Pool.P0230.mAT \u03b7 \u03b5 L G \u03c4 V) (Pool.P0230.mAT \u03b7_1 \u03b5_1 L_1 G_1 \u03c4_1 V_1)",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.mAT"
+   ],
+   "type_hash": "3597011491",
+   "value_hash": "1500694655"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Inv.grid",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0230.Inv"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat} {\u03c3 : Pool.P0212.AState \u03b9},\n  Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n    \u2200 (t : Nat), instLTNat.lt t \u03c3.k \u2192 \u2200 (f : Option \u03b9), Eq (\u03c3.c t f) (instHDiv.hDiv (Pool.P0230.bH G \u03c3 t f).cast G.cast)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0212.AState.c"
+   ],
+   "type_hash": "304473272",
+   "value_hash": "3848934735"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0225.\u03c1Star.congr_simp",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0225.\u03c1Star"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {inst_1 : DecidableEq \u03b9} [inst_2 : DecidableEq \u03b9] (\u03b7 \u03b7_1 : Real),\n  Eq \u03b7 \u03b7_1 \u2192\n    \u2200 (L L_1 : Nat),\n      Eq L L_1 \u2192\n        \u2200 (N N_1 : Nat),\n          Eq N N_1 \u2192\n            \u2200 (G G_1 : Nat),\n              Eq G G_1 \u2192\n                \u2200 (\u03b3 \u03b3_1 : Real),\n                  Eq \u03b3 \u03b3_1 \u2192\n                    \u2200 (wE wE_1 : Real),\n                      Eq wE wE_1 \u2192\n                        \u2200 (\u03b5 \u03b5_1 : Real),\n                          Eq \u03b5 \u03b5_1 \u2192\n                            \u2200 (\u03c3 \u03c3_1 : Pool.P0212.AState \u03b9),\n                              Eq \u03c3 \u03c3_1 \u2192\n                                \u2200 (V V_1 : Finset \u03b9),\n                                  Eq V V_1 \u2192\n                                    \u2200 (ch ch_1 : Option \u03b9),\n                                      Eq ch ch_1 \u2192\n                                        \u2200 (bit bit_1 : Bool),\n                                          Eq bit bit_1 \u2192\n                                            Eq (Pool.P0225.\u03c1Star \u03b7 L N G \u03b3 wE \u03b5 \u03c3 V ch bit)\n                                              (Pool.P0225.\u03c1Star \u03b7_1 L_1 N_1 G_1 \u03b3_1 wE_1 \u03b5_1 \u03c3_1 V_1 ch_1 bit_1)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0225.\u03c1Star"
+   ],
+   "type_hash": "3174109730",
+   "value_hash": "2231258795"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Inv",
+   "external_refs": 37,
+   "kind": "inductive",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 Real \u2192 Real \u2192 Nat \u2192 Nat \u2192 Pool.P0212.AState \u03b9 \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.bH",
+    "Pool.P0230.Inv.mk",
+    "Pool.P0212.AState.c",
+    "Pool.P0230.cR",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "type_hash": "1022957190",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.prX_k",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Pk",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (\u03c3 : Pool.P0212.AState \u03b9) (V : Finset \u03b9),\n  Eq (Pool.P0230.prX \u03c3 V \u03c3.k) (Pool.P0230.Pk V)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Pk",
+    "Pool.P0230.prX"
+   ],
+   "type_hash": "475535132",
+   "value_hash": "1392484606"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.hent_prX",
+   "external_refs": 91,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.Pk",
+    "Pool.P0230.prX_k",
+    "Pool.P0230.prX_lt",
+    "Pool.P0230.prX",
+    "Pool.P0230.Inv",
+    "Pool.P0230.Inv.ent",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat} {\u03c3 : Pool.P0212.AState \u03b9}\n  {V : Finset \u03b9},\n  Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n    Pool.P0230.HentV \u03c3 V \u2192\n      \u2200 (u : Nat) (f : Option \u03b9),\n        SetLike.instMembership.mem (Pool.P0230.prX \u03c3 V (instHAdd.hAdd u 1)) f \u2192\n          Not (SetLike.instMembership.mem (Pool.P0230.prX \u03c3 V u) f) \u2192\n            \u2200 (u' : Nat), instLENat.le u' u \u2192 Not (SetLike.instMembership.mem (Pool.P0230.prX \u03c3 V u') f)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0230.HentV",
+    "Pool.P0230.prX",
+    "Pool.P0230.Inv"
+   ],
+   "type_hash": "3207650011",
+   "value_hash": "620443824"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Inv.recOn",
+   "external_refs": 37,
+   "kind": "def",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    {\u03b7 \u03b5 : Real} \u2192\n      {L G : Nat} \u2192\n        {\u03c3 : Pool.P0212.AState \u03b9} \u2192\n          {motive : Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192 Sort u} \u2192\n            (t : Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3) \u2192\n              ((grid :\n                    \u2200 (t : Nat),\n                      instLTNat.lt t \u03c3.k \u2192\n                        \u2200 (f : Option \u03b9), Eq (\u03c3.c t f) (instHDiv.hDiv (Pool.P0230.bH G \u03c3 t f).cast G.cast)) \u2192\n                  (self :\n                      \u2200 (t : Nat),\n                        instLTNat.lt t \u03c3.k \u2192\n                          Eq (\u03c3.\u03c1 t)\n                            (Pool.P0225.selfRho \u03b5\n                              (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L (Pool.P0230.prH \u03c3))\n                                (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G)) \u03c3.\u03c1 t)\n                              (Pool.P0102.aw L (Pool.P0230.prH \u03c3) t) \u03b7\n                              (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G) t))) \u2192\n                    (ent :\n                        \u2200 (u : Nat),\n                          instLTNat.lt (instHAdd.hAdd u 1) \u03c3.k \u2192\n                            \u2200 (f : Option \u03b9),\n                              SetLike.instMembership.mem (Pool.P0230.prH \u03c3 (instHAdd.hAdd u 1)) f \u2192\n                                Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u) f) \u2192\n                                  \u2200 (u' : Nat),\n                                    instLENat.le u' u \u2192 Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u') f)) \u2192\n                      motive \u22ef) \u2192\n                motive t",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0230.Inv.mk",
+    "Pool.P0212.AState.c",
+    "Pool.P0230.Inv.casesOn",
+    "Pool.P0230.cR",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "type_hash": "448348396",
+   "value_hash": "1321187659"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.lwOf.congr_simp",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.lwOf"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} {inst : DecidableEq \u03b9} [inst_1 : DecidableEq \u03b9] (\u03c4 \u03c4_1 : Pool.P0230.TS \u03b9),\n  Eq \u03c4 \u03c4_1 \u2192\n    \u2200 (f f_1 : Option \u03b9),\n      Eq f f_1 \u2192 \u2200 (\u2113 \u2113_1 : Nat), Eq \u2113 \u2113_1 \u2192 Eq (Pool.P0230.lwOf \u03c4 f \u2113) (Pool.P0230.lwOf \u03c4_1 f_1 \u2113_1)",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.lwOf"
+   ],
+   "type_hash": "1909078709",
+   "value_hash": "1580000609"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.mwT.congr_simp",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.mwT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} {inst : DecidableEq \u03b9} [inst_1 : DecidableEq \u03b9] (\u03b7 \u03b7_1 : Real),\n  Eq \u03b7 \u03b7_1 \u2192\n    \u2200 (\u03b5 \u03b5_1 : Real),\n      Eq \u03b5 \u03b5_1 \u2192\n        \u2200 (G G_1 : Nat),\n          Eq G G_1 \u2192\n            \u2200 (\u03c4 \u03c4_1 : Pool.P0230.TS \u03b9),\n              Eq \u03c4 \u03c4_1 \u2192\n                \u2200 (f f_1 : Option \u03b9),\n                  Eq f f_1 \u2192\n                    \u2200 (\u2113 \u2113_1 : Nat), Eq \u2113 \u2113_1 \u2192 Eq (Pool.P0230.mwT \u03b7 \u03b5 G \u03c4 f \u2113) (Pool.P0230.mwT \u03b7_1 \u03b5_1 G_1 \u03c4_1 f_1 \u2113_1)",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.mwT"
+   ],
+   "type_hash": "3628410092",
+   "value_hash": "1697275705"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.pmargT_eq",
+   "external_refs": 136,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.pmarg",
+    "Pool.P0230.pmargT",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.Pk",
+    "Pool.P0230.TS",
+    "Pool.P0230.self_prX",
+    "Pool.P0102.sum_awake",
+    "Pool.P0230.lwr",
+    "Pool.P0230.TS.k",
+    "Pool.P0089.Spec",
+    "Pool.P0230.lwOf",
+    "Pool.P0212.presOf",
+    "Pool.P0230.selfRound_awakeMass",
+    "Pool.P0230.prX_k",
+    "Pool.P0102.mw",
+    "Pool.P0230.prX_lt",
+    "Pool.P0089.specLoss",
+    "Pool.P0230.prX",
+    "Pool.P0225.selfRho",
+    "Pool.P0230.selfRound_pw",
+    "Pool.P0089.pw",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0230.stS_congr",
+    "Pool.P0089.pprob",
+    "Pool.P0212.prAt",
+    "Pool.P0230.kLr",
+    "Pool.P0102.spc",
+    "Pool.P0212.AState.pr",
+    "Pool.P0230.cR_bH_lt",
+    "Pool.P0019.awakeMass",
+    "Pool.P0102.mA",
+    "Pool.P0212.AState.c",
+    "Pool.P0089.specAw",
+    "Pool.P0230.mwT",
+    "Pool.P0102.stS",
+    "Pool.P0230.mem_Pk",
+    "Pool.P0230.cR",
+    "Pool.P0134.pprob_congr",
+    "Pool.P0230.hent_prX",
+    "Pool.P0230.TS.kL",
+    "Pool.P0230.mAT",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat},\n  instLTNat.lt 0 G \u2192\n    \u2200 {\u03c3 : Pool.P0212.AState \u03b9} {\u03c4 : Pool.P0230.TS \u03b9} {V : Finset \u03b9},\n      Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n        Pool.P0230.Rel \u03b7 \u03b5 L G \u03c3 \u03c4 \u2192\n          Pool.P0230.HentV \u03c3 V \u2192\n            instLTNat.lt \u03c3.k (instHPow.hPow 2 L) \u2192 Eq (Pool.P0230.pmargT \u03b7 \u03b5 L G \u03c4 V) (Pool.P0212.pmarg \u03b7 L \u03c3 V)",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.pmarg",
+    "Pool.P0230.pmargT",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0230.Inv"
+   ],
+   "type_hash": "3107094540",
+   "value_hash": "4188290340"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.prH_upd_k",
+   "external_refs": 37,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Pk",
+    "Pool.P0212.presOf",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0212.AState.pr",
+    "Pool.P0225.updAG",
+    "Pool.P0230.mem_Pk",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L N G : Nat} {\u03b3 wE : Real}\n  {\u03c3 : Pool.P0212.AState \u03b9} {V : Finset \u03b9} {d : Fin N} {ch : Option \u03b9} {bit : Bool},\n  Eq (Pool.P0230.prH (Pool.P0225.updAG \u03b7 L N G \u03b3 wE (Pool.P0225.\u03c1Star \u03b7 L N G \u03b3 wE \u03b5) \u03c3 V d ch bit) \u03c3.k)\n    (Pool.P0230.Pk V)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Pk",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0225.updAG",
+    "Pool.P0230.prH"
+   ],
+   "type_hash": "443467639",
+   "value_hash": "1220795412"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.prX_lt",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Pk",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03c3 : Pool.P0212.AState \u03b9} {V : Finset \u03b9} {t : Nat},\n  instLTNat.lt t \u03c3.k \u2192 Eq (Pool.P0230.prX \u03c3 V t) (Pool.P0230.prH \u03c3 t)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.prX",
+    "Pool.P0230.prH"
+   ],
+   "type_hash": "3921430439",
+   "value_hash": "3684164134"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.HentV",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 [DecidableEq \u03b9] \u2192 Pool.P0212.AState \u03b9 \u2192 Finset \u03b9 \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Pk",
+    "Pool.P0230.prH"
+   ],
+   "type_hash": "2618389666",
+   "value_hash": "3121824858"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.rel_s0A",
+   "external_refs": 57,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState.k",
+    "Pool.P0230.lwr",
+    "Pool.P0230.TS.k",
+    "Pool.P0230.lwOf",
+    "Pool.P0230.bH",
+    "Pool.P0230.kLr",
+    "Pool.P0230.TS.ent",
+    "Pool.P0102.stS",
+    "Pool.P0230.TS.dat",
+    "Pool.P0212.s0A",
+    "Pool.P0212.AState.mk",
+    "Pool.P0230.TS.kL",
+    "Pool.P0230.t0",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat},\n  Pool.P0230.Rel \u03b7 \u03b5 L G Pool.P0212.s0A Pool.P0230.t0",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.s0A",
+    "Pool.P0230.t0"
+   ],
+   "type_hash": "1310505637",
+   "value_hash": "1088186194"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.ixA_eq_bT",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.pmarg",
+    "Pool.P0230.pmargT",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0230.pmargT_eq",
+    "Pool.P0230.Inv",
+    "Pool.P0230.ixA_eq_bOfP",
+    "Pool.P0230.bOfP",
+    "Pool.P0212.ixA",
+    "Pool.P0230.bT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L N G : Nat} {\u03b3 wE : Real},\n  instLTNat.lt 0 G \u2192\n    \u2200 {\u03c3 : Pool.P0212.AState \u03b9} {\u03c4 : Pool.P0230.TS \u03b9} {V : Finset \u03b9},\n      Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n        Pool.P0230.Rel \u03b7 \u03b5 L G \u03c3 \u03c4 \u2192\n          Pool.P0230.HentV \u03c3 V \u2192\n            instLTNat.lt \u03c3.k (instHPow.hPow 2 L) \u2192\n              \u2200 (ch : Option \u03b9) (bit : Bool) (f : Option \u03b9),\n                Eq (Pool.P0212.ixA \u03b7 L N G \u03b3 wE \u03c3 V ch bit f)\n                  (instHDiv.hDiv (Pool.P0230.bT \u03b7 \u03b5 L N G \u03b3 wE \u03c4 V ch bit f).cast G.cast)",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0230.Inv",
+    "Pool.P0212.ixA",
+    "Pool.P0230.bT"
+   ],
+   "type_hash": "691735727",
+   "value_hash": "1038443492"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Inv.self",
+   "external_refs": 24,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0230.Inv"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat} {\u03c3 : Pool.P0212.AState \u03b9},\n  Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n    \u2200 (t : Nat),\n      instLTNat.lt t \u03c3.k \u2192\n        Eq (\u03c3.\u03c1 t)\n          (Pool.P0225.selfRho \u03b5\n            (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L (Pool.P0230.prH \u03c3))\n              (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G)) \u03c3.\u03c1 t)\n            (Pool.P0102.aw L (Pool.P0230.prH \u03c3) t) \u03b7 (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G) t))",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0230.cR",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "type_hash": "1279284349",
+   "value_hash": "3885624831"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Inv.casesOn",
+   "external_refs": 37,
+   "kind": "def",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [inst : Fintype \u03b9] \u2192\n    {\u03b7 \u03b5 : Real} \u2192\n      {L G : Nat} \u2192\n        {\u03c3 : Pool.P0212.AState \u03b9} \u2192\n          {motive : Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192 Sort u} \u2192\n            (t : Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3) \u2192\n              ((grid :\n                    \u2200 (t : Nat),\n                      instLTNat.lt t \u03c3.k \u2192\n                        \u2200 (f : Option \u03b9), Eq (\u03c3.c t f) (instHDiv.hDiv (Pool.P0230.bH G \u03c3 t f).cast G.cast)) \u2192\n                  (self :\n                      \u2200 (t : Nat),\n                        instLTNat.lt t \u03c3.k \u2192\n                          Eq (\u03c3.\u03c1 t)\n                            (Pool.P0225.selfRho \u03b5\n                              (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L (Pool.P0230.prH \u03c3))\n                                (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G)) \u03c3.\u03c1 t)\n                              (Pool.P0102.aw L (Pool.P0230.prH \u03c3) t) \u03b7\n                              (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G) t))) \u2192\n                    (ent :\n                        \u2200 (u : Nat),\n                          instLTNat.lt (instHAdd.hAdd u 1) \u03c3.k \u2192\n                            \u2200 (f : Option \u03b9),\n                              SetLike.instMembership.mem (Pool.P0230.prH \u03c3 (instHAdd.hAdd u 1)) f \u2192\n                                Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u) f) \u2192\n                                  \u2200 (u' : Nat),\n                                    instLENat.le u' u \u2192 Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u') f)) \u2192\n                      motive \u22ef) \u2192\n                motive t",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0230.Inv.mk",
+    "Pool.P0212.AState.c",
+    "Pool.P0230.cR",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "type_hash": "448348396",
+   "value_hash": "1465693635"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.drawOf_pmargT",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.pmarg",
+    "Pool.P0230.pmargT",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0230.pmargT_eq",
+    "Pool.P0230.drawA_eq_drawOf",
+    "Pool.P0212.drawA",
+    "Pool.P0230.Inv",
+    "Pool.P0230.drawOf"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L N G : Nat},\n  instLTNat.lt 0 G \u2192\n    \u2200 {\u03c3 : Pool.P0212.AState \u03b9} {\u03c4 : Pool.P0230.TS \u03b9} {V : Finset \u03b9},\n      Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n        Pool.P0230.Rel \u03b7 \u03b5 L G \u03c3 \u03c4 \u2192\n          Pool.P0230.HentV \u03c3 V \u2192\n            instLTNat.lt \u03c3.k (instHPow.hPow 2 L) \u2192\n              \u2200 (d : Fin N), Eq (Pool.P0230.drawOf N (Pool.P0230.pmargT \u03b7 \u03b5 L G \u03c4 V) d) (Pool.P0212.drawA \u03b7 L N \u03c3 V d)",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0230.pmargT",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0212.drawA",
+    "Pool.P0230.Inv",
+    "Pool.P0230.drawOf"
+   ],
+   "type_hash": "2536606072",
+   "value_hash": "221565839"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.c_upd_k",
+   "external_refs": 32,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0230.ixA_eq_bT",
+    "Pool.P0230.bH_upd_k",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0212.AState.c",
+    "Pool.P0225.updAG",
+    "Pool.P0212.ixA",
+    "Pool.P0230.bT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L N G : Nat} {\u03b3 wE : Real}\n  {\u03c3 : Pool.P0212.AState \u03b9} {\u03c4 : Pool.P0230.TS \u03b9} {V : Finset \u03b9} {d : Fin N} {ch : Option \u03b9} {bit : Bool},\n  instLTNat.lt 0 G \u2192\n    Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n      Pool.P0230.Rel \u03b7 \u03b5 L G \u03c3 \u03c4 \u2192\n        Pool.P0230.HentV \u03c3 V \u2192\n          instLTNat.lt \u03c3.k (instHPow.hPow 2 L) \u2192\n            \u2200 (f : Option \u03b9),\n              Eq ((Pool.P0225.updAG \u03b7 L N G \u03b3 wE (Pool.P0225.\u03c1Star \u03b7 L N G \u03b3 wE \u03b5) \u03c3 V d ch bit).c \u03c3.k f)\n                (instHDiv.hDiv\n                  (Pool.P0230.bH G (Pool.P0225.updAG \u03b7 L N G \u03b3 wE (Pool.P0225.\u03c1Star \u03b7 L N G \u03b3 wE \u03b5) \u03c3 V d ch bit) \u03c3.k\n                      f).cast\n                  G.cast)",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0212.AState.c",
+    "Pool.P0225.updAG"
+   ],
+   "type_hash": "940089804",
+   "value_hash": "320947678"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Inv.mk",
+   "external_refs": 37,
+   "kind": "constructor",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat} {\u03c3 : Pool.P0212.AState \u03b9},\n  (\u2200 (t : Nat),\n      instLTNat.lt t \u03c3.k \u2192 \u2200 (f : Option \u03b9), Eq (\u03c3.c t f) (instHDiv.hDiv (Pool.P0230.bH G \u03c3 t f).cast G.cast)) \u2192\n    (\u2200 (t : Nat),\n        instLTNat.lt t \u03c3.k \u2192\n          Eq (\u03c3.\u03c1 t)\n            (Pool.P0225.selfRho \u03b5\n              (Pool.P0089.pw (fun x => 1) \u03b7 (Pool.P0102.aw L (Pool.P0230.prH \u03c3))\n                (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G)) \u03c3.\u03c1 t)\n              (Pool.P0102.aw L (Pool.P0230.prH \u03c3) t) \u03b7 (Pool.P0089.specLoss (Pool.P0230.cR (Pool.P0230.bH G \u03c3) G) t))) \u2192\n      (\u2200 (u : Nat),\n          instLTNat.lt (instHAdd.hAdd u 1) \u03c3.k \u2192\n            \u2200 (f : Option \u03b9),\n              SetLike.instMembership.mem (Pool.P0230.prH \u03c3 (instHAdd.hAdd u 1)) f \u2192\n                Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u) f) \u2192\n                  \u2200 (u' : Nat), instLENat.le u' u \u2192 Not (SetLike.instMembership.mem (Pool.P0230.prH \u03c3 u') f)) \u2192\n        Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0212.AState.c",
+    "Pool.P0230.cR",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "type_hash": "2557342181",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.bH_upd_k",
+   "external_refs": 44,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0230.ixA_eq_bT",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.floor_mul_div",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0212.AState.c",
+    "Pool.P0225.updAG",
+    "Pool.P0212.ixA",
+    "Pool.P0230.bT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L N G : Nat} {\u03b3 wE : Real}\n  {\u03c3 : Pool.P0212.AState \u03b9} {\u03c4 : Pool.P0230.TS \u03b9} {V : Finset \u03b9} {d : Fin N} {ch : Option \u03b9} {bit : Bool},\n  instLTNat.lt 0 G \u2192\n    Pool.P0230.Inv \u03b7 \u03b5 L G \u03c3 \u2192\n      Pool.P0230.Rel \u03b7 \u03b5 L G \u03c3 \u03c4 \u2192\n        Pool.P0230.HentV \u03c3 V \u2192\n          instLTNat.lt \u03c3.k (instHPow.hPow 2 L) \u2192\n            Eq (Pool.P0230.bH G (Pool.P0225.updAG \u03b7 L N G \u03b3 wE (Pool.P0225.\u03c1Star \u03b7 L N G \u03b3 wE \u03b5) \u03c3 V d ch bit) \u03c3.k)\n              (Pool.P0230.bT \u03b7 \u03b5 L N G \u03b3 wE \u03c4 V ch bit)",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.HentV",
+    "Pool.P0230.TS",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0225.updAG",
+    "Pool.P0230.bT"
+   ],
+   "type_hash": "3606796494",
+   "value_hash": "135800492"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.inv_s0A",
+   "external_refs": 52,
+   "kind": "theorem",
+   "module": "Pool.P0230.Corr",
+   "proof_deps": [
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.bH",
+    "Pool.P0230.Inv.mk",
+    "Pool.P0212.AState.c",
+    "Pool.P0230.cR",
+    "Pool.P0212.s0A",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [DecidableEq \u03b9] {\u03b7 \u03b5 : Real} {L G : Nat}, Pool.P0230.Inv \u03b7 \u03b5 L G Pool.P0212.s0A",
+   "stmt_deps": [
+    "Pool.P0230.Inv",
+    "Pool.P0212.s0A"
+   ],
+   "type_hash": "54092552",
+   "value_hash": "2067629545"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.pmargT_eq_round2",
+   "external_refs": 51,
+   "kind": "theorem",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Tests.rel1",
+    "Pool.P0230.Tests.\u03c31",
+    "Pool.P0230.Tests.inv1",
+    "Pool.P0230.pmargT_eq",
+    "Pool.P0230.Tests.\u03c41",
+    "Pool.P0230.Tests.hentV1"
+   ],
+   "statement": "\u2200 (V V' : Finset (Fin 1)) (d : Fin 1) (ch : Option (Fin 1)) (bit : Bool),\n  Eq (Pool.P0230.pmargT 1 (1 / 8) 1 1 (Pool.P0230.Tests.\u03c41 V ch bit) V')\n    (Pool.P0212.pmarg 1 1 (Pool.P0230.Tests.\u03c31 V d ch bit) V')",
+   "stmt_deps": [
+    "Pool.P0212.pmarg",
+    "Pool.P0230.pmargT",
+    "Pool.P0230.Tests.\u03c31",
+    "Pool.P0230.Tests.\u03c41"
+   ],
+   "type_hash": "669909196",
+   "value_hash": "2571478348"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.\u03c41",
+   "external_refs": 24,
+   "kind": "def",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [],
+   "statement": "Finset (Fin 1) \u2192 Option (Fin 1) \u2192 Bool \u2192 Pool.P0230.TS (Fin 1)",
+   "stmt_deps": [
+    "Pool.P0230.updT",
+    "Pool.P0230.TS",
+    "Pool.P0230.t0"
+   ],
+   "type_hash": "2086622954",
+   "value_hash": "4113127350"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.not_inv_pos",
+   "external_refs": 129,
+   "kind": "theorem",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [
+    "Pool.P0089.pw_pos",
+    "Pool.P0212.AState.k",
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0225.selfRho",
+    "Pool.P0089.pw",
+    "Pool.P0230.Inv",
+    "Pool.P0230.bH",
+    "Pool.P0230.Inv.self",
+    "Pool.P0230.cR",
+    "Pool.P0212.AState.mk",
+    "Pool.P0225.selfRho_mem",
+    "Pool.P0230.prH",
+    "Pool.P0102.aw",
+    "Pool.P0212.AState.\u03c1"
+   ],
+   "statement": "Not (Pool.P0230.Inv 1 (1 / 8) 0 1 { k := 1, c := fun x x_1 => 0, pr := fun x x_1 => Bool.true, \u03c1 := fun x => 1 })",
+   "stmt_deps": [
+    "Pool.P0230.Inv",
+    "Pool.P0212.AState.mk"
+   ],
+   "type_hash": "3936054495",
+   "value_hash": "2155696225"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.pmargT_inactive",
+   "external_refs": 75,
+   "kind": "theorem",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [
+    "Pool.P0230.pmargT",
+    "Pool.P0230.Pk",
+    "Pool.P0230.TS",
+    "Pool.P0230.mwT",
+    "Pool.P0230.mAT"
+   ],
+   "statement": "\u2200 (\u03b7 \u03b5 : Real) (L G : Nat) (\u03c4 : Pool.P0230.TS (Fin 2)),\n  Eq (Pool.P0230.pmargT \u03b7 \u03b5 L G \u03c4 (Finset.instSingleton.singleton 0) (Option.some 1)) 0",
+   "stmt_deps": [
+    "Pool.P0230.pmargT",
+    "Pool.P0230.TS"
+   ],
+   "type_hash": "1048967907",
+   "value_hash": "2609522795"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.inv1",
+   "external_refs": 71,
+   "kind": "theorem",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [
+    "Pool.P0212.AState.k",
+    "Pool.P0230.inv_upd",
+    "Pool.P0230.inv_s0A",
+    "Pool.P0230.Pk",
+    "Pool.P0212.s0A",
+    "Pool.P0230.rel_s0A",
+    "Pool.P0230.t0",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 (V : Finset (Fin 1)) (d : Fin 1) (ch : Option (Fin 1)) (bit : Bool),\n  Pool.P0230.Inv 1 (1 / 8) 1 1 (Pool.P0230.Tests.\u03c31 V d ch bit)",
+   "stmt_deps": [
+    "Pool.P0230.Tests.\u03c31",
+    "Pool.P0230.Inv"
+   ],
+   "type_hash": "2493209961",
+   "value_hash": "1323322432"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.rel1",
+   "external_refs": 71,
+   "kind": "theorem",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [
+    "Pool.P0212.AState.k",
+    "Pool.P0230.inv_s0A",
+    "Pool.P0230.Pk",
+    "Pool.P0230.rel_upd",
+    "Pool.P0212.s0A",
+    "Pool.P0230.rel_s0A",
+    "Pool.P0230.t0",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 (V : Finset (Fin 1)) (d : Fin 1) (ch : Option (Fin 1)) (bit : Bool),\n  Pool.P0230.Rel 1 (1 / 8) 1 1 (Pool.P0230.Tests.\u03c31 V d ch bit) (Pool.P0230.Tests.\u03c41 V ch bit)",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0230.Tests.\u03c31",
+    "Pool.P0230.Tests.\u03c41"
+   ],
+   "type_hash": "1329992581",
+   "value_hash": "2660093560"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.hentV1",
+   "external_refs": 85,
+   "kind": "theorem",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [
+    "Pool.P0212.AState.k",
+    "Pool.P0230.Tests.\u03c31",
+    "Pool.P0230.Pk",
+    "Pool.P0230.prH"
+   ],
+   "statement": "\u2200 (V V' : Finset (Fin 1)) (d : Fin 1) (ch : Option (Fin 1)) (bit : Bool),\n  Pool.P0230.HentV (Pool.P0230.Tests.\u03c31 V d ch bit) V'",
+   "stmt_deps": [
+    "Pool.P0230.HentV",
+    "Pool.P0230.Tests.\u03c31"
+   ],
+   "type_hash": "3011501912",
+   "value_hash": "157255489"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.\u03c31",
+   "external_refs": 24,
+   "kind": "def",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [],
+   "statement": "Finset (Fin 1) \u2192 Fin 1 \u2192 Option (Fin 1) \u2192 Bool \u2192 Pool.P0212.AState (Fin 1)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0225.updAG",
+    "Pool.P0212.s0A"
+   ],
+   "type_hash": "3170531402",
+   "value_hash": "454486111"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.pmargT_t0",
+   "external_refs": 163,
+   "kind": "theorem",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [
+    "Pool.P0230.pmargT",
+    "Pool.P0230.Pk",
+    "Pool.P0230.TS.k",
+    "Pool.P0230.lwOf",
+    "Pool.P0230.TS.ent",
+    "Pool.P0230.mwT",
+    "Pool.P0230.TS.dat",
+    "Pool.P0230.TS.kL",
+    "Pool.P0230.t0",
+    "Pool.P0230.mAT"
+   ],
+   "statement": "\u2200 (\u03b7 \u03b5 : Real) (L G : Nat),\n  Eq (Pool.P0230.pmargT \u03b7 \u03b5 L G Pool.P0230.t0 Finset.instEmptyCollection.emptyCollection Option.none) 1",
+   "stmt_deps": [
+    "Pool.P0230.pmargT",
+    "Pool.P0230.t0"
+   ],
+   "type_hash": "3290517925",
+   "value_hash": "1015907366"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.Tests.two_rounds",
+   "external_refs": 53,
+   "kind": "theorem",
+   "module": "Pool.P0230.Tests",
+   "proof_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0212.AState.k",
+    "Pool.P0230.inv_upd",
+    "Pool.P0230.Tests.rel1",
+    "Pool.P0230.Tests.\u03c31",
+    "Pool.P0230.Tests.inv1",
+    "Pool.P0230.updT",
+    "Pool.P0230.Tests.\u03c41",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.Tests.hentV1",
+    "Pool.P0230.Inv",
+    "Pool.P0230.rel_upd",
+    "Pool.P0225.updAG"
+   ],
+   "statement": "\u2200 (V V' : Finset (Fin 1)) (d d' : Fin 1) (ch ch' : Option (Fin 1)) (bit bit' : Bool),\n  And\n    (Pool.P0230.Inv 1 (1 / 8) 1 1\n      (Pool.P0225.updAG 1 1 1 1 1 (1 / 4) (Pool.P0225.\u03c1Star 1 1 1 1 1 (1 / 4) (1 / 8)) (Pool.P0230.Tests.\u03c31 V d ch bit)\n        V' d' ch' bit'))\n    (Pool.P0230.Rel 1 (1 / 8) 1 1\n      (Pool.P0225.updAG 1 1 1 1 1 (1 / 4) (Pool.P0225.\u03c1Star 1 1 1 1 1 (1 / 4) (1 / 8)) (Pool.P0230.Tests.\u03c31 V d ch bit)\n        V' d' ch' bit')\n      (Pool.P0230.updT 1 (1 / 8) 1 1 1 1 (1 / 4) (Pool.P0230.Tests.\u03c41 V ch bit) V' ch' bit'))",
+   "stmt_deps": [
+    "Pool.P0230.Rel",
+    "Pool.P0230.Tests.\u03c31",
+    "Pool.P0230.updT",
+    "Pool.P0230.Tests.\u03c41",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0230.Inv",
+    "Pool.P0225.updAG"
+   ],
+   "type_hash": "4249442351",
+   "value_hash": "2412133402"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.Pk",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [DecidableEq \u03b9] \u2192 Finset \u03b9 \u2192 Finset (Option \u03b9)",
+   "stmt_deps": [],
+   "type_hash": "343776268",
+   "value_hash": "1758784302"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.lwOf",
+   "external_refs": 26,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [DecidableEq \u03b9] \u2192 Pool.P0230.TS \u03b9 \u2192 Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.k",
+    "Pool.P0230.TS.ent",
+    "Pool.P0230.TS.dat",
+    "Pool.P0230.TS.kL"
+   ],
+   "type_hash": "1865888562",
+   "value_hash": "3532309849"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.incT",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [Fintype \u03b9] \u2192\n    [DecidableEq \u03b9] \u2192 Real \u2192 Real \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Real \u2192 Real \u2192 Pool.P0230.TS \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.mAT",
+    "Pool.P0230.mA'T"
+   ],
+   "type_hash": "1211312996",
+   "value_hash": "1335491508"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.drawA_eq_drawOf",
+   "external_refs": 9,
+   "kind": "theorem",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.drawA"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (\u03b7 : Real) (L N : Nat) (\u03c3 : Pool.P0212.AState \u03b9) (V : Finset \u03b9)\n  (d : Fin N), Eq (Pool.P0212.drawA \u03b7 L N \u03c3 V d) (Pool.P0230.drawOf N (Pool.P0212.pmarg \u03b7 L \u03c3 V) d)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.pmarg",
+    "Pool.P0212.drawA",
+    "Pool.P0230.drawOf"
+   ],
+   "type_hash": "13566131",
+   "value_hash": "60663599"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.k",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Pool.P0230.TS \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0230.TS"
+   ],
+   "type_hash": "555785397",
+   "value_hash": "4285876928"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.mk.inj",
+   "external_refs": 9,
+   "kind": "theorem",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk",
+    "Pool.P0230.TS.mk.noConfusion"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} {k kL : Nat} {ent : Finset (Option \u03b9)} {dat : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat} {k_1 kL_1 : Nat}\n  {ent_1 : Finset (Option \u03b9)} {dat_1 : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat},\n  Eq { k := k, kL := kL, ent := ent, dat := dat } { k := k_1, kL := kL_1, ent := ent_1, dat := dat_1 } \u2192\n    And (Eq k k_1) (And (Eq kL kL_1) (And (Eq ent ent_1) (Eq dat dat_1)))",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk"
+   ],
+   "type_hash": "1836332099",
+   "value_hash": "470321817"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.recOn",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  {motive : Pool.P0230.TS \u03b9 \u2192 Sort u} \u2192\n    (t : Pool.P0230.TS \u03b9) \u2192\n      ((k kL : Nat) \u2192\n          (ent : Finset (Option \u03b9)) \u2192\n            (dat : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat) \u2192 motive { k := k, kL := kL, ent := ent, dat := dat }) \u2192\n        motive t",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk",
+    "Pool.P0230.TS.rec"
+   ],
+   "type_hash": "2190030774",
+   "value_hash": "153583436"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.bOfP",
+   "external_refs": 33,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [Fintype \u03b9] \u2192 [DecidableEq \u03b9] \u2192 Nat \u2192 Nat \u2192 Real \u2192 Real \u2192 (Option \u03b9 \u2192 Real) \u2192 Option \u03b9 \u2192 Bool \u2192 Option \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0179.pt"
+   ],
+   "type_hash": "3917061955",
+   "value_hash": "1721365009"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.drawOf",
+   "external_refs": 29,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [Fintype \u03b9] \u2192 [DecidableEq \u03b9] \u2192 (N : Nat) \u2192 (Option \u03b9 \u2192 Real) \u2192 Fin N \u2192 Option \u03b9",
+   "stmt_deps": [
+    "Pool.P0179.draw"
+   ],
+   "type_hash": "3033717812",
+   "value_hash": "1486808056"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.mA'T",
+   "external_refs": 30,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [Fintype \u03b9] \u2192\n    [DecidableEq \u03b9] \u2192 Real \u2192 Real \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Real \u2192 Real \u2192 Pool.P0230.TS \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0230.Pk",
+    "Pool.P0230.TS",
+    "Pool.P0230.mwT",
+    "Pool.P0230.bT"
+   ],
+   "type_hash": "3826768390",
+   "value_hash": "1556344431"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.updT",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [Fintype \u03b9] \u2192\n    [DecidableEq \u03b9] \u2192\n      Real \u2192 Real \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Real \u2192 Real \u2192 Pool.P0230.TS \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Pool.P0230.TS \u03b9",
+   "stmt_deps": [
+    "Pool.P0230.Pk",
+    "Pool.P0230.TS",
+    "Pool.P0230.incT",
+    "Pool.P0230.TS.k",
+    "Pool.P0230.lwOf",
+    "Pool.P0230.TS.mk",
+    "Pool.P0230.TS.kL",
+    "Pool.P0230.bT"
+   ],
+   "type_hash": "651589271",
+   "value_hash": "358175634"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.mk.injEq",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk.inj",
+    "Pool.P0230.TS.mk"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} (k kL : Nat) (ent : Finset (Option \u03b9)) (dat : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat) (k_1 kL_1 : Nat)\n  (ent_1 : Finset (Option \u03b9)) (dat_1 : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat),\n  Eq (Eq { k := k, kL := kL, ent := ent, dat := dat } { k := k_1, kL := kL_1, ent := ent_1, dat := dat_1 })\n    (And (Eq k k_1) (And (Eq kL kL_1) (And (Eq ent ent_1) (Eq dat dat_1))))",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk"
+   ],
+   "type_hash": "392702718",
+   "value_hash": "1364355339"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.ent",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Pool.P0230.TS \u03b9 \u2192 Finset (Option \u03b9)",
+   "stmt_deps": [
+    "Pool.P0230.TS"
+   ],
+   "type_hash": "842217018",
+   "value_hash": "3755641976"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.mwT",
+   "external_refs": 24,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [DecidableEq \u03b9] \u2192 Real \u2192 Real \u2192 Nat \u2192 Pool.P0230.TS \u03b9 \u2192 Option \u03b9 \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.lwOf",
+    "Pool.P0230.TS.kL"
+   ],
+   "type_hash": "1051646458",
+   "value_hash": "2474862867"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.noConfusion",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{P : Sort u} \u2192\n  {\u03b9 : Type} \u2192\n    {t : Pool.P0230.TS \u03b9} \u2192\n      {\u03b9' : Type} \u2192 {t' : Pool.P0230.TS \u03b9'} \u2192 Eq \u03b9 \u03b9' \u2192 HEq t t' \u2192 Pool.P0230.TS.noConfusionType P t t'",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.noConfusionType",
+    "Pool.P0230.TS.casesOn"
+   ],
+   "type_hash": "1876968680",
+   "value_hash": "3850575057"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.kL",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Pool.P0230.TS \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0230.TS"
+   ],
+   "type_hash": "555785397",
+   "value_hash": "714715292"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.t0",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Pool.P0230.TS \u03b9",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk"
+   ],
+   "type_hash": "909686494",
+   "value_hash": "819087442"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.casesOn",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  {motive : Pool.P0230.TS \u03b9 \u2192 Sort u} \u2192\n    (t : Pool.P0230.TS \u03b9) \u2192\n      ((k kL : Nat) \u2192\n          (ent : Finset (Option \u03b9)) \u2192\n            (dat : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat) \u2192 motive { k := k, kL := kL, ent := ent, dat := dat }) \u2192\n        motive t",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk",
+    "Pool.P0230.TS.rec"
+   ],
+   "type_hash": "2190030774",
+   "value_hash": "773615201"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.dat",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Pool.P0230.TS \u03b9 \u2192 Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat",
+   "stmt_deps": [
+    "Pool.P0230.TS"
+   ],
+   "type_hash": "3090218256",
+   "value_hash": "642994581"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.mk.noConfusion",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  {P : Sort u} \u2192\n    {k kL : Nat} \u2192\n      {ent : Finset (Option \u03b9)} \u2192\n        {dat : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat} \u2192\n          {k' kL' : Nat} \u2192\n            {ent' : Finset (Option \u03b9)} \u2192\n              {dat' : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat} \u2192\n                Eq { k := k, kL := kL, ent := ent, dat := dat } { k := k', kL := kL', ent := ent', dat := dat' } \u2192\n                  (Eq k k' \u2192 Eq kL kL' \u2192 HEq ent ent' \u2192 HEq dat dat' \u2192 P) \u2192 P",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk",
+    "Pool.P0230.TS.noConfusion"
+   ],
+   "type_hash": "3812322785",
+   "value_hash": "303622054"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.mem_Pk",
+   "external_refs": 54,
+   "kind": "theorem",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [
+    "Pool.P0230.Pk",
+    "Pool.P0212.presOf"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [Fintype \u03b9] [inst : DecidableEq \u03b9] (V : Finset \u03b9) (f : Option \u03b9),\n  Iff (SetLike.instMembership.mem (Pool.P0230.Pk V) f) (Eq (Pool.P0212.presOf V f) Bool.true)",
+   "stmt_deps": [
+    "Pool.P0230.Pk",
+    "Pool.P0212.presOf"
+   ],
+   "type_hash": "1253931425",
+   "value_hash": "2533713843"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.ctorIdx",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Pool.P0230.TS \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0230.TS"
+   ],
+   "type_hash": "555785397",
+   "value_hash": "2814535664"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS",
+   "external_refs": 4,
+   "kind": "inductive",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "Type \u2192 Type",
+   "stmt_deps": [
+    "Pool.P0230.TS.mk"
+   ],
+   "type_hash": "2330190150",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.noConfusionType",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "Sort u \u2192 {\u03b9 : Type} \u2192 Pool.P0230.TS \u03b9 \u2192 {\u03b9' : Type} \u2192 Pool.P0230.TS \u03b9' \u2192 Sort u",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.casesOn"
+   ],
+   "type_hash": "2206705675",
+   "value_hash": "587475345"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.pmargT",
+   "external_refs": 28,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [DecidableEq \u03b9] \u2192 Real \u2192 Real \u2192 Nat \u2192 Nat \u2192 Pool.P0230.TS \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0230.Pk",
+    "Pool.P0230.TS",
+    "Pool.P0230.mwT",
+    "Pool.P0230.mAT"
+   ],
+   "type_hash": "2164978848",
+   "value_hash": "33835131"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.bT",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [Fintype \u03b9] \u2192\n    [DecidableEq \u03b9] \u2192\n      Real \u2192 Real \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Real \u2192 Real \u2192 Pool.P0230.TS \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Option \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0230.pmargT",
+    "Pool.P0230.TS",
+    "Pool.P0230.bOfP"
+   ],
+   "type_hash": "604787411",
+   "value_hash": "1409605333"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.mk.sizeOf_spec",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} [inst : SizeOf \u03b9] (k kL : Nat) (ent : Finset (Option \u03b9)) (dat : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat),\n  Eq ((Pool.P0230.TS._sizeOf_inst \u03b9).sizeOf { k := k, kL := kL, ent := ent, dat := dat })\n    (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 (instSizeOfNat.sizeOf k)) (instSizeOfNat.sizeOf kL))\n      ((Finset._sizeOf_inst (Option \u03b9)).sizeOf ent))",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk",
+    "Pool.P0230.TS.rec"
+   ],
+   "type_hash": "637326202",
+   "value_hash": "3809565166"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.mk",
+   "external_refs": 4,
+   "kind": "constructor",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Nat \u2192 Nat \u2192 Finset (Option \u03b9) \u2192 (Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat) \u2192 Pool.P0230.TS \u03b9",
+   "stmt_deps": [
+    "Pool.P0230.TS"
+   ],
+   "type_hash": "2034667017",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.ixA_eq_bOfP",
+   "external_refs": 68,
+   "kind": "theorem",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.pmarg",
+    "Pool.P0230.bOfP",
+    "Pool.P0179.pt",
+    "Pool.P0212.ixA",
+    "Pool.P0212.ptA"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : Fintype \u03b9] [inst_1 : DecidableEq \u03b9] (\u03b7 : Real) (L N G : Nat) (\u03b3 wE : Real)\n  (\u03c3 : Pool.P0212.AState \u03b9) (V : Finset \u03b9) (ch : Option \u03b9) (bit : Bool) (f : Option \u03b9),\n  Eq (Pool.P0212.ixA \u03b7 L N G \u03b3 wE \u03c3 V ch bit f)\n    (instHDiv.hDiv (Pool.P0230.bOfP N G \u03b3 wE (Pool.P0212.pmarg \u03b7 L \u03c3 V) ch bit f).cast G.cast)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0212.pmarg",
+    "Pool.P0230.bOfP",
+    "Pool.P0212.ixA"
+   ],
+   "type_hash": "1308737445",
+   "value_hash": "3213003248"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0230.TS.rec",
+   "external_refs": 4,
+   "kind": "recursor",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  {motive : Pool.P0230.TS \u03b9 \u2192 Sort u} \u2192\n    ((k kL : Nat) \u2192\n        (ent : Finset (Option \u03b9)) \u2192\n          (dat : Option \u03b9 \u2192 Nat \u2192 Prod Nat Nat) \u2192 motive { k := k, kL := kL, ent := ent, dat := dat }) \u2192\n      (t : Pool.P0230.TS \u03b9) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0230.TS",
+    "Pool.P0230.TS.mk"
+   ],
+   "type_hash": "990700119",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0230.mAT",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0230.Twin",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [DecidableEq \u03b9] \u2192 Real \u2192 Real \u2192 Nat \u2192 Nat \u2192 Pool.P0230.TS \u03b9 \u2192 Finset \u03b9 \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0230.Pk",
+    "Pool.P0230.TS",
+    "Pool.P0230.mwT"
+   ],
+   "type_hash": "2900149903",
+   "value_hash": "1738708071"
+  }
+ ],
+ "lines": 636,
+ "modules": [
+  "Pool.P0230.Core",
+  "Pool.P0230.Corr",
+  "Pool.P0230.Tests",
+  "Pool.P0230.Twin"
+ ],
+ "pr": "P0230",
+ "replay": {
+  "Pool.P0230.Core": {
+   "constants": 29,
+   "ok": true,
+   "replay": "Pool.P0230.Core"
+  },
+  "Pool.P0230.Corr": {
+   "constants": 78,
+   "ok": true,
+   "replay": "Pool.P0230.Corr"
+  },
+  "Pool.P0230.Tests": {
+   "constants": 17,
+   "ok": true,
+   "replay": "Pool.P0230.Tests"
+  },
+  "Pool.P0230.Twin": {
+   "constants": 37,
+   "ok": true,
+   "replay": "Pool.P0230.Twin"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793908218.8600793,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 43.7,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0230-revision-109f1e/ws"
+}

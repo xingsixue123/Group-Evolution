@@ -1,0 +1,43 @@
+#!/bin/bash
+# cand-test: build a solver candidate over a pristine /app and run the task's public self-test (solver track).
+#
+# usage: cand-test <PR id | directory> [--build-only] [--seconds S]
+#   <PR id>      /workspace/Pool/<id>/app is the candidate (a draft PR or a merged one)
+#   <directory>  any directory whose files are copied over /app (e.g. /workspace/Scratch/mysolver)
+#   --build-only only run `bash /app/build.sh`
+#   --seconds S  run the self-test with PER_INSTANCE_SECONDS=S (an integer; every runner of this track reads it)
+# To run only some public instances, see "Running part of the public set" in /materials/BRIEF.md.
+# /app is reset from the task's pristine copy (/opt/app-pristine) every time, so earlier runs leave nothing behind.
+# The copy only adds or replaces files: a pristine file you do not overwrite stays in /app (see /materials/BRIEF.md).
+# Parallel runners use JUDGE_JOBS = the cores of this container (`nproc`); timings here are estimates only.
+set -u
+src="${1:-}"
+[ -n "$src" ] || { sed -n '2,13p' "$0"; exit 2; }
+shift
+build_only=0; secs=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --build-only) build_only=1 ;;
+    --seconds) secs="$2"; shift ;;
+    *) echo "unknown option $1"; exit 2 ;;
+  esac
+  shift
+done
+if [ -n "$secs" ] && ! [[ "$secs" =~ ^[0-9]+$ ]]; then echo "--seconds takes an integer"; exit 2; fi
+if [[ "$src" =~ ^P[0-9]{4}$ ]]; then dir="/workspace/Pool/$src/app"; else dir="$src"; fi
+[ -d "$dir" ] || { echo "no candidate directory $dir"; exit 2; }
+# `cand-test /app`: the pristine baseline itself (copying /app onto itself would fail)
+[ "$(realpath "$dir")" = /app ] && dir=/opt/app-pristine
+[ -d /opt/app-pristine ] || { echo "no /opt/app-pristine in this image"; exit 3; }
+rsync -a --delete /opt/app-pristine/ /app/ || exit 3
+cp -a "$dir"/. /app/ || exit 3
+cd /app || exit 3
+echo "== build (bash /app/build.sh)"
+timeout 600 bash /app/build.sh; rc=$?
+echo "__BUILD_RC=$rc"
+[ $rc -eq 0 ] && [ -x /app/solver ] || { echo "build failed or no executable /app/solver"; exit 1; }
+[ $build_only -eq 1 ] && exit 0
+export JUDGE_JOBS="${JUDGE_JOBS:-$(nproc)}"
+echo "== public self-test (python3 /app/run_public.py; JUDGE_JOBS=$JUDGE_JOBS)"
+env ${secs:+PER_INSTANCE_SECONDS="$secs"} python3 /app/run_public.py
+echo "__SELFTEST_RC=$?"

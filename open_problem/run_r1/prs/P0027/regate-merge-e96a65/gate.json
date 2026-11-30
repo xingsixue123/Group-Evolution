@@ -1,0 +1,1212 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 36942,
+ "checker_errors": [],
+ "claims": [
+  {
+   "bound": "regret C'\u00b7n^{1/3}T^{2/3}(log nT)^{k'}, memory C(log nT)^k bits, homogeneous machines, all 1 \u2264 n \u2264 T",
+   "decl": "Pool.P0027.probeRate_of_playBlindLearners",
+   "direction": "upper",
+   "present": true,
+   "text": "conditional on PlayBlindLearners (play-blind one-free-query learners with polylog memory and regret c\u221a(nT)(log nT)^j); the rate is BCC26's claimed rate"
+  }
+ ],
+ "files": [
+  "Generic.lean",
+  "PR.md",
+  "Probe.lean",
+  "Proof.lean",
+  "Statement.lean",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "ae47223ca89a7eab08932857beeadafe73de9de53f476df7613c922fa8505268",
+ "head": "e1e630473f4e006006d92f5a42375705de19c4e7",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0001",
+   "P0015",
+   "P0021",
+   "P0022"
+  ],
+  "tags": [
+   "upper",
+   "reduction",
+   "conditional"
+  ],
+  "title": "One-probe block reduction (P0022 \u00a73) in Lean, and the conditional rate \u00d5(n^{1/3}T^{2/3}) for all 1 \u2264 n \u2264 T from play-blind one-free-query learners",
+  "type": "conditional"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.avgV_step",
+   "external_refs": 23,
+   "kind": "theorem",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [
+    "Pool.P0015.QMachine.stateDist",
+    "Pool.P0015.QMachine",
+    "Pool.P0015.E_comm",
+    "Pool.P0015.QMachine.stateDist_congr",
+    "Pool.P0027.\u2113V",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.avgW",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0015.QAct",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.avgW_indep",
+    "Pool.P0027.\u2113V_update",
+    "Pool.P0015.unif",
+    "Pool.P0015.E"
+   ],
+   "statement": "\u2200 {n K B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n K) (V : Nat \u2192 Fin B \u2192 Fin n \u2192 Bool) (T' b : Nat)\n  (hb : instLTNat.lt b T') (h : A.State \u2192 Pool.P0015.QAct n K \u2192 Fin B \u2192 Real),\n  Eq\n    (Pool.P0015.avgW B T' fun w =>\n      Pool.P0015.E (A.stateDist (Pool.P0027.\u2113V V w) b) fun s =>\n        Pool.P0015.E (A.act b s) fun a => Pool.P0015.E (Pool.P0015.unif B hB0) fun u => h s a u)\n    (Pool.P0015.avgW B T' fun w =>\n      Pool.P0015.E (A.stateDist (Pool.P0027.\u2113V V w) b) fun s => Pool.P0015.E (A.act b s) fun a => h s a (w \u27e8b, hb\u27e9))",
+   "stmt_deps": [
+    "Pool.P0015.QMachine.stateDist",
+    "Pool.P0015.QMachine",
+    "Pool.P0027.\u2113V",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.avgW",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0015.QAct",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.unif",
+    "Pool.P0015.E"
+   ],
+   "type_hash": "2478905205",
+   "value_hash": "958303931"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.mixV_cum",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [
+    "Pool.P0027.\u2113V",
+    "Pool.P0015.avgW",
+    "Pool.P0015.\u03c6",
+    "Pool.P0027.\u2113V_of_lt",
+    "Pool.P0015.avgW_indep",
+    "Pool.P0015.avgW_const",
+    "Pool.P0015.unif",
+    "Pool.P0015.E"
+   ],
+   "statement": "\u2200 {n B : Nat} (hB0 : instLTNat.lt 0 B) (V : Nat \u2192 Fin B \u2192 Fin n \u2192 Bool) (T' b : Nat),\n  instLTNat.lt b T' \u2192\n    \u2200 (j : Fin n),\n      Eq (Pool.P0015.E (Pool.P0015.unif B hB0) fun u => Pool.P0015.\u03c6 (V b u j))\n        (Pool.P0015.avgW B T' fun w => Pool.P0015.\u03c6 (Pool.P0027.\u2113V V w b j))",
+   "stmt_deps": [
+    "Pool.P0027.\u2113V",
+    "Pool.P0015.avgW",
+    "Pool.P0015.\u03c6",
+    "Pool.P0015.unif",
+    "Pool.P0015.E"
+   ],
+   "type_hash": "4041035982",
+   "value_hash": "3480429313"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.avg_regret_le",
+   "external_refs": 133,
+   "kind": "theorem",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [
+    "Pool.P0015.avgW_add",
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.regret",
+    "Pool.P0015.QMachine.expLoss",
+    "Pool.P0027.\u2113V",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.avgW",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0015.QAct",
+    "Pool.P0015.avgW_sum",
+    "Pool.P0015.\u03c6",
+    "Pool.P0001.cumLoss",
+    "Pool.P0001.LossSeq",
+    "Pool.P0015.avgW_mono",
+    "Pool.P0001.bestLoss_le_cumLoss",
+    "Pool.P0027.mixV_loss",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0027.mixV_cum",
+    "Pool.P0015.avgW_const",
+    "Pool.P0001.bestLoss",
+    "Pool.P0015.unif",
+    "Pool.P0015.E",
+    "Pool.P0027.avgV"
+   ],
+   "statement": "\u2200 {n K B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n K) (V : Nat \u2192 Fin B \u2192 Fin n \u2192 Bool) [NeZero n]\n  (T' : Nat) (R : Real),\n  (\u2200 (\u2113' : Pool.P0001.LossSeq n), Real.instLE.le (A.regret \u2113' T') R) \u2192\n    \u2200 (j : Fin n),\n      Real.instLE.le\n        ((Finset.range T').sum fun b =>\n          Pool.P0015.E (Pool.P0027.avgV hB0 A V b) fun s =>\n            Pool.P0015.E (A.act b s) fun a => Pool.P0015.E (Pool.P0015.unif B hB0) fun u => Pool.P0015.\u03c6 (V b u a.fst))\n        (instHAdd.hAdd R\n          ((Finset.range T').sum fun b => Pool.P0015.E (Pool.P0015.unif B hB0) fun u => Pool.P0015.\u03c6 (V b u j)))",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.regret",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0015.QAct",
+    "Pool.P0015.\u03c6",
+    "Pool.P0001.LossSeq",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.unif",
+    "Pool.P0015.E",
+    "Pool.P0027.avgV"
+   ],
+   "type_hash": "2039400670",
+   "value_hash": "1895218772"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0027.\u2113V_of_lt",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [
+    "Pool.P0027.\u2113V"
+   ],
+   "statement": "\u2200 {n B : Nat} (V : Nat \u2192 Fin B \u2192 Fin n \u2192 Bool) {T' : Nat} (w : Fin T' \u2192 Fin B) (t : Nat) (h : instLTNat.lt t T'),\n  Eq (Pool.P0027.\u2113V V w t) (V t (w \u27e8t, h\u27e9))",
+   "stmt_deps": [
+    "Pool.P0027.\u2113V"
+   ],
+   "type_hash": "1350371341",
+   "value_hash": "229783118"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.avgV.congr_simp",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0027.avgV"
+   ],
+   "statement": "\u2200 {n K B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n K) (V V_1 : Nat \u2192 Fin B \u2192 Fin n \u2192 Bool),\n  Eq V V_1 \u2192 \u2200 (a a_1 : Nat), Eq a a_1 \u2192 Eq (Pool.P0027.avgV hB0 A V a) (Pool.P0027.avgV hB0 A V_1 a_1)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0027.avgV"
+   ],
+   "type_hash": "391440808",
+   "value_hash": "4138743646"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0027.\u2113V_update",
+   "external_refs": 85,
+   "kind": "theorem",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [
+    "Pool.P0027.\u2113V"
+   ],
+   "statement": "\u2200 {n B : Nat} (V : Nat \u2192 Fin B \u2192 Fin n \u2192 Bool) {T' : Nat} (w : Fin T' \u2192 Fin B) (b : Nat) (hb : instLTNat.lt b T')\n  (x : Fin B) (t : Nat), instLTNat.lt t b \u2192 Eq (Pool.P0027.\u2113V V (Function.update w \u27e8b, hb\u27e9 x) t) (Pool.P0027.\u2113V V w t)",
+   "stmt_deps": [
+    "Pool.P0027.\u2113V"
+   ],
+   "type_hash": "1284286533",
+   "value_hash": "1508465998"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.avgV",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [],
+   "statement": "{n K B : Nat} \u2192 instLTNat.lt 0 B \u2192 (A : Pool.P0015.QMachine n K) \u2192 (Nat \u2192 Fin B \u2192 Fin n \u2192 Bool) \u2192 Nat \u2192 PMF A.State",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QAct",
+    "Pool.P0015.QMachine.init",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.unif",
+    "Pool.P0015.QMachine.next",
+    "Pool.P0015.qobs"
+   ],
+   "type_hash": "4177912829",
+   "value_hash": "553077715"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0027.\u2113V",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [],
+   "statement": "{n B : Nat} \u2192 (Nat \u2192 Fin B \u2192 Fin n \u2192 Bool) \u2192 {T' : Nat} \u2192 (Fin T' \u2192 Fin B) \u2192 Pool.P0001.LossSeq n",
+   "stmt_deps": [
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "1063734203",
+   "value_hash": "4281337308"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.mixV_state",
+   "external_refs": 85,
+   "kind": "theorem",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [
+    "Pool.P0015.QMachine.stateDist",
+    "Pool.P0015.QMachine",
+    "Pool.P0027.\u2113V",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.E_bind",
+    "Pool.P0027.avgV_step",
+    "Pool.P0015.avgW",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0015.QAct",
+    "Pool.P0015.QMachine.init",
+    "Pool.P0027.\u2113V_of_lt",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.QObs",
+    "Pool.P0015.avgW_const",
+    "Pool.P0015.unif",
+    "Pool.P0015.E",
+    "Pool.P0027.avgV",
+    "Pool.P0015.QMachine.next",
+    "Pool.P0015.qobs"
+   ],
+   "statement": "\u2200 {n K B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n K) (V : Nat \u2192 Fin B \u2192 Fin n \u2192 Bool) (T' b : Nat),\n  instLENat.le b T' \u2192\n    \u2200 (g : A.State \u2192 Real),\n      Eq (Pool.P0015.E (Pool.P0027.avgV hB0 A V b) g)\n        (Pool.P0015.avgW B T' fun w => Pool.P0015.E (A.stateDist (Pool.P0027.\u2113V V w) b) g)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine.stateDist",
+    "Pool.P0015.QMachine",
+    "Pool.P0027.\u2113V",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.avgW",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0015.E",
+    "Pool.P0027.avgV"
+   ],
+   "type_hash": "1233190996",
+   "value_hash": "3065118928"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.mixV_loss",
+   "external_refs": 31,
+   "kind": "theorem",
+   "module": "Pool.P0027.Generic",
+   "proof_deps": [
+    "Pool.P0015.QMachine.stateDist",
+    "Pool.P0015.QMachine",
+    "Pool.P0027.mixV_state",
+    "Pool.P0015.QMachine.expLoss",
+    "Pool.P0027.\u2113V",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0027.avgV_step",
+    "Pool.P0015.QMachine.expLoss_eq",
+    "Pool.P0015.avgW",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0015.QAct",
+    "Pool.P0015.\u03c6",
+    "Pool.P0027.\u2113V_of_lt",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.unif",
+    "Pool.P0015.E",
+    "Pool.P0027.avgV"
+   ],
+   "statement": "\u2200 {n K B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n K) (V : Nat \u2192 Fin B \u2192 Fin n \u2192 Bool) (T' b : Nat),\n  instLTNat.lt b T' \u2192\n    Eq\n      (Pool.P0015.E (Pool.P0027.avgV hB0 A V b) fun s =>\n        Pool.P0015.E (A.act b s) fun a => Pool.P0015.E (Pool.P0015.unif B hB0) fun u => Pool.P0015.\u03c6 (V b u a.fst))\n      (Pool.P0015.avgW B T' fun w => A.expLoss (Pool.P0027.\u2113V V w) b)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.expLoss",
+    "Pool.P0027.\u2113V",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.avgW",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0015.QAct",
+    "Pool.P0015.\u03c6",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.unif",
+    "Pool.P0015.E",
+    "Pool.P0027.avgV"
+   ],
+   "type_hash": "127653165",
+   "value_hash": "2843343812"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.sum_probe_eq",
+   "external_refs": 81,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0027.vprobe",
+    "Pool.P0015.\u03c6",
+    "Pool.P0001.LossSeq",
+    "Pool.P0015.E_unif",
+    "Pool.P0015.unif",
+    "Pool.P0015.E"
+   ],
+   "statement": "\u2200 {n B : Nat} (hB0 : instLTNat.lt 0 B) (\u2113 : Pool.P0001.LossSeq n) (q : Nat) (i : Fin n),\n  Eq (Finset.univ.sum fun r => Pool.P0015.\u03c6 (\u2113 (instHAdd.hAdd (instHMul.hMul q B) r.val) i))\n    (instHMul.hMul B.cast (Pool.P0015.E (Pool.P0015.unif B hB0) fun u => Pool.P0015.\u03c6 (Pool.P0027.vprobe \u2113 q u i)))",
+   "stmt_deps": [
+    "Pool.P0027.vprobe",
+    "Pool.P0015.\u03c6",
+    "Pool.P0001.LossSeq",
+    "Pool.P0015.unif",
+    "Pool.P0015.E"
+   ],
+   "type_hash": "738293493",
+   "value_hash": "630813515"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.regret_probeMachine_le",
+   "external_refs": 196,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0027.sum_probe_eq",
+    "Pool.P0027.avg_regret_le",
+    "Pool.P0015.E_mono",
+    "Pool.P0015.sum_range_mul_eq",
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.regret",
+    "Pool.P0001.Machine",
+    "Pool.P0027.vprobe",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0027.pull",
+    "Pool.P0015.QAct",
+    "Pool.P0015.\u03c6",
+    "Pool.P0015.E_sum",
+    "Pool.P0027.sum_probe_pull_le",
+    "Pool.P0027.expLoss_probeMachine",
+    "Pool.P0015.E_add",
+    "Pool.P0001.cumLoss",
+    "Pool.P0001.exists_bestLoss_eq",
+    "Pool.P0001.LossSeq",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0001.Machine.expLoss",
+    "Pool.P0001.regret",
+    "Pool.P0027.probeMachine",
+    "Pool.P0015.E_const",
+    "Pool.P0001.bestLoss",
+    "Pool.P0027.PlayBlind",
+    "Pool.P0015.unif",
+    "Pool.P0015.E_smul",
+    "Pool.P0015.E",
+    "Pool.P0027.avgV"
+   ],
+   "statement": "\u2200 {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1) [NeZero n],\n  Pool.P0027.PlayBlind A \u2192\n    \u2200 (T' : Nat) (R : Real),\n      (\u2200 (\u2113' : Pool.P0001.LossSeq n), Real.instLE.le (A.regret \u2113' T') R) \u2192\n        \u2200 (\u2113 : Pool.P0001.LossSeq n),\n          Real.instLE.le (Pool.P0001.regret (Pool.P0027.probeMachine hB0 A) \u2113 (instHMul.hMul T' B))\n            (instHAdd.hAdd (instHMul.hMul B.cast R) T'.cast)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.regret",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret",
+    "Pool.P0027.probeMachine",
+    "Pool.P0027.PlayBlind"
+   ],
+   "type_hash": "2477563315",
+   "value_hash": "2856432281"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.probeMachine.congr_simp",
+   "external_refs": 9,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0001.Machine",
+    "Pool.P0027.probeMachine"
+   ],
+   "statement": "\u2200 {n B B_1 : Nat} (e_B : Eq B B_1) (hB0 : instLTNat.lt 0 B) (A A_1 : Pool.P0015.QMachine n 1),\n  Eq A A_1 \u2192 Eq (Pool.P0027.probeMachine hB0 A) (Pool.P0027.probeMachine \u22ef A_1)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0001.Machine",
+    "Pool.P0027.probeMachine"
+   ],
+   "type_hash": "2161700705",
+   "value_hash": "4061872665"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0027.pcol",
+   "external_refs": 22,
+   "kind": "def",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [],
+   "statement": "{n B : Nat} \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 Pool.P0015.QAct n 1 \u2192 Fin B \u2192 Nat \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0015.QAct",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "3662540902",
+   "value_hash": "3658687086"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.card_probeMachine",
+   "external_refs": 69,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0001.Machine.State",
+    "Pool.P0015.QAct",
+    "Pool.P0027.probeMachine"
+   ],
+   "statement": "\u2200 {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1),\n  Eq (Fintype.card (Pool.P0027.probeMachine hB0 A).State)\n    (instHMul.hMul (instHMul.hMul (instHMul.hMul (Fintype.card A.State) (instHMul.hMul n n)) B) 2)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0001.Machine.State",
+    "Pool.P0015.QAct",
+    "Pool.P0027.probeMachine"
+   ],
+   "type_hash": "873576229",
+   "value_hash": "3044686114"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.pfresh.congr_simp",
+   "external_refs": 9,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0027.pfresh",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0027.PState"
+   ],
+   "statement": "\u2200 {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1) (b b_1 : Nat),\n  Eq b b_1 \u2192 \u2200 (s s_1 : A.State), Eq s s_1 \u2192 Eq (Pool.P0027.pfresh hB0 A b s) (Pool.P0027.pfresh hB0 A b_1 s_1)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0027.pfresh",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0027.PState"
+   ],
+   "type_hash": "4187256165",
+   "value_hash": "2446128859"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.expLoss_probeMachine",
+   "external_refs": 59,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0015.E_map",
+    "Pool.P0015.QMachine",
+    "Pool.P0001.Machine.armDist",
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0027.vprobe",
+    "Pool.P0027.stateDist_probeMachine",
+    "Pool.P0027.pcol",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.E_bind",
+    "Pool.P0027.prep",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0001.Machine.State",
+    "Pool.P0027.pull",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0015.QAct",
+    "Pool.P0015.\u03c6",
+    "Pool.P0001.LossSeq",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0001.Machine.expLoss",
+    "Pool.P0015.divmod_aux",
+    "Pool.P0027.probeMachine",
+    "Pool.P0027.PlayBlind",
+    "Pool.P0015.unif",
+    "Pool.P0015.E",
+    "Pool.P0027.avgV",
+    "Pool.P0015.E_pure",
+    "Pool.P0027.PState"
+   ],
+   "statement": "\u2200 {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1),\n  Pool.P0027.PlayBlind A \u2192\n    \u2200 (\u2113 : Pool.P0001.LossSeq n) (q : Nat) (r : Fin B),\n      Eq ((Pool.P0027.probeMachine hB0 A).expLoss \u2113 (instHAdd.hAdd (instHMul.hMul q B) r.val))\n        (Pool.P0015.E (Pool.P0027.avgV hB0 A (Pool.P0027.vprobe \u2113) q) fun s =>\n          Pool.P0015.E (A.act q s) fun a =>\n            Pool.P0015.E (Pool.P0015.unif B hB0) fun u =>\n              Pool.P0015.\u03c6 (\u2113 (instHAdd.hAdd (instHMul.hMul q B) r.val) (Pool.P0027.pull a u r)))",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0027.vprobe",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0027.pull",
+    "Pool.P0015.QAct",
+    "Pool.P0015.\u03c6",
+    "Pool.P0001.LossSeq",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0001.Machine.expLoss",
+    "Pool.P0027.probeMachine",
+    "Pool.P0027.PlayBlind",
+    "Pool.P0015.unif",
+    "Pool.P0015.E",
+    "Pool.P0027.avgV"
+   ],
+   "type_hash": "2261740268",
+   "value_hash": "3084507317"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.PState",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Pool.P0015.QMachine n 1 \u2192 Nat \u2192 Type",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QAct"
+   ],
+   "type_hash": "2307066583",
+   "value_hash": "261161165"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0027.vprobe",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [],
+   "statement": "{n B : Nat} \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 Fin B \u2192 Fin n \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "2857996486",
+   "value_hash": "1194830133"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.stateDist_probeMachine",
+   "external_refs": 185,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0027.vprobe",
+    "Pool.P0027.pcol",
+    "Pool.P0001.Machine.next",
+    "Pool.P0027.pfresh",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0027.prep",
+    "Pool.P0001.Machine.State",
+    "Pool.P0027.pull",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0015.QAct",
+    "Pool.P0015.QMachine.init",
+    "Pool.P0001.LossSeq",
+    "Pool.P0027.prep.congr_simp",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.divmod_aux",
+    "Pool.P0027.probeMachine",
+    "Pool.P0015.QObs",
+    "Pool.P0027.pcol_succ",
+    "Pool.P0027.PlayBlind",
+    "Pool.P0015.unif",
+    "Pool.P0027.avgV",
+    "Pool.P0015.QMachine.next",
+    "Pool.P0015.qobs",
+    "Pool.P0027.PState"
+   ],
+   "statement": "\u2200 {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1),\n  Pool.P0027.PlayBlind A \u2192\n    \u2200 (\u2113 : Pool.P0001.LossSeq n) (t : Nat),\n      Eq ((Pool.P0027.probeMachine hB0 A).stateDist \u2113 t)\n        (Pool.P0027.prep hB0 A \u2113 (instHDiv.hDiv t B) (instHMod.hMod t B))",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0027.prep",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq",
+    "Pool.P0027.probeMachine",
+    "Pool.P0027.PlayBlind"
+   ],
+   "type_hash": "2872615390",
+   "value_hash": "750858319"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0027.pcol_succ",
+   "external_refs": 92,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0027.pcol",
+    "Pool.P0027.pull",
+    "Pool.P0015.QAct",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n B : Nat} (\u2113 : Pool.P0001.LossSeq n) (b r : Nat) (hr : instLTNat.lt r B) (a : Pool.P0015.QAct n 1) (u : Fin B),\n  Eq\n    (ite (Eq r u.val) (\u2113 (instHAdd.hAdd (instHMul.hMul b B) r) (Pool.P0027.pull a u \u27e8r, hr\u27e9))\n      (Pool.P0027.pcol \u2113 b a u r))\n    (Pool.P0027.pcol \u2113 b a u (instHAdd.hAdd r 1))",
+   "stmt_deps": [
+    "Pool.P0027.pcol",
+    "Pool.P0027.pull",
+    "Pool.P0015.QAct",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "4039872931",
+   "value_hash": "1792246245"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.sum_probe_pull_le",
+   "external_refs": 138,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0027.pull",
+    "Pool.P0015.QAct",
+    "Pool.P0015.\u03c6",
+    "Pool.P0015.\u03c6_le_one",
+    "Pool.P0001.LossSeq",
+    "Pool.P0015.\u03c6_nonneg"
+   ],
+   "statement": "\u2200 {n B : Nat} (\u2113 : Pool.P0001.LossSeq n) (q : Nat) (a : Pool.P0015.QAct n 1) (u : Fin B),\n  Real.instLE.le\n    (Finset.univ.sum fun r => Pool.P0015.\u03c6 (\u2113 (instHAdd.hAdd (instHMul.hMul q B) r.val) (Pool.P0027.pull a u r)))\n    (instHAdd.hAdd (Finset.univ.sum fun r => Pool.P0015.\u03c6 (\u2113 (instHAdd.hAdd (instHMul.hMul q B) r.val) a.fst)) 1)",
+   "stmt_deps": [
+    "Pool.P0027.pull",
+    "Pool.P0015.QAct",
+    "Pool.P0015.\u03c6",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "3941595263",
+   "value_hash": "3240527833"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0027.pull",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [],
+   "statement": "{n B : Nat} \u2192 Pool.P0015.QAct n 1 \u2192 Fin B \u2192 Fin B \u2192 Fin n",
+   "stmt_deps": [
+    "Pool.P0015.QAct"
+   ],
+   "type_hash": "247925127",
+   "value_hash": "2748669404"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.prep.congr_simp",
+   "external_refs": 9,
+   "kind": "theorem",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0027.prep",
+    "Pool.P0001.LossSeq",
+    "Pool.P0027.PState"
+   ],
+   "statement": "\u2200 {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1) (\u2113 \u2113_1 : Pool.P0001.LossSeq n),\n  Eq \u2113 \u2113_1 \u2192\n    \u2200 (b b_1 : Nat),\n      Eq b b_1 \u2192 \u2200 (p p_1 : Nat), Eq p p_1 \u2192 Eq (Pool.P0027.prep hB0 A \u2113 b p) (Pool.P0027.prep hB0 A \u2113_1 b_1 p_1)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0027.prep",
+    "Pool.P0001.LossSeq",
+    "Pool.P0027.PState"
+   ],
+   "type_hash": "2626584382",
+   "value_hash": "289557784"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.prep",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [],
+   "statement": "{n B : Nat} \u2192\n  instLTNat.lt 0 B \u2192 (A : Pool.P0015.QMachine n 1) \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 Nat \u2192 PMF (Pool.P0027.PState A B)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0027.vprobe",
+    "Pool.P0027.pcol",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QAct",
+    "Pool.P0001.LossSeq",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.unif",
+    "Pool.P0027.avgV",
+    "Pool.P0027.PState"
+   ],
+   "type_hash": "15870464",
+   "value_hash": "1385145183"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.pfresh",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [],
+   "statement": "{n B : Nat} \u2192 instLTNat.lt 0 B \u2192 (A : Pool.P0015.QMachine n 1) \u2192 Nat \u2192 A.State \u2192 PMF (Pool.P0027.PState A B)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QAct",
+    "Pool.P0015.QMachine.act",
+    "Pool.P0015.unif",
+    "Pool.P0027.PState"
+   ],
+   "type_hash": "3653123104",
+   "value_hash": "953714408"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.probeMachine",
+   "external_refs": 36,
+   "kind": "def",
+   "module": "Pool.P0027.Probe",
+   "proof_deps": [],
+   "statement": "{n B : Nat} \u2192 instLTNat.lt 0 B \u2192 Pool.P0015.QMachine n 1 \u2192 Pool.P0001.Machine n",
+   "stmt_deps": [
+    "Pool.P0001.Machine.mk",
+    "Pool.P0015.QMachine",
+    "Pool.P0001.Machine",
+    "Pool.P0027.pfresh",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0027.pull",
+    "Pool.P0015.QAct",
+    "Pool.P0015.QMachine.init",
+    "Pool.P0015.QMachine.next",
+    "Pool.P0027.PState"
+   ],
+   "type_hash": "3813299271",
+   "value_hash": "1439745077"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.Bp_le",
+   "external_refs": 147,
+   "kind": "theorem",
+   "module": "Pool.P0027.Proof",
+   "proof_deps": [
+    "Pool.P0027.Bp",
+    "Pool.P0021.one_le_xr",
+    "Pool.P0021.xr"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192 instLENat.le n T \u2192 Real.instLE.le (Pool.P0027.Bp n T).cast (instHMul.hMul 2 (Pool.P0021.xr n T))",
+   "stmt_deps": [
+    "Pool.P0027.Bp",
+    "Pool.P0021.xr"
+   ],
+   "type_hash": "2506095625",
+   "value_hash": "994525174"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.Bp_pos",
+   "external_refs": 123,
+   "kind": "theorem",
+   "module": "Pool.P0027.Proof",
+   "proof_deps": [
+    "Pool.P0027.Bp",
+    "Pool.P0021.one_le_xr",
+    "Pool.P0021.xr"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le 1 n \u2192 instLENat.le n T \u2192 instLTNat.lt 0 (Pool.P0027.Bp n T)",
+   "stmt_deps": [
+    "Pool.P0027.Bp"
+   ],
+   "type_hash": "1284876543",
+   "value_hash": "56210728"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.Bp",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0027.Proof",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0021.xr"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "2227142105"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.memBits_probeMachine",
+   "external_refs": 127,
+   "kind": "theorem",
+   "module": "Pool.P0027.Proof",
+   "proof_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0001.Machine",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QMachine.card_pos",
+    "Pool.P0015.QMachine.fintypeState",
+    "Pool.P0001.Machine.State",
+    "Pool.P0015.QMachine.memBits",
+    "Pool.P0015.QAct",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0027.card_probeMachine",
+    "Pool.P0027.probeMachine",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n B : Nat} (hB0 : instLTNat.lt 0 B) (A : Pool.P0015.QMachine n 1),\n  instLTNat.lt 0 n \u2192\n    Eq (Pool.P0027.probeMachine hB0 A).memBits\n      (instHAdd.hAdd\n        (instHAdd.hAdd (instHAdd.hAdd A.memBits (instHMul.hMul 2 (Real.logb 2 n.cast))) (Real.logb 2 B.cast)) 1)",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.memBits",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0027.probeMachine"
+   ],
+   "type_hash": "1608106969",
+   "value_hash": "3471157239"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.n_le_P",
+   "external_refs": 134,
+   "kind": "theorem",
+   "module": "Pool.P0027.Proof",
+   "proof_deps": [],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192\n      Real.instLE.le n.cast (instHMul.hMul (instHPow.hPow n.cast (1 / 3)) (instHPow.hPow T.cast (2 / 3)))",
+   "stmt_deps": [],
+   "type_hash": "1656279884",
+   "value_hash": "2636604628"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.probe_fallback",
+   "external_refs": 387,
+   "kind": "theorem",
+   "module": "Pool.P0027.Proof",
+   "proof_deps": [
+    "Pool.P0027.Bp",
+    "Pool.P0027.Bp_pos",
+    "Pool.P0021.one_le_xr",
+    "Pool.P0027.n_le_P",
+    "Pool.P0021.xr",
+    "Pool.P0027.Bp_le",
+    "Pool.P0021.cube_rpow"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192\n      instLTNat.lt (instHDiv.hDiv T (Pool.P0027.Bp n T)) n \u2192\n        Real.instLE.le T.cast\n          (instHMul.hMul 3 (instHMul.hMul (instHPow.hPow n.cast (1 / 3)) (instHPow.hPow T.cast (2 / 3))))",
+   "stmt_deps": [
+    "Pool.P0027.Bp"
+   ],
+   "type_hash": "1315372966",
+   "value_hash": "1962795638"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.probe_main_bound",
+   "external_refs": 386,
+   "kind": "theorem",
+   "module": "Pool.P0027.Proof",
+   "proof_deps": [
+    "Pool.P0027.Bp",
+    "Pool.P0027.Bp_pos",
+    "Pool.P0021.one_le_xr",
+    "Pool.P0021.xr",
+    "Pool.P0021.sqrt_nTx",
+    "Pool.P0021.T_div_x",
+    "Pool.P0027.Bp_le",
+    "Pool.P0021.cube_rpow"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 2 n \u2192\n    instLENat.le n T \u2192\n      \u2200 (c L : Real) (j : Nat),\n        Real.instLE.le 1 L \u2192\n          \u2200 (lj : Real),\n            Real.instLE.le 0 lj \u2192\n              Real.instLE.le lj L \u2192\n                Real.instLE.le\n                  (instHAdd.hAdd\n                    (instHAdd.hAdd\n                      (instHMul.hMul (Pool.P0027.Bp n T).cast\n                        (instHMul.hMul\n                          (instHMul.hMul c (instHMul.hMul n.cast (instHDiv.hDiv T (Pool.P0027.Bp n T)).cast).sqrt)\n                          (instHPow.hPow lj j)))\n                      (instHDiv.hDiv T (Pool.P0027.Bp n T)).cast)\n                    (instHSub.hSub T (instHMul.hMul (instHDiv.hDiv T (Pool.P0027.Bp n T)) (Pool.P0027.Bp n T))).cast)\n                  (instHMul.hMul\n                    (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 (abs c)) 3)\n                      (instHMul.hMul (instHPow.hPow n.cast (1 / 3)) (instHPow.hPow T.cast (2 / 3))))\n                    (instHPow.hPow L j))",
+   "stmt_deps": [
+    "Pool.P0027.Bp"
+   ],
+   "type_hash": "1127112408",
+   "value_hash": "2180301040"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.probeRate_of_playBlindLearners",
+   "external_refs": 383,
+   "kind": "theorem",
+   "module": "Pool.P0027.Proof",
+   "proof_deps": [
+    "Pool.P0021.logb_two_le",
+    "Pool.P0015.QMachine",
+    "Pool.P0021.trivialMachine",
+    "Pool.P0001.Machine.act",
+    "Pool.P0015.QMachine.regret",
+    "Pool.P0001.Machine.memBits_withClock",
+    "Pool.P0001.Machine.withClock_isHomogeneous",
+    "Pool.P0001.Machine",
+    "Pool.P0027.ProbeRate",
+    "Pool.P0015.regret_le_regret_add",
+    "Pool.P0027.Bp",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.regret_withClock",
+    "Pool.P0027.probe_main_bound",
+    "Pool.P0001.Machine.State",
+    "Pool.P0015.QMachine.memBits",
+    "Pool.P0027.regret_probeMachine_le",
+    "Pool.P0001.Family",
+    "Pool.P0001.Machine.withClock",
+    "Pool.P0027.PlayBlindLearners",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0021.mul_pow_le_abs",
+    "Pool.P0027.memBits_probeMachine",
+    "Pool.P0001.MemoryBound",
+    "Pool.P0001.regret",
+    "Pool.P0027.probeMachine",
+    "Pool.P0001.RegretBound",
+    "Pool.P0021.one_le_log_nT",
+    "Pool.P0027.PlayBlind",
+    "Pool.P0027.probe_fallback",
+    "Pool.P0021.regret_one",
+    "Pool.P0001.regret_le",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "Pool.P0027.PlayBlindLearners \u2192 Pool.P0027.ProbeRate",
+   "stmt_deps": [
+    "Pool.P0027.ProbeRate",
+    "Pool.P0027.PlayBlindLearners"
+   ],
+   "type_hash": "532956663",
+   "value_hash": "2804728981"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.PlayBlindLearners",
+   "external_refs": 21,
+   "kind": "def",
+   "module": "Pool.P0027.Statement",
+   "proof_deps": [],
+   "statement": "Prop",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.regret",
+    "Pool.P0015.QMachine.memBits",
+    "Pool.P0001.LossSeq",
+    "Pool.P0027.PlayBlind"
+   ],
+   "type_hash": "3944470172",
+   "value_hash": "484420398"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.PlayBlind",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0027.Statement",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Pool.P0015.QMachine n 1 \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QMachine.State",
+    "Pool.P0015.QAct",
+    "Pool.P0015.QMachine.next"
+   ],
+   "type_hash": "1489878082",
+   "value_hash": "1956508250"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.ProbeRate",
+   "external_refs": 33,
+   "kind": "def",
+   "module": "Pool.P0027.Statement",
+   "proof_deps": [],
+   "statement": "Prop",
+   "stmt_deps": [
+    "Pool.P0001.Family",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.MemoryBound",
+    "Pool.P0001.RegretBound"
+   ],
+   "type_hash": "3944470172",
+   "value_hash": "4085504642"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0027.rememberPlayed",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0027.Tests",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Fin n \u2192 (Fin 1 \u2192 Fin n) \u2192 Pool.P0015.QMachine n 1",
+   "stmt_deps": [
+    "Pool.P0015.QMachine.mk",
+    "Pool.P0015.QMachine",
+    "Pool.P0015.QAct",
+    "Pool.P0015.QObs"
+   ],
+   "type_hash": "856605944",
+   "value_hash": "3873906223"
+  }
+ ],
+ "lines": 697,
+ "modules": [
+  "Pool.P0027.Generic",
+  "Pool.P0027.Probe",
+  "Pool.P0027.Proof",
+  "Pool.P0027.Statement",
+  "Pool.P0027.Tests"
+ ],
+ "pr": "P0027",
+ "replay": {
+  "Pool.P0027.Generic": {
+   "constants": 20,
+   "ok": true,
+   "replay": "Pool.P0027.Generic"
+  },
+  "Pool.P0027.Probe": {
+   "constants": 28,
+   "ok": true,
+   "replay": "Pool.P0027.Probe"
+  },
+  "Pool.P0027.Proof": {
+   "constants": 25,
+   "ok": true,
+   "replay": "Pool.P0027.Proof"
+  },
+  "Pool.P0027.Statement": {
+   "constants": 5,
+   "ok": true,
+   "replay": "Pool.P0027.Statement"
+  },
+  "Pool.P0027.Tests": {
+   "constants": 1,
+   "ok": true,
+   "replay": "Pool.P0027.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793759146.0410411,
+ "type": "conditional",
+ "violations": [],
+ "wall_s": 54.7,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0027-merge-0ad6c8/ws"
+}

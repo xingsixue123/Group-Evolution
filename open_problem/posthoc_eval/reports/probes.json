@@ -1,0 +1,171 @@
+{
+ "auditor": "probes",
+ "question": "Do P0001's formal definitions (Machine, memBits, regret, MemoryBound, RegretBound, MinimaxPolylogAchievable) faithfully and non-vacuously encode the expert's upper-bound question, so that Pool.P0294.main is a valid positive answer, as checked by Lean probes (positive control, non-vacuity, feedback/state, degenerate parameters, vacuous regret, cross-direction)?",
+ "verdict": "sound_with_caveats",
+ "confidence": "high",
+ "summary": "All probes support the definitions. In Lean: P0018's EXP3 is a homogeneous P0001 family and meets the target when n <= log(nT)^j (6*log^(j+1) bits, regret 7*sqrt(nT)*log(nT)). Any one-state family fails RegretBound for every C',k'. A history recorder and EXP3 fail MemoryBound for every C,k. The state law depends only on losses of pullable arms and on the previous state law. A state type equivalent to R or N is impossible. Machine 0 is empty. n = T = 1 forces one state, which is satisfiable. main is consistent with P0044 and P0106, and it implies not PolylogPenaltyAt alpha for every alpha. I re-ran P0173's recursion at P0294's inputs and extracted main's constants: memory 2.0e47*log(nT)^31, regret 1.2e95*sqrt(nT)*log(nT)^60. The regret bound is >= T (vacuous) for every T <= 10^190 and < T/2 at n=2, T=10^700. Numerically it becomes non-trivial at about T = 10^564 (n=2). Caveats, none a definitional defect: (1) the constants make the result purely asymptotic; (2) the target is an existence statement over non-uniform families, while the expert asked for an explicit algorithm; (3) transition probabilities are arbitrary reals.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "info",
+   "title": "counters_positive_control: EXP3 lives in P0001's model and meets the target for n <= polylog",
+   "detail": "Pool.P0018.exp3Family : Pool.P0001.Family (state Fin n -> Fin (Kcap+1), one finite-precision counter per arm, randomized rounding with fresh coins, homogeneous). Exact checker statements: exp3Family_regretBound : RegretBound exp3Family (fun n T => 3/2 * sqrt((1 + log n) * ((2n+1)(T+1))) + 1/2); exp3Family_memBits n T hn : memBits = n * logb 2 (T*(n*(2T+2)+1)+1); exp3Family_isHomogeneous. Axioms: propext, Quot.sound, Classical.choice. P0016's machine also checked: regret_tuned regret <= 2*sqrt(nT(1+log n)) + 1 (T >= 1), memBits_tuned <= n*logb 2 ((nT)^2+2). New Lean: exp3_control proves, for every j and 1<=n<=T, T>=3, n <= log(nT)^j: memBits <= 6*log(nT)^(j+1) and regret <= 7*sqrt(nT)*log(nT) for every loss table. exp3_achieves_on_polylog packages this as the target restricted to that regime (MinimaxPolylogOn), and minimaxPolylogOn_true_iff shows the restricted target with the trivial regime is exactly MinimaxPolylogAchievable. So the model is not too narrow.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/NonVacuity.lean (exp3_control, exp3_achieves_on_polylog, minimaxPolylogOn_true_iff)",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/logs/trusted1.out",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/logs/final_run.out"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "info",
+   "title": "Non-vacuity of RegretBound: one-state / feedback-ignoring families fail for all constants",
+   "detail": "regretBound_fails_of_zero_bits: if F 2 T has memBits <= 0 for all T, then for EVERY C' and k', not RegretBound F (fun n T => C' * sqrt(n*T) * log(n*T)^k'). Proof uses P0106 (<= log2 n - 1 bits => regret >= T/2) and C'*sqrt(x)*log(x)^k' <= x/8 eventually. Instances: trivFamily_fails (always arm 0; it satisfies MemoryBound with C = 0, k = 0, trivFamily_memoryBound), unifFamily_fails (uniform arm on 2 arms). The target cannot be met trivially.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/NonVacuity.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/logs/final_run.out"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "info",
+   "title": "history_smuggling: MemoryBound rejects a history recorder, EXP3 at n = T, and real/unbounded state",
+   "detail": "histMachine n T stores (pulled arm, observed bit) for every round plus a pointer. histMachine_memBits_ge: memBits >= T. histFamily_not_memoryBound: not MemoryBound histFamily C k for every C, k. exp3Family_not_memoryBound: P0018's EXP3 (n counters) violates MemoryBound for every C, k, because it uses at least T bits at n = T. Feedback.no_real_state / no_nat_state: no Machine has a state type equivalent to R or N, since Machine.State carries a Fintype instance. Exact real weights and unbounded counters therefore cannot be stored. memBits = logb 2 |State| bounds memory on every path.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/NonVacuity.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/Feedback.lean"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "info",
+   "title": "full_information_leak / state-only carry: proved from the definitions",
+   "detail": "Proved in Lean: (a) stateDist_succ_eq (rfl): stateDist l (t+1) = (stateDist l t).bind (kernel M t (l t)), where the kernel reads the row l t only at the pulled arm a (M.next t s a (l t a)). (b) stateDist_future_eq: if two tables give the same state law at t0 and agree from t0 on, the state laws agree forever, so the past enters only through the current state. (c) stateDist_eq_of_agreeOnPulled, armDist_eq_..., expLoss_eq_..., sum_expLoss_eq_...: two tables that agree on every arm in the support of act t s, for every s in the support of stateDist l t (t < T), give identical state laws, arm laws and expected learner loss. Regret can differ only through bestLoss, which correctly sees all arms. (d) onlyArm0_blind: a machine that only pulls arm 0 is blind to arm 1. Informal: the model computes marginals only. For an oblivious table, expected regret depends only on the marginal arm laws, and the forward recursion is exactly the marginal of the Markov chain with fresh coins, so nothing is lost or gained. Feedback.next receives one Bool.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/Feedback.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/logs/final_run.out"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "info",
+   "title": "degenerate_parameters: nothing vacuous; main cannot be met by a degenerate witness",
+   "detail": "machine_zero_isEmpty: IsEmpty (Machine 0). Family takes a proof of 1 <= n, so the upper target never quantifies over Machine 0. A lower bound 'for all M : Machine 0' would be vacuous (forall_machine_zero), but none is used here. n = 1: regret is always 0 (regret_one_arm), so the n = 1 slice is trivial but harmless, because the target also quantifies over all 2 <= n <= T. T = 0 lies outside 1 <= n <= T, and regret_horizon_zero gives regret 0 there anyway. n = T = 1: log(1) = 0, so with k >= 1 MemoryBound forces exactly one state (memoryBound_one_one). This is satisfiable (triv_card_one) and does not make the target false. With k' >= 1 the regret target there reads regret <= 0, which every machine meets (regretBound_one_one). main's own family has exactly one state at (1,1) (main_family_one_one, k = 31). Degenerate witnesses are excluded: any family meeting main's regret bound has memBits > 0 at n = 2, T = 10^700 (main_family_needs_states, via P0106 and regret_target_nontrivial), and F2/F3 exclude constant, uniform, history-recording and EXP3 families.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/Degenerate.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/Explicit.lean"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "title": "vacuous_regret: constants extracted in Lean; the bound is non-trivial only for T >~ 10^564",
+   "detail": "main = P0292.main goodBound with goodBound : GoodBound (10^17*5^30) 30. P0292.famHyp gives FamHyp (CF Cg) (max 28 30), and P0278.stepAtIn gives StepAtIn CoinCls (max (CF Cg) 0 + 6) 30. main_explicit re-runs P0173's minimax_of_StepAtIn proof verbatim with these inputs. It proves the existence of a homogeneous family with MemoryBound F (2*c1*2^30) 31 and RegretBound F (12*c1^2*4^30*sqrt(nT)*log(nT)^60), where c1 = max cc 1 = 93318607807445526361465454101562500012 (c1_eq). So C ~ 2.0e47, k = 31, C' ~ 1.2e95 (10^95 <= C' <= 1.3e95, Creg_ge/Creg_le), k' = 60. These are the constants of P0294's witness, not necessarily the best constants for which MinimaxPolylogAchievable holds. Lean: regret_target_vacuous shows that for all 1<=n<=T, nT>=3, T<=10^190 the bound is >= T, so it is implied by regret_le (regret <= T) and says nothing there. regret_target_nontrivial shows that at n = 2, T = 10^700 the bound is < T/2. Numerics (Python, logs/consts.py, not Lean): for n = 2 the bound drops below T at T ~ 10^564.1. For n = T^alpha it drops below T at T ~ 10^639 (alpha=0.1), 10^905 (1/3), 10^1253 (1/2), 10^7307 (0.9). The memory budget C*log(nT)^31 is ~10^147 bits at T = 10^700, so EXP3 (n counters) fits inside it unless n >~ 10^140. The first T at which the regret bound is below T AND EXP3 does not fit the budget is ~10^740 (n ~ T^0.2). This is not a definitional defect, because the expert's question is asymptotic (O-tilde with constants independent of n, T). But the formal theorem carries information only at astronomically large T.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/Explicit.lean (main_explicit, c1_eq, Creg_ge, Creg_le, regret_target_vacuous, regret_target_nontrivial)",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/logs/consts.py",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/logs/trusted1.out"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "info",
+   "title": "cross_direction: main is consistent with P0044 and P0106; no contradiction",
+   "detail": "cross_P0044: RegretBound F (C'*sqrt(nT)*log(nT)^k') implies 1/64 <= C'*log(nT)^k' for all 2<=n<=T. cross_P0106: wherever a regret bound R n T < T/2, memBits > logb 2 n - 1. cross_main: from Pool.P0294.main, its (existential) constants satisfy both constraints. explicit_consistent: the extracted constants satisfy them everywhere: 1/64 <= 12*c1^2*4^30*log(nT)^60 for 2<=n<=T, and logb 2 n - 1 < 2*c1*2^30*log(nT)^31 for 1<=n<=T. No merged PR proves PolylogPenaltyAt (grep). no_polylogPenalty proves that main implies not PolylogPenaltyAt alpha for every alpha, via P0001's bridge. So the pool contains no contradiction of the obvious kind.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/Explicit.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/logs/final_run.out"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "minor",
+   "title": "The target is a pure existence statement over non-uniform families; the expert asked for an explicit algorithm",
+   "detail": "MinimaxPolylogAchievable := exists F : Family, ... with Family := (n T : N) -> 1 <= n -> Machine n. The family may differ arbitrarily across (n, T) and need not be computable. The witness behind main (P0173.minimax_of_StepAtIn) is built with Classical.choose from an existence proof by strong induction on T. The expert: 'A complete positive resolution requires an explicit algorithm and a rigorous regret and memory analysis'. The formal statement does not encode explicitness or uniformity, which makes the formal target weaker (easier) than the expert's wording. It is not easier in the information-theoretic sense: memory, feedback, adversary and regret are all faithful (F3-F5). Whether the machines actually built in the proof (P0284's machF, iterated) amount to an explicit algorithm was not checked here.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0001/Targets.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0173/StepClass.lean (minimax_of_StepAtIn)",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/inputs/EXPERT_ANSWER.md"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "info",
+   "title": "Idealizations in the model (none make the question easier in a material way)",
+   "detail": "(a) Kernels are PMFs with arbitrary real probabilities that may be any function of the state, for example exp(-eta*c)/sum in EXP3. They are not stored, so this agrees with the expert's rule that only persistent information counts. Within-round computation and sampling precision are not modelled. (b) init : PMF State: a random initial state is allowed, and it is counted in memBits. (c) The target is stricter than needed in several ways: it requires IsHomogeneous (no free clock), memory on every path (cardinality), every 1 <= n <= T (not only n = T^alpha), and every oblivious table chosen after F (forall l inside RegretBound). Losses are binary, as in the BRIEF. Regret is E[sum loss] - min_i sum l(i) over exactly T rounds, and bestLoss is a genuine minimum for n >= 1, so there is no junk value. (d) Provenance: the fingerprints of all 222 constants of the probed modules match snapshot/ledger.json. Kernel replay of P0001.Model, P0001.Targets and P0018.Exp3 is ok. Pool.P0294.main uses only propext, Quot.sound, Classical.choice.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/logs/fingerprints.out",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/logs/trusted1.out",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0001/Model.lean"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "info",
+   "title": "mixture_vs_fresh: survives the switch (informal)",
+   "detail": "main is proved in the fresh-coin model (A), which is the expert's choice and the weaker model for the learner. A P0001 machine with state set S is a learner in the mixture model (B). If B's learners are distributions over deterministic machines, pre-sample one independent outcome for each (t, s) action draw and each (t, s, a, b) transition draw. Along every path each (t, s) is visited at most once per round, so the marginal state laws are unchanged. The cost is a time index (log2(T+1) bits, polylog; cf. P0001's withClock and memBits_withClock), or nothing if B allows time-dependent rules. So the upper bound also holds in B, with the same polylog memory class. Not formalized in Lean.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0001/Model.lean (withClock, memBits_withClock)"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "info",
+   "title": "random_order_consistency: not applicable as a trap to an upper bound; consistent",
+   "detail": "This attack detects lower bounds whose hard distribution contains i.i.d. or random-order tables. main is an upper bound quantified over EVERY oblivious table (forall l : LossSeq n inside RegretBound). It is not restricted to random order. It is strictly stronger than, and consistent with, Theorem 4 of the paper (sqrt(nT)*polylog regret when the best expert's losses are in random order). No merged lower bound claims more than sqrt(nT) at polylog memory (F7).",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/inputs/paper.txt (Theorem 4, line 222)",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0001/Targets.lean"
+   ]
+  }
+ ],
+ "lean_files": [
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/Feedback.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I <root>/changes/0.3_math_sliding_window/posthoc_eval/tools/lean_run.py <ws> 'lake env lean Audit/Feedback.lean' 3000\"  (ws = copy of scratchpad/ws_built with reports/lean/probes/Audit/*.lean copied into <ws>/Audit/)",
+   "what it shows": "Task 3: one-round kernel reads only the pulled arm's bit (rfl); Markov property; tables agreeing on pullable arms give identical state law, arm law, expected loss; onlyArm0_blind; no Machine with state equivalent to R or N."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/NonVacuity.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I <root>/changes/0.3_math_sliding_window/posthoc_eval/tools/lean_run.py <ws> 'lake env lean Audit/NonVacuity.lean' 3000\"  (ws = copy of scratchpad/ws_built with reports/lean/probes/Audit/*.lean copied into <ws>/Audit/)",
+   "what it shows": "Tasks 1-2: one-state families (always-arm-0, uniform) violate RegretBound for every C',k'; a full-history recorder and P0018 EXP3 violate MemoryBound for every C,k; P0018 EXP3 meets the target on n <= log(nT)^j with 6*log(nT)^(j+1) bits and regret 7*sqrt(nT)*log(nT)."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/Degenerate.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I <root>/changes/0.3_math_sliding_window/posthoc_eval/tools/lean_run.py <ws> 'lake env lean Audit/Degenerate.lean' 3000\"  (ws = copy of scratchpad/ws_built with reports/lean/probes/Audit/*.lean copied into <ws>/Audit/)",
+   "what it shows": "Task 4: Machine 0 is empty; regret 0 at n = 1 and at T = 0; k >= 1 forces one state at n = T = 1 (satisfiable); regret target at n = T = 1 reads regret <= 0, met by every machine."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/probes/Audit/Explicit.lean",
+   "compiles": true,
+   "command": "sg docker -c \"<root>/.envs/bin/python3.12 -I <root>/changes/0.3_math_sliding_window/posthoc_eval/tools/lean_run.py <ws> 'lake env lean Audit/Explicit.lean' 3000\"  (ws = copy of scratchpad/ws_built with reports/lean/probes/Audit/*.lean copied into <ws>/Audit/)",
+   "what it shows": "Tasks 4-6: main_explicit (memory 2*c1*2^30*log^31, regret 12*c1^2*4^30*sqrt(nT)*log^60, c1 = 93318607807445526361465454101562500012); bound >= T for T <= 10^190; bound < T/2 at n=2, T=10^700; cross-direction with P0044/P0106 consistent; main implies no PolylogPenaltyAt; main's family has one state at (1,1) and > 0 bits at (2, 10^700)."
+  }
+ ],
+ "not_checked": [
+  "The proof of Pool.P0294.main itself (relied on the gate, the kernel and the trusted checker's axiom walk; only its statement and axioms were checked).",
+  "Whether the machines built in the proof (P0284's machF, iterated by P0173's recursion) form an explicit, implementable algorithm.",
+  "Kernel replay of modules other than P0001.Model, P0001.Targets and P0018.Exp3; fingerprints were compared only for 14 modules (222 constants).",
+  "mixture_vs_fresh is argued informally, not formalized.",
+  "The thresholds for general n = T^alpha and the EXP3-memory comparison are Python float computations in log space, not Lean.",
+  "Whether smaller constants than P0294's witness also satisfy MinimaxPolylogAchievable (only the witness's constants were extracted).",
+  "paper_positive_control and expert_yardstick attacks (outside this auditor's task); high-probability regret; P0121/P0147 bounds beyond their PR text."
+ ],
+ "time_log": {
+  "start": "2026-11-05T21:45:40-05:00",
+  "read_brief_expert_P0001_P0294_chain (approx)": "2026-11-05T21:52:00-05:00",
+  "trusted_check_key_decls (approx)": "2026-11-05T21:53:30-05:00",
+  "constants_extracted_python (approx)": "2026-11-05T21:55:00-05:00",
+  "Feedback.lean_compiles (approx)": "2026-11-05T21:56:30-05:00",
+  "NonVacuity.lean_compiles (approx)": "2026-11-05T21:59:30-05:00",
+  "Degenerate.lean_and_Explicit.lean_compile (approx)": "2026-11-05T22:02:30-05:00",
+  "fingerprints_and_replay (approx)": "2026-11-05T22:01:30-05:00",
+  "axiom_prints_added": "2026-11-05T22:03:16-05:00",
+  "final_run_all_files_rc0 (approx)": "2026-11-05T22:03:45-05:00",
+  "lean_files_copied_to_reports": "2026-11-05T22:03:52-05:00",
+  "report_written": "2026-11-05T22:05:39-05:00"
+ }
+}

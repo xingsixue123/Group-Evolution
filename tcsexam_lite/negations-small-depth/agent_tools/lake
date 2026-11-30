@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Wrapper around Lake: `lake build` / `lake env` wait for one of the machine's shared build slots (the machine runs
+many agents; Lean builds need a lot of memory). Everything else goes straight to the real lake. The slot is released
+when the build ends, also when the build is interrupted (SIGTERM / SIGINT / SIGHUP, e.g. a Bash tool timeout); the
+harness also expires slots that are held too long.
+
+if the command fails and the container's cgroup recorded a new out-of-memory kill meanwhile (Lean was killed
+for lack of memory), the command is retried once under the run's single large-memory lease: the harness raises this
+container's memory limit (config "big_memory") while the lease is held and restores it afterwards. Only one such
+build runs at a time in the whole run, so the retry may first wait in a queue."""
+import os, signal, subprocess, sys
+REAL = "/opt/elan/bin/lake"
+EVENTS = "/sys/fs/cgroup/memory.events"
+args = sys.argv[1:]
+if not args or args[0] not in ("build", "env", "exe", "test", "lint") or not os.path.isdir("/opt/broker/req"):
+    os.execv(REAL, [REAL] + args)
+sys.path.insert(0, "/opt/tools")
+from _broker import request  # noqa: E402
+grant = {}
+child = {}
+
+
+def oom_kills():
+    try:
+        for line in open(EVENTS):
+            if line.startswith("oom_kill "):
+                return int(line.split()[1])
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def release(*_):
+    for key, op in (("g", "slot_release"), ("big", "big_release")):
+        if grant.get(key):
+            g, grant[key] = grant[key], None
+            request(op, wait_s=30, quiet=True, grant=g)
+
+
+def on_signal(sig, _frame):
+    if child.get("p"):
+        try:
+            child["p"].send_signal(sig)
+            child["p"].wait(timeout=20)
+        except Exception:
+            pass
+    release()
+    sys.exit(128 + sig)
+
+
+def run():
+    child["p"] = subprocess.Popen([REAL] + args)
+    return child["p"].wait()
+
+
+for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+    signal.signal(s, on_signal)
+before = oom_kills()
+g = request("slot_acquire", wait_s=None, quiet=True, cmd=" ".join(args)[:200])
+grant["g"] = g.get("grant")
+try:
+    rc = run()
+finally:
+    release()
+after = oom_kills()
+if rc != 0 and before is not None and after is not None and after > before:
+    print("lake: Lean was killed for lack of memory. Retrying once with the large-memory lease (one such build at a "
+          "time in the whole group; this may first wait in a queue)...", file=sys.stderr, flush=True)
+    b = request("big_acquire", wait_s=None, quiet=True, cmd=" ".join(args)[:200])
+    if b.get("error") or not b.get("grant"):
+        print("lake: " + (b.get("error") or "no large-memory lease"), file=sys.stderr, flush=True)
+        sys.exit(rc)
+    grant["big"] = b["grant"]
+    print("lake: " + (b.get("text") or "large-memory lease granted") + "; retrying.", file=sys.stderr, flush=True)
+    try:
+        rc = run()
+    finally:
+        release()
+sys.exit(rc)

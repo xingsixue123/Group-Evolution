@@ -1,0 +1,788 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 22804,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Tests.lean",
+  "WalkFin.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "9c701f334c4b8a226005df70c867d7072140e6fd75d6df23eece36fd7854b04d",
+ "head": "5ec318b76c5a2fbb301403fc14fd9aac82d24338",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0135",
+   "P0137",
+   "P0153"
+  ],
+  "tags": [
+   "walk",
+   "upper-bound",
+   "boosting",
+   "retirement"
+  ],
+  "title": "Self-financing (b\u2033)-records on P0135's walk (abstract and deterministic): if every (b\u2033)-record of thread i costs \u2264 \u2212w_i and w_i covers the weight P0153's count charges it, the WHOLE walk costs \u2264 T\u00b7a\u2080 + \u03a3_{1\u2264j<R} B_{j\u22121}\u00b7nBad_{j\u22121}\u00b7a_j + nBad_{R\u22121}\u00b7c (+ cf per free bad record), so the (b\u2033)-terms of P0153's K_j drop out",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [],
+   "const": "Pool.P0184.Tests.tK",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Pool.P0135.Out",
+   "stmt_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.Out.bev"
+   ],
+   "type_hash": "498288332",
+   "value_hash": "365667374"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.Tests.hyp_K",
+   "external_refs": 141,
+   "kind": "theorem",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [
+    "Pool.P0135.Out.bev.noConfusion",
+    "Pool.P0135.Out.bad",
+    "Pool.P0184.Tests.tK",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.cov.noConfusion",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0135.HypB.mk",
+    "Pool.P0135.Out.bev",
+    "Pool.P0184.Tests.B2",
+    "Pool.P0184.Tests.gK"
+   ],
+   "statement": "Pool.P0135.HypB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK",
+   "stmt_deps": [
+    "Pool.P0184.Tests.tK",
+    "Pool.P0184.Tests.B2",
+    "Pool.P0135.HypB",
+    "Pool.P0184.Tests.gK"
+   ],
+   "type_hash": "3164717820",
+   "value_hash": "701977482"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.Tests.nBadK",
+   "external_refs": 69,
+   "kind": "theorem",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [
+    "Pool.P0135.instDecidableEqOut",
+    "Pool.P0135.Out.bad",
+    "Pool.P0184.Tests.tK",
+    "Pool.P0135.Out",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0135.Out.bev",
+    "Pool.P0184.Tests.B2"
+   ],
+   "statement": "Eq (Pool.P0135.nBadB 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK 0) 0",
+   "stmt_deps": [
+    "Pool.P0184.Tests.tK",
+    "Pool.P0135.nBadB",
+    "Pool.P0184.Tests.B2"
+   ],
+   "type_hash": "1742307529",
+   "value_hash": "3844385711"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.Tests.hw_needed",
+   "external_refs": 194,
+   "kind": "theorem",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Tests.tJ",
+    "Pool.P0135.Out",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB.mk",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0135.Tests.BI",
+    "Pool.P0184.freeBad",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.counted",
+    "Pool.P0153.Tests.walkJ",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0135.Tests.gI"
+   ],
+   "statement": "have hc := fun u => ite (instLTNat.lt u 3) 1 0;\nAnd\n  (\u2200 (x : Pool.P0135.RecB),\n    List.instMembership.mem (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI) x \u2192\n      Eq (Pool.P0135.counted x) Bool.true \u2192\n        Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) ((fun x => 0) (Pool.P0135.len x)))\n  (And\n    (\u2200 (x : Pool.P0135.RecB),\n      List.instMembership.mem (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI) x \u2192\n        \u2200 (e i : Nat),\n          Eq x.out (Pool.P0135.Out.bev e i) \u2192\n            Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (Real.instNeg.neg ((fun x => -3) i)))\n    (Real.instLT.lt\n      (instHAdd.hAdd\n        (instHAdd.hAdd\n          (instHAdd.hAdd (instHMul.hMul 8 0)\n            ((Finset.Ico 1 2).sum fun j =>\n              instHMul.hMul\n                (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast\n                  (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub j 1)).cast)\n                0))\n          (instHMul.hMul (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub 2 1)).cast 0))\n        (instHMul.hMul 0\n          (List.countP Pool.P0184.freeBad\n              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)).cast))\n      ((Finset.range 8).sum fun u => hc u)))",
+   "stmt_deps": [
+    "Pool.P0135.Tests.tJ",
+    "Pool.P0135.Out",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Tests.BI",
+    "Pool.P0184.freeBad",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.counted",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0135.Tests.gI"
+   ],
+   "type_hash": "3217501849",
+   "value_hash": "2363628639"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.Tests.hcJ",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2570800247",
+   "value_hash": "2245113472"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.Tests.hw_domination_needed",
+   "external_refs": 217,
+   "kind": "theorem",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [
+    "Pool.P0184.Tests.tK",
+    "Pool.P0135.Out",
+    "Pool.P0184.Tests.nBadK",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB.mk",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0184.Tests.walkK",
+    "Pool.P0184.freeBad",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.counted",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0184.Tests.B2",
+    "Pool.P0184.Tests.gK"
+   ],
+   "statement": "have hc := fun u => ite (Eq u 1) 1 0;\nhave f := fun \u2113 => ite (instLTNat.lt \u2113 2) 1 0;\nAnd\n  (\u2200 (j : Nat),\n    instLTNat.lt j 1 \u2192\n      \u2200 (\u2113 : Nat), instLENat.le (Pool.P0184.Tests.B2 j) \u2113 \u2192 Real.instLE.le (f \u2113) (instHMul.hMul \u2113.cast 0))\n  (And (\u2200 (\u2113 : Nat), instLTNat.lt \u2113 (Pool.P0184.Tests.B2 (instHSub.hSub 1 1)) \u2192 Real.instLE.le (f \u2113) 1)\n    (And\n      (\u2200 (x : Pool.P0135.RecB),\n        List.instMembership.mem (Pool.P0135.theWalkB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK)\n            x \u2192\n          Eq (Pool.P0135.counted x) Bool.true \u2192\n            Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (f (Pool.P0135.len x)))\n      (And\n        (\u2200 (x : Pool.P0135.RecB),\n          List.instMembership.mem (Pool.P0135.theWalkB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK)\n              x \u2192\n            \u2200 (e i : Nat),\n              Eq x.out (Pool.P0135.Out.bev e i) \u2192\n                Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (Real.instNeg.neg ((fun x => 0) i)))\n        (And\n          (\u2200 (x : Pool.P0135.RecB),\n            List.instMembership.mem\n                (Pool.P0135.theWalkB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK) x \u2192\n              Eq (Pool.P0184.freeBad x) Bool.true \u2192 Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) 0)\n          (And\n            (Not\n              (Real.instLE.le\n                (instHAdd.hAdd\n                  ((Finset.Ico 1 1).sum fun j =>\n                    ite (instLENat.le 0 (instHSub.hSub j 1))\n                      (instHMul.hMul (Pool.P0184.Tests.B2 (instHSub.hSub j 1)).cast 0) 0)\n                  (ite (instLENat.le 0 (instHSub.hSub 1 1)) 1 0))\n                ((fun x => 0) 0)))\n            (Real.instLT.lt\n              (instHAdd.hAdd\n                (instHAdd.hAdd\n                  (instHAdd.hAdd (instHMul.hMul 4 0)\n                    ((Finset.Ico 1 1).sum fun j =>\n                      instHMul.hMul\n                        (instHMul.hMul (Pool.P0184.Tests.B2 (instHSub.hSub j 1)).cast\n                          (Pool.P0135.nBadB 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK (instHSub.hSub j 1)).cast)\n                        0))\n                  (instHMul.hMul (Pool.P0135.nBadB 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK (instHSub.hSub 1 1)).cast\n                    1))\n                (instHMul.hMul 0\n                  (List.countP Pool.P0184.freeBad\n                      (Pool.P0135.theWalkB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK)).cast))\n              ((Finset.range 4).sum fun u => hc u)))))))",
+   "stmt_deps": [
+    "Pool.P0184.Tests.tK",
+    "Pool.P0135.Out",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB",
+    "Pool.P0184.freeBad",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.counted",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0184.Tests.B2",
+    "Pool.P0184.Tests.gK"
+   ],
+   "type_hash": "3217308590",
+   "value_hash": "1228816834"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.Tests.instance_J",
+   "external_refs": 218,
+   "kind": "theorem",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Tests.tJ",
+    "Pool.P0135.Out",
+    "Pool.P0184.Tests.hcJ",
+    "Pool.P0135.len",
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB.mk",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0135.Tests.BI",
+    "Pool.P0184.freeBad",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.counted",
+    "Pool.P0135.Tests.hyp_J",
+    "Pool.P0153.Tests.walkJ",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0135.Tests.gI",
+    "Pool.P0184.walk_sum_fin"
+   ],
+   "statement": "Real.instLE.le ((Finset.range 8).sum fun u => Pool.P0184.Tests.hcJ u)\n  (instHAdd.hAdd\n    (instHAdd.hAdd\n      (instHAdd.hAdd (instHMul.hMul 8 1)\n        ((Finset.Ico 1 2).sum fun j =>\n          instHMul.hMul\n            (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast\n              (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub j 1)).cast)\n            1))\n      (instHMul.hMul (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub 2 1)).cast 2))\n    (instHMul.hMul 0\n      (List.countP Pool.P0184.freeBad\n          (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)).cast))",
+   "stmt_deps": [
+    "Pool.P0135.Tests.tJ",
+    "Pool.P0184.Tests.hcJ",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Tests.BI",
+    "Pool.P0184.freeBad",
+    "Pool.P0135.Tests.gI"
+   ],
+   "type_hash": "1314812695",
+   "value_hash": "3827675865"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.Tests.walkK",
+   "external_refs": 76,
+   "kind": "theorem",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0184.Tests.tK",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.casesOn",
+    "Pool.P0184.Tests.canonK2",
+    "Pool.P0135.Pos.grid",
+    "Pool.P0184.Tests.canonK4",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB.mk",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.RecB",
+    "Pool.P0135.potB",
+    "Pool.P0135.Pos.free",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.Pos",
+    "Pool.P0057.canon",
+    "Pool.P0184.Tests.B2",
+    "Pool.P0135.walkB",
+    "Pool.P0135.next",
+    "Pool.P0184.Tests.gK"
+   ],
+   "statement": "Eq (Pool.P0135.theWalkB 1 4 Pool.P0184.Tests.B2 Pool.P0184.Tests.tK Pool.P0184.Tests.gK)\n  (List.cons { start := 0, stop := 1, lvl := 0, free := Bool.false, out := Pool.P0135.Out.bev 1 0 }\n    (List.cons { start := 1, stop := 2, lvl := 1, free := Bool.true, out := Pool.P0135.Out.cov 2 }\n      (List.cons { start := 2, stop := 4, lvl := 0, free := Bool.false, out := Pool.P0135.Out.cov 4 } List.nil)))",
+   "stmt_deps": [
+    "Pool.P0184.Tests.tK",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB.mk",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Out.bev",
+    "Pool.P0184.Tests.B2",
+    "Pool.P0184.Tests.gK"
+   ],
+   "type_hash": "4233045992",
+   "value_hash": "430039302"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0184.Tests.B2",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "2245686369"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.Tests.canonK2",
+   "external_refs": 32,
+   "kind": "theorem",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [
+    "Pool.P0057.canon",
+    "Pool.P0184.Tests.B2"
+   ],
+   "statement": "Eq (Pool.P0057.canon 1 Pool.P0184.Tests.B2 2) 0",
+   "stmt_deps": [
+    "Pool.P0057.canon",
+    "Pool.P0184.Tests.B2"
+   ],
+   "type_hash": "3179378088",
+   "value_hash": "2951281976"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0184.Tests.gK",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Pool.P0135.Out",
+   "stmt_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.cov"
+   ],
+   "type_hash": "3350946100",
+   "value_hash": "2255342262"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.Tests.canonK4",
+   "external_refs": 32,
+   "kind": "theorem",
+   "module": "Pool.P0184.Tests",
+   "proof_deps": [
+    "Pool.P0057.canon",
+    "Pool.P0184.Tests.B2"
+   ],
+   "statement": "Eq (Pool.P0057.canon 1 Pool.P0184.Tests.B2 4) 0",
+   "stmt_deps": [
+    "Pool.P0057.canon",
+    "Pool.P0184.Tests.B2"
+   ],
+   "type_hash": "2833881024",
+   "value_hash": "2694279916"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.cw",
+   "external_refs": 29,
+   "kind": "def",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [],
+   "statement": "Nat \u2192 (Nat \u2192 Nat) \u2192 (Nat \u2192 Real) \u2192 Real \u2192 Pool.P0135.RecB \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0135.bevLe",
+    "Pool.P0135.RecB"
+   ],
+   "type_hash": "887022052",
+   "value_hash": "1888176981"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.bev_terms_eq",
+   "external_refs": 77,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0184.sum_map_finset",
+    "Pool.P0135.bevLe",
+    "Pool.P0135.RecB",
+    "Pool.P0184.countP_eq_sum",
+    "Pool.P0184.cw",
+    "Pool.P0184.sum_map_add",
+    "Pool.P0184.sum_map_mul"
+   ],
+   "statement": "\u2200 {R : Nat} {B : Nat \u2192 Nat} (L : List Pool.P0135.RecB) (a : Nat \u2192 Real) (c : Real),\n  Eq\n    (instHAdd.hAdd\n      ((Finset.Ico 1 R).sum fun j =>\n        instHMul.hMul\n          (instHMul.hMul (B (instHSub.hSub j 1)).cast (List.countP (Pool.P0135.bevLe (instHSub.hSub j 1)) L).cast)\n          (a j))\n      (instHMul.hMul (List.countP (Pool.P0135.bevLe (instHSub.hSub R 1)) L).cast c))\n    (List.map (Pool.P0184.cw R B a c) L).sum",
+   "stmt_deps": [
+    "Pool.P0135.bevLe",
+    "Pool.P0135.RecB",
+    "Pool.P0184.cw"
+   ],
+   "type_hash": "4047744710",
+   "value_hash": "1231202278"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.chainB_sum",
+   "external_refs": 61,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0184.chainB_le",
+    "Pool.P0135.RecB.stop"
+   ],
+   "statement": "\u2200 {T : Nat} (hfun : Nat \u2192 Real) (L : List Pool.P0135.RecB) (\u03c4 : Nat),\n  Pool.P0135.ChainB T \u03c4 L \u2192\n    Eq ((Finset.Ico \u03c4 T).sum fun u => hfun u)\n      (List.map (fun x => (Finset.Ico x.start x.stop).sum fun u => hfun u) L).sum",
+   "stmt_deps": [
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.RecB.stop"
+   ],
+   "type_hash": "1453209532",
+   "value_hash": "3463242133"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.sum_map_filter",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "statement": "\u2200 (L : List Pool.P0135.RecB) (p : Pool.P0135.RecB \u2192 Bool) (f : Pool.P0135.RecB \u2192 Real),\n  Eq (List.map f (List.filter p L)).sum (List.map (fun x => ite (Eq (p x) Bool.true) (f x) 0) L).sum",
+   "stmt_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "type_hash": "3299428155",
+   "value_hash": "1719393278"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.walk_sum_fin",
+   "external_refs": 242,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.casesOn",
+    "Pool.P0184.bw",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.theWalkB_spec",
+    "Pool.P0135.bevLe",
+    "Pool.P0135.RecB.start",
+    "Pool.P0184.chainB_sum",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.Out.cov",
+    "Pool.P0184.bev_terms_eq",
+    "Pool.P0137.KB",
+    "Pool.P0135.RecB",
+    "Pool.P0184.bev_thread_lt",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0184.countP_eq_sum",
+    "Pool.P0135.Out.rec",
+    "Pool.P0184.cw",
+    "Pool.P0153.sum_costB_le",
+    "Pool.P0184.sum_map_le",
+    "Pool.P0184.sum_map_add",
+    "Pool.P0184.sum_map_filter",
+    "Pool.P0184.freeBad",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.RecOKB",
+    "Pool.P0135.IsBevEnd",
+    "Pool.P0135.counted",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0184.sum_map_mul",
+    "Pool.P0135.HypB",
+    "Pool.P0135.RecB.free"
+   ],
+   "statement": "\u2200 {R T : Nat} {B : Nat \u2192 Nat} {t : Nat \u2192 Nat \u2192 Pool.P0135.Out} {g : Nat \u2192 Pool.P0135.Out},\n  Pool.P0135.HypB R T B t g \u2192\n    \u2200 (hc f a : Nat \u2192 Real) (c cf : Real) (w : Nat \u2192 Real),\n      (\u2200 (j : Nat), instLTNat.lt j R \u2192 Real.instLE.le 0 (a j)) \u2192\n        Real.instLE.le 0 c \u2192\n          (\u2200 (j : Nat),\n              instLTNat.lt j R \u2192\n                \u2200 (\u2113 : Nat), instLENat.le (B j) \u2113 \u2192 Real.instLE.le (f \u2113) (instHMul.hMul \u2113.cast (a j))) \u2192\n            (\u2200 (\u2113 : Nat), instLTNat.lt \u2113 (B (instHSub.hSub R 1)) \u2192 Real.instLE.le (f \u2113) c) \u2192\n              (\u2200 (x : Pool.P0135.RecB),\n                  List.instMembership.mem (Pool.P0135.theWalkB R T B t g) x \u2192\n                    Eq (Pool.P0135.counted x) Bool.true \u2192\n                      Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (f (Pool.P0135.len x))) \u2192\n                (\u2200 (x : Pool.P0135.RecB),\n                    List.instMembership.mem (Pool.P0135.theWalkB R T B t g) x \u2192\n                      \u2200 (e i : Nat),\n                        Eq x.out (Pool.P0135.Out.bev e i) \u2192\n                          Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) (Real.instNeg.neg (w i))) \u2192\n                  (\u2200 (x : Pool.P0135.RecB),\n                      List.instMembership.mem (Pool.P0135.theWalkB R T B t g) x \u2192\n                        Eq (Pool.P0184.freeBad x) Bool.true \u2192\n                          Real.instLE.le ((Finset.Ico x.start x.stop).sum fun u => hc u) cf) \u2192\n                    (\u2200 (i : Nat),\n                        instLTNat.lt i R \u2192\n                          Real.instLE.le\n                            (instHAdd.hAdd\n                              ((Finset.Ico 1 R).sum fun j =>\n                                ite (instLENat.le i (instHSub.hSub j 1))\n                                  (instHMul.hMul (B (instHSub.hSub j 1)).cast (a j)) 0)\n                              (ite (instLENat.le i (instHSub.hSub R 1)) c 0))\n                            (w i)) \u2192\n                      Real.instLE.le ((Finset.range T).sum fun u => hc u)\n                        (instHAdd.hAdd\n                          (instHAdd.hAdd\n                            (instHAdd.hAdd (instHMul.hMul T.cast (a 0))\n                              ((Finset.Ico 1 R).sum fun j =>\n                                instHMul.hMul\n                                  (instHMul.hMul (B (instHSub.hSub j 1)).cast\n                                    (Pool.P0135.nBadB T B t (instHSub.hSub j 1)).cast)\n                                  (a j)))\n                            (instHMul.hMul (Pool.P0135.nBadB T B t (instHSub.hSub R 1)).cast c))\n                          (instHMul.hMul cf (List.countP Pool.P0184.freeBad (Pool.P0135.theWalkB R T B t g)).cast))",
+   "stmt_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB",
+    "Pool.P0184.freeBad",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.counted",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0135.HypB"
+   ],
+   "type_hash": "2290415746",
+   "value_hash": "4092754863"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.sum_map_mul",
+   "external_refs": 66,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "statement": "\u2200 (L : List Pool.P0135.RecB) (f : Pool.P0135.RecB \u2192 Real) (k : Real),\n  Eq (List.map (fun x => instHMul.hMul k (f x)) L).sum (instHMul.hMul k (List.map f L).sum)",
+   "stmt_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "type_hash": "3306201560",
+   "value_hash": "2102350844"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0184.freeBad",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [],
+   "statement": "Pool.P0135.RecB \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0135.Out.rec",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.RecB.out",
+    "Pool.P0135.RecB.free"
+   ],
+   "type_hash": "4166182370",
+   "value_hash": "1928030260"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.sum_map_le",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "statement": "\u2200 (L : List Pool.P0135.RecB) (f1 f2 : Pool.P0135.RecB \u2192 Real),\n  (\u2200 (x : Pool.P0135.RecB), List.instMembership.mem L x \u2192 Real.instLE.le (f1 x) (f2 x)) \u2192\n    Real.instLE.le (List.map f1 L).sum (List.map f2 L).sum",
+   "stmt_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "type_hash": "1419209712",
+   "value_hash": "4277580024"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0184.chainB_le",
+   "external_refs": 20,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.RecB.stop"
+   ],
+   "statement": "\u2200 {T : Nat} (L : List Pool.P0135.RecB) (\u03c4 : Nat), Pool.P0135.ChainB T \u03c4 L \u2192 instLENat.le \u03c4 T",
+   "stmt_deps": [
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB"
+   ],
+   "type_hash": "591347400",
+   "value_hash": "2449356236"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.countP_eq_sum",
+   "external_refs": 102,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "statement": "\u2200 (L : List Pool.P0135.RecB) (p : Pool.P0135.RecB \u2192 Bool),\n  Eq (List.countP p L).cast (List.map (fun x => ite (Eq (p x) Bool.true) 1 0) L).sum",
+   "stmt_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "type_hash": "3451952493",
+   "value_hash": "3483741320"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.sum_map_add",
+   "external_refs": 56,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "statement": "\u2200 (L : List Pool.P0135.RecB) (f1 f2 : Pool.P0135.RecB \u2192 Real),\n  Eq (List.map (fun x => instHAdd.hAdd (f1 x) (f2 x)) L).sum (instHAdd.hAdd (List.map f1 L).sum (List.map f2 L).sum)",
+   "stmt_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "type_hash": "3228024998",
+   "value_hash": "1642379564"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.sum_map_finset",
+   "external_refs": 34,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "statement": "\u2200 (L : List Pool.P0135.RecB) (s : Finset Nat) (F : Nat \u2192 Pool.P0135.RecB \u2192 Real),\n  Eq (List.map (fun x => s.sum fun j => F j x) L).sum (s.sum fun j => (List.map (F j) L).sum)",
+   "stmt_deps": [
+    "Pool.P0135.RecB"
+   ],
+   "type_hash": "515932618",
+   "value_hash": "2231995380"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0184.bev_thread_lt",
+   "external_refs": 80,
+   "kind": "theorem",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.HypB.fblt",
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.HypB.blt",
+    "Pool.P0135.RecB",
+    "Pool.P0135.RecB.lvl",
+    "Pool.P0135.RecOKB.free",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.RecOKB",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0135.HypB",
+    "Pool.P0135.RecOKB.lt",
+    "Pool.P0135.RecB.free",
+    "Pool.P0135.RecOKB.grid",
+    "Pool.P0135.RecOKB.le"
+   ],
+   "statement": "\u2200 {R T : Nat} {B : Nat \u2192 Nat} {t : Nat \u2192 Nat \u2192 Pool.P0135.Out} {g : Nat \u2192 Pool.P0135.Out},\n  Pool.P0135.HypB R T B t g \u2192\n    \u2200 {W : Nat \u2192 Nat \u2192 Prop} {x : Pool.P0135.RecB},\n      Pool.P0135.RecOKB R T B t g W x \u2192 \u2200 {e i : Nat}, Eq x.out (Pool.P0135.Out.bev e i) \u2192 instLTNat.lt i R",
+   "stmt_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.RecOKB",
+    "Pool.P0135.RecB.out",
+    "Pool.P0135.HypB"
+   ],
+   "type_hash": "1403015682",
+   "value_hash": "217255879"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0184.bw",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0184.WalkFin",
+   "proof_deps": [],
+   "statement": "(Nat \u2192 Real) \u2192 Pool.P0135.RecB \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0135.Out.rec",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.RecB.out"
+   ],
+   "type_hash": "3886316241",
+   "value_hash": "1620813846"
+  }
+ ],
+ "lines": 393,
+ "modules": [
+  "Pool.P0184.Tests",
+  "Pool.P0184.WalkFin"
+ ],
+ "pr": "P0184",
+ "replay": {
+  "Pool.P0184.Tests": {
+   "constants": 32,
+   "ok": true,
+   "replay": "Pool.P0184.Tests"
+  },
+  "Pool.P0184.WalkFin": {
+   "constants": 25,
+   "ok": true,
+   "replay": "Pool.P0184.WalkFin"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793846788.2972298,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 39.0,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0184-merge-9ebae7/ws"
+}

@@ -1,0 +1,67 @@
+=== Gate report for P0171 (pool HEAD aa61721504; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Tests.lean, VarT.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (9; statements printed without notations; axioms walked):
+  [def] Pool.P0171.Tests.Bx   axioms: none
+      Nat → Nat
+  [theorem] Pool.P0171.Tests.before_entry   axioms: propext, Quot.sound, Classical.choice
+      Eq
+        (Finset.filter (fun x => Eq (Pool.P0065.curT (fun x => 10) (fun x => 1) 2 Pool.P0171.Tests.Bx 0 x) 1)
+            (Finset.Ico 0 10)).card
+        10
+  [theorem] Pool.P0171.Tests.tight   axioms: propext, Quot.sound, Classical.choice
+      Eq
+        (Finset.filter (fun x => Eq (Pool.P0065.curT (fun x => 0) (fun x => 1) 2 Pool.P0171.Tests.Bx 0 x) 1)
+            (Finset.Ico 0 4)).card
+        (Pool.P0171.Tests.Bx 0)
+  [theorem] Pool.P0171.Tests.canon2   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0065.canonT 2 Pool.P0171.Tests.Bx 2) 0
+  [theorem] Pool.P0171.Tests.canon1   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0065.canonT 2 Pool.P0171.Tests.Bx 1) 1
+  [theorem] Pool.P0171.sum_inv_rate_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} (c : ι) (x : Nat → Real)
+        (M ρ n T : Real),
+        Real.instLT.lt 0 n →
+          Real.instLE.le 0 T →
+            Real.instLE.le 0 M →
+              (∀ (i : Nat), instLTNat.lt 0 (Bt i)) →
+                (∀ (i : Nat), instLENat.le 1 i → Real.instLE.le (Bt (instHSub.hSub i 1)).cast (instHMul.hMul ρ (Bt i).cast)) →
+                  Real.instLE.le (instHDiv.hDiv 1 (x 0)) M →
+                    (∀ (i : Nat),
+                        instLENat.le 1 i →
+                          Real.instLE.le (instHDiv.hDiv 1 (x i))
+                            (Real.instMax.max M (instHDiv.hDiv T (instHMul.hMul n (Bt i).cast)))) →
+                      ∀ (a b : Nat),
+                        instLENat.le (E c) a →
+                          Real.instLE.le ((Finset.Ico a b).sum fun u => instHDiv.hDiv 1 (x (Pool.P0065.curT E thr0 D Bt c u)))
+                            (instHAdd.hAdd (instHMul.hMul (instHSub.hSub b a).cast M)
+                              (instHMul.hMul (thr0 c).cast (instHDiv.hDiv (instHMul.hMul ρ T) n)))
+  [theorem] Pool.P0171.card_curT_eq_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} (c : ι) {i : Nat},
+        instLENat.le 1 i →
+          instLTNat.lt 0 (Bt (instHSub.hSub i 1)) →
+            ∀ (a b : Nat),
+              instLENat.le (E c) a →
+                instLENat.le (Finset.filter (fun x => Eq (Pool.P0065.curT E thr0 D Bt c x) i) (Finset.Ico a b)).card
+                  (Bt (instHSub.hSub i 1))
+  [theorem] Pool.P0171.sum_w_curT_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} (c : ι) (w : Nat → Real)
+        (M : Real),
+        Real.instLE.le (w 0) M →
+          (∀ (i : Nat), instLTNat.lt 0 (Bt i)) →
+            ∀ (a b : Nat),
+              instLENat.le (E c) a →
+                Real.instLE.le ((Finset.Ico a b).sum fun x => w (Pool.P0065.curT E thr0 D Bt c x))
+                  (instHAdd.hAdd (instHMul.hMul (instHSub.hSub b a).cast M)
+                    ((Finset.Ico 1 (instHAdd.hAdd (thr0 c) 1)).sum fun i =>
+                      instHMul.hMul (Bt (instHSub.hSub i 1)).cast (Real.instMax.max (instHSub.hSub (w i) M) 0)))
+  [theorem] Pool.P0171.sub_lt_of_curT_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} (c : ι) {i x y : Nat},
+        instLENat.le 1 i →
+          instLTNat.lt 0 (Bt (instHSub.hSub i 1)) →
+            instLENat.le (E c) x →
+              instLENat.le x y →
+                Eq (Pool.P0065.curT E thr0 D Bt c x) i →
+                  Eq (Pool.P0065.curT E thr0 D Bt c y) i → instLTNat.lt (instHSub.hSub y x) (Bt (instHSub.hSub i 1))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

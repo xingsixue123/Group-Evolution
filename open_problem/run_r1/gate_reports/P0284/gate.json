@@ -1,0 +1,2333 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 47420,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Family.lean",
+  "Memory.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "b0b46347abddd57e2902be59b91d419416af0c511538365d85e69ee8084cd047",
+ "head": "bde4c9540b247a763ad6890b17d0ca60ca696ce1",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0278",
+   "P0261",
+   "P0245",
+   "P0236",
+   "P0275",
+   "P0201",
+   "P0282",
+   "P0262"
+  ],
+  "tags": [
+   "parameters",
+   "memory",
+   "assembly",
+   "upper-bound"
+  ],
+  "title": "The concrete one-level machine for P0278's FamHyp (P0262's F7 parameter choice and F8 memory). For n, T, q and a homogeneous BASE A, machF n T q A is P0201's coin algorithm on P0245's finite-twin machine parameters famM: process horizon Tp = 2^\u2308log\u2082T\u2309 \u2208 [T, 2T], P0261's threads/rates with Kq = \u23081/q\u2309, wB = q/2, P0275's margins, and ALG constants \u03b7 = \u03b3 = \u03ba = 1/max(1, \u221a(qTp/n)), N = G = max(1, \u2308\u221a(qTp/n)\u2309) (= \u2308\u221a(qTp/n)\u2309 when n/T \u2264 q, NA_eq), \u03b5 = \u03b7/Tp, confidence Lx = 3log(Tp+1) + log(4|\u03b9|+4). Proved: homogeneous, a law of round kinds, P0201's intended regime, slot capacity (by construction), BASE coefficient: \u03a3_j Sl\u00b7x_j \u2264 q/4 and (\u03a3_j Sl)(\u03a3_j x_j) \u2264 q/4, and memBits \u2264 bits(A) + 160\u00b7600001\u00b2\u00b75\u00b2\u2076\u00b7Lg(n,T)\u00b2\u2076",
+  "type": "definition"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.famM_wB",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0201.MPar.P",
+    "Pool.P0261.CpG",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.famM",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  Eq (Pool.P0284.famM n T q A).P.wB (instHDiv.hDiv q 2)",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0201.MPar.P",
+    "Pool.P0261.CpG",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.famM",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "3025622569",
+   "value_hash": "2803156062"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.KcF_pos",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0261.Kc_pos",
+    "Pool.P0284.Kq_pos",
+    "Pool.P0284.Tp",
+    "Pool.P0284.Kq"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real), Real.instLT.lt 0 q \u2192 instLENat.le 1 (Pool.P0284.KcF n T q)",
+   "stmt_deps": [
+    "Pool.P0284.KcF"
+   ],
+   "type_hash": "824615906",
+   "value_hash": "2209594719"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.P0_isLaw",
+   "external_refs": 321,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0261.Sl",
+    "Pool.P0261.CpG",
+    "Pool.P0261.parC_isLaw",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.Kq_pos",
+    "Pool.P0261.\u03b8c",
+    "Pool.P0261.Kc",
+    "Pool.P0261.Lv",
+    "Pool.P0284.KcF",
+    "Pool.P0261.Ld",
+    "Pool.P0261.hKc4",
+    "Pool.P0284.Tp",
+    "Pool.P0261.Dn",
+    "Pool.P0284.Kq",
+    "Pool.P0261.Dp",
+    "Pool.P0261.Kf",
+    "Pool.P0284.KcF_pos",
+    "Pool.P0261.Rc"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  Real.instLT.lt 0 q \u2192 Real.instLE.le q (1 / 32) \u2192 (Pool.P0284.P0 n T q A).IsLaw",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0284.P0",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "3897902274",
+   "value_hash": "854593742"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0284.Tp_pos",
+   "external_refs": 7,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "\u2200 (T : Nat), instLENat.le 1 (Pool.P0284.Tp T)",
+   "stmt_deps": [
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "2614681812",
+   "value_hash": "961649166"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.\u03b5A",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "2161839663",
+   "value_hash": "505664734"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.NA",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0284.sA"
+   ],
+   "type_hash": "3066782285",
+   "value_hash": "532159730"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.wEA",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "(n : Nat) \u2192 Nat \u2192 [NeZero n] \u2192 Real \u2192 Pool.P0050.CoinAlg n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0284.P0",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0194.ParD.wE"
+   ],
+   "type_hash": "1293282449",
+   "value_hash": "539970693"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.famM_cap",
+   "external_refs": 38,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.Sl",
+    "Pool.P0201.MPar.P",
+    "Pool.P0261.CpG",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0284.famM",
+    "Pool.P0201.MPar.Ns",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0194.ParD.D"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  instLENat.le (Finset.univ.sum fun j => (Pool.P0284.famM n T q A).P.sl j) (Pool.P0284.famM n T q A).Ns",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0201.MPar.P",
+    "Pool.P0261.CpG",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0284.famM",
+    "Pool.P0201.MPar.Ns",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0194.ParD.D"
+   ],
+   "type_hash": "3939359997",
+   "value_hash": "2844572005"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.famM_isLaw",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.P0_isLaw"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  Real.instLT.lt 0 q \u2192 Real.instLE.le q (1 / 32) \u2192 (Pool.P0284.famM n T q A).P.IsLaw",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0201.MPar.P",
+    "Pool.P0261.CpG",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.famM",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "810447442",
+   "value_hash": "2546574456"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.P1",
+   "external_refs": 28,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "(n T : Nat) \u2192 [inst : NeZero n] \u2192 Real \u2192 Pool.P0050.CoinAlg n \u2192 Pool.P0194.ParD n (Pool.P0261.CpG n (Pool.P0284.Tp T))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0284.LA",
+    "Pool.P0261.CpG",
+    "Pool.P0275.margP",
+    "Pool.P0284.P0",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.NA",
+    "Pool.P0284.Lx",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0284.wEA",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.KcF",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0282.xf",
+    "Pool.P0261.Dp",
+    "Pool.P0284.\u03b5A",
+    "Pool.P0194.ParD"
+   ],
+   "type_hash": "359832028",
+   "value_hash": "2669508535"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.P0",
+   "external_refs": 51,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "(n T : Nat) \u2192 [inst : NeZero n] \u2192 Real \u2192 Pool.P0050.CoinAlg n \u2192 Pool.P0194.ParD n (Pool.P0261.CpG n (Pool.P0284.Tp T))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.Sl",
+    "Pool.P0261.CpG",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0261.\u03b8c",
+    "Pool.P0261.parC",
+    "Pool.P0261.Lv",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.KcF",
+    "Pool.P0261.Ld",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0284.Kq",
+    "Pool.P0261.Kf",
+    "Pool.P0194.ParD",
+    "Pool.P0261.Rc"
+   ],
+   "type_hash": "359832028",
+   "value_hash": "530100184"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.KcF",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0261.Kc",
+    "Pool.P0284.Tp",
+    "Pool.P0284.Kq"
+   ],
+   "type_hash": "3066782285",
+   "value_hash": "2108145193"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Lx",
+   "external_refs": 30,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "(n : Nat) \u2192 Nat \u2192 [NeZero n] \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "231343016",
+   "value_hash": "2666255693"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.M0",
+   "external_refs": 115,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "(n T : Nat) \u2192 [inst : NeZero n] \u2192 Real \u2192 Pool.P0050.CoinAlg n \u2192 Pool.P0201.MPar n (Pool.P0261.CpG n (Pool.P0284.Tp T))",
+   "stmt_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0261.Bt",
+    "Pool.P0261.qf_mem",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.Sl",
+    "Pool.P0261.CpG",
+    "Pool.P0261.qf",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0201.MPar",
+    "Pool.P0284.\u03balaw",
+    "Pool.P0261.kx",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.KcF",
+    "Pool.P0261.Ld",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0284.P1",
+    "Pool.P0201.MPar.mk",
+    "Pool.P0194.ParD.D",
+    "Pool.P0194.ParD.N"
+   ],
+   "type_hash": "1932151542",
+   "value_hash": "1508268553"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.one_div_Kq_le",
+   "external_refs": 156,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0284.Kq_pos",
+    "Pool.P0284.Kq"
+   ],
+   "statement": "\u2200 (q : Real), Real.instLT.lt 0 q \u2192 Real.instLE.le (instHDiv.hDiv 1 (Pool.P0284.Kq q).cast) q",
+   "stmt_deps": [
+    "Pool.P0284.Kq"
+   ],
+   "type_hash": "1824253921",
+   "value_hash": "919812659"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.\u03b7A",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0284.sA"
+   ],
+   "type_hash": "2161839663",
+   "value_hash": "4251211971"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0284.Tp",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "1259520507"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.sA",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "2161839663",
+   "value_hash": "2721738838"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Tp_le",
+   "external_refs": 153,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (T : Nat), instLENat.le 1 T \u2192 instLENat.le (Pool.P0284.Tp T) (instHMul.hMul 2 T)",
+   "stmt_deps": [
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "1025189189",
+   "value_hash": "2361660122"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.famM_intended",
+   "external_refs": 159,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0194.Kd",
+    "Pool.P0261.Bm",
+    "Pool.P0261.Bt",
+    "Pool.P0275.margOf",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0284.LA",
+    "Pool.P0201.MPar.P",
+    "Pool.P0261.CpG",
+    "Pool.P0275.margP",
+    "Pool.P0201.MPar.TT",
+    "Pool.P0085.levTh",
+    "Pool.P0284.P0",
+    "Pool.P0275.withMarg",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0284.famM",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0201.MPar.Lf",
+    "Pool.P0284.P0_isLaw",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0062.levPR",
+    "Pool.P0284.NA",
+    "Pool.P0284.Lx",
+    "Pool.P0225.\u03c1Star",
+    "Pool.P0062.levPR_le",
+    "Pool.P0284.\u03balaw",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0261.kx_pos",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0261.kx",
+    "Pool.P0284.wEA",
+    "Pool.P0261.Lv",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.KcF",
+    "Pool.P0194.ParD.E",
+    "Pool.P0194.ParD.thr0",
+    "Pool.P0261.Ld",
+    "Pool.P0194.ParD.Lv",
+    "Pool.P0201.MPar.Intended.mk",
+    "Pool.P0284.Tp",
+    "Pool.P0201.MPar.\u03bal",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0261.kx_xr",
+    "Pool.P0282.xf",
+    "Pool.P0261.Dp",
+    "Pool.P0261.hlev",
+    "Pool.P0284.P1",
+    "Pool.P0284.sum_wK_ennreal",
+    "Pool.P0275.with\u039b",
+    "Pool.P0194.wK",
+    "Pool.P0268.\u039bPc",
+    "Pool.P0194.ParD.wE",
+    "Pool.P0284.\u03b5A",
+    "Pool.P0284.KcF_pos",
+    "Pool.P0194.ParD.lev",
+    "Pool.P0201.MPar.kx",
+    "Pool.P0194.ParD.D"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  Real.instLT.lt 0 q \u2192 Real.instLE.le q (1 / 32) \u2192 (Pool.P0284.famM n T q A).Intended (Pool.P0284.Tp T)",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0201.MPar.Intended",
+    "Pool.P0261.CpG",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.famM",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "4273030153",
+   "value_hash": "2869840588"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.machF_hom",
+   "external_refs": 16,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0201.mach_hom",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.famM",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n), Pool.P0173.CoinHom (Pool.P0284.machF n T q A)",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.machF",
+    "Pool.P0173.CoinHom"
+   ],
+   "type_hash": "1658717255",
+   "value_hash": "3905188547"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.slot_weights_le",
+   "external_refs": 362,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0261.Sl",
+    "Pool.P0284.Kq_pos",
+    "Pool.P0261.xr",
+    "Pool.P0261.Kc",
+    "Pool.P0284.KcF",
+    "Pool.P0284.Tp",
+    "Pool.P0261.Dn",
+    "Pool.P0284.Kq",
+    "Pool.P0261.Dp",
+    "Pool.P0284.one_div_Kq_le",
+    "Pool.P0284.KcF_pos",
+    "Pool.P0261.sum_slot_le",
+    "Pool.P0261.sum_xr_le",
+    "Pool.P0261.Sl_pos"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  Real.instLT.lt 0 q \u2192\n    And\n      (Real.instLE.le\n        (Finset.univ.sum fun j =>\n          instHMul.hMul (Pool.P0261.Sl n (Pool.P0284.Tp T)).cast\n            (Pool.P0261.xr n (Pool.P0284.Tp T) (Pool.P0284.KcF n T q) j.val))\n        (instHDiv.hDiv q 4))\n      (Real.instLE.le\n        (instHMul.hMul (Finset.univ.sum fun _j => (Pool.P0261.Sl n (Pool.P0284.Tp T)).cast)\n          (Finset.univ.sum fun j => Pool.P0261.xr n (Pool.P0284.Tp T) (Pool.P0284.KcF n T q) j.val))\n        (instHDiv.hDiv q 4))",
+   "stmt_deps": [
+    "Pool.P0261.Sl",
+    "Pool.P0261.xr",
+    "Pool.P0284.KcF",
+    "Pool.P0284.Tp",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "4133431600",
+   "value_hash": "2923146129"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.NA_eq",
+   "external_refs": 132,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0284.NA",
+    "Pool.P0284.sA",
+    "Pool.P0284.one_le_sA"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  instLENat.le 1 T \u2192\n    Real.instLE.le (instHDiv.hDiv n.cast T.cast) q \u2192 Eq (Pool.P0284.NA n T q) (Nat.ceil (Pool.P0284.sA n T q))",
+   "stmt_deps": [
+    "Pool.P0284.NA",
+    "Pool.P0284.sA"
+   ],
+   "type_hash": "2222845500",
+   "value_hash": "1660254733"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.\u03balaw",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "(n : Nat) \u2192\n  [NeZero n] \u2192\n    {\u03b9 : Type} \u2192 [inst : LinearOrder \u03b9] \u2192 [inst_1 : Fintype \u03b9] \u2192 (P : Pool.P0194.ParD n \u03b9) \u2192 PMF (Pool.P0194.Kd P)",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0194.Kd",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0284.sum_wK_ennreal",
+    "Pool.P0194.wK",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.D"
+   ],
+   "type_hash": "2262146404",
+   "value_hash": "69716344"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.instNeZeroNatNA",
+   "external_refs": 78,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0284.NA",
+    "Pool.P0284.sA"
+   ],
+   "statement": "\u2200 (n T : Nat) (q : Real), NeZero (Pool.P0284.NA n T q)",
+   "stmt_deps": [
+    "Pool.P0284.NA"
+   ],
+   "type_hash": "4075965485",
+   "value_hash": "588660254"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0284.LA",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "3685503229"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.machF",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "(n : Nat) \u2192 Nat \u2192 [NeZero n] \u2192 Real \u2192 Pool.P0050.CoinAlg n \u2192 Pool.P0050.CoinAlg n",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.famM",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0201.mach"
+   ],
+   "type_hash": "1989135974",
+   "value_hash": "4221093982"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.sum_wK_ennreal",
+   "external_refs": 56,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0194.Kd",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0194.sum_wK",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0194.wK",
+    "Pool.P0194.ParD.wE",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.D"
+   ],
+   "statement": "\u2200 (n : Nat) [NeZero n] {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0194.ParD n \u03b9),\n  P.IsLaw \u2192 Eq (Finset.univ.sum fun \u03ba => ENNReal.ofReal (Pool.P0194.wK P \u03ba)) 1",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0194.Kd",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0194.wK",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.D"
+   ],
+   "type_hash": "2743042954",
+   "value_hash": "2056426890"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.le_Tp",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "\u2200 (T : Nat), instLENat.le T (Pool.P0284.Tp T)",
+   "stmt_deps": [
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "1928395831",
+   "value_hash": "3966356072"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Kq",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "Real \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2919446184",
+   "value_hash": "3246785676"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Kq_pos",
+   "external_refs": 173,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0284.Kq"
+   ],
+   "statement": "\u2200 (q : Real), Real.instLT.lt 0 q \u2192 instLENat.le 1 (Pool.P0284.Kq q)",
+   "stmt_deps": [
+    "Pool.P0284.Kq"
+   ],
+   "type_hash": "2115507711",
+   "value_hash": "3049599768"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.famM",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [],
+   "statement": "(n T : Nat) \u2192 [inst : NeZero n] \u2192 Real \u2192 Pool.P0050.CoinAlg n \u2192 Pool.P0201.MPar n (Pool.P0261.CpG n (Pool.P0284.Tp T))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0284.LA",
+    "Pool.P0261.CpG",
+    "Pool.P0284.M0",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.NA",
+    "Pool.P0201.MPar",
+    "Pool.P0245.mTwin",
+    "Pool.P0284.wEA",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0284.instNeZeroNatNA",
+    "Pool.P0284.\u03b5A"
+   ],
+   "type_hash": "1932151542",
+   "value_hash": "3577108524"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Bt0_Tp",
+   "external_refs": 5,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0261.Bt0_pow"
+   ],
+   "statement": "\u2200 (T : Nat), Eq (Pool.P0261.Bt (Pool.P0284.Tp T) 0) (Pool.P0284.Tp T)",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "567164740",
+   "value_hash": "362527286"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.one_le_sA",
+   "external_refs": 193,
+   "kind": "theorem",
+   "module": "Pool.P0284.Family",
+   "proof_deps": [
+    "Pool.P0284.le_Tp",
+    "Pool.P0284.sA",
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  instLENat.le 1 T \u2192 Real.instLE.le (instHDiv.hDiv n.cast T.cast) q \u2192 Real.instLE.le 1 (Pool.P0284.sA n T q)",
+   "stmt_deps": [
+    "Pool.P0284.sA"
+   ],
+   "type_hash": "451837959",
+   "value_hash": "1377700782"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.T_le_pow",
+   "external_refs": 183,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.lt_two_pow_\u039b\u2080"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le 1 n \u2192 instLENat.le T (instHPow.hPow 2 (Pool.P0284.\u039b\u2080 n T))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080"
+   ],
+   "type_hash": "1726655641",
+   "value_hash": "3817753886"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0284.pow_le_pow_\u039b\u2080",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.\u039b\u2080_le_pow"
+   ],
+   "statement": "\u2200 {n T : Nat} (k : Nat),\n  instLENat.le (instHPow.hPow (Pool.P0284.\u039b\u2080 n T) k) (instHPow.hPow 2 (instHMul.hMul k (Pool.P0284.\u039b\u2080 n T)))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080"
+   ],
+   "type_hash": "1412860466",
+   "value_hash": "1868544142"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.kk_le",
+   "external_refs": 71,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.Lam_le",
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.Qd_le",
+    "Pool.P0261.kk",
+    "Pool.P0261.Lam",
+    "Pool.P0261.Qd"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.kk n T) (instHMul.hMul 49152 (instHPow.hPow (Pool.P0284.\u039b\u2080 n T) 7))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.kk"
+   ],
+   "type_hash": "98929841",
+   "value_hash": "3197195771"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.NA_le",
+   "external_refs": 102,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.Tp_pos",
+    "Pool.P0284.NA",
+    "Pool.P0284.sA_le",
+    "Pool.P0284.sA",
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  Real.instLE.le 0 q \u2192 Real.instLE.le q 1 \u2192 instLENat.le (Pool.P0284.NA n T q) (instHAdd.hAdd (Pool.P0284.Tp T) 1)",
+   "stmt_deps": [
+    "Pool.P0284.NA",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "1654175868",
+   "value_hash": "950915734"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0284.\u039b\u2080_pos",
+   "external_refs": 62,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Lam"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le 1 (Pool.P0284.\u039b\u2080 n T)",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080"
+   ],
+   "type_hash": "769385407",
+   "value_hash": "3033891941"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0284.\u039b\u2080_le_pow",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le (Pool.P0284.\u039b\u2080 n T) (instHPow.hPow 2 (Pool.P0284.\u039b\u2080 n T))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080"
+   ],
+   "type_hash": "4032683411",
+   "value_hash": "478859511"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Imx_le",
+   "external_refs": 340,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.Tp_pos",
+    "Pool.P0284.\u03b7A_pos",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.NA",
+    "Pool.P0284.sA",
+    "Pool.P0284.wEA",
+    "Pool.P0284.Tp",
+    "Pool.P0236.Bmx",
+    "Pool.P0284.\u03b5A",
+    "Pool.P0236.Imx",
+    "Pool.P0284.Bmx_le"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  Real.instLT.lt 0 q \u2192\n    Real.instLE.le q (1 / 32) \u2192\n      instLENat.le\n        (Pool.P0236.Imx (Pool.P0284.\u03b7A n T q) (Pool.P0284.\u03b5A n T q) (Pool.P0284.NA n T q) (Pool.P0284.\u03b7A n T q)\n          (Pool.P0284.wEA n T q A))\n        (instHMul.hMul 4 (instHPow.hPow (Pool.P0284.Tp T) 3))",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.NA",
+    "Pool.P0284.wEA",
+    "Pool.P0284.Tp",
+    "Pool.P0284.\u03b5A",
+    "Pool.P0236.Imx"
+   ],
+   "type_hash": "1746146446",
+   "value_hash": "2274165493"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Kf_le",
+   "external_refs": 119,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Kf",
+    "Pool.P0261.Lam",
+    "Pool.P0284.Rc_le'",
+    "Pool.P0261.Rc"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.Kf n T) (instHMul.hMul 8 (instHPow.hPow (Pool.P0284.\u039b\u2080 n T) 2))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Kf"
+   ],
+   "type_hash": "630084838",
+   "value_hash": "1950393383"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Qd_le",
+   "external_refs": 134,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080_pos",
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.Kf_le",
+    "Pool.P0261.Ld",
+    "Pool.P0261.Dn",
+    "Pool.P0284.Dn_le'",
+    "Pool.P0261.Kf",
+    "Pool.P0261.Qd",
+    "Pool.P0284.Rc_le'",
+    "Pool.P0284.Ld_le'",
+    "Pool.P0261.Rc"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.Qd n T) (instHMul.hMul 1536 (instHPow.hPow (Pool.P0284.\u039b\u2080 n T) 5))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Qd"
+   ],
+   "type_hash": "453094683",
+   "value_hash": "3128210612"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.mem_arith",
+   "external_refs": 214,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [],
+   "statement": "\u2200 (a b : Real),\n  Real.instLE.le 0 a \u2192\n    Real.instLE.le 1 b \u2192\n      Real.instLE.le a (instHMul.hMul 600000 (instHPow.hPow b 12)) \u2192\n        Real.instLE.le\n          (instHAdd.hAdd\n            (instHAdd.hAdd\n              (instHAdd.hAdd\n                (instHAdd.hAdd\n                  (instHAdd.hAdd\n                    (instHAdd.hAdd (instHMul.hMul a (instHMul.hMul 10 (instHPow.hPow b 2)))\n                      (instHMul.hMul (instHMul.hMul a a) (instHMul.hMul 40 b)))\n                    (instHAdd.hAdd b 1))\n                  (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd b 1) (instHAdd.hAdd (instHMul.hMul 4 b) 3))\n                    (instHMul.hMul (instHAdd.hAdd a 1) (instHMul.hMul 50 (instHPow.hPow b 2)))))\n                (instHAdd.hAdd b 1))\n              (instHMul.hMul 40 b))\n            (instHAdd.hAdd b 1))\n          (instHMul.hMul (instHMul.hMul 160 (instHPow.hPow 600001 2)) (instHPow.hPow b 26))",
+   "stmt_deps": [],
+   "type_hash": "1996023195",
+   "value_hash": "674374263"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0261.CpG.congr_simp",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0261.CpG"
+   ],
+   "statement": "\u2200 (n n_1 : Nat) (e_n : Eq n n_1) (T T_1 : Nat),\n  Eq T T_1 \u2192 \u2200 [inst : NeZero n], Eq (Pool.P0261.CpG n T) (Pool.P0261.CpG n_1 T_1)",
+   "stmt_deps": [
+    "Pool.P0261.CpG"
+   ],
+   "type_hash": "167651732",
+   "value_hash": "1898649587"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.logb_nat_le",
+   "external_refs": 56,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.logb_le_of_le_pow"
+   ],
+   "statement": "\u2200 {x k : Nat}, instLENat.le 1 x \u2192 instLENat.le x (instHPow.hPow 2 k) \u2192 Real.instLE.le (Real.logb 2 x.cast) k.cast",
+   "stmt_deps": [],
+   "type_hash": "614048221",
+   "value_hash": "1460665652"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Lv_le'",
+   "external_refs": 64,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Lv",
+    "Pool.P0261.Ld",
+    "Pool.P0284.logT_le",
+    "Pool.P0261.Lam"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.Lv T) (Pool.P0284.\u039b\u2080 n T)",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Lv"
+   ],
+   "type_hash": "512395383",
+   "value_hash": "1092931006"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0284.Lam_le",
+   "external_refs": 60,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Lam"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le (Pool.P0261.Lam n T) (Pool.P0284.\u039b\u2080 n T)",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Lam"
+   ],
+   "type_hash": "224180859",
+   "value_hash": "119509188"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Dn_le'",
+   "external_refs": 64,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Dn",
+    "Pool.P0261.Dp",
+    "Pool.P0284.logT_le",
+    "Pool.P0261.Lam"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.Dn T) (Pool.P0284.\u039b\u2080 n T)",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "3901415293",
+   "value_hash": "3188670073"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.n_le_pow'",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.Tp_pos",
+    "Pool.P0284.n_le_pow",
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n], instLENat.le n (instHPow.hPow 2 (Pool.P0284.BB n T))",
+   "stmt_deps": [
+    "Pool.P0284.BB"
+   ],
+   "type_hash": "4266082945",
+   "value_hash": "1767418344"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Bmx_le",
+   "external_refs": 319,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.wEA_ge",
+    "Pool.P0284.NA_le_real",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.Tp_pos",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.NA",
+    "Pool.P0284.sA",
+    "Pool.P0284.max_sA_le",
+    "Pool.P0284.wEA",
+    "Pool.P0284.Tp",
+    "Pool.P0236.Bmx"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  Real.instLT.lt 0 q \u2192\n    Real.instLE.le q (1 / 32) \u2192\n      instLENat.le (Pool.P0236.Bmx (Pool.P0284.NA n T q) (Pool.P0284.\u03b7A n T q) (Pool.P0284.wEA n T q A))\n        (instHMul.hMul 4 (instHPow.hPow (Pool.P0284.Tp T) 2))",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.NA",
+    "Pool.P0284.wEA",
+    "Pool.P0284.Tp",
+    "Pool.P0236.Bmx"
+   ],
+   "type_hash": "3337954810",
+   "value_hash": "4048217532"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Tp_le_pow",
+   "external_refs": 14,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.Tp",
+    "Pool.P0284.T_le_pow"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n], instLENat.le (Pool.P0284.Tp T) (instHPow.hPow 2 (Pool.P0284.BB n T))",
+   "stmt_deps": [
+    "Pool.P0284.BB",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "1631414587",
+   "value_hash": "530415860"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.\u03b7A_pos",
+   "external_refs": 49,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.sA"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real), Real.instLT.lt 0 (Pool.P0284.\u03b7A n T q)",
+   "stmt_deps": [
+    "Pool.P0284.\u03b7A"
+   ],
+   "type_hash": "2274739348",
+   "value_hash": "755330643"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Ld_le'",
+   "external_refs": 64,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Ld",
+    "Pool.P0284.logT_le",
+    "Pool.P0261.Lam"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.Ld T) (Pool.P0284.\u039b\u2080 n T)",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Ld"
+   ],
+   "type_hash": "376919682",
+   "value_hash": "198638375"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.log_succ_le",
+   "external_refs": 116,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.logb_nat_le"
+   ],
+   "statement": "\u2200 {x k : Nat},\n  instLENat.le x (instHPow.hPow 2 k) \u2192 Real.instLE.le (Real.logb 2 (instHAdd.hAdd x.cast 1)) (instHAdd.hAdd k.cast 1)",
+   "stmt_deps": [],
+   "type_hash": "2797539655",
+   "value_hash": "815814726"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.lt_two_pow_\u039b\u2080",
+   "external_refs": 91,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Lam"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLTNat.lt (instHMul.hMul n T) (instHPow.hPow 2 (Pool.P0284.\u039b\u2080 n T))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080"
+   ],
+   "type_hash": "295585383",
+   "value_hash": "425607554"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.KcF_le",
+   "external_refs": 192,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0261.Sl",
+    "Pool.P0284.Tp_le_pow",
+    "Pool.P0284.BB_pos",
+    "Pool.P0284.BB",
+    "Pool.P0284.Kq_le",
+    "Pool.P0261.Kc",
+    "Pool.P0284.Sl_le",
+    "Pool.P0284.KcF",
+    "Pool.P0284.Tp",
+    "Pool.P0261.Dn",
+    "Pool.P0284.Kq",
+    "Pool.P0284.Dn_le'",
+    "Pool.P0284.pow_le_pow_\u039b\u2080"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192\n      Real.instLT.lt 0 q \u2192\n        Real.instLE.le (instHDiv.hDiv n.cast T.cast) q \u2192\n          instLENat.le (Pool.P0284.KcF n T q) (instHPow.hPow 2 (instHMul.hMul 36 (Pool.P0284.BB n T)))",
+   "stmt_deps": [
+    "Pool.P0284.BB",
+    "Pool.P0284.KcF"
+   ],
+   "type_hash": "647878284",
+   "value_hash": "814229084"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.NA_le_real",
+   "external_refs": 43,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.NA",
+    "Pool.P0284.Tp",
+    "Pool.P0284.NA_le"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  Real.instLE.le 0 q \u2192\n    Real.instLE.le q 1 \u2192 Real.instLE.le (Pool.P0284.NA n T q).cast (instHAdd.hAdd (Pool.P0284.Tp T).cast 1)",
+   "stmt_deps": [
+    "Pool.P0284.NA",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "3013206469",
+   "value_hash": "2824173760"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.n_le_pow",
+   "external_refs": 183,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.lt_two_pow_\u039b\u2080"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le 1 T \u2192 instLENat.le n (instHPow.hPow 2 (Pool.P0284.\u039b\u2080 n T))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080"
+   ],
+   "type_hash": "689669391",
+   "value_hash": "2440344597"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Kq_le",
+   "external_refs": 167,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.le_Tp",
+    "Pool.P0284.Tp",
+    "Pool.P0284.Kq"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192\n      Real.instLT.lt 0 q \u2192\n        Real.instLE.le (instHDiv.hDiv n.cast T.cast) q \u2192 instLENat.le (Pool.P0284.Kq q) (Pool.P0284.Tp T)",
+   "stmt_deps": [
+    "Pool.P0284.Tp",
+    "Pool.P0284.Kq"
+   ],
+   "type_hash": "552130759",
+   "value_hash": "3668963254"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.BB_le_Lg",
+   "external_refs": 353,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.BB",
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.Tp_pos",
+    "Pool.P0161.Lg",
+    "Pool.P0284.Tp",
+    "Pool.P0284.Tp_le",
+    "Pool.P0261.Lam"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n],\n  instLENat.le 1 n \u2192 instLENat.le n T \u2192 Real.instLE.le (Pool.P0284.BB n T).cast (instHMul.hMul 5 (Pool.P0161.Lg n T))",
+   "stmt_deps": [
+    "Pool.P0284.BB",
+    "Pool.P0161.Lg"
+   ],
+   "type_hash": "3595390711",
+   "value_hash": "3753610963"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.card_Kd_le",
+   "external_refs": 183,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0194.Kd",
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.Sl",
+    "Pool.P0284.LA",
+    "Pool.P0201.MPar.P",
+    "Pool.P0261.CpG",
+    "Pool.P0284.M0",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0284.BB_pos",
+    "Pool.P0284.BB",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.pow_mono2",
+    "Pool.P0284.NA",
+    "Pool.P0245.mTwin",
+    "Pool.P0284.wEA",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0284.instNeZeroNatNA",
+    "Pool.P0284.\u03b5A",
+    "Pool.P0194.ParD.D",
+    "Pool.P0284.pow_le_pow_\u039b\u2080",
+    "Pool.P0284.Ns_le"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  instLENat.le 1 n \u2192\n    instLENat.le\n      (Fintype.card\n        (Pool.P0194.Kd\n          (Pool.P0245.mTwin (Pool.P0284.M0 n T q A) (Pool.P0284.\u03b7A n T q) (Pool.P0284.\u03b5A n T q) (Pool.P0284.LA T)\n              (Pool.P0284.NA n T q) (Pool.P0284.NA n T q) (Pool.P0284.\u03b7A n T q) (Pool.P0284.wEA n T q A)\n              (Pool.P0284.Tp T)).P))\n      (instHPow.hPow 2 (instHMul.hMul 40 (Pool.P0284.BB n T)))",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0194.Kd",
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0284.LA",
+    "Pool.P0201.MPar.P",
+    "Pool.P0261.CpG",
+    "Pool.P0284.M0",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0284.BB",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.NA",
+    "Pool.P0245.mTwin",
+    "Pool.P0284.wEA",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0284.instNeZeroNatNA",
+    "Pool.P0284.\u03b5A",
+    "Pool.P0194.ParD.D"
+   ],
+   "type_hash": "4195950562",
+   "value_hash": "191065632"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.TT_le",
+   "external_refs": 175,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0284.KcF_le",
+    "Pool.P0284.Tp_le_pow",
+    "Pool.P0284.BB_pos",
+    "Pool.P0284.BB",
+    "Pool.P0284.Bm_le_Tp",
+    "Pool.P0284.KcF",
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192\n      Real.instLT.lt 0 q \u2192\n        Real.instLE.le (instHDiv.hDiv n.cast T.cast) q \u2192\n          instLENat.le\n            (instHAdd.hAdd\n              (instHMul.hMul (Pool.P0284.Tp T)\n                (instHAdd.hAdd (instHAdd.hAdd (Pool.P0284.KcF n T q) (Pool.P0261.Bm n (Pool.P0284.Tp T))) 1))\n              1)\n            (instHPow.hPow 2 (instHMul.hMul 40 (Pool.P0284.BB n T)))",
+   "stmt_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0284.BB",
+    "Pool.P0284.KcF",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "2251457293",
+   "value_hash": "330951675"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.card_\u03b9_le",
+   "external_refs": 107,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.n_le_pow'",
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0284.Tp_le_pow",
+    "Pool.P0261.CpG",
+    "Pool.P0284.BB",
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.\u039b\u2080_le_pow",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0284.Dn_le'"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n],\n  instLENat.le (Fintype.card (Pool.P0261.CpG n (Pool.P0284.Tp T)))\n    (instHPow.hPow 2 (instHMul.hMul 3 (Pool.P0284.BB n T)))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0284.BB",
+    "Pool.P0121.TM.E",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "2881274575",
+   "value_hash": "360439960"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0284.s0_le",
+   "external_refs": 75,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.s0",
+    "Pool.P0261.Lam"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le (Pool.P0261.s0 n T) (instHMul.hMul 6 (Pool.P0284.\u039b\u2080 n T))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.s0"
+   ],
+   "type_hash": "374859149",
+   "value_hash": "59572041"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.max_sA_le",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.Tp_pos",
+    "Pool.P0284.sA_le",
+    "Pool.P0284.sA",
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  Real.instLE.le 0 q \u2192\n    Real.instLE.le q 1 \u2192 Real.instLE.le (Real.instMax.max 1 (Pool.P0284.sA n T q)) (Pool.P0284.Tp T).cast",
+   "stmt_deps": [
+    "Pool.P0284.sA",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "222068583",
+   "value_hash": "222745892"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.wEA.congr_simp",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.wEA"
+   ],
+   "statement": "\u2200 (n T T_1 : Nat),\n  Eq T T_1 \u2192\n    \u2200 [inst : NeZero n] (q q_1 : Real),\n      Eq q q_1 \u2192 \u2200 (A A_1 : Pool.P0050.CoinAlg n), Eq A A_1 \u2192 Eq (Pool.P0284.wEA n T q A) (Pool.P0284.wEA n T_1 q_1 A_1)",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.wEA"
+   ],
+   "type_hash": "1088906843",
+   "value_hash": "2948178441"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.pow_mono2",
+   "external_refs": 24,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [],
+   "statement": "\u2200 {a b : Nat}, instLENat.le a b \u2192 instLENat.le (instHPow.hPow 2 a) (instHPow.hPow 2 b)",
+   "stmt_deps": [],
+   "type_hash": "3610387343",
+   "value_hash": "1284678302"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0284.\u039b\u2080",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0261.Lam"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "2690722687"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Bm_le_Tp",
+   "external_refs": 39,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0284.Tp_pos",
+    "Pool.P0261.Bm_sq_le",
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n], instLENat.le (Pool.P0261.Bm n (Pool.P0284.Tp T)) (Pool.P0284.Tp T)",
+   "stmt_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "2325360840",
+   "value_hash": "778461431"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.log_twin_le",
+   "external_refs": 321,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.logb_nat_le",
+    "Pool.P0284.pow_mono2"
+   ],
+   "statement": "\u2200 {c a b L B : Nat},\n  instLENat.le 1 B \u2192\n    instLENat.le c (instHPow.hPow 2 (instHMul.hMul 3 B)) \u2192\n      instLENat.le a (instHPow.hPow 2 (instHAdd.hAdd (instHMul.hMul 3 B) 2)) \u2192\n        instLENat.le b (instHPow.hPow 2 (instHAdd.hAdd (instHMul.hMul 4 B) 2)) \u2192\n          instLENat.le (instHAdd.hAdd L 1) (instHMul.hMul 3 B) \u2192\n            Real.instLE.le\n              (Real.logb 2\n                (instHAdd.hAdd\n                  (instHMul.hMul (instHAdd.hAdd c.cast 1)\n                    (instHPow.hPow (instHMul.hMul (instHAdd.hAdd a.cast 1) (instHAdd.hAdd b.cast 1))\n                      (instHAdd.hAdd L 1)))\n                  1))\n              (instHMul.hMul 50 (instHPow.hPow B.cast 2))",
+   "stmt_deps": [],
+   "type_hash": "2096391746",
+   "value_hash": "3120188461"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.log_pool_le",
+   "external_refs": 298,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.logb_nat_le",
+    "Pool.P0284.pow_mono2"
+   ],
+   "statement": "\u2200 {c e tb B : Nat},\n  instLENat.le 1 B \u2192\n    instLENat.le c (instHPow.hPow 2 (instHMul.hMul 3 B)) \u2192\n      instLENat.le e (instHPow.hPow B 2) \u2192\n        instLENat.le tb (instHPow.hPow 2 B) \u2192\n          Real.instLE.le\n            (Real.logb 2\n              (instHAdd.hAdd\n                (instHMul.hMul (instHMul.hMul c.cast (instHPow.hPow 2 e)) (instHMul.hMul 2 (instHAdd.hAdd tb.cast 1)))\n                1))\n            (instHMul.hMul 10 (instHPow.hPow B.cast 2))",
+   "stmt_deps": [],
+   "type_hash": "2215006557",
+   "value_hash": "4236487790"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.memBits_machF_le",
+   "external_refs": 373,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0194.Kd",
+    "Pool.P0284.log_twin_le",
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0284.Lv_le'",
+    "Pool.P0284.LA",
+    "Pool.P0284.card_\u03b9_le",
+    "Pool.P0284.Imx_le",
+    "Pool.P0284.Tp_le_pow",
+    "Pool.P0284.logb_nat_le",
+    "Pool.P0201.MPar.P",
+    "Pool.P0261.CpG",
+    "Pool.P0201.MPar.TT",
+    "Pool.P0284.M0",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0284.BB_pos",
+    "Pool.P0284.BB",
+    "Pool.P0104.Prm.Lt",
+    "Pool.P0201.MPar.Tc",
+    "Pool.P0284.\u03b7A",
+    "Pool.P0284.NA",
+    "Pool.P0245.memBits_mTwin_le",
+    "Pool.P0284.log_succ_le",
+    "Pool.P0194.ParD.AB",
+    "Pool.P0201.MPar.Ns",
+    "Pool.P0201.pp",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0284.sA",
+    "Pool.P0245.mTwin",
+    "Pool.P0284.wEA",
+    "Pool.P0261.Lv",
+    "Pool.P0121.TM.E",
+    "Pool.P0201.MPar.TB",
+    "Pool.P0284.Tp",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0284.TT_le",
+    "Pool.P0284.mem_arith",
+    "Pool.P0284.Dn_le'",
+    "Pool.P0284.log_pool_le",
+    "Pool.P0284.NA_le",
+    "Pool.P0284.instNeZeroNatNA",
+    "Pool.P0236.Bmx",
+    "Pool.P0284.\u03b5A",
+    "Pool.P0284.clog_le_BB",
+    "Pool.P0194.ParD.D",
+    "Pool.P0201.mach",
+    "Pool.P0284.card_Kd_le",
+    "Pool.P0236.Imx",
+    "Pool.P0284.Bmx_le",
+    "Pool.P0284.Ns_le",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192\n      Real.instLT.lt 0 q \u2192\n        Real.instLE.le q (1 / 32) \u2192\n          Real.instLE.le (instHDiv.hDiv n.cast T.cast) q \u2192\n            Real.instLE.le (Pool.P0284.machF n T q A).toMachine.memBits\n              (instHAdd.hAdd A.toMachine.memBits\n                (instHMul.hMul (instHMul.hMul 160 (instHPow.hPow 600001 2))\n                  (instHPow.hPow (Pool.P0284.BB n T).cast 26)))",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.BB",
+    "Pool.P0284.machF",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "type_hash": "3515144042",
+   "value_hash": "3913611133"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.logT_le",
+   "external_refs": 74,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0261.Lam"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le 1 n \u2192 instLENat.le (Nat.log 2 T) (Pool.P0261.Lam n T)",
+   "stmt_deps": [
+    "Pool.P0261.Lam"
+   ],
+   "type_hash": "3645464370",
+   "value_hash": "4151352085"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Ns_le",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0261.Sl",
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.Sl_le",
+    "Pool.P0261.Dn",
+    "Pool.P0284.Dn_le'"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192\n    instLENat.le (instHMul.hMul (Pool.P0261.Dn T) (Pool.P0261.Sl n T))\n      (instHMul.hMul 600000 (instHPow.hPow (Pool.P0284.\u039b\u2080 n T) 12))",
+   "stmt_deps": [
+    "Pool.P0261.Sl",
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "2418450732",
+   "value_hash": "3475761937"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.memBits_machF_Lg",
+   "external_refs": 132,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.memBits_machF_le",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.BB",
+    "Pool.P0284.machF",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0284.BB_le_Lg",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192\n      Real.instLT.lt 0 q \u2192\n        Real.instLE.le q (1 / 32) \u2192\n          Real.instLE.le (instHDiv.hDiv n.cast T.cast) q \u2192\n            Real.instLE.le (Pool.P0284.machF n T q A).toMachine.memBits\n              (instHAdd.hAdd A.toMachine.memBits\n                (instHMul.hMul (instHMul.hMul (instHMul.hMul 160 (instHPow.hPow 600001 2)) (instHPow.hPow 5 26))\n                  (instHPow.hPow (Pool.P0161.Lg n T) 26)))",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.machF",
+    "Pool.P0161.Lg",
+    "Pool.P0001.Machine.memBits",
+    "Pool.P0050.CoinAlg.toMachine"
+   ],
+   "type_hash": "3881389768",
+   "value_hash": "4030528720"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0284.BB_pos",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080_pos",
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n], instLENat.le 1 (Pool.P0284.BB n T)",
+   "stmt_deps": [
+    "Pool.P0284.BB"
+   ],
+   "type_hash": "2829229619",
+   "value_hash": "3089372086"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Sp_le",
+   "external_refs": 90,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0261.M0",
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.s0",
+    "Pool.P0261.Sp",
+    "Pool.P0284.s0_le",
+    "Pool.P0284.M0_le"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.Sp n T) (instHMul.hMul 196918 (instHPow.hPow (Pool.P0284.\u039b\u2080 n T) 8))",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Sp"
+   ],
+   "type_hash": "1044795003",
+   "value_hash": "2909739911"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.M0_le",
+   "external_refs": 154,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.Lam_le",
+    "Pool.P0261.M0",
+    "Pool.P0284.\u039b\u2080_pos",
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.kk_le",
+    "Pool.P0261.kk",
+    "Pool.P0261.Lam",
+    "Pool.P0284.Rc_le'",
+    "Pool.P0261.Rc"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.M0 n T) (instHMul.hMul 196912 (instHPow.hPow (Pool.P0284.\u039b\u2080 n T) 8))",
+   "stmt_deps": [
+    "Pool.P0261.M0",
+    "Pool.P0284.\u039b\u2080"
+   ],
+   "type_hash": "4153852955",
+   "value_hash": "2695132085"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.wEA_ge",
+   "external_refs": 185,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0261.Sl",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.slot_weights_le",
+    "Pool.P0261.xr",
+    "Pool.P0284.wEA",
+    "Pool.P0284.KcF",
+    "Pool.P0284.Tp",
+    "Pool.P0261.Dn"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),\n  Real.instLT.lt 0 q \u2192 Real.instLE.le q (1 / 32) \u2192 Real.instLE.le (1 / 2) (Pool.P0284.wEA n T q A)",
+   "stmt_deps": [
+    "Pool.P0050.CoinAlg",
+    "Pool.P0284.wEA"
+   ],
+   "type_hash": "1448266211",
+   "value_hash": "1627719223"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Rc_le'",
+   "external_refs": 64,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.logT_le",
+    "Pool.P0261.Lam",
+    "Pool.P0261.Rc"
+   ],
+   "statement": "\u2200 {n T : Nat}, instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.Rc T) (Pool.P0284.\u039b\u2080 n T)",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.Rc"
+   ],
+   "type_hash": "334803707",
+   "value_hash": "958449980"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.Sl_le",
+   "external_refs": 169,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0261.Sl",
+    "Pool.P0284.Lv_le'",
+    "Pool.P0284.\u039b\u2080_pos",
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0261.s0",
+    "Pool.P0261.Sp",
+    "Pool.P0284.s0_le",
+    "Pool.P0261.Lv",
+    "Pool.P0284.Sp_le",
+    "Pool.P0261.Dn",
+    "Pool.P0284.Dn_le'"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192 instLENat.le (Pool.P0261.Sl n T) (instHMul.hMul 600000 (instHPow.hPow (Pool.P0284.\u039b\u2080 n T) 11))",
+   "stmt_deps": [
+    "Pool.P0261.Sl",
+    "Pool.P0284.\u039b\u2080"
+   ],
+   "type_hash": "421214629",
+   "value_hash": "3563437791"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.clog_le_BB",
+   "external_refs": 31,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.Tp_le_pow",
+    "Pool.P0284.BB",
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n], instLENat.le (Nat.clog 2 T) (Pool.P0284.BB n T)",
+   "stmt_deps": [
+    "Pool.P0284.BB"
+   ],
+   "type_hash": "1174354186",
+   "value_hash": "3025746494"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.logb_le_of_le_pow",
+   "external_refs": 50,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [],
+   "statement": "\u2200 {x : Real} {k : Nat},\n  Real.instLT.lt 0 x \u2192 Real.instLE.le x (instHPow.hPow 2 k) \u2192 Real.instLE.le (Real.logb 2 x) k.cast",
+   "stmt_deps": [],
+   "type_hash": "2374772019",
+   "value_hash": "1270573136"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0284.sA_le",
+   "external_refs": 202,
+   "kind": "theorem",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [
+    "Pool.P0284.Tp_pos",
+    "Pool.P0284.sA",
+    "Pool.P0284.Tp"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n] (q : Real),\n  Real.instLE.le 0 q \u2192 Real.instLE.le q 1 \u2192 Real.instLE.le (Pool.P0284.sA n T q) (Pool.P0284.Tp T).cast",
+   "stmt_deps": [
+    "Pool.P0284.sA",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "4082433194",
+   "value_hash": "2346694110"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0284.BB",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0284.Memory",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0284.\u039b\u2080",
+    "Pool.P0284.Tp"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "1648915650"
+  }
+ ],
+ "lines": 797,
+ "modules": [
+  "Pool.P0284.Family",
+  "Pool.P0284.Memory",
+  "Pool.P0284.Tests"
+ ],
+ "pr": "P0284",
+ "replay": {
+  "Pool.P0284.Family": {
+   "constants": 49,
+   "ok": true,
+   "replay": "Pool.P0284.Family"
+  },
+  "Pool.P0284.Memory": {
+   "constants": 117,
+   "ok": true,
+   "replay": "Pool.P0284.Memory"
+  },
+  "Pool.P0284.Tests": {
+   "constants": 0,
+   "ok": true,
+   "replay": "Pool.P0284.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793915112.9762533,
+ "type": "definition",
+ "violations": [],
+ "wall_s": 38.7,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0284-revision-ccab07/ws"
+}

@@ -1,0 +1,209 @@
+=== Gate report for P0044 (pool HEAD 1dab8ce1d9; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Bridge.lean, LowerBound.lean, Minimax.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (42; statements printed without notations; axioms walked):
+  [def] Pool.P0044.wt   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → (Fin n → Real) → {m : Nat} → (Fin m → Fin n → Bool) → Real
+  [theorem] Pool.P0044.toReal_bind   axioms: propext, Classical.choice, Quot.sound
+      ∀ {α : Type u_2} {β : Type u_3} [inst : Fintype α] (p : PMF α) (f : α → PMF β) (b : β),
+        Eq (PMF.instFunLike.coe (p.bind f) b).toReal
+          (Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe p a).toReal (PMF.instFunLike.coe (f a) b).toReal)
+  [def] Pool.P0044.ext   axioms: none
+      {n m : Nat} → (Fin m → Fin n → Bool) → Pool.P0001.LossSeq n
+  [theorem] Pool.P0044.rho_marginal   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (q : Fin n → Real) (a : Fin n) (g : Bool → Real),
+        Eq (Finset.univ.sum fun v => instHMul.hMul (Pool.P0044.rho q v) (g (v a)))
+          (Finset.univ.sum fun b => instHMul.hMul (Pool.P0035.bern (q a) b) (g b))
+  [theorem] Pool.P0044.sum_snoc   axioms: propext, Classical.choice, Quot.sound
+      ∀ {V : Type u_1} [inst : Fintype V] {m : Nat} (f : (Fin (instHAdd.hAdd m 1) → V) → Real),
+        Eq (Finset.univ.sum fun ω => f ω) (Finset.univ.sum fun ω => Finset.univ.sum fun v => f (Fin.snoc ω v))
+  [theorem] Pool.P0044.sum_wt   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (q : Fin n → Real) (m : Nat), Eq (Finset.univ.sum fun ω => Pool.P0044.wt q ω) 1
+  [theorem] Pool.P0044.avg_stateDist   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (q : Fin n → Real) (m : Nat) (s : M.State),
+        Eq
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (Pool.P0044.wt q ω) (PMF.instFunLike.coe (M.stateDist (Pool.P0044.ext ω) m) s).toReal)
+          (Pool.P0044.envState M q m s)
+  [def] Pool.P0044.rho   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → (Fin n → Real) → (Fin n → Bool) → Real
+  [theorem] Pool.P0044.stateDist_congr   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ ℓ' : Pool.P0001.LossSeq n) (t : Nat),
+        (∀ (u : Nat), instLTNat.lt u t → Eq (ℓ u) (ℓ' u)) → Eq (M.stateDist ℓ t) (M.stateDist ℓ' t)
+  [theorem] Pool.P0044.wt_snoc   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (q : Fin n → Real) {m : Nat} (ω : Fin m → Fin n → Bool) (v : Fin n → Bool),
+        Eq (Pool.P0044.wt q (Fin.snoc ω v)) (instHMul.hMul (Pool.P0044.wt q ω) (Pool.P0044.rho q v))
+  [theorem] Pool.P0044.ext_snoc_last   axioms: propext, Quot.sound
+      ∀ {n m : Nat} (ω : Fin m → Fin n → Bool) (v : Fin n → Bool), Eq (Pool.P0044.ext (Fin.snoc ω v) m) v
+  [theorem] Pool.P0044.avg_cumLoss   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (q : Fin n → Real) (T : Nat) (j : Fin n),
+        Eq (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0044.wt q ω) (Pool.P0001.cumLoss (Pool.P0044.ext ω) T j))
+          (instHMul.hMul T.cast (q j))
+  [theorem] Pool.P0044.avg_expLoss   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (q : Fin n → Real) (T t : Nat),
+        instLTNat.lt t T →
+          Eq (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0044.wt q ω) (M.expLoss (Pool.P0044.ext ω) t))
+            (Finset.univ.sum fun x =>
+              instHMul.hMul (Pool.P0044.envState M q t x)
+                (Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe (M.act t x) a).toReal (q a)))
+  [theorem] Pool.P0044.ext_snoc_lt   axioms: propext, Quot.sound
+      ∀ {n m : Nat} (ω : Fin m → Fin n → Bool) (v : Fin n → Bool) (t : Nat),
+        instLTNat.lt t m → Eq (Pool.P0044.ext (Fin.snoc ω v) t) (Pool.P0044.ext ω t)
+  [theorem] Pool.P0044.sum_rho   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (q : Fin n → Real), Eq (Finset.univ.sum fun v => Pool.P0044.rho q v) 1
+  [theorem] Pool.P0044.rho_toNat   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (q : Fin n → Real) (a : Fin n),
+        Eq (Finset.univ.sum fun v => instHMul.hMul (Pool.P0044.rho q v) (v a).toNat.cast) (q a)
+  [theorem] Pool.P0044.marginalize   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (q : Fin n → Real) (G : Pool.P0001.LossSeq n → Real) (m : Nat),
+        (∀ (ℓ ℓ' : Pool.P0001.LossSeq n), (∀ (u : Nat), instLTNat.lt u m → Eq (ℓ u) (ℓ' u)) → Eq (G ℓ) (G ℓ')) →
+          ∀ (T : Nat),
+            instLENat.le m T →
+              Eq (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0044.wt q ω) (G (Pool.P0044.ext ω)))
+                (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0044.wt q ω) (G (Pool.P0044.ext ω)))
+  [theorem] Pool.P0044.armDist_toReal   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (a : Fin n),
+        Eq (PMF.instFunLike.coe (M.armDist ℓ t) a).toReal
+          (Finset.univ.sum fun x =>
+            instHMul.hMul (PMF.instFunLike.coe (M.stateDist ℓ t) x).toReal (PMF.instFunLike.coe (M.act t x) a).toReal)
+  [theorem] Pool.P0044.envState_ac   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) →
+            (∀ (a : Fin n), Real.instLT.lt 0 (q' a)) →
+              (∀ (a : Fin n), Real.instLT.lt (q' a) 1) →
+                ∀ (j : Fin n),
+                  (∀ (a : Fin n), Ne a j → Eq (q a) (q' a)) →
+                    ∀ (t : Nat) (s : M.State), Eq (Pool.P0044.envState M q' t s) 0 → Eq (Pool.P0044.envState M q t s) 0
+  [theorem] Pool.P0044.pmf_sum_toReal   axioms: propext, Classical.choice, Quot.sound
+      ∀ {α : Type u_1} [inst : Fintype α] (p : PMF α), Eq (Finset.univ.sum fun a => (PMF.instFunLike.coe p a).toReal) 1
+  [def] Pool.P0044.envKer   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → (M : Pool.P0001.Machine n) → (Fin n → Real) → Nat → M.State → M.State → Real
+  [theorem] Pool.P0044.envKer_sum   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) →
+            ∀ (t : Nat) (s : M.State), Eq (Finset.univ.sum fun s' => Pool.P0044.envKer M q t s s') 1
+  [def] Pool.P0044.envState   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → (M : Pool.P0001.Machine n) → (Fin n → Real) → Nat → M.State → Real
+  [theorem] Pool.P0044.envKer_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) →
+            ∀ (t : Nat) (s s' : M.State), Real.instLE.le 0 (Pool.P0044.envKer M q t s s')
+  [theorem] Pool.P0044.envState_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) → ∀ (t : Nat) (s : M.State), Real.instLE.le 0 (Pool.P0044.envState M q t s)
+  [theorem] Pool.P0044.klv_envKer_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) →
+            (∀ (a : Fin n), Real.instLT.lt 0 (q' a)) →
+              (∀ (a : Fin n), Real.instLT.lt (q' a) 1) →
+                ∀ (j : Fin n),
+                  (∀ (a : Fin n), Ne a j → Eq (q a) (q' a)) →
+                    ∀ (t : Nat) (s : M.State),
+                      Real.instLE.le (Pool.P0035.klv (Pool.P0044.envKer M q t s) (Pool.P0044.envKer M q' t s))
+                        (instHMul.hMul (PMF.instFunLike.coe (M.act t s) j).toReal
+                          (Pool.P0035.klv (Pool.P0035.bern (q j)) (Pool.P0035.bern (q' j))))
+  [theorem] Pool.P0044.sum_pulls   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) → ∀ (t : Nat), Eq (Finset.univ.sum fun j => Pool.P0044.pulls M q j t) t.cast
+  [theorem] Pool.P0044.envKer_ac   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) →
+            (∀ (a : Fin n), Real.instLT.lt 0 (q' a)) →
+              (∀ (a : Fin n), Real.instLT.lt (q' a) 1) →
+                ∀ (j : Fin n),
+                  (∀ (a : Fin n), Ne a j → Eq (q a) (q' a)) →
+                    ∀ (t : Nat) (s s' : M.State), Eq (Pool.P0044.envKer M q' t s s') 0 → Eq (Pool.P0044.envKer M q t s s') 0
+  [def] Pool.P0044.pulls   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.Machine n → (Fin n → Real) → Fin n → Nat → Real
+  [theorem] Pool.P0044.pulls_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) →
+            (∀ (a : Fin n), Real.instLT.lt 0 (q' a)) →
+              (∀ (a : Fin n), Real.instLT.lt (q' a) 1) →
+                ∀ (j : Fin n),
+                  (∀ (a : Fin n), Ne a j → Eq (q a) (q' a)) →
+                    ∀ (t : Nat),
+                      Real.instLE.le (Pool.P0044.pulls M q' j t)
+                        (instHAdd.hAdd (Pool.P0044.pulls M q j t)
+                          (instHMul.hMul t.cast
+                            (instHMul.hMul 2
+                                (instHMul.hMul (Pool.P0044.pulls M q j t)
+                                  (Pool.P0035.klv (Pool.P0035.bern (q j)) (Pool.P0035.bern (q' j))))).sqrt))
+  [theorem] Pool.P0044.pulls_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) → ∀ (j : Fin n) (t : Nat), Real.instLE.le 0 (Pool.P0044.pulls M q j t)
+  [theorem] Pool.P0044.klv_envState_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q q' : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) →
+            (∀ (a : Fin n), Real.instLT.lt 0 (q' a)) →
+              (∀ (a : Fin n), Real.instLT.lt (q' a) 1) →
+                ∀ (j : Fin n),
+                  (∀ (a : Fin n), Ne a j → Eq (q a) (q' a)) →
+                    ∀ (t : Nat),
+                      Real.instLE.le (Pool.P0035.klv (Pool.P0044.envState M q t) (Pool.P0044.envState M q' t))
+                        (instHMul.hMul (Pool.P0044.pulls M q j t)
+                          (Pool.P0035.klv (Pool.P0035.bern (q j)) (Pool.P0035.bern (q' j))))
+  [theorem] Pool.P0044.envState_sum   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} {M : Pool.P0001.Machine n} {q : Fin n → Real},
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) → ∀ (t : Nat), Eq (Finset.univ.sum fun s => Pool.P0044.envState M q t s) 1
+  [theorem] Pool.P0044.qj_mem   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (ε : Real),
+        Real.instLE.le 0 ε →
+          Real.instLT.lt ε (1 / 2) →
+            ∀ (j a : Fin n), And (Real.instLT.lt 0 (Pool.P0044.qj ε j a)) (Real.instLT.lt (Pool.P0044.qj ε j a) 1)
+  [theorem] Pool.P0044.avg_regret_ge   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat) (ε : Real),
+        Real.instLE.le 0 ε →
+          Real.instLT.lt ε (1 / 2) →
+            ∀ (j : Fin n),
+              Real.instLE.le (instHMul.hMul ε (instHSub.hSub T.cast (Pool.P0044.pulls M (Pool.P0044.qj ε j) j T)))
+                (Finset.univ.sum fun ω =>
+                  instHMul.hMul (Pool.P0044.wt (Pool.P0044.qj ε j) ω) (Pool.P0001.regret M (Pool.P0044.ext ω) T))
+  [theorem] Pool.P0044.regretBound_ge   axioms: propext, Classical.choice, Quot.sound
+      ∀ {F : Pool.P0001.Family} {R : Nat → Nat → Real},
+        Pool.P0001.RegretBound F R →
+          ∀ (n T : Nat),
+            instLENat.le 2 n → instLENat.le n T → Real.instLE.le (instHDiv.hDiv (instHMul.hMul n.cast T.cast).sqrt 64) (R n T)
+  [theorem] Pool.P0044.wt_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (q : Fin n → Real),
+        (∀ (a : Fin n), Real.instLE.le 0 (q a)) →
+          (∀ (a : Fin n), Real.instLE.le (q a) 1) →
+            ∀ {m : Nat} (ω : Fin m → Fin n → Bool), Real.instLE.le 0 (Pool.P0044.wt q ω)
+  [theorem] Pool.P0044.avg_pulls_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat),
+        instLTNat.lt 0 n →
+          ∀ (ε : Real),
+            Real.instLE.le 0 ε →
+              Real.instLE.le (instHMul.hMul 4 (instHPow.hPow ε 2)) (1 / 2) →
+                Real.instLT.lt ε (1 / 2) →
+                  Real.instLE.le (instHDiv.hDiv (Finset.univ.sum fun j => Pool.P0044.pulls M (Pool.P0044.qj ε j) j T) n.cast)
+                    (instHAdd.hAdd (instHDiv.hDiv T.cast n.cast)
+                      (instHMul.hMul T.cast
+                        (instHDiv.hDiv (instHMul.hMul (instHMul.hMul 8 (instHPow.hPow ε 2)) T.cast) n.cast).sqrt))
+  [def] Pool.P0044.q0   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Fin n → Real
+  [def] Pool.P0044.qj   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Real → Fin n → Fin n → Real
+  [theorem] Pool.P0044.exists_regret_ge   axioms: propext, Classical.choice, Quot.sound
+      ∀ (n T : Nat),
+        instLENat.le 2 n →
+          instLENat.le n T →
+            ∀ (M : Pool.P0001.Machine n),
+              Exists fun ℓ => Real.instLE.le (instHDiv.hDiv (instHMul.hMul n.cast T.cast).sqrt 64) (Pool.P0001.regret M ℓ T)
+  [theorem] Pool.P0044.sqrt_le_amgm   axioms: propext, Classical.choice, Quot.sound
+      ∀ {y a : Real},
+        Real.instLE.le 0 y →
+          Real.instLT.lt 0 a → Real.instLE.le y.sqrt (instHDiv.hDiv (instHAdd.hAdd (instHDiv.hDiv y a) a) 2)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

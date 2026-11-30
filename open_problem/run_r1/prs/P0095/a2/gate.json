@@ -1,0 +1,813 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 24675,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "FOProc.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "bbaad2314d7132cac9bb939938c76a0ad240c1ff50d42a48900784653265bddf",
+ "head": "f1a129a0eb8134f5eb200f69ea997a9667f1288e",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0052",
+   "P0065",
+   "P0083",
+   "P0088"
+  ],
+  "tags": [
+   "one-free-query",
+   "pool",
+   "coupling",
+   "estimation",
+   "upper-bound"
+  ],
+  "title": "One-free-observation THREADED pool process (P0065 with slot-estimated covers, one observation per unit): identification with tpools on its realized estimates, and the pathwise copy-last coupling (the pathwise coupling needs no slot cap), which proves P0083's hypothesis hC for this estimator in the all-slots forced run; the threaded analogue of P0088",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt",
+   "external_refs": 3,
+   "kind": "inductive",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "Type u_2 \u2192 Type u_2",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.mk"
+   ],
+   "type_hash": "1872112561",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.recOn",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_2} \u2192\n  {motive : Pool.P0095.FOSt \u03b9 \u2192 Sort u} \u2192\n    (t : Pool.P0095.FOSt \u03b9) \u2192\n      ((pools : Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (est : \u03b9 \u2192 Nat \u2192 Real) \u2192 motive { pools := pools, est := est }) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.FOSt.rec"
+   ],
+   "type_hash": "4049322061",
+   "value_hash": "1415035955"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.est_frozen",
+   "external_refs": 95,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.obsAt",
+    "Pool.P0095.foRun",
+    "Pool.P0095.foRun_succ_est",
+    "Pool.P0095.Chat",
+    "Pool.P0095.estStep"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (x : \u03b9) {t : Nat} (a : Nat),\n  instLENat.le t a \u2192\n    Eq ((Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a).est x t)\n      (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y x t)",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.foRun",
+    "Pool.P0095.Chat"
+   ],
+   "type_hash": "3849092636",
+   "value_hash": "1405759326"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.Chat",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      (\u03b9 \u2192 Nat) \u2192\n        (\u03b9 \u2192 Nat) \u2192\n          Real \u2192\n            Nat \u2192\n              (K : Nat) \u2192\n                Nat \u2192\n                  Nat \u2192\n                    (Nat \u2192 Nat) \u2192\n                      (Nat \u2192 Nat \u2192 Nat) \u2192\n                        (s : Nat) \u2192\n                          (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                            (Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9) \u2192\n                              (\u03b9 \u2192 Bool) \u2192 (Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 Fin s) \u2192 \u03b9 \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.foRun"
+   ],
+   "type_hash": "2656068625",
+   "value_hash": "2802517755"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.pools",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_2} \u2192 Pool.P0095.FOSt \u03b9 \u2192 Nat \u2192 Nat \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0095.FOSt"
+   ],
+   "type_hash": "24839752",
+   "value_hash": "3811139054"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.occLast",
+   "external_refs": 42,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (s : Nat) \u2192 \u03b9 \u2192 Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9",
+   "stmt_deps": [],
+   "type_hash": "3016880261",
+   "value_hash": "1539909603"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.mk.noConfusion",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_2} \u2192\n  {P : Sort u} \u2192\n    {pools : Nat \u2192 Nat \u2192 Finset \u03b9} \u2192\n      {est : \u03b9 \u2192 Nat \u2192 Real} \u2192\n        {pools' : Nat \u2192 Nat \u2192 Finset \u03b9} \u2192\n          {est' : \u03b9 \u2192 Nat \u2192 Real} \u2192\n            Eq { pools := pools, est := est } { pools := pools', est := est' } \u2192\n              (HEq pools pools' \u2192 HEq est est' \u2192 P) \u2192 P",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.FOSt.noConfusion"
+   ],
+   "type_hash": "776848903",
+   "value_hash": "2782029192"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.obsAt",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      (\u03b9 \u2192 Nat) \u2192\n        (\u03b9 \u2192 Nat) \u2192\n          Real \u2192\n            Nat \u2192\n              (K : Nat) \u2192\n                Nat \u2192\n                  Nat \u2192\n                    (Nat \u2192 Nat) \u2192\n                      (Nat \u2192 Nat \u2192 Nat) \u2192\n                        (s : Nat) \u2192\n                          (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                            (Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9) \u2192\n                              (\u03b9 \u2192 Bool) \u2192 (Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 Fin s) \u2192 Nat \u2192 Option \u03b9",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0065.startPools",
+    "Pool.P0095.foRun",
+    "Pool.P0095.members"
+   ],
+   "type_hash": "1139320639",
+   "value_hash": "412804777"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.foRun_succ_pools",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.foRun"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (a r : Nat),\n  Eq ((Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y (instHAdd.hAdd a 1)).pools r)\n    (ite (Nat.instDvd.dvd (Bt r) (instHAdd.hAdd a 1))\n      (Pool.P0052.mergeUpTo E (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y (instHAdd.hAdd a 1)).est \u03b8 R K\n        (\u03c6 r) a (lev r a)\n        (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s a (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a).pools\n          r))\n      (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s a (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a).pools r))",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0065.startPools",
+    "Pool.P0095.foRun",
+    "Pool.P0052.mergeUpTo"
+   ],
+   "type_hash": "2532944924",
+   "value_hash": "1110947777"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.members",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 Nat \u2192 Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 Finset \u03b9",
+   "stmt_deps": [],
+   "type_hash": "2777466221",
+   "value_hash": "1464659827"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.estStep",
+   "external_refs": 23,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 Nat \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 Nat \u2192 Option \u03b9 \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 \u03b9 \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2988032173",
+   "value_hash": "291714585"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.ctorIdx",
+   "external_refs": 1,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_2} \u2192 Pool.P0095.FOSt \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0095.FOSt"
+   ],
+   "type_hash": "934692093",
+   "value_hash": "1289876480"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.foRun",
+   "external_refs": 28,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      (\u03b9 \u2192 Nat) \u2192\n        (\u03b9 \u2192 Nat) \u2192\n          Real \u2192\n            Nat \u2192\n              (K : Nat) \u2192\n                Nat \u2192\n                  Nat \u2192\n                    (Nat \u2192 Nat) \u2192\n                      (Nat \u2192 Nat \u2192 Nat) \u2192\n                        (s : Nat) \u2192\n                          (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                            (Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9) \u2192\n                              (\u03b9 \u2192 Bool) \u2192\n                                (Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 Fin s) \u2192 Nat \u2192 Pool.P0095.FOSt \u03b9",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0065.startPools",
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.members",
+    "Pool.P0095.estStep",
+    "Pool.P0052.mergeUpTo"
+   ],
+   "type_hash": "2109703060",
+   "value_hash": "787432834"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.casesOn",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_2} \u2192\n  {motive : Pool.P0095.FOSt \u03b9 \u2192 Sort u} \u2192\n    (t : Pool.P0095.FOSt \u03b9) \u2192\n      ((pools : Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (est : \u03b9 \u2192 Nat \u2192 Real) \u2192 motive { pools := pools, est := est }) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.FOSt.rec"
+   ],
+   "type_hash": "4049322061",
+   "value_hash": "4130938741"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.mk",
+   "external_refs": 3,
+   "kind": "constructor",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_2} \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Pool.P0095.FOSt \u03b9",
+   "stmt_deps": [
+    "Pool.P0095.FOSt"
+   ],
+   "type_hash": "3937496616",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.fo_hC",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.fo_forced_erase",
+    "Pool.P0095.foRun",
+    "Pool.P0065.forceF",
+    "Pool.P0065.forceS",
+    "Pool.P0095.occLast"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {c : \u03b9} {\u03c9s : \u03b9 \u2192 Bool},\n  Eq (\u03c9s c) Bool.false \u2192\n    \u2200 (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (x : \u03b9),\n      Ne x c \u2192\n        \u2200 (t : Nat),\n          Eq\n            (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occLast s c) (Pool.P0065.forceS \u03c9s c)\n              (Pool.P0065.forceF K \u03c6 c) y x t)\n            (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occLast s c) \u03c9s \u03c6 y x t)",
+   "stmt_deps": [
+    "Pool.P0065.forceF",
+    "Pool.P0095.Chat",
+    "Pool.P0065.forceS",
+    "Pool.P0095.occLast"
+   ],
+   "type_hash": "985616694",
+   "value_hash": "3511744375"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.occLast_erase",
+   "external_refs": 79,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.occLast"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (s : Nat) (c : \u03b9) (V : Finset \u03b9) (y : Fin s) {x : \u03b9},\n  Ne x c \u2192\n    Iff (Eq (Pool.P0095.occLast s c V y) (Option.some x)) (Eq (Pool.P0095.occLast s c (V.erase c) y) (Option.some x))",
+   "stmt_deps": [
+    "Pool.P0095.occLast"
+   ],
+   "type_hash": "3331810589",
+   "value_hash": "1499923279"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.foRun_free_eq",
+   "external_refs": 24,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0065.startPools",
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun",
+    "Pool.P0095.not_mem_members_free",
+    "Pool.P0095.occSort",
+    "Pool.P0095.members",
+    "Pool.P0095.occLast_of_not_mem",
+    "Pool.P0095.estStep",
+    "Pool.P0052.mergeUpTo",
+    "Pool.P0095.occLast"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {c : \u03b9} {\u03c9s : \u03b9 \u2192 Bool},\n  Eq (\u03c9s c) Bool.false \u2192\n    \u2200 (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (a : Nat),\n      Eq (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occLast s c) \u03c9s \u03c6 y a)\n        (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occSort s) \u03c9s \u03c6 y a)",
+   "stmt_deps": [
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun",
+    "Pool.P0095.occSort",
+    "Pool.P0095.occLast"
+   ],
+   "type_hash": "2609507014",
+   "value_hash": "4285658337"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.rec",
+   "external_refs": 3,
+   "kind": "recursor",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_2} \u2192\n  {motive : Pool.P0095.FOSt \u03b9 \u2192 Sort u} \u2192\n    ((pools : Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (est : \u03b9 \u2192 Nat \u2192 Real) \u2192 motive { pools := pools, est := est }) \u2192\n      (t : Pool.P0095.FOSt \u03b9) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt"
+   ],
+   "type_hash": "701072575",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.noConfusionType",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "Sort u \u2192 {\u03b9 : Type u_2} \u2192 Pool.P0095.FOSt \u03b9 \u2192 {\u03b9' : Type u_2} \u2192 Pool.P0095.FOSt \u03b9' \u2192 Sort u",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.casesOn",
+    "Pool.P0095.FOSt"
+   ],
+   "type_hash": "3295660762",
+   "value_hash": "2642085007"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.mk.sizeOf_spec",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type u_2} [inst : SizeOf \u03b9] (pools : Nat \u2192 Nat \u2192 Finset \u03b9) (est : \u03b9 \u2192 Nat \u2192 Real),\n  Eq ((Pool.P0095.FOSt._sizeOf_inst \u03b9).sizeOf { pools := pools, est := est }) 1",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.FOSt.rec"
+   ],
+   "type_hash": "3457083668",
+   "value_hash": "3842373927"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.est_eq_Chat",
+   "external_refs": 11,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.est_frozen"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (a : Nat) (x : \u03b9) (t : Nat),\n  instLENat.le t a \u2192\n    Eq ((Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a).est x t)\n      (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y x t)",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.foRun",
+    "Pool.P0095.Chat"
+   ],
+   "type_hash": "1684631949",
+   "value_hash": "3634700751"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.foRun_pools_eq",
+   "external_refs": 35,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0065.startPools",
+    "Pool.P0095.est_frozen",
+    "Pool.P0095.foRun",
+    "Pool.P0095.Chat",
+    "Pool.P0095.members",
+    "Pool.P0095.estStep",
+    "Pool.P0052.mergeUpTo",
+    "Pool.P0065.tpools",
+    "Pool.P0083.mergeUpTo_congr"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (a : Nat),\n  Eq (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a).pools\n    (Pool.P0065.tpools E thr0 (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y) \u03b8 R K D Lv Bt lev \u03c9s \u03c6 a)",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.foRun",
+    "Pool.P0095.Chat",
+    "Pool.P0065.tpools"
+   ],
+   "type_hash": "533262767",
+   "value_hash": "1873114967"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.noConfusion",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{P : Sort u} \u2192\n  {\u03b9 : Type u_2} \u2192\n    {t : Pool.P0095.FOSt \u03b9} \u2192\n      {\u03b9' : Type u_2} \u2192 {t' : Pool.P0095.FOSt \u03b9'} \u2192 Eq \u03b9 \u03b9' \u2192 HEq t t' \u2192 Pool.P0095.FOSt.noConfusionType P t t'",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.casesOn",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.FOSt.noConfusionType"
+   ],
+   "type_hash": "975211519",
+   "value_hash": "1824210427"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.members_erase",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.members"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [Fintype \u03b9] (D Lv : Nat) (c : \u03b9) (P : Nat \u2192 Nat \u2192 Finset \u03b9),\n  Eq ((Pool.P0095.members D Lv P).erase c) (Pool.P0095.members D Lv fun r \u2113 => (P r \u2113).erase c)",
+   "stmt_deps": [
+    "Pool.P0095.members"
+   ],
+   "type_hash": "3642970974",
+   "value_hash": "2293384305"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.mk.inj",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.FOSt.mk.noConfusion"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_2} {pools : Nat \u2192 Nat \u2192 Finset \u03b9} {est : \u03b9 \u2192 Nat \u2192 Real} {pools_1 : Nat \u2192 Nat \u2192 Finset \u03b9}\n  {est_1 : \u03b9 \u2192 Nat \u2192 Real},\n  Eq { pools := pools, est := est } { pools := pools_1, est := est_1 } \u2192 And (Eq pools pools_1) (Eq est est_1)",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt"
+   ],
+   "type_hash": "12129742",
+   "value_hash": "3642086892"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0095.occSort",
+   "external_refs": 31,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [LinearOrder \u03b9] \u2192 (s : Nat) \u2192 Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9",
+   "stmt_deps": [],
+   "type_hash": "1343609379",
+   "value_hash": "3659372538"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.fo_forced_erase",
+   "external_refs": 86,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.obsAt",
+    "Pool.P0095.members_erase",
+    "Pool.P0065.startPools",
+    "Pool.P0065.startPools_erase",
+    "Pool.P0052.AgreeOff",
+    "Pool.P0095.foRun_succ_pools",
+    "Pool.P0095.foRun",
+    "Pool.P0095.foRun_succ_est",
+    "Pool.P0065.forceF",
+    "Pool.P0095.occLast_erase",
+    "Pool.P0052.mergeUpTo_erase",
+    "Pool.P0095.members",
+    "Pool.P0095.estStep",
+    "Pool.P0065.forceS",
+    "Pool.P0052.mergeUpTo",
+    "Pool.P0095.occLast",
+    "Pool.P0083.mergeUpTo_congr"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {c : \u03b9} {\u03c9s : \u03b9 \u2192 Bool},\n  Eq (\u03c9s c) Bool.false \u2192\n    \u2200 (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (a : Nat),\n      And\n        (\u2200 (r \u2113 : Nat),\n          Eq\n            (((Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occLast s c) (Pool.P0065.forceS \u03c9s c)\n                      (Pool.P0065.forceF K \u03c6 c) y a).pools\n                  r \u2113).erase\n              c)\n            ((Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occLast s c) \u03c9s \u03c6 y a).pools r \u2113))\n        (\u2200 (x : \u03b9),\n          Ne x c \u2192\n            \u2200 (t : Nat),\n              Eq\n                ((Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occLast s c) (Pool.P0065.forceS \u03c9s c)\n                      (Pool.P0065.forceF K \u03c6 c) y a).est\n                  x t)\n                ((Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occLast s c) \u03c9s \u03c6 y a).est x t))",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.foRun",
+    "Pool.P0065.forceF",
+    "Pool.P0065.forceS",
+    "Pool.P0095.occLast"
+   ],
+   "type_hash": "3655654644",
+   "value_hash": "643543059"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.Chat_succ",
+   "external_refs": 82,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.obsAt",
+    "Pool.P0095.est_frozen",
+    "Pool.P0095.foRun",
+    "Pool.P0095.foRun_succ_est",
+    "Pool.P0095.Chat",
+    "Pool.P0095.estStep"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (x : \u03b9) (a : Nat),\n  Eq (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y x (instHAdd.hAdd a 1))\n    (instHAdd.hAdd (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y x a)\n      (ite (Eq (Pool.P0095.obsAt E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a) (Option.some x))\n        (instHMul.hMul s.cast (L a x)) 0))",
+   "stmt_deps": [
+    "Pool.P0095.obsAt",
+    "Pool.P0095.Chat"
+   ],
+   "type_hash": "2298565943",
+   "value_hash": "1688467964"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.not_mem_members_free",
+   "external_refs": 38,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0065.startPools",
+    "Pool.P0083.mem_tpools_sampled",
+    "Pool.P0095.foRun_pools_eq",
+    "Pool.P0095.foRun",
+    "Pool.P0083.mem_startPools_sampled",
+    "Pool.P0095.Chat",
+    "Pool.P0095.members",
+    "Pool.P0065.tpools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {c : \u03b9} {\u03c9s : \u03b9 \u2192 Bool},\n  Eq (\u03c9s c) Bool.false \u2192\n    \u2200 (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (a : Nat),\n      Not\n        (SetLike.instMembership.mem\n          (Pool.P0095.members D Lv\n            (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s a\n              (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a).pools))\n          c)",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0065.startPools",
+    "Pool.P0095.foRun",
+    "Pool.P0095.members"
+   ],
+   "type_hash": "3354768868",
+   "value_hash": "541919842"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.occLast_of_not_mem",
+   "external_refs": 62,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.occSort",
+    "Pool.P0095.occLast"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] (s : Nat) {c : \u03b9} {V : Finset \u03b9},\n  Not (SetLike.instMembership.mem V c) \u2192 Eq (Pool.P0095.occLast s c V) (Pool.P0095.occSort s V)",
+   "stmt_deps": [
+    "Pool.P0095.occSort",
+    "Pool.P0095.occLast"
+   ],
+   "type_hash": "663048170",
+   "value_hash": "2199221703"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.mk.injEq",
+   "external_refs": 9,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.FOSt.mk.inj"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_2} (pools : Nat \u2192 Nat \u2192 Finset \u03b9) (est : \u03b9 \u2192 Nat \u2192 Real) (pools_1 : Nat \u2192 Nat \u2192 Finset \u03b9)\n  (est_1 : \u03b9 \u2192 Nat \u2192 Real),\n  Eq (Eq { pools := pools, est := est } { pools := pools_1, est := est_1 }) (And (Eq pools pools_1) (Eq est est_1))",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0095.FOSt"
+   ],
+   "type_hash": "2409856481",
+   "value_hash": "445333499"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.FOSt.est",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_2} \u2192 Pool.P0095.FOSt \u03b9 \u2192 \u03b9 \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0095.FOSt"
+   ],
+   "type_hash": "921585266",
+   "value_hash": "3838563869"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0095.foRun_succ_est",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0095.FOProc",
+   "proof_deps": [
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.foRun"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat)\n  (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (a : Nat),\n  Eq (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y (instHAdd.hAdd a 1)).est\n    (Pool.P0095.estStep s L a (Pool.P0095.obsAt E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a)\n      (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a).est)",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.obsAt",
+    "Pool.P0095.foRun",
+    "Pool.P0095.estStep"
+   ],
+   "type_hash": "1557085391",
+   "value_hash": "1873357098"
+  }
+ ],
+ "lines": 321,
+ "modules": [
+  "Pool.P0095.FOProc"
+ ],
+ "pr": "P0095",
+ "replay": {
+  "Pool.P0095.FOProc": {
+   "constants": 53,
+   "ok": true,
+   "replay": "Pool.P0095.FOProc"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793768010.4139686,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 27.1,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0095-revision-b27592/ws"
+}

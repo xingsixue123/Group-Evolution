@@ -1,0 +1,568 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 31478,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "MultiRate.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "2093978dcf00273428d2b073e3f4af18af5914bf697a5e4443a9e3e73e9e58be",
+ "head": "e3b085bd48add75a5570e93d9faf58f044c4446f",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0054"
+  ],
+  "tags": [
+   "learner",
+   "interval-regret",
+   "upper-bound"
+  ],
+  "title": "Sleeping experts with one learning rate per specialist (fixed-rate ML-Prod): pathwise per-specialist regret log(Q/q_i)/\u03b7_i + 2\u03b7_i\u00b7\u03a3(alg\u2212c_i)\u00b2, and with one rate per dyadic level an interval regret \u2264 (2L+1)\u00b73M(\u221a(\u039b\u00b7|I|)+\u039b) on every interval [u,v) (losses in [0,M]); NOT sufficient for P0127's O3 with IX losses (its second-order term is the comparator's, not the learner's local norm)",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mr_interval_le",
+   "external_refs": 274,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0054.dec_dy",
+    "Pool.P0054.Dy",
+    "Pool.P0054.sum_range_ite_eq",
+    "Pool.P0130.mr_regret",
+    "Pool.P0054.dec_sum",
+    "Pool.P0130.mrAlg",
+    "Pool.P0054.dec",
+    "Pool.P0054.ps"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  Real.instLE.le 0 M \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n      (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n        (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n          (\u2200 (i : \u03b9), Real.instLE.le (instHMul.hMul (\u03b7 i) M) (1 / 2)) \u2192\n            \u2200 (T L u v : Nat),\n              instLENat.le u v \u2192\n                instLENat.le v (instHPow.hPow 2 L) \u2192\n                  instLENat.le v T \u2192\n                    \u2200 (spec : Prod Nat Nat \u2192 \u03b9) (g : Nat \u2192 Real),\n                      (\u2200 (p : Prod Nat Nat),\n                          List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                            \u2200 (t : Nat),\n                              instLTNat.lt t T \u2192\n                                Iff (Eq (aw t (spec p)) Bool.true)\n                                  (And (instLENat.le p.fst t)\n                                    (instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))) \u2192\n                        (\u2200 (p : Prod Nat Nat),\n                            List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                              \u2200 (t : Nat),\n                                instLENat.le p.fst t \u2192\n                                  instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) \u2192\n                                    Eq (c t (spec p)) (g t)) \u2192\n                          \u2200 {\u039b : Real},\n                            (\u2200 (p : Prod Nat Nat),\n                                List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                                  Real.instLE.le (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q (spec p))))\n                                    \u039b) \u2192\n                              Real.instLE.le\n                                ((Finset.Ico u v).sum fun t => instHSub.hSub (Pool.P0130.mrAlg q \u03b7 aw c t) (g t))\n                                (List.map\n                                    (fun p =>\n                                      instHAdd.hAdd (instHDiv.hDiv \u039b (\u03b7 (spec p)))\n                                        (instHMul.hMul (instHMul.hMul 2 (\u03b7 (spec p)))\n                                          (Pool.P0054.ps\n                                            (fun t =>\n                                              instHPow.hPow (instHSub.hSub (Pool.P0130.mrAlg q \u03b7 aw c t) (g t)) 2)\n                                            p)))\n                                    (Pool.P0054.dec L u v)).sum",
+   "stmt_deps": [
+    "Pool.P0130.mrAlg",
+    "Pool.P0054.dec",
+    "Pool.P0054.ps"
+   ],
+   "type_hash": "444410187",
+   "value_hash": "198379146"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mr_interval_sqrt",
+   "external_refs": 366,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0054.dec_dy",
+    "Pool.P0054.Dy",
+    "Pool.P0130.lvRate",
+    "Pool.P0130.piece_le",
+    "Pool.P0054.dec_len",
+    "Pool.P0130.mrAlg_mem",
+    "Pool.P0130.mr_interval_le",
+    "Pool.P0130.mrAlg",
+    "Pool.P0054.dec",
+    "Pool.P0054.ps"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n      (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n        (\u2200 (i : \u03b9), Real.instLE.le (instHMul.hMul (\u03b7 i) M) (1 / 2)) \u2192\n          Real.instLT.lt 0 M \u2192\n            \u2200 (T L u v : Nat),\n              instLENat.le u v \u2192\n                instLENat.le v (instHPow.hPow 2 L) \u2192\n                  instLENat.le v T \u2192\n                    \u2200 (spec : Prod Nat Nat \u2192 \u03b9) (g : Nat \u2192 Real),\n                      (\u2200 (p : Prod Nat Nat),\n                          List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                            \u2200 (t : Nat),\n                              instLTNat.lt t T \u2192\n                                Iff (Eq (aw t (spec p)) Bool.true)\n                                  (And (instLENat.le p.fst t)\n                                    (instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))) \u2192\n                        (\u2200 (p : Prod Nat Nat),\n                            List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                              \u2200 (t : Nat),\n                                instLENat.le p.fst t \u2192\n                                  instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) \u2192\n                                    Eq (c t (spec p)) (g t)) \u2192\n                          \u2200 {\u039b : Real},\n                            Real.instLT.lt 0 \u039b \u2192\n                              (\u2200 (p : Prod Nat Nat),\n                                  List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                                    Real.instLE.le\n                                      (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q (spec p)))) \u039b) \u2192\n                                (\u2200 (p : Prod Nat Nat),\n                                    List.instMembership.mem (Pool.P0054.dec L u v) p \u2192\n                                      Eq (\u03b7 (spec p)) (Pool.P0130.lvRate M \u039b p.snd)) \u2192\n                                  Real.instLE.le\n                                    ((Finset.Ico u v).sum fun t => instHSub.hSub (Pool.P0130.mrAlg q \u03b7 aw c t) (g t))\n                                    (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1)\n                                      (instHMul.hMul (instHMul.hMul 3 M)\n                                        (instHAdd.hAdd (instHMul.hMul \u039b (instHSub.hSub v u).cast).sqrt \u039b)))",
+   "stmt_deps": [
+    "Pool.P0130.lvRate",
+    "Pool.P0130.mrAlg",
+    "Pool.P0054.dec"
+   ],
+   "type_hash": "3392092886",
+   "value_hash": "2962926558"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.lvRate_pos",
+   "external_refs": 69,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.lvRate"
+   ],
+   "statement": "\u2200 {M \u039b : Real}, Real.instLT.lt 0 M \u2192 Real.instLT.lt 0 \u039b \u2192 \u2200 (k : Nat), Real.instLT.lt 0 (Pool.P0130.lvRate M \u039b k)",
+   "stmt_deps": [
+    "Pool.P0130.lvRate"
+   ],
+   "type_hash": "2280650526",
+   "value_hash": "3162834378"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.lvRate_mul_le",
+   "external_refs": 124,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.lvRate"
+   ],
+   "statement": "\u2200 {M \u039b : Real}, Real.instLT.lt 0 M \u2192 \u2200 (k : Nat), Real.instLE.le (instHMul.hMul (Pool.P0130.lvRate M \u039b k) M) (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0130.lvRate"
+   ],
+   "type_hash": "526635049",
+   "value_hash": "4058776804"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.log_one_add_ge",
+   "external_refs": 362,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [],
+   "statement": "\u2200 {x : Real},\n  Real.instLE.le (Real.instNeg.neg (1 / 2)) x \u2192\n    Real.instLE.le (instHSub.hSub x (instHMul.hMul 2 (instHPow.hPow x 2))) (Real.log (instHAdd.hAdd 1 x))",
+   "stmt_deps": [],
+   "type_hash": "2104765591",
+   "value_hash": "2839304457"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.den",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 (Nat \u2192 \u03b9 \u2192 Bool) \u2192 (\u03b9 \u2192 Real) \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "3870011665",
+   "value_hash": "3840521390"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mrW",
+   "external_refs": 32,
+   "kind": "def",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 (\u03b9 \u2192 Real) \u2192 (Nat \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0130.den",
+    "Pool.P0130.num"
+   ],
+   "type_hash": "2593504015",
+   "value_hash": "2999525253"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.sum_mrW",
+   "external_refs": 287,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.mrW_pos",
+    "Pool.P0130.den",
+    "Pool.P0130.num",
+    "Pool.P0130.mrW"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  Real.instLE.le 0 M \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n      (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n        (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n          (\u2200 (i : \u03b9), Real.instLE.le (instHMul.hMul (\u03b7 i) M) (1 / 2)) \u2192\n            \u2200 (t : Nat), Eq (Finset.univ.sum fun i => Pool.P0130.mrW q \u03b7 aw c t i) (Finset.univ.sum fun i => q i)",
+   "stmt_deps": [
+    "Pool.P0130.mrW"
+   ],
+   "type_hash": "3796099042",
+   "value_hash": "2530534666"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mrProb_nonneg",
+   "external_refs": 70,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.mrW_pos",
+    "Pool.P0130.den",
+    "Pool.P0130.mrW",
+    "Pool.P0130.mrProb"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  Real.instLE.le 0 M \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n      (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n        (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n          (\u2200 (i : \u03b9), Real.instLE.le (instHMul.hMul (\u03b7 i) M) (1 / 2)) \u2192\n            \u2200 (t : Nat) (i : \u03b9), Real.instLE.le 0 (Pool.P0130.mrProb q \u03b7 aw c t i)",
+   "stmt_deps": [
+    "Pool.P0130.mrProb"
+   ],
+   "type_hash": "1337805383",
+   "value_hash": "3060279524"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mrProb",
+   "external_refs": 18,
+   "kind": "def",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 (\u03b9 \u2192 Real) \u2192 (Nat \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 Nat \u2192 \u03b9 \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0130.den",
+    "Pool.P0130.mrW"
+   ],
+   "type_hash": "2593504015",
+   "value_hash": "561094147"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.alg_mem_aux",
+   "external_refs": 188,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.den",
+    "Pool.P0130.num"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {\u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  Real.instLE.le 0 M \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n      (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n        \u2200 {w : \u03b9 \u2192 Real},\n          (\u2200 (i : \u03b9), Real.instLT.lt 0 (w i)) \u2192\n            \u2200 (t : Nat),\n              And (Real.instLE.le 0 (instHDiv.hDiv (Pool.P0130.num \u03b7 aw c w t) (Pool.P0130.den \u03b7 aw w t)))\n                (Real.instLE.le (instHDiv.hDiv (Pool.P0130.num \u03b7 aw c w t) (Pool.P0130.den \u03b7 aw w t)) M)",
+   "stmt_deps": [
+    "Pool.P0130.den",
+    "Pool.P0130.num"
+   ],
+   "type_hash": "1821366059",
+   "value_hash": "3296642486"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.piece_le",
+   "external_refs": 346,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.lvRate",
+    "Pool.P0130.lvRate_pos"
+   ],
+   "statement": "\u2200 {M \u039b : Real},\n  Real.instLT.lt 0 M \u2192\n    Real.instLT.lt 0 \u039b \u2192\n      \u2200 (k : Nat) {V : Real},\n        Real.instLE.le V (instHMul.hMul (instHPow.hPow M 2) (instHPow.hPow 2 k)) \u2192\n          Real.instLE.le\n            (instHAdd.hAdd (instHDiv.hDiv \u039b (Pool.P0130.lvRate M \u039b k))\n              (instHMul.hMul (instHMul.hMul 2 (Pool.P0130.lvRate M \u039b k)) V))\n            (instHMul.hMul (instHMul.hMul 3 M) (instHAdd.hAdd (instHMul.hMul \u039b (instHPow.hPow 2 k)).sqrt \u039b))",
+   "stmt_deps": [
+    "Pool.P0130.lvRate"
+   ],
+   "type_hash": "2364639698",
+   "value_hash": "3073539119"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.log_mrW_ge",
+   "external_refs": 265,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.mrW_pos",
+    "Pool.P0130.den",
+    "Pool.P0130.mrAlg_mem",
+    "Pool.P0130.log_one_add_ge",
+    "Pool.P0130.num",
+    "Pool.P0130.mrW",
+    "Pool.P0130.mrAlg"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  Real.instLE.le 0 M \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n      (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n        (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n          (\u2200 (i : \u03b9), Real.instLE.le (instHMul.hMul (\u03b7 i) M) (1 / 2)) \u2192\n            \u2200 (T : Nat) (i : \u03b9),\n              Real.instLE.le\n                (instHAdd.hAdd (Real.log (q i))\n                  ((Finset.range T).sum fun t =>\n                    ite (Eq (aw t i) Bool.true)\n                      (instHSub.hSub (instHMul.hMul (\u03b7 i) (instHSub.hSub (Pool.P0130.mrAlg q \u03b7 aw c t) (c t i)))\n                        (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (\u03b7 i) 2))\n                          (instHPow.hPow (instHSub.hSub (Pool.P0130.mrAlg q \u03b7 aw c t) (c t i)) 2)))\n                      0))\n                (Real.log (Pool.P0130.mrW q \u03b7 aw c T i))",
+   "stmt_deps": [
+    "Pool.P0130.mrW",
+    "Pool.P0130.mrAlg"
+   ],
+   "type_hash": "409538533",
+   "value_hash": "3663570656"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.lvRate",
+   "external_refs": 29,
+   "kind": "def",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [],
+   "statement": "Real \u2192 Real \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1115204333",
+   "value_hash": "627877517"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.num",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 (Nat \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 (\u03b9 \u2192 Real) \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "957513228",
+   "value_hash": "1432767482"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mrAlg",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 [Fintype \u03b9] \u2192 (\u03b9 \u2192 Real) \u2192 (\u03b9 \u2192 Real) \u2192 (Nat \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 \u03b9 \u2192 Real) \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0130.den",
+    "Pool.P0130.num",
+    "Pool.P0130.mrW"
+   ],
+   "type_hash": "3510636296",
+   "value_hash": "3781412637"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mrW_pos",
+   "external_refs": 245,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.alg_mem_aux",
+    "Pool.P0130.den",
+    "Pool.P0130.num",
+    "Pool.P0130.mrW"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  Real.instLE.le 0 M \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n      (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n        (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n          (\u2200 (i : \u03b9), Real.instLE.le (instHMul.hMul (\u03b7 i) M) (1 / 2)) \u2192\n            \u2200 (t : Nat) (i : \u03b9), Real.instLT.lt 0 (Pool.P0130.mrW q \u03b7 aw c t i)",
+   "stmt_deps": [
+    "Pool.P0130.mrW"
+   ],
+   "type_hash": "2558867999",
+   "value_hash": "4074358113"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mrAlg_eq_sum",
+   "external_refs": 108,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.den",
+    "Pool.P0130.num",
+    "Pool.P0130.mrW",
+    "Pool.P0130.mrAlg",
+    "Pool.P0130.mrProb"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} (t : Nat),\n  Eq (Pool.P0130.mrAlg q \u03b7 aw c t) (Finset.univ.sum fun i => instHMul.hMul (Pool.P0130.mrProb q \u03b7 aw c t i) (c t i))",
+   "stmt_deps": [
+    "Pool.P0130.mrAlg",
+    "Pool.P0130.mrProb"
+   ],
+   "type_hash": "1401374179",
+   "value_hash": "642540041"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mrAlg_mem",
+   "external_refs": 26,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.alg_mem_aux",
+    "Pool.P0130.mrW_pos",
+    "Pool.P0130.mrW"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  Real.instLE.le 0 M \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n      (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n        (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n          (\u2200 (i : \u03b9), Real.instLE.le (instHMul.hMul (\u03b7 i) M) (1 / 2)) \u2192\n            \u2200 (t : Nat),\n              And (Real.instLE.le 0 (Pool.P0130.mrAlg q \u03b7 aw c t)) (Real.instLE.le (Pool.P0130.mrAlg q \u03b7 aw c t) M)",
+   "stmt_deps": [
+    "Pool.P0130.mrAlg"
+   ],
+   "type_hash": "3872443069",
+   "value_hash": "1814832150"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.mr_regret",
+   "external_refs": 208,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.mrW_pos",
+    "Pool.P0130.sum_mrW",
+    "Pool.P0130.mrW",
+    "Pool.P0130.log_mrW_ge",
+    "Pool.P0130.mrAlg"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  Real.instLE.le 0 M \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n      (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n        (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n          (\u2200 (i : \u03b9), Real.instLE.le (instHMul.hMul (\u03b7 i) M) (1 / 2)) \u2192\n            \u2200 (T : Nat) (i : \u03b9),\n              Real.instLE.le\n                ((Finset.range T).sum fun t =>\n                  ite (Eq (aw t i) Bool.true) (instHSub.hSub (Pool.P0130.mrAlg q \u03b7 aw c t) (c t i)) 0)\n                (instHAdd.hAdd (instHDiv.hDiv (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q i))) (\u03b7 i))\n                  (instHMul.hMul (instHMul.hMul 2 (\u03b7 i))\n                    ((Finset.range T).sum fun t =>\n                      ite (Eq (aw t i) Bool.true)\n                        (instHPow.hPow (instHSub.hSub (Pool.P0130.mrAlg q \u03b7 aw c t) (c t i)) 2) 0)))",
+   "stmt_deps": [
+    "Pool.P0130.mrAlg"
+   ],
+   "type_hash": "165015241",
+   "value_hash": "1808589555"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0130.sum_mrProb",
+   "external_refs": 98,
+   "kind": "theorem",
+   "module": "Pool.P0130.MultiRate",
+   "proof_deps": [
+    "Pool.P0130.mrW_pos",
+    "Pool.P0130.den",
+    "Pool.P0130.mrW",
+    "Pool.P0130.mrProb"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q \u03b7 : \u03b9 \u2192 Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {M : Real},\n  Real.instLE.le 0 M \u2192\n    (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n      (\u2200 (i : \u03b9), Real.instLT.lt 0 (\u03b7 i)) \u2192\n        (\u2200 (t : Nat) (i : \u03b9), And (Real.instLE.le 0 (c t i)) (Real.instLE.le (c t i) M)) \u2192\n          (\u2200 (i : \u03b9), Real.instLE.le (instHMul.hMul (\u03b7 i) M) (1 / 2)) \u2192\n            \u2200 (t : Nat),\n              (Exists fun i => Eq (aw t i) Bool.true) \u2192 Eq (Finset.univ.sum fun i => Pool.P0130.mrProb q \u03b7 aw c t i) 1",
+   "stmt_deps": [
+    "Pool.P0130.mrProb"
+   ],
+   "type_hash": "3591330310",
+   "value_hash": "1328273081"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0130.Tests.awB",
+   "external_refs": 24,
+   "kind": "def",
+   "module": "Pool.P0130.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Fin 4 \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0130.Tests.pcs"
+   ],
+   "type_hash": "659244187",
+   "value_hash": "3287996480"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0130.Tests.pcs",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0130.Tests",
+   "proof_deps": [],
+   "statement": "Fin 4 \u2192 Prod Nat Nat",
+   "stmt_deps": [],
+   "type_hash": "3317538246",
+   "value_hash": "3444368860"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0130.Tests.specB",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0130.Tests",
+   "proof_deps": [],
+   "statement": "Prod Nat Nat \u2192 Fin 4",
+   "stmt_deps": [],
+   "type_hash": "3050565264",
+   "value_hash": "3734326492"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0130.Tests.blk",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0130.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Fin 4",
+   "stmt_deps": [],
+   "type_hash": "925118576",
+   "value_hash": "539081923"
+  }
+ ],
+ "lines": 549,
+ "modules": [
+  "Pool.P0130.MultiRate",
+  "Pool.P0130.Tests"
+ ],
+ "pr": "P0130",
+ "replay": {
+  "Pool.P0130.MultiRate": {
+   "constants": 31,
+   "ok": true,
+   "replay": "Pool.P0130.MultiRate"
+  },
+  "Pool.P0130.Tests": {
+   "constants": 5,
+   "ok": true,
+   "replay": "Pool.P0130.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793774561.1311758,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 36.1,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0130-merge-7f7668/ws"
+}

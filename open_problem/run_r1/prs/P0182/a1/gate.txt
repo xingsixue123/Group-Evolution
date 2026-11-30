@@ -1,0 +1,281 @@
+=== Gate report for P0182 (pool HEAD 99428e780f; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Tests.lean, ZWalk.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (17; statements printed without notations; axioms walked):
+  [theorem] Pool.P0182.zW_bad_evict   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat} {Bt : Nat → Nat}
+        {lev : Nat → Nat → Nat} {s : Nat} {L : Nat → ι → Real} {sl : Nat → Fin s} {rh : Nat → ι → (Nat → Real) → Bool}
+        {T : Nat} {cstar : Nat → Nat → ι} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {τ r : Nat},
+        Nat.instDvd.dvd (Bt r) τ →
+          instLTNat.lt τ T →
+            instLTNat.lt r D →
+              Eq (Pool.P0182.zW E thr0 θ R K D Lv Bt lev s L sl rh T cstar ωs φ τ r) Pool.P0135.Out.bad →
+                Eq
+                  (Pool.P0065.evict E thr0 (Pool.P0182.zData E thr0 θ R K D Lv Bt lev s L sl rh cstar ωs φ τ r) θ R K D Lv Bt
+                    lev T cstar ωs φ r τ)
+                  Option.none
+  [theorem] Pool.P0182.hypB_zOut   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {T : Nat} {cstar : Nat → Nat → ι} {C : Nat → Nat → ι → Nat → Real}
+        {ωs : Nat → Nat → ι → Bool} {φ : Nat → Nat → Nat → Nat → Nat → Fin K → ι → Bool} {ret : Nat → Nat → Nat → ι → Prop},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              Nat.instDvd.dvd (Bt 0) T →
+                (∀ (j a : Nat),
+                    instLENat.le j (instHSub.hSub D 1) → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                  (∀ (j a : Nat),
+                      instLENat.le j (instHSub.hSub D 1) →
+                        Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                    (∀ (j a : Nat),
+                        instLENat.le j (instHSub.hSub D 1) →
+                          Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (ωs a j (cstar j a)) Bool.true) →
+                      Pool.P0135.HypB D T Bt (Pool.P0182.zOut E thr0 θ R K D Lv Bt lev T cstar C ωs φ ret) fun x =>
+                        Pool.P0135.Out.bad
+  [def] Pool.P0182.zW   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              (s : Nat) →
+                                (Nat → ι → Real) →
+                                  (Nat → Fin s) →
+                                    (Nat → ι → (Nat → Real) → Bool) →
+                                      Nat →
+                                        (Nat → Nat → ι) →
+                                          (ι → Bool) → (Nat → Nat → Nat → Fin K → ι → Bool) → Nat → Nat → Pool.P0135.Out
+  [theorem] Pool.P0182.zOut_ne_bev_of_noRet   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {T : Nat} {cstar : Nat → Nat → ι} {C : Nat → Nat → ι → Nat → Real}
+        {ωs : Nat → Nat → ι → Bool} {φ : Nat → Nat → Nat → Nat → Nat → Fin K → ι → Bool} {ret : Nat → Nat → Nat → ι → Prop}
+        {τ r e j : Nat},
+        (∀ (y : Nat), Not (ret τ r y (cstar r τ))) →
+          Ne (Pool.P0182.zOut E thr0 θ R K D Lv Bt lev T cstar C ωs φ ret τ r) (Pool.P0135.Out.bev e j)
+  [theorem] Pool.P0182.zW_bev   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat} {Bt : Nat → Nat}
+        {lev : Nat → Nat → Nat} {s : Nat} {L : Nat → ι → Real} {sl : Nat → Fin s} {rh : Nat → ι → (Nat → Real) → Bool}
+        {T : Nat} {cstar : Nat → Nat → ι} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {τ r e j : Nat},
+        Nat.instDvd.dvd (Bt r) τ →
+          instLTNat.lt τ T →
+            instLTNat.lt r D →
+              Eq (Pool.P0182.zW E thr0 θ R K D Lv Bt lev s L sl rh T cstar ωs φ τ r) (Pool.P0135.Out.bev e j) →
+                And
+                  (∀ (u : Nat),
+                    instLTNat.lt τ u →
+                      instLENat.le u e →
+                        Exists fun r' =>
+                          Exists fun ℓ =>
+                            SetLike.instMembership.mem
+                              ((Pool.P0182.zForced E thr0 θ R K D Lv Bt lev s L sl rh cstar ωs φ τ r u).pools r' ℓ)
+                              (cstar r τ))
+                  (And
+                    (SetLike.instMembership.mem (Pool.P0182.zForced E thr0 θ R K D Lv Bt lev s L sl rh cstar ωs φ τ r e).aux
+                      (cstar r τ))
+                    (And
+                      (∀ (u : Nat),
+                        instLTNat.lt τ u →
+                          instLTNat.lt u e →
+                            Not
+                              (SetLike.instMembership.mem
+                                (Pool.P0182.zForced E thr0 θ R K D Lv Bt lev s L sl rh cstar ωs φ τ r u).aux (cstar r τ)))
+                      (And (instLTNat.lt τ e) (And (instLENat.le e T) (Eq j (Pool.P0065.curT E thr0 D Bt (cstar r τ) e))))))
+  [theorem] Pool.P0182.zOut_offgrid   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {T : Nat} {cstar : Nat → Nat → ι} {C : Nat → Nat → ι → Nat → Real}
+        {ωs : Nat → Nat → ι → Bool} {φ : Nat → Nat → Nat → Nat → Nat → Fin K → ι → Bool} {ret : Nat → Nat → Nat → ι → Prop}
+        {τ r : Nat},
+        Not (And (instLTNat.lt r D) (And (Nat.instDvd.dvd (Bt r) τ) (instLTNat.lt τ T))) →
+          Eq (Pool.P0182.zOut E thr0 θ R K D Lv Bt lev T cstar C ωs φ ret τ r) Pool.P0135.Out.bad
+  [theorem] Pool.P0182.zOut_cov   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {T : Nat} {cstar : Nat → Nat → ι} {C : Nat → Nat → ι → Nat → Real}
+        {ωs : Nat → Nat → ι → Bool} {φ : Nat → Nat → Nat → Nat → Nat → Fin K → ι → Bool} {ret : Nat → Nat → Nat → ι → Prop},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ {τ r e : Nat},
+                Nat.instDvd.dvd (Bt r) τ →
+                  instLTNat.lt τ T →
+                    instLTNat.lt r D →
+                      Eq (Pool.P0182.zOut E thr0 θ R K D Lv Bt lev T cstar C ωs φ ret τ r) (Pool.P0135.Out.cov e) →
+                        And (Not (Pool.P0065.Alive E thr0 (C τ r) θ R K D Lv Bt lev (ωs τ r) (φ τ r) e (cstar r τ)))
+                          (And (instLTNat.lt τ e)
+                            (And (instLENat.le e T)
+                              (And
+                                (∀ (y : Nat),
+                                  instLTNat.lt τ y →
+                                    instLTNat.lt y e →
+                                      Pool.P0065.Alive E thr0 (C τ r) θ R K D Lv Bt lev (ωs τ r) (φ τ r) y (cstar r τ))
+                                (∀ (y : Nat), instLTNat.lt τ y → instLTNat.lt y e → Not (ret τ r y (cstar r τ))))))
+  [def] Pool.P0182.zForced   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              (s : Nat) →
+                                (Nat → ι → Real) →
+                                  (Nat → Fin s) →
+                                    (Nat → ι → (Nat → Real) → Bool) →
+                                      (Nat → Nat → ι) →
+                                        (ι → Bool) →
+                                          (Nat → Nat → Nat → Fin K → ι → Bool) → Nat → Nat → Nat → Pool.P0156.GSt ι (Finset ι)
+  [theorem] Pool.P0182.alive_iff_zForced   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat} {Bt : Nat → Nat}
+        {lev : Nat → Nat → Nat} {s : Nat} {L : Nat → ι → Real} {sl : Nat → Fin s} {rh : Nat → ι → (Nat → Real) → Bool}
+        {cstar : Nat → Nat → ι} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {τ r u : Nat} {x : ι},
+        Iff
+          (Pool.P0065.Alive E thr0 (Pool.P0182.zData E thr0 θ R K D Lv Bt lev s L sl rh cstar ωs φ τ r) θ R K D Lv Bt lev
+            (Pool.P0065.forceS ωs (cstar r τ)) (Pool.P0065.forceF K φ (cstar r τ)) u x)
+          (Exists fun r' =>
+            Exists fun ℓ =>
+              SetLike.instMembership.mem ((Pool.P0182.zForced E thr0 θ R K D Lv Bt lev s L sl rh cstar ωs φ τ r u).pools r' ℓ)
+                x)
+  [theorem] Pool.P0182.zOut_bad   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {T : Nat} {cstar : Nat → Nat → ι} {C : Nat → Nat → ι → Nat → Real}
+        {ωs : Nat → Nat → ι → Bool} {φ : Nat → Nat → Nat → Nat → Nat → Fin K → ι → Bool} {ret : Nat → Nat → Nat → ι → Prop}
+        {τ r : Nat},
+        Nat.instDvd.dvd (Bt r) τ →
+          instLTNat.lt τ T →
+            instLTNat.lt r D →
+              Eq (Pool.P0182.zOut E thr0 θ R K D Lv Bt lev T cstar C ωs φ ret τ r) Pool.P0135.Out.bad →
+                ∀ (y : Nat),
+                  instLTNat.lt τ y →
+                    instLENat.le y T → Pool.P0065.Alive E thr0 (C τ r) θ R K D Lv Bt lev (ωs τ r) (φ τ r) y (cstar r τ)
+  [def] Pool.P0182.zOut   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              Nat →
+                                (Nat → Nat → ι) →
+                                  (Nat → Nat → ι → Nat → Real) →
+                                    (Nat → Nat → ι → Bool) →
+                                      (Nat → Nat → Nat → Nat → Nat → Fin K → ι → Bool) →
+                                        (Nat → Nat → Nat → ι → Prop) → Nat → Nat → Pool.P0135.Out
+  [def] Pool.P0182.zData   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K : Nat) →
+                      Nat →
+                        Nat →
+                          (Nat → Nat) →
+                            (Nat → Nat → Nat) →
+                              (s : Nat) →
+                                (Nat → ι → Real) →
+                                  (Nat → Fin s) →
+                                    (Nat → ι → (Nat → Real) → Bool) →
+                                      (Nat → Nat → ι) →
+                                        (ι → Bool) → (Nat → Nat → Nat → Fin K → ι → Bool) → Nat → Nat → ι → Nat → Real
+  [theorem] Pool.P0182.zOut_cov_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {T : Nat} {cstar : Nat → Nat → ι} {C : Nat → Nat → ι → Nat → Real}
+        {ωs : Nat → Nat → ι → Bool} {φ : Nat → Nat → Nat → Nat → Nat → Fin K → ι → Bool} {ret : Nat → Nat → Nat → ι → Prop}
+        {τ r e : Nat},
+        Eq (Pool.P0182.zOut E thr0 θ R K D Lv Bt lev T cstar C ωs φ ret τ r) (Pool.P0135.Out.cov e) →
+          Eq e (Pool.P0086.actEv E thr0 (C τ r) θ R K D Lv Bt lev T (ωs τ r) (φ τ r) (cstar r τ) τ)
+  [theorem] Pool.P0182.zOut_bev   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {T : Nat} {cstar : Nat → Nat → ι} {C : Nat → Nat → ι → Nat → Real}
+        {ωs : Nat → Nat → ι → Bool} {φ : Nat → Nat → Nat → Nat → Nat → Fin K → ι → Bool} {ret : Nat → Nat → Nat → ι → Prop}
+        {τ r e j : Nat},
+        Nat.instDvd.dvd (Bt r) τ →
+          instLTNat.lt τ T →
+            instLTNat.lt r D →
+              Eq (Pool.P0182.zOut E thr0 θ R K D Lv Bt lev T cstar C ωs φ ret τ r) (Pool.P0135.Out.bev e j) →
+                And
+                  (∀ (y : Nat),
+                    instLTNat.lt τ y →
+                      instLENat.le y e → Pool.P0065.Alive E thr0 (C τ r) θ R K D Lv Bt lev (ωs τ r) (φ τ r) y (cstar r τ))
+                  (And (ret τ r e (cstar r τ))
+                    (And (∀ (y : Nat), instLTNat.lt τ y → instLTNat.lt y e → Not (ret τ r y (cstar r τ)))
+                      (And (instLTNat.lt τ e) (And (instLENat.le e T) (Eq j (Pool.P0065.curT E thr0 D Bt (cstar r τ) e))))))
+  [theorem] Pool.P0182.hypB_zW   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat} {Bt : Nat → Nat}
+        {lev : Nat → Nat → Nat} {s : Nat} {L : Nat → ι → Real} {sl : Nat → Fin s} {rh : Nat → ι → (Nat → Real) → Bool},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ {T : Nat},
+                Nat.instDvd.dvd (Bt 0) T →
+                  ∀ (cstar : Nat → Nat → ι),
+                    (∀ (j a : Nat),
+                        instLENat.le j (instHSub.hSub D 1) →
+                          Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                      (∀ (j a : Nat),
+                          instLENat.le j (instHSub.hSub D 1) →
+                            Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                        ∀ (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin K → ι → Bool),
+                          Pool.P0135.HypB D T Bt (Pool.P0182.zW E thr0 θ R K D Lv Bt lev s L sl rh T cstar ωs φ) fun x =>
+                            Pool.P0135.Out.bad
+  [theorem] Pool.P0182.next_grid   axioms: propext
+      ∀ {D : Nat} {Bt : Nat → Nat},
+        Pool.P0065.BtHyp D Bt → ∀ (e : Nat), Eq (Pool.P0135.next D Bt e) (Pool.P0135.Pos.grid e (Pool.P0057.canon D Bt e))
+  [theorem] Pool.P0182.zW_cov   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat} {Bt : Nat → Nat}
+        {lev : Nat → Nat → Nat} {s : Nat} {L : Nat → ι → Real} {sl : Nat → Fin s} {rh : Nat → ι → (Nat → Real) → Bool},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ {T : Nat} {cstar : Nat → Nat → ι} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {τ r e : Nat},
+                Nat.instDvd.dvd (Bt r) τ →
+                  instLTNat.lt τ T →
+                    instLTNat.lt r D →
+                      Eq (Pool.P0182.zW E thr0 θ R K D Lv Bt lev s L sl rh T cstar ωs φ τ r) (Pool.P0135.Out.cov e) →
+                        And
+                          (Not
+                            (Exists fun r' =>
+                              Exists fun ℓ =>
+                                SetLike.instMembership.mem
+                                  ((Pool.P0182.zForced E thr0 θ R K D Lv Bt lev s L sl rh cstar ωs φ τ r e).pools r' ℓ)
+                                  (cstar r τ)))
+                          (And (instLTNat.lt τ e)
+                            (And (instLENat.le e T)
+                              (And
+                                (∀ (u : Nat),
+                                  instLTNat.lt τ u →
+                                    instLTNat.lt u e →
+                                      Exists fun r' =>
+                                        Exists fun ℓ =>
+                                          SetLike.instMembership.mem
+                                            ((Pool.P0182.zForced E thr0 θ R K D Lv Bt lev s L sl rh cstar ωs φ τ r u).pools r'
+                                              ℓ)
+                                            (cstar r τ))
+                                (∀ (u : Nat),
+                                  instLTNat.lt τ u →
+                                    instLTNat.lt u e →
+                                      Not
+                                        (SetLike.instMembership.mem
+                                          (Pool.P0182.zForced E thr0 θ R K D Lv Bt lev s L sl rh cstar ωs φ τ r u).aux
+                                          (cstar r τ))))))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

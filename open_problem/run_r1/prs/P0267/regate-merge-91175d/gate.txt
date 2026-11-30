@@ -1,0 +1,130 @@
+=== Gate report for P0267 (pool HEAD d142f5077e; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Tests.lean, WalkBad.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (12; statements printed without notations; axioms walked):
+  [theorem] Pool.P0267.Tests.K_cap_needed   axioms: propext, Quot.sound, Classical.choice
+      And (∀ (j : Nat), Real.instLE.le 3 (instHAdd.hAdd (instHDiv.hDiv 100 (Pool.P0250.Tests.bt4 j).cast) 1))
+        (Not
+          (Real.instLE.le (Pool.P0250.walkW 1 1 Pool.P0250.Tests.bt4 2 4 fun x => 3)
+            (instHMul.hMul (instHMul.hMul (Nat.cast 2) (Real.instMax.max 4 1))
+              (instHAdd.hAdd (instHMul.hMul 1 0)
+                (instHMul.hMul 1 (instHAdd.hAdd (instHMul.hMul 100 0).sqrt (Pool.P0250.Tests.bt4 0).cast.sqrt))))))
+  [theorem] Pool.P0267.Tests.cap_needed   axioms: propext, Quot.sound, Classical.choice
+      Not
+        (Real.instLE.le (Pool.P0250.walkW 1 1 Pool.P0250.Tests.bt4 2 4 fun x => 3)
+          (instHMul.hMul (instHMul.hMul (Nat.cast 2) (Real.instMax.max 4 1))
+            (instHAdd.hAdd (instHMul.hMul 1 1)
+              (instHMul.hMul 1 (instHAdd.hAdd (instHMul.hMul 0 1).sqrt (Pool.P0250.Tests.bt4 0).cast.sqrt)))))
+  [theorem] Pool.P0267.Tests.T_cap_needed   axioms: propext, Quot.sound, Classical.choice
+      And (∀ (j : Nat), Not (Real.instLE.le 10 (instHAdd.hAdd (instHDiv.hDiv 0 (Pool.P0250.Tests.bt4 j).cast) 1)))
+        (Not
+          (Real.instLE.le (Pool.P0250.walkW 0 1 Pool.P0250.Tests.bt4 2 1 fun x => 10)
+            (instHMul.hMul (instHMul.hMul (Nat.cast 2) (Real.instMax.max 1 1))
+              (instHAdd.hAdd (instHMul.hMul 0 10)
+                (instHMul.hMul 1 (instHAdd.hAdd (instHMul.hMul 0 10).sqrt (Pool.P0250.Tests.bt4 0).cast.sqrt))))))
+  [theorem] Pool.P0267.Tests.plus_one_needed   axioms: propext, Quot.sound, Classical.choice
+      Not (instLENat.le (Pool.P0135.nBadB 7 (fun x => 2) (fun x x_1 => Pool.P0135.Out.bad) 0) (7 / 2))
+  [theorem] Pool.P0267.Tests.nBadB_all_bad   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0135.nBadB 8 (fun x => 2) (fun x x_1 => Pool.P0135.Out.bad) 0) 4
+  [theorem] Pool.P0267.walkW_expect   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Ω : Type u_1} [inst : Fintype Ω] (w : Ω → Real) (A B ρ : Real) (Bt : Nat → Nat) (D : Nat) (nb : Ω → Nat → Real),
+        Eq (Finset.univ.sum fun ω => instHMul.hMul (w ω) (Pool.P0250.walkW A B Bt D ρ (nb ω)))
+          (Pool.P0250.walkW A B Bt D ρ fun j => Finset.univ.sum fun ω => instHMul.hMul (w ω) (nb ω j))
+  [theorem] Pool.P0267.walkW_le_count   axioms: propext, Quot.sound, Classical.choice
+      ∀ {A B ρ K T : Real} {Bt : Nat → Nat} {D : Nat},
+        instLENat.le 1 D →
+          Real.instLE.le 0 A →
+            Real.instLE.le 0 B →
+              Real.instLE.le 0 ρ →
+                Real.instLE.le 0 K →
+                  Real.instLE.le 0 T →
+                    (∀ (j : Nat), instLTNat.lt 0 (Bt j)) →
+                      (∀ (i j : Nat), instLENat.le i j → instLTNat.lt j D → instLENat.le (Bt j) (Bt i)) →
+                        ∀ (nb : Nat → Real),
+                          (∀ (j : Nat), Real.instLE.le 0 (nb j)) →
+                            (∀ (j : Nat), Real.instLE.le (nb j) (instHAdd.hAdd (instHDiv.hDiv T (Bt j).cast) 1)) →
+                              (∀ (j : Nat), Real.instLE.le (nb j) K) →
+                                Real.instLE.le (Pool.P0250.walkW A B Bt D ρ nb)
+                                  (instHMul.hMul (instHMul.hMul D.cast (Real.instMax.max ρ 1))
+                                    (instHAdd.hAdd (instHMul.hMul A K)
+                                      (instHMul.hMul B (instHAdd.hAdd (instHMul.hMul T K).sqrt (Bt 0).cast.sqrt))))
+  [theorem] Pool.P0267.exp_walkW_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Ω : Type u_1} [inst : Fintype Ω] (w : Ω → Real),
+        (∀ (ω : Ω), Real.instLE.le 0 (w ω)) →
+          Eq (Finset.univ.sum fun ω => w ω) 1 →
+            ∀ {A B ρ T : Real} {Bt : Nat → Nat} {D : Nat},
+              instLENat.le 1 D →
+                Real.instLE.le 0 A →
+                  Real.instLE.le 0 B →
+                    Real.instLE.le 0 ρ →
+                      Real.instLE.le 0 T →
+                        (∀ (j : Nat), instLTNat.lt 0 (Bt j)) →
+                          (∀ (i j : Nat), instLENat.le i j → instLTNat.lt j D → instLENat.le (Bt j) (Bt i)) →
+                            ∀ (nb : Ω → Nat → Real),
+                              (∀ (ω : Ω) (j : Nat), Real.instLE.le 0 (nb ω j)) →
+                                (∀ (ω : Ω) (j : Nat),
+                                    Real.instLE.le (nb ω j) (instHAdd.hAdd (instHDiv.hDiv T (Bt j).cast) 1)) →
+                                  Real.instLE.le
+                                    (Finset.univ.sum fun ω => instHMul.hMul (w ω) (Pool.P0250.walkW A B Bt D ρ (nb ω)))
+                                    (instHMul.hMul (instHMul.hMul D.cast (Real.instMax.max ρ 1))
+                                      (instHAdd.hAdd
+                                        (instHMul.hMul A
+                                          (Finset.univ.sum fun ω =>
+                                            instHMul.hMul (w ω) ((Finset.range D).sum fun k => nb ω k)))
+                                        (instHMul.hMul B
+                                          (instHAdd.hAdd
+                                            (instHMul.hMul T
+                                                (Finset.univ.sum fun ω =>
+                                                  instHMul.hMul (w ω) ((Finset.range D).sum fun k => nb ω k))).sqrt
+                                            (Bt 0).cast.sqrt))))
+  [theorem] Pool.P0267.sqrt_mul_min_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {b T K x : Real},
+        Real.instLT.lt 0 b →
+          Real.instLE.le 0 T →
+            Real.instLE.le 0 K →
+              Real.instLE.le 0 x →
+                Real.instLE.le x (instHAdd.hAdd (instHDiv.hDiv T b) 1) →
+                  Real.instLE.le x K → Real.instLE.le (instHMul.hMul b.sqrt x) (instHAdd.hAdd (instHMul.hMul T K).sqrt b.sqrt)
+  [theorem] Pool.P0267.nBadB_le_real   axioms: propext, Quot.sound, Classical.choice
+      ∀ (T : Nat) (B : Nat → Nat) (t : Nat → Nat → Pool.P0135.Out) (j : Nat),
+        instLTNat.lt 0 (B j) →
+          Real.instLE.le (Pool.P0135.nBadB T B t j).cast (instHAdd.hAdd (instHDiv.hDiv T.cast (B j).cast) 1)
+  [theorem] Pool.P0267.exp_walkW_nbad   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρG : Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin (Pool.P0225.withAlgG P η L N G γ wE ρG).K → ι → Bool) (T : Nat)
+        (rc0 : Pool.P0194.RC (Pool.P0225.withAlgG P η L N G γ wE ρG)),
+        (Pool.P0225.withAlgG P η L N G γ wE ρG).IsLaw →
+          instLTNat.lt 0 (Pool.P0225.withAlgG P η L N G γ wE ρG).N →
+            Pool.P0065.BtHyp (Pool.P0225.withAlgG P η L N G γ wE ρG).D (Pool.P0225.withAlgG P η L N G γ wE ρG).Bt →
+              ∀ {A B ρ : Real},
+                Real.instLE.le 0 A →
+                  Real.instLE.le 0 B →
+                    Real.instLE.le 0 ρ →
+                      ∀ (cstar : Nat → Nat → ι),
+                        Real.instLE.le
+                          (Finset.univ.sum fun ω =>
+                            instHMul.hMul (Pool.P0202.pw (Pool.P0194.wR (Pool.P0225.withAlgG P η L N G γ wE ρG)) ω)
+                              (Pool.P0250.walkW A B (Pool.P0225.withAlgG P η L N G γ wE ρG).Bt
+                                (Pool.P0225.withAlgG P η L N G γ wE ρG).D ρ fun j =>
+                                Pool.P0250.nbad P η L N G γ wE ρG ℓ
+                                  (Pool.P0210.extR (Pool.P0225.withAlgG P η L N G γ wE ρG) rc0 ω) ωs φ T cstar j))
+                          (instHMul.hMul (instHMul.hMul (Pool.P0225.withAlgG P η L N G γ wE ρG).D.cast (Real.instMax.max ρ 1))
+                            (instHAdd.hAdd
+                              (instHMul.hMul A
+                                (Finset.univ.sum fun ω =>
+                                  instHMul.hMul (Pool.P0202.pw (Pool.P0194.wR (Pool.P0225.withAlgG P η L N G γ wE ρG)) ω)
+                                    ((Finset.range (Pool.P0225.withAlgG P η L N G γ wE ρG).D).sum fun k =>
+                                      Pool.P0250.nbad P η L N G γ wE ρG ℓ
+                                        (Pool.P0210.extR (Pool.P0225.withAlgG P η L N G γ wE ρG) rc0 ω) ωs φ T cstar k)))
+                              (instHMul.hMul B
+                                (instHAdd.hAdd
+                                  (instHMul.hMul T.cast
+                                      (Finset.univ.sum fun ω =>
+                                        instHMul.hMul
+                                          (Pool.P0202.pw (Pool.P0194.wR (Pool.P0225.withAlgG P η L N G γ wE
+  [theorem] Pool.P0267.nBadB_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (T : Nat) (B : Nat → Nat) (t : Nat → Nat → Pool.P0135.Out) (j : Nat),
+        instLTNat.lt 0 (B j) → instLENat.le (Pool.P0135.nBadB T B t j) (instHAdd.hAdd (instHDiv.hDiv T (B j)) 1)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

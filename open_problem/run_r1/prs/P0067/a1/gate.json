@@ -1,0 +1,343 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 15223,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "SubFixed.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "c08fc6dffc1c3ace21803f7c351d13012a355c308f1ed8df9df20d7bb8f78a26",
+ "head": "a99b9dca224f691e3235de188268757accd5d505",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0055",
+   "P0018",
+   "P0012"
+  ],
+  "tags": [
+   "boosting",
+   "subsampling",
+   "infrastructure",
+   "upper-bound"
+  ],
+  "title": "Subsampling fixed-horizon learners: regret(Sub A \u03b3) \u2264 (1/\u03b3)(\u03c1 + T(1+\u03b3)^T/2^(H+1)) when A has regret \u2264 \u03c1 on all prefixes m \u2264 H (binomial tail, no anytime hypothesis); P0018's EXP3 prefix regret; subsampled EXP3 with regret O(\u221a((1+log n)nT/\u03b3) + (1+Te^{-x})/\u03b3)",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0067.closed_form",
+   "external_refs": 343,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.\u03b4c",
+    "Pool.P0018.gam",
+    "Pool.P0018.eta_pos"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n],\n  Real.instLE.le\n    (instHAdd.hAdd (instHMul.hMul (instHDiv.hDiv 1 (Pool.P0018.eta n T)) (Real.log n.cast))\n      (instHMul.hMul T.cast (Pool.P0018.\u03b4c n T)))\n    (instHAdd.hAdd\n      (instHMul.hMul (3 / 2)\n        (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast))\n            (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1) (instHAdd.hAdd T.cast 1))).sqrt)\n      (1 / 2))",
+   "stmt_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.\u03b4c"
+   ],
+   "type_hash": "4188381446",
+   "value_hash": "1571072973"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0067.exp3M_regret_prefix_sqrt",
+   "external_refs": 203,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.\u03b4c",
+    "Pool.P0067.closed_form",
+    "Pool.P0067.exp3M_regret_prefix",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M",
+    "Pool.P0001.regret",
+    "Pool.P0067.\u03b4c_nonneg"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat} (\u2113 : Pool.P0001.LossSeq n) {m : Nat},\n  instLENat.le m T \u2192\n    Real.instLE.le (Pool.P0001.regret (Pool.P0018.exp3M n T) \u2113 m)\n      (instHAdd.hAdd\n        (instHMul.hMul (3 / 2)\n          (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast))\n              (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1) (instHAdd.hAdd T.cast 1))).sqrt)\n        (1 / 2))",
+   "stmt_deps": [
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "3599164836",
+   "value_hash": "1017140003"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0067.regret_Sub_exp3M",
+   "external_refs": 275,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [
+    "Pool.P0055.Sub",
+    "Pool.P0067.tail_le_exp",
+    "Pool.P0001.LossSeq",
+    "Pool.P0067.exp3M_regret_prefix_sqrt",
+    "Pool.P0018.exp3M_isHomogeneous",
+    "Pool.P0018.exp3M",
+    "Pool.P0001.regret",
+    "Pool.P0067.regret_Sub_le_fixed"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {\u03b3 : Real} (h\u03b3 : Real.instLT.lt 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (\u2113 : Pool.P0001.LossSeq n)\n  (T H : Nat) {x : Real},\n  Real.instLE.le (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul \u03b3 T.cast) x)) (instHAdd.hAdd H.cast 1) \u2192\n    Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub (Pool.P0018.exp3M n H) \u03b3 \u22ef h1) \u2113 T)\n      (instHMul.hMul (instHDiv.hDiv 1 \u03b3)\n        (instHAdd.hAdd\n          (instHAdd.hAdd\n            (instHMul.hMul (3 / 2)\n              (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast))\n                  (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1) (instHAdd.hAdd H.cast 1))).sqrt)\n            (1 / 2))\n          (instHMul.hMul T.cast (Real.exp (Real.instNeg.neg x)))))",
+   "stmt_deps": [
+    "Pool.P0055.Sub",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "2879523568",
+   "value_hash": "2934840150"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0067.regret_Sub_le_fixed",
+   "external_refs": 332,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [
+    "Pool.P0055.Sub",
+    "Pool.P0001.Machine",
+    "Pool.P0055.wt",
+    "Pool.P0055.regret_Sub_le",
+    "Pool.P0055.ext",
+    "Pool.P0055.cnt",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.LossSeq",
+    "Pool.P0055.cnt_le",
+    "Pool.P0001.regret",
+    "Pool.P0055.sum_wt",
+    "Pool.P0067.sum_wt_cnt_gt",
+    "Pool.P0055.wt_nonneg",
+    "Pool.P0001.regret_le"
+   ],
+   "statement": "\u2200 {n : Nat} [NeZero n] (A : Pool.P0001.Machine n),\n  A.IsHomogeneous \u2192\n    \u2200 {\u03b3 : Real} (h\u03b3 : Real.instLT.lt 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (\u2113 : Pool.P0001.LossSeq n) (T H : Nat) (\u03c1 : Real),\n      Real.instLE.le 0 \u03c1 \u2192\n        (\u2200 (\u2113' : Pool.P0001.LossSeq n) (m : Nat),\n            instLENat.le m T \u2192 instLENat.le m H \u2192 Real.instLE.le (Pool.P0001.regret A \u2113' m) \u03c1) \u2192\n          Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub A \u03b3 \u22ef h1) \u2113 T)\n            (instHMul.hMul (instHDiv.hDiv 1 \u03b3)\n              (instHAdd.hAdd \u03c1\n                (instHMul.hMul T.cast\n                  (instHDiv.hDiv (instHPow.hPow (instHAdd.hAdd 1 \u03b3) T) (instHPow.hPow 2 (instHAdd.hAdd H 1))))))",
+   "stmt_deps": [
+    "Pool.P0055.Sub",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.IsHomogeneous",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "4273406923",
+   "value_hash": "2919695761"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0067.\u03b4c_nonneg",
+   "external_refs": 76,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.\u03b4c",
+    "Pool.P0018.gam",
+    "Pool.P0018.eta_pos",
+    "Pool.P0018.gam_pos"
+   ],
+   "statement": "\u2200 (n T : Nat) [NeZero n], Real.instLE.le 0 (Pool.P0018.\u03b4c n T)",
+   "stmt_deps": [
+    "Pool.P0018.\u03b4c"
+   ],
+   "type_hash": "893510854",
+   "value_hash": "2637009947"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0067.tail_le_exp",
+   "external_refs": 325,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b3 : Real},\n  Real.instLE.le 0 \u03b3 \u2192\n    \u2200 (T H : Nat) {x : Real},\n      Real.instLE.le (instHMul.hMul 2 (instHAdd.hAdd (instHMul.hMul \u03b3 T.cast) x)) (instHAdd.hAdd H.cast 1) \u2192\n        Real.instLE.le (instHDiv.hDiv (instHPow.hPow (instHAdd.hAdd 1 \u03b3) T) (instHPow.hPow 2 (instHAdd.hAdd H 1)))\n          (Real.exp (Real.instNeg.neg x))",
+   "stmt_deps": [],
+   "type_hash": "4134442469",
+   "value_hash": "3975761303"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0067.exp3M_regret_prefix",
+   "external_refs": 258,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0012.stepExp",
+    "Pool.P0018.\u03b4c",
+    "Pool.P0018.pexp",
+    "Pool.P0012.regret_le_of_potential",
+    "Pool.P0018.\u03a6_nonneg",
+    "Pool.P0012.stateLoss",
+    "Pool.P0018.gam_le",
+    "Pool.P0018.\u03a6",
+    "Pool.P0012.expect",
+    "Pool.P0018.wt",
+    "Pool.P0018.Kcap",
+    "Pool.P0001.Machine.State",
+    "Pool.P0018.noSat_of_good",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0018.St",
+    "Pool.P0018.stateLoss_le_one",
+    "Pool.P0018.pexp_pure",
+    "Pool.P0018.nextPMF",
+    "Pool.P0018.pexp_const",
+    "Pool.P0018.iw",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M",
+    "Pool.P0018.gam",
+    "Pool.P0018.actPMF",
+    "Pool.P0018.pexp_congr",
+    "Pool.P0018.eta_pos",
+    "Pool.P0018.gam_pos",
+    "Pool.P0018.step_le",
+    "Pool.P0018.\u03a6_le",
+    "Pool.P0001.Machine.fintypeState",
+    "Pool.P0018.pexp_mono",
+    "Pool.P0018.good_reachable",
+    "Pool.P0018.W",
+    "Pool.P0018.gam_le_one"
+   ],
+   "statement": "\u2200 {n : Nat} [inst : NeZero n] {T : Nat} (\u2113 : Pool.P0001.LossSeq n) {m : Nat},\n  instLENat.le m T \u2192\n    Real.instLE.le (Pool.P0001.regret (Pool.P0018.exp3M n T) \u2113 m)\n      (instHAdd.hAdd (instHMul.hMul (instHDiv.hDiv 1 (Pool.P0018.eta n T)) (Real.log n.cast))\n        (instHMul.hMul m.cast (Pool.P0018.\u03b4c n T)))",
+   "stmt_deps": [
+    "Pool.P0018.eta",
+    "Pool.P0018.\u03b4c",
+    "Pool.P0001.LossSeq",
+    "Pool.P0018.exp3M",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "2135427",
+   "value_hash": "3919591599"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0067.sum_wt_two_pow",
+   "external_refs": 202,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [
+    "Pool.P0055.wt",
+    "Pool.P0055.ext",
+    "Pool.P0055.sum_fin_succ_bool",
+    "Pool.P0055.ext_snoc_last",
+    "Pool.P0055.cnt",
+    "Pool.P0067.cnt_congr",
+    "Pool.P0055.wt_snoc",
+    "Pool.P0055.ext_snoc_lt"
+   ],
+   "statement": "\u2200 (\u03b3 : Real) (T : Nat),\n  Eq\n    (Finset.univ.sum fun F => instHMul.hMul (Pool.P0055.wt \u03b3 F) (instHPow.hPow 2 (Pool.P0055.cnt (Pool.P0055.ext F) T)))\n    (instHPow.hPow (instHAdd.hAdd 1 \u03b3) T)",
+   "stmt_deps": [
+    "Pool.P0055.wt",
+    "Pool.P0055.ext",
+    "Pool.P0055.cnt"
+   ],
+   "type_hash": "4071497909",
+   "value_hash": "3056303194"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0067.sum_wt_cnt_gt",
+   "external_refs": 122,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [
+    "Pool.P0055.wt",
+    "Pool.P0055.ext",
+    "Pool.P0067.sum_wt_two_pow",
+    "Pool.P0055.cnt",
+    "Pool.P0055.wt_nonneg"
+   ],
+   "statement": "\u2200 {\u03b3 : Real},\n  Real.instLE.le 0 \u03b3 \u2192\n    Real.instLE.le \u03b3 1 \u2192\n      \u2200 (T H : Nat),\n        Real.instLE.le\n          (Finset.univ.sum fun F =>\n            instHMul.hMul (Pool.P0055.wt \u03b3 F) (ite (instLTNat.lt H (Pool.P0055.cnt (Pool.P0055.ext F) T)) 1 0))\n          (instHDiv.hDiv (instHPow.hPow (instHAdd.hAdd 1 \u03b3) T) (instHPow.hPow 2 (instHAdd.hAdd H 1)))",
+   "stmt_deps": [
+    "Pool.P0055.wt",
+    "Pool.P0055.ext",
+    "Pool.P0055.cnt"
+   ],
+   "type_hash": "4021096986",
+   "value_hash": "3395760836"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0067.cnt_congr",
+   "external_refs": 73,
+   "kind": "theorem",
+   "module": "Pool.P0067.SubFixed",
+   "proof_deps": [
+    "Pool.P0055.cnt"
+   ],
+   "statement": "\u2200 {f g : Nat \u2192 Bool} (t : Nat),\n  (\u2200 (k : Nat), instLTNat.lt k t \u2192 Eq (f k) (g k)) \u2192 Eq (Pool.P0055.cnt f t) (Pool.P0055.cnt g t)",
+   "stmt_deps": [
+    "Pool.P0055.cnt"
+   ],
+   "type_hash": "3073514560",
+   "value_hash": "3806856186"
+  }
+ ],
+ "lines": 244,
+ "modules": [
+  "Pool.P0067.SubFixed"
+ ],
+ "pr": "P0067",
+ "replay": {
+  "Pool.P0067.SubFixed": {
+   "constants": 18,
+   "ok": true,
+   "replay": "Pool.P0067.SubFixed"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793763089.8610787,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 28.2,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0067-submit-9f2c79/ws"
+}

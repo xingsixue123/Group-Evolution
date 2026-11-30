@@ -1,0 +1,265 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0106.exists_regret_ge",
+  "external_refs": 284,
+  "kind": "theorem",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0106.oneGood",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret",
+   "Pool.P0106.sum_regret_oneGood_ge",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} [NeZero n] (M : Pool.P0001.Machine n) (T : Nat),\n  Exists fun \u2113 =>\n    Real.instLE.le (instHMul.hMul T.cast (instHSub.hSub 1 (instHDiv.hDiv (Fintype.card M.State).cast n.cast)))\n      (Pool.P0001.regret M \u2113 T)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "1883535308",
+  "value_hash": "514262552"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0106.cumLoss_oneGood_self",
+  "external_refs": 55,
+  "kind": "theorem",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [
+   "Pool.P0106.oneGood",
+   "Pool.P0001.cumLoss"
+  ],
+  "statement": "\u2200 {n : Nat} (j : Fin n) (T : Nat), Eq (Pool.P0001.cumLoss (Pool.P0106.oneGood j) T j) 0",
+  "stmt_deps": [
+   "Pool.P0106.oneGood",
+   "Pool.P0001.cumLoss"
+  ],
+  "type_hash": "50927658",
+  "value_hash": "3823403996"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0106.exists_regret_ge_half",
+  "external_refs": 262,
+  "kind": "theorem",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.memBits",
+   "Pool.P0106.exists_regret_ge",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} [NeZero n] (M : Pool.P0001.Machine n),\n  Real.instLE.le M.memBits (instHSub.hSub (Real.logb 2 n.cast) 1) \u2192\n    \u2200 (T : Nat), Exists fun \u2113 => Real.instLE.le (instHDiv.hDiv T.cast 2) (Pool.P0001.regret M \u2113 T)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.memBits",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret"
+  ],
+  "type_hash": "2666288063",
+  "value_hash": "2517368391"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0106.armDist_le_sum_act",
+  "external_refs": 53,
+  "kind": "theorem",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (j : Fin n),\n  ENNReal.instLE.le (PMF.instFunLike.coe (M.armDist \u2113 t) j) (Finset.univ.sum fun s => PMF.instFunLike.coe (M.act t s) j)",
+  "stmt_deps": [
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "2797156999",
+  "value_hash": "2922072971"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0106.sum_armDist_oneGood_le",
+  "external_refs": 74,
+  "kind": "theorem",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0106.oneGood",
+   "Pool.P0106.armDist_le_sum_act",
+   "Pool.P0106.sum_toReal_pmf",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (t : Nat),\n  Real.instLE.le (Finset.univ.sum fun j => (PMF.instFunLike.coe (M.armDist (Pool.P0106.oneGood j) t) j).toReal)\n    (Fintype.card M.State).cast",
+  "stmt_deps": [
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0106.oneGood",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "4153664825",
+  "value_hash": "4076799857"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0106.sum_toReal_pmf",
+  "external_refs": 34,
+  "kind": "theorem",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [],
+  "statement": "\u2200 {\u03b1 : Type} [inst : Fintype \u03b1] (p : PMF \u03b1), Eq (Finset.univ.sum fun a => (PMF.instFunLike.coe p a).toReal) 1",
+  "stmt_deps": [],
+  "type_hash": "3063131035",
+  "value_hash": "2976732196"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0106.sum_regret_oneGood_ge",
+  "external_refs": 169,
+  "kind": "theorem",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0106.sum_armDist_oneGood_le",
+   "Pool.P0106.expLoss_oneGood",
+   "Pool.P0106.bestLoss_oneGood",
+   "Pool.P0106.oneGood",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0001.regret",
+   "Pool.P0001.bestLoss",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (T : Nat),\n  Real.instLE.le (instHMul.hMul T.cast (instHSub.hSub n.cast (Fintype.card M.State).cast))\n    (Finset.univ.sum fun j => Pool.P0001.regret M (Pool.P0106.oneGood j) T)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0106.oneGood",
+   "Pool.P0001.regret",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "2783228295",
+  "value_hash": "1835600321"
+ },
+ {
+  "axioms": [],
+  "const": "Pool.P0106.oneGood",
+  "external_refs": 7,
+  "kind": "def",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 Fin n \u2192 Pool.P0001.LossSeq n",
+  "stmt_deps": [
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "3545559032",
+  "value_hash": "1587321503"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0106.bestLoss_oneGood",
+  "external_refs": 12,
+  "kind": "theorem",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [
+   "Pool.P0106.oneGood",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.bestLoss_le_cumLoss",
+   "Pool.P0001.bestLoss_nonneg",
+   "Pool.P0106.cumLoss_oneGood_self",
+   "Pool.P0001.bestLoss"
+  ],
+  "statement": "\u2200 {n : Nat} (j : Fin n) (T : Nat), Eq (Pool.P0001.bestLoss (Pool.P0106.oneGood j) T) 0",
+  "stmt_deps": [
+   "Pool.P0106.oneGood",
+   "Pool.P0001.bestLoss"
+  ],
+  "type_hash": "2144867383",
+  "value_hash": "2664919076"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0106.expLoss_oneGood",
+  "external_refs": 101,
+  "kind": "theorem",
+  "module": "Pool.P0106.MemThreshold",
+  "proof_deps": [
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine",
+   "Pool.P0106.oneGood",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0106.sum_toReal_pmf"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (j : Fin n) (t : Nat),\n  Eq (M.expLoss (Pool.P0106.oneGood j) t)\n    (instHSub.hSub 1 (PMF.instFunLike.coe (M.armDist (Pool.P0106.oneGood j) t) j).toReal)",
+  "stmt_deps": [
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine",
+   "Pool.P0106.oneGood",
+   "Pool.P0001.Machine.expLoss"
+  ],
+  "type_hash": "857029578",
+  "value_hash": "597274723"
+ }
+]

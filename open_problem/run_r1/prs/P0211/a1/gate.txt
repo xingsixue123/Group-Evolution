@@ -1,0 +1,59 @@
+=== Gate report for P0211 (pool HEAD 7db4f2f4c3; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, RuleD.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (6; statements printed without notations; axioms walked):
+  [theorem] Pool.P0211.mem_aux_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (ω : Nat → Pool.P0194.RC P) (u : Nat) (x : ι),
+        Iff (SetLike.instMembership.mem (Pool.P0194.pool P ℓ ω ωs φ (instHAdd.hAdd u 1)).aux x)
+          (Or (SetLike.instMembership.mem (Pool.P0194.pool P ℓ ω ωs φ u).aux x)
+            (And (SetLike.instMembership.mem (Pool.P0095.members P.D P.Lv (Pool.P0194.sp P ℓ ω ωs φ u)) x)
+              (Eq (Pool.P0194.rhD P ℓ ω u x ((Pool.P0194.pool P ℓ ω ωs φ (instHAdd.hAdd u 1)).est x)) Bool.true)))
+  [theorem] Pool.P0211.check_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (ω : Nat → Pool.P0194.RC P) (x : ι) (b : Nat),
+        (∀ (t : Nat),
+            instLENat.le (P.E x) t → instLTNat.lt t b → SetLike.instMembership.mem (Pool.P0194.active P ℓ ω ωs φ t) x) →
+          ∀ (W : Real) (m : Nat),
+            instLTNat.lt (P.E x) m →
+              instLTNat.lt m b →
+                Nat.instDvd.dvd P.Bmin m →
+                  Real.instLE.le
+                      ((Finset.Ico (P.E x) m).sum fun t => instHSub.hSub (Pool.P0194.ℓr P ℓ t x) (Pool.P0194.bPol P ℓ ω t))
+                      (instHAdd.hAdd (Pool.P0211.estGapD P ℓ ωs φ ω x m) W) →
+                    Real.instLT.lt
+                      ((Finset.Ico (P.E x) m).sum fun t => instHSub.hSub (Pool.P0194.ℓr P ℓ t x) (Pool.P0194.bPol P ℓ ω t))
+                      (instHAdd.hAdd (P.Λ x (instHSub.hSub m 1)) W)
+  [theorem] Pool.P0211.estGapD_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (ω : Nat → Pool.P0194.RC P) (x : ι) (c : Nat),
+        SetLike.instMembership.mem (Pool.P0194.active P ℓ ω ωs φ c) x →
+          SetLike.instMembership.mem (Pool.P0194.active P ℓ ω ωs φ (instHAdd.hAdd c 1)) x →
+            instLENat.le (P.E x) c →
+              Nat.instDvd.dvd P.Bmin (instHAdd.hAdd c 1) →
+                Real.instLT.lt (Pool.P0211.estGapD P ℓ ωs φ ω x (instHAdd.hAdd c 1)) (P.Λ x c)
+  [def] Pool.P0211.estGapD   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              (P : Pool.P0194.ParD n ι) →
+                Pool.P0001.LossSeq n →
+                  (ι → Bool) → (Nat → Nat → Nat → Fin P.K → ι → Bool) → (Nat → Pool.P0194.RC P) → ι → Nat → Real
+  [theorem] Pool.P0211.Tests.estGap_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (ω : Nat → Pool.P0194.RC Pool.P0194.Tests.par)
+        (φ : Nat → Nat → Nat → Fin Pool.P0194.Tests.par.K → Fin 1 → Bool),
+        Eq (ω 0).fst (Option.some (Option.some ⟨0, 0⟩)) →
+          Not
+            (Real.instLT.lt (Pool.P0211.estGapD Pool.P0194.Tests.par ℓ (fun x => Bool.true) φ ω 0 1)
+              (Pool.P0194.Tests.par.Λ 0 0))
+  [theorem] Pool.P0211.Tests.rule_fired   axioms: propext, Quot.sound, Classical.choice
+      ∀ (ℓ : Pool.P0001.LossSeq 2) (ω : Nat → Pool.P0194.RC Pool.P0194.Tests.par)
+        (φ : Nat → Nat → Nat → Fin Pool.P0194.Tests.par.K → Fin 1 → Bool),
+        Eq (ω 0).fst (Option.some (Option.some ⟨0, 0⟩)) →
+          Eq
+            (Pool.P0194.rhD Pool.P0194.Tests.par ℓ ω 0 0
+              ((Pool.P0194.pool Pool.P0194.Tests.par ℓ ω (fun x => Bool.true) φ 1).est 0))
+            Bool.true
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

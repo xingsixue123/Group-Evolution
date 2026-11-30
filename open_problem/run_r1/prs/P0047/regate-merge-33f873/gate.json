@@ -1,0 +1,823 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 23962,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "IX.lean",
+  "PR.md",
+  "Tests.lean",
+  "Trajectory.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "860c48188a480bb2b7cbd1da9f0064ae4ba6215495854d3173b815a6ed9558e6",
+ "head": "b68445e6e3677767f73c0db4938f9d058ee43ae6",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0023",
+   "P0012",
+   "P0001"
+  ],
+  "tags": [
+   "concentration",
+   "exploration",
+   "infrastructure",
+   "upper-bound"
+  ],
+  "title": "IX one-sided concentration on the state law of P0001 machines: the implicit-exploration estimate of an arm overestimates its cumulative loss by more than log(1/\u03b4)/(2\u03b3) w.p. \u2264 \u03b4, whatever the adaptive sampling",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ix_concentration",
+   "external_refs": 222,
+   "kind": "theorem",
+   "module": "Pool.P0047.IX",
+   "proof_deps": [
+    "Pool.P0012.stepExp",
+    "Pool.P0001.Machine.act",
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0023.probGe_le_expect_exp",
+    "Pool.P0001.Machine.next",
+    "Pool.P0012.expect",
+    "Pool.P0001.Machine.init",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0047.sum_act_exp_ixIncr_le",
+    "Pool.P0001.LossSeq",
+    "Pool.P0047.sum_next_toReal",
+    "Pool.P0001.Machine.fintypeState",
+    "Pool.P0023.expect_exp_le",
+    "Pool.P0023.probGe"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) {\u03b3 \u03b4 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    Real.instLT.lt 0 \u03b4 \u2192\n      \u2200 (i : Fin n) (Z : Nat \u2192 M.State \u2192 Real) {T : Nat},\n        (\u2200 (s : M.State), Ne (PMF.instFunLike.coe M.init s) 0 \u2192 Real.instLE.le (Z 0 s) 0) \u2192\n          (\u2200 (t : Nat),\n              instLTNat.lt t T \u2192\n                \u2200 (s : M.State),\n                  Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192\n                    \u2200 (a : Fin n) (s' : M.State),\n                      Ne (PMF.instFunLike.coe (M.act t s) a) 0 \u2192\n                        Ne (PMF.instFunLike.coe (M.next t s a (\u2113 t a)) s') 0 \u2192\n                          Eq (Z (instHAdd.hAdd t 1) s') (instHAdd.hAdd (Z t s) (Pool.P0047.ixIncr M \u2113 \u03b3 i t s a))) \u2192\n            Real.instLE.le (Pool.P0023.probGe M \u2113 T (Z T) (Real.log (instHDiv.hDiv 1 \u03b4))) \u03b4",
+   "stmt_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.init",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq",
+    "Pool.P0023.probGe"
+   ],
+   "type_hash": "4150947611",
+   "value_hash": "2209371488"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.sum_act_exp_ixIncr_le",
+   "external_refs": 258,
+   "kind": "theorem",
+   "module": "Pool.P0047.IX",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0047.sum_act_toReal",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq",
+    "Pool.P0047.ix_step"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) {\u03b3 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    \u2200 (i : Fin n) (t : Nat) (s : M.State),\n      Real.instLE.le\n        (Finset.univ.sum fun a =>\n          instHMul.hMul (PMF.instFunLike.coe (M.act t s) a).toReal (Real.exp (Pool.P0047.ixIncr M \u2113 \u03b3 i t s a)))\n        1",
+   "stmt_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "2100638524",
+   "value_hash": "642539524"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ix_step",
+   "external_refs": 232,
+   "kind": "theorem",
+   "module": "Pool.P0047.IX",
+   "proof_deps": [
+    "Pool.P0047.exp_ix_le"
+   ],
+   "statement": "\u2200 {\u2113 p \u03b3 : Real},\n  Real.instLE.le 0 \u2113 \u2192\n    Real.instLE.le \u2113 1 \u2192\n      Real.instLT.lt 0 p \u2192\n        Real.instLE.le p 1 \u2192\n          Real.instLT.lt 0 \u03b3 \u2192\n            Real.instLE.le\n              (instHAdd.hAdd\n                (instHMul.hMul p (Real.exp (instHDiv.hDiv (instHMul.hMul (instHMul.hMul 2 \u03b3) \u2113) (instHAdd.hAdd p \u03b3))))\n                (instHSub.hSub 1 p))\n              (Real.exp (instHMul.hMul (instHMul.hMul 2 \u03b3) \u2113))",
+   "stmt_deps": [],
+   "type_hash": "834204908",
+   "value_hash": "3976791705"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ixIncr",
+   "external_refs": 36,
+   "kind": "def",
+   "module": "Pool.P0047.IX",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 (M : Pool.P0001.Machine n) \u2192 Pool.P0001.LossSeq n \u2192 Real \u2192 Fin n \u2192 Nat \u2192 M.State \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "2423397735",
+   "value_hash": "831739161"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.sum_act_toReal",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0047.IX",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (t : Nat) (s : M.State),\n  Eq (Finset.univ.sum fun a => (PMF.instFunLike.coe (M.act t s) a).toReal) 1",
+   "stmt_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State"
+   ],
+   "type_hash": "538677403",
+   "value_hash": "1521783283"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.sum_next_toReal",
+   "external_refs": 36,
+   "kind": "theorem",
+   "module": "Pool.P0047.IX",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (t : Nat) (s : M.State) (a : Fin n) (b : Bool),\n  Eq (Finset.univ.sum fun s' => (PMF.instFunLike.coe (M.next t s a b) s').toReal) 1",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "type_hash": "507696028",
+   "value_hash": "739049169"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.exp_ix_le",
+   "external_refs": 276,
+   "kind": "theorem",
+   "module": "Pool.P0047.IX",
+   "proof_deps": [],
+   "statement": "\u2200 {\u2113 p \u03b3 : Real},\n  Real.instLE.le 0 \u2113 \u2192\n    Real.instLE.le \u2113 1 \u2192\n      Real.instLT.lt 0 p \u2192\n        Real.instLT.lt 0 \u03b3 \u2192\n          Real.instLE.le (Real.exp (instHDiv.hDiv (instHMul.hMul (instHMul.hMul 2 \u03b3) \u2113) (instHAdd.hAdd p \u03b3)))\n            (instHAdd.hAdd 1 (instHDiv.hDiv (instHMul.hMul (instHMul.hMul 2 \u03b3) \u2113) p))",
+   "stmt_deps": [],
+   "type_hash": "1832898741",
+   "value_hash": "1034689957"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ix_concentration_nonvacuous",
+   "external_refs": 112,
+   "kind": "theorem",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0047.ixIncr",
+    "Pool.P0047.toArm",
+    "Pool.P0001.Machine.next",
+    "Pool.P0047.\u21130",
+    "Pool.P0001.Machine.init",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.lastArm",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0047.next_eq",
+    "Pool.P0047.ix_concentration",
+    "Pool.P0047.Zx"
+   ],
+   "statement": "\u2200 {\u03b3 \u03b4 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    Real.instLT.lt 0 \u03b4 \u2192\n      Real.instLE.le\n        (Pool.P0023.probGe Pool.P0047.lastArm Pool.P0047.\u21130 1 (Pool.P0047.Zx \u03b3 1) (Real.log (instHDiv.hDiv 1 \u03b4))) \u03b4",
+   "stmt_deps": [
+    "Pool.P0047.\u21130",
+    "Pool.P0047.lastArm",
+    "Pool.P0047.Zx",
+    "Pool.P0023.probGe"
+   ],
+   "type_hash": "2638787395",
+   "value_hash": "1979788443"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ix_step_instance",
+   "external_refs": 72,
+   "kind": "theorem",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [
+    "Pool.P0047.ix_step"
+   ],
+   "statement": "Real.instLE.le\n  (instHAdd.hAdd\n    (instHMul.hMul (1 / 2)\n      (Real.exp (instHDiv.hDiv (instHMul.hMul (instHMul.hMul 2 (1 / 4)) 1) (instHAdd.hAdd (1 / 2) (1 / 4)))))\n    (instHSub.hSub 1 (1 / 2)))\n  (Real.exp (instHMul.hMul (instHMul.hMul 2 (1 / 4)) 1))",
+   "stmt_deps": [],
+   "type_hash": "1214861908",
+   "value_hash": "1333111569"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ix_concentration_traj_T2",
+   "external_refs": 20,
+   "kind": "theorem",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [
+    "Pool.P0047.\u21130",
+    "Pool.P0047.lastArm",
+    "Pool.P0047.ix_concentration_traj"
+   ],
+   "statement": "\u2200 {\u03b3 \u03b4 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    Real.instLT.lt 0 \u03b4 \u2192\n      Real.instLE.le\n        (Pool.P0023.probGe (Pool.P0047.trajMachine Pool.P0047.lastArm 2) Pool.P0047.\u21130 2\n          (Pool.P0047.ixSum Pool.P0047.lastArm Pool.P0047.\u21130 \u03b3 0 2 2) (Real.log (instHDiv.hDiv 1 \u03b4)))\n        \u03b4",
+   "stmt_deps": [
+    "Pool.P0047.trajMachine",
+    "Pool.P0047.\u21130",
+    "Pool.P0047.ixSum",
+    "Pool.P0047.lastArm",
+    "Pool.P0023.probGe"
+   ],
+   "type_hash": "4042471212",
+   "value_hash": "690103788"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.toArm",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0047.lastArm.State \u2192 Fin 2",
+   "stmt_deps": [
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.lastArm"
+   ],
+   "type_hash": "3600402397",
+   "value_hash": "963549459"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ixSum_two_rounds",
+   "external_refs": 94,
+   "kind": "theorem",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0047.\u21130",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0047.ixSum",
+    "Pool.P0047.lastArm",
+    "Pool.P0047.slotIncr"
+   ],
+   "statement": "\u2200 (\u03b3 : Real) (s s\u2080 s\u2081 : Pool.P0047.lastArm.State) (a\u2080 a\u2081 : Fin 2),\n  Eq\n    (Pool.P0047.ixSum Pool.P0047.lastArm Pool.P0047.\u21130 \u03b3 0 2 2\n      { fst := s,\n        snd := fun r =>\n          ite (Eq r.val 0) (Option.some { fst := s\u2080, snd := a\u2080 }) (Option.some { fst := s\u2081, snd := a\u2081 }) })\n    (instHAdd.hAdd (Pool.P0047.ixIncr Pool.P0047.lastArm Pool.P0047.\u21130 \u03b3 0 0 s\u2080 a\u2080)\n      (Pool.P0047.ixIncr Pool.P0047.lastArm Pool.P0047.\u21130 \u03b3 0 1 s\u2081 a\u2081))",
+   "stmt_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0047.\u21130",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0047.ixSum",
+    "Pool.P0047.lastArm"
+   ],
+   "type_hash": "1841838689",
+   "value_hash": "3905099252"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.Zx",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [],
+   "statement": "Real \u2192 Nat \u2192 Pool.P0047.lastArm.State \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0047.toArm",
+    "Pool.P0047.\u21130",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.lastArm"
+   ],
+   "type_hash": "1879175133",
+   "value_hash": "3270640101"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.lastArm",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0001.Machine 2",
+   "stmt_deps": [
+    "Pool.P0001.Machine.mk",
+    "Pool.P0001.Machine",
+    "Pool.P0047.coin"
+   ],
+   "type_hash": "1057009392",
+   "value_hash": "1641482080"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0047.\u21130",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0001.LossSeq 2",
+   "stmt_deps": [
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "3543338448",
+   "value_hash": "4221369163"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.coin",
+   "external_refs": 62,
+   "kind": "def",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [],
+   "statement": "PMF (Fin 2)",
+   "stmt_deps": [],
+   "type_hash": "781603285",
+   "value_hash": "707934239"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.next_eq",
+   "external_refs": 26,
+   "kind": "theorem",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [
+    "Pool.P0047.toArm",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.lastArm"
+   ],
+   "statement": "\u2200 (t : Nat) (s s' : Pool.P0047.lastArm.State) (a : Fin 2) (b : Bool),\n  Ne (PMF.instFunLike.coe (Pool.P0047.lastArm.next t s a b) s') 0 \u2192 Eq (Pool.P0047.toArm s') a",
+   "stmt_deps": [
+    "Pool.P0047.toArm",
+    "Pool.P0001.Machine.next",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.lastArm"
+   ],
+   "type_hash": "4131095696",
+   "value_hash": "1426177716"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ixIncr_indep",
+   "external_refs": 9,
+   "kind": "theorem",
+   "module": "Pool.P0047.Tests",
+   "proof_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0047.\u21130",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.lastArm"
+   ],
+   "statement": "\u2200 (\u03b3 : Real) (s s' : Pool.P0047.lastArm.State) (a : Fin 2),\n  Eq (Pool.P0047.ixIncr Pool.P0047.lastArm Pool.P0047.\u21130 \u03b3 0 0 s a)\n    (Pool.P0047.ixIncr Pool.P0047.lastArm Pool.P0047.\u21130 \u03b3 0 0 s' a)",
+   "stmt_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0047.\u21130",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.lastArm"
+   ],
+   "type_hash": "1843519367",
+   "value_hash": "1722571295"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.trajMachine",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Pool.P0001.Machine n \u2192 Nat \u2192 Pool.P0001.Machine n",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajNext",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0001.Machine.fintypeState",
+    "Pool.P0023.augment"
+   ],
+   "type_hash": "2831257576",
+   "value_hash": "952876937"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ixIncr_trajMachine",
+   "external_refs": 6,
+   "kind": "theorem",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (\u03b3 : Real) (i : Fin n) (T t : Nat)\n  (p : (Pool.P0047.trajMachine M T).State) (a : Fin n),\n  Eq (Pool.P0047.ixIncr (Pool.P0047.trajMachine M T) \u2113 \u03b3 i t p a) (Pool.P0047.ixIncr M \u2113 \u03b3 i t p.fst a)",
+   "stmt_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "4129301615",
+   "value_hash": "1908678024"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.trajMachine_armDist",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajNext",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0001.LossSeq",
+    "Pool.P0023.augment_armDist",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (T : Nat) (\u2113 : Pool.P0001.LossSeq n) (t : Nat),\n  Eq ((Pool.P0047.trajMachine M T).armDist \u2113 t) (M.armDist \u2113 t)",
+   "stmt_deps": [
+    "Pool.P0001.Machine.armDist",
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "351538816",
+   "value_hash": "305680159"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.slotIncr",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  (M : Pool.P0001.Machine n) \u2192 Pool.P0001.LossSeq n \u2192 Real \u2192 Fin n \u2192 Nat \u2192 Option (Prod M.State (Fin n)) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "3426814014",
+   "value_hash": "3063406475"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.trajGhost",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Pool.P0001.Machine n \u2192 Nat \u2192 Type",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State"
+   ],
+   "type_hash": "243323765",
+   "value_hash": "2070158446"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.trajMachine_next_ghost",
+   "external_refs": 34,
+   "kind": "theorem",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajNext",
+    "Pool.P0001.Machine.next",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (T t : Nat) (p : (Pool.P0047.trajMachine M T).State) (a : Fin n) (b : Bool)\n  (p' : (Pool.P0047.trajMachine M T).State),\n  Ne (PMF.instFunLike.coe ((Pool.P0047.trajMachine M T).next t p a b) p') 0 \u2192\n    Eq p'.snd (Pool.P0047.trajNext M T t p.fst p.snd a b p'.fst)",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajNext",
+    "Pool.P0001.Machine.next",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost"
+   ],
+   "type_hash": "3348684659",
+   "value_hash": "803040142"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.trajMachine_regret",
+   "external_refs": 12,
+   "kind": "theorem",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajNext",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0023.augment_regret",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.Machine.fintypeState"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (T : Nat) (\u2113 : Pool.P0001.LossSeq n) (T' : Nat),\n  Eq (Pool.P0001.regret (Pool.P0047.trajMachine M T) \u2113 T') (Pool.P0001.regret M \u2113 T')",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.LossSeq",
+    "Pool.P0001.regret"
+   ],
+   "type_hash": "1996727397",
+   "value_hash": "1092703228"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.trajNext",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  (M : Pool.P0001.Machine n) \u2192\n    (T : Nat) \u2192 Nat \u2192 M.State \u2192 Pool.P0047.trajGhost M T \u2192 Fin n \u2192 Bool \u2192 M.State \u2192 Pool.P0047.trajGhost M T",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost"
+   ],
+   "type_hash": "2089465037",
+   "value_hash": "2544198720"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.trajMachine_act",
+   "external_refs": 6,
+   "kind": "theorem",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.State"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (T t : Nat) (p : (Pool.P0047.trajMachine M T).State),\n  Eq ((Pool.P0047.trajMachine M T).act t p) (M.act t p.fst)",
+   "stmt_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost"
+   ],
+   "type_hash": "2431471421",
+   "value_hash": "1023356229"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ix_concentration_traj",
+   "external_refs": 70,
+   "kind": "theorem",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [
+    "Pool.P0001.Machine.act",
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0047.ixSum_succ",
+    "Pool.P0047.trajNext",
+    "Pool.P0001.Machine.next",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.init",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0047.ixSum",
+    "Pool.P0001.Machine.stateDist",
+    "Pool.P0001.LossSeq",
+    "Pool.P0047.trajMachine_next_ghost",
+    "Pool.P0047.ix_concentration",
+    "Pool.P0047.ixIncr_trajMachine",
+    "Pool.P0047.slotIncr"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) {\u03b3 \u03b4 : Real},\n  Real.instLT.lt 0 \u03b3 \u2192\n    Real.instLT.lt 0 \u03b4 \u2192\n      \u2200 (i : Fin n) (T : Nat),\n        Real.instLE.le\n          (Pool.P0023.probGe (Pool.P0047.trajMachine M T) \u2113 T (Pool.P0047.ixSum M \u2113 \u03b3 i T T)\n            (Real.log (instHDiv.hDiv 1 \u03b4)))\n          \u03b4",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajMachine",
+    "Pool.P0047.ixSum",
+    "Pool.P0001.LossSeq",
+    "Pool.P0023.probGe"
+   ],
+   "type_hash": "1117379594",
+   "value_hash": "215793640"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ixSum",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  (M : Pool.P0001.Machine n) \u2192\n    Pool.P0001.LossSeq n \u2192 Real \u2192 Fin n \u2192 (T : Nat) \u2192 Nat \u2192 (Pool.P0047.trajMachine M T).State \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0001.LossSeq",
+    "Pool.P0047.slotIncr"
+   ],
+   "type_hash": "2107691915",
+   "value_hash": "3911933741"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0047.ixSum_succ",
+   "external_refs": 153,
+   "kind": "theorem",
+   "module": "Pool.P0047.Trajectory",
+   "proof_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajNext",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0047.ixSum",
+    "Pool.P0001.LossSeq",
+    "Pool.P0047.slotIncr"
+   ],
+   "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (\u03b3 : Real) (i : Fin n) (T t : Nat),\n  instLTNat.lt t T \u2192\n    \u2200 (p : (Pool.P0047.trajMachine M T).State) (a : Fin n) (b : Bool) (s' : M.State),\n      Eq\n        (Pool.P0047.ixSum M \u2113 \u03b3 i T (instHAdd.hAdd t 1)\n          { fst := s', snd := Pool.P0047.trajNext M T t p.fst p.snd a b s' })\n        (instHAdd.hAdd (Pool.P0047.ixSum M \u2113 \u03b3 i T t p) (Pool.P0047.ixIncr M \u2113 \u03b3 i t p.fst a))",
+   "stmt_deps": [
+    "Pool.P0047.ixIncr",
+    "Pool.P0001.Machine",
+    "Pool.P0047.trajNext",
+    "Pool.P0047.trajMachine",
+    "Pool.P0001.Machine.State",
+    "Pool.P0047.trajGhost",
+    "Pool.P0047.ixSum",
+    "Pool.P0001.LossSeq"
+   ],
+   "type_hash": "276623152",
+   "value_hash": "1766592767"
+  }
+ ],
+ "lines": 380,
+ "modules": [
+  "Pool.P0047.IX",
+  "Pool.P0047.Tests",
+  "Pool.P0047.Trajectory"
+ ],
+ "pr": "P0047",
+ "replay": {
+  "Pool.P0047.IX": {
+   "constants": 23,
+   "ok": true,
+   "replay": "Pool.P0047.IX"
+  },
+  "Pool.P0047.Tests": {
+   "constants": 21,
+   "ok": true,
+   "replay": "Pool.P0047.Tests"
+  },
+  "Pool.P0047.Trajectory": {
+   "constants": 18,
+   "ok": true,
+   "replay": "Pool.P0047.Trajectory"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793761964.6237378,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 41.5,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0047-merge-006792/ws"
+}

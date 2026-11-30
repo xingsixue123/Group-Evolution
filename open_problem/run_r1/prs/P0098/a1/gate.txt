@@ -1,0 +1,91 @@
+=== Gate report for P0098 (pool HEAD f1a129a0eb; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Expected.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (6; statements printed without notations; axioms walked):
+  [theorem] Pool.P0098.piS_oppSet_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} {L NE Lt K : Nat}
+        {ps q : Real},
+        Real.instLE.le 0 ps →
+          Real.instLE.le 0 q →
+            Real.instLE.le q 1 →
+              Pool.P0065.BtHyp D Bt →
+                ∀ {c : ι} (hc : instLTNat.lt (E c) NE),
+                  Nat.instDvd.dvd (Bt (thr0 c)) (E c) →
+                    instLTNat.lt (thr0 c) D →
+                      Real.instLE.le
+                        (instHMul.hMul ps
+                          (instHPow.hPow (instHSub.hSub 1 q)
+                            (instHMul.hMul K
+                              (instHMul.hMul D
+                                (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 L) (instHDiv.hDiv NE (instHPow.hPow 2 L)))
+                                  1)))))
+                        (Pool.P0048.piS (Pool.P0098.pC ps q)
+                          (Pool.P0082.oppSet E thr0 D Bt (Pool.P0085.levTh L Bt) NE Lt K c hc) Pool.P0082.oppVal)
+  [theorem] Pool.P0098.expected_bound   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat}
+        {L NE Lt K Lv : Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (Pool.P0085.levTh L Bt r a) 1) Lv) →
+              Nat.instDvd.dvd (Bt 0) NE →
+                (∀ (j : Nat),
+                    instLTNat.lt (instHAdd.hAdd j 1) D → instLENat.le (Bt j) (instHMul.hMul 2 (Bt (instHAdd.hAdd j 1)))) →
+                  ∀ (cu : Nat → ι → Real) (θ : Real) (R : Nat) (cstar : Nat → Nat → ι),
+                    (∀ (j a : Nat),
+                        instLENat.le j (instHSub.hSub D 1) →
+                          Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a) →
+                      (∀ (j a : Nat),
+                          instLENat.le j (instHSub.hSub D 1) →
+                            Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (thr0 (cstar j a)) j) →
+                        ∀ (g : Nat → Real),
+                          (∀ (j a u : Nat),
+                              instLENat.le j (instHSub.hSub D 1) →
+                                Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (cu u (cstar j a)) (g u)) →
+                            ∀ (A : (Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool) → Nat → Real) (α β Bep : Real),
+                              Real.instLE.le 0 α →
+                                Real.instLE.le 0 β →
+                                  Real.instLE.le 0 θ →
+                                    instLENat.le 1 R →
+                                      Real.instLE.le 0 Bep →
+                                        (∀ (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool) (f : ι) (s s' : Nat),
+                                            instLENat.le s s' →
+                                              (∀ (u : Nat),
+                                                  instLENat.le s u →
+                                                    instLTNat.lt u s' →
+                                                      Exists fun r =>
+                                                        Exists fun ℓ =>
+                                                          SetLike.instMembership.mem
+                                                            (Pool.P0065.startPools E thr0 D Lv Bt
+                                                              (Pool.P0082.ωsC E NE D Lt K ω) u
+                                                              (Pool.P0065.tpools 
+  [theorem] Pool.P0098.pC_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [LinearOrder ι] [Fintype ι] {D NE Lt K : Nat} {ps q : Real},
+        Real.instLE.le 0 ps →
+          Real.instLE.le 0 q → ∀ (x : Prod (Pool.P0082.SlotC NE D Lt K) ι), Real.instLE.le 0 (Pool.P0098.pC ps q x)
+  [theorem] Pool.P0098.pC_le_one   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [LinearOrder ι] [Fintype ι] {D NE Lt K : Nat} {ps q : Real},
+        Real.instLE.le ps 1 →
+          Real.instLE.le q 1 → ∀ (x : Prod (Pool.P0082.SlotC NE D Lt K) ι), Real.instLE.le (Pool.P0098.pC ps q x) 1
+  [theorem] Pool.P0098.sum_nBad_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {D : Nat} {Bt : Nat → Nat} {NE Lt K : Nat}
+        (cu : Nat → ι → Real) (θ : Real) (R Lv : Nat) (lev : Nat → Nat → Nat) (cstar : Nat → Nat → ι)
+        (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool),
+        Real.instLE.le
+          ((Finset.range D).sum fun j =>
+            (Pool.P0057.nBad NE Bt
+                (Pool.P0086.evW E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev NE cstar (Pool.P0082.ωsC E NE D Lt K ω)
+                  (Pool.P0082.φC NE D Lt K ω))
+                j).cast)
+          (Finset.filter
+                (fun ja =>
+                  And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)
+                    (And (Eq (Pool.P0082.ωsC E NE D Lt K ω (cstar ja.fst.val ja.snd.val)) Bool.false)
+                      (Eq
+                        (Pool.P0065.evict E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev NE cstar
+                          (Pool.P0082.ωsC E NE D Lt K ω) (Pool.P0082.φC NE D Lt K ω) ja.fst.val ja.snd.val)
+                        Option.none)))
+                Finset.univ).card.cast
+  [def] Pool.P0098.pC   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → {D NE Lt K : Nat} → Real → Real → Prod (Pool.P0082.SlotC NE D Lt K) ι → Real
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

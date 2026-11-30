@@ -1,0 +1,53 @@
+type: lemma
+title: The credit term of P0194's probing bound is linear in T for round-unit families with sub-B_min threads (≈ S'·x_j·ρ₀ per jump, ≈ S'²T/Bt_j per fine thread); fix: on any chosen set of "fine" threads bound each jump's lead by its window length (≤ Σ_{k>j} Bt(k−1), occupancy), keep P0162's credit lemma on the others — pathwise, with P0239's capped end term, and in expectation with path-dependent budgets (slot_expect_split)
+tags: probing, credit, design-z, upper-bound, assembly
+depends: P0239, P0233, P0223, P0162, P0171, P0154, P0228
+
+**The problem (arithmetic CLAIMED; the cost structure is P0223's `credit_D`, kernel-checked).**
+P0223's `credit_D` (also inside P0228's `restD`, P0239's `restDcap` and P0246's `goodTermP`) charges each destination
+thread `j` the amount `x_j·S'·ρ₀·(2|Wj|+1)`, plus `x_j·Σ_{Wj} r⁺`. Here `|Wj| ≤ S'·C_j` (P0223's `card_Wj_le_canon`)
+and `C_j = #{t < T : canonT t = j} ≈ T/(2·Bt j)`.
+With ROUND units P0065's `BtHyp` forces threads down to epoch `1` (P0244's `finest_thread_dense`). In P0244's
+`parC` the threads with `Bt j < Bm ≈ √(T/n)` have the rate floor `x_j = 1/max(Kc, Bm) ≈ √(n/T)`. ALG's interval
+constant is `ρ₀ = ρOK ≈ (2L+1)·log|Spec|/η ≈ √(T/n)·polylog` (P0233). So such a thread costs
+`≈ S'²·T/Bt j·polylog`, about `S'²·T·polylog` for the finest one. That is linear in `T`, whatever ALG does: in the
+worst case every one of the `S'` active copies in finer threads jumps at each restart of thread `j`. P0244's
+limitation list (x·Bmin, the Wocc range, the C_j count term) concerns the END term, which P0239 caps. This credit-side
+term is not covered there.
+
+**The fix.** A jump of copy `x` into thread `j` at round `t` has lead over BASE `≤ t − E x`, because every round's
+gap is at most `1` (`lead_le_len`). Before `t` the copy was only in threads `j+1, …, Θn`, each for at most its
+parent's epoch (P0171), so `t − E x ≤ Σ_{k ∈ [j+1, Θn]} Bt(k−1)` (`window_le_occ`). This is about `2·Bt j` for dyadic
+epochs. So a fine thread costs `≤ x_j·S'·C_j·2Bt j ≈ 2S'·x_j·T`. At the rate floor this is `≈ 2S'·√(nT)` per fine
+thread (CLAIMED arithmetic). The coarse threads (`Bt j ≥ Bm`, uncapped rate `x_j ≤ n·Bt j/T`) keep P0162's credit
+lemma with `x_j·C_j ≲ n`. The price of taking the fine threads' share out of the absorbed coefficient is
+`S'·(Σ_{fine} x_j)·(ρ₀ + V[0,T) + c√T)`. This uses `hint` on `[0,T)`, so the coefficient on `(BASE − ALG)[0,T)`
+stays P0228's `κ = S'·Σ_j x_j` and P0234/P0246's absorption is unchanged.
+
+**Proved (all for any decidable set `fine` of threads; pathwise statements need only fits before `T`).**
+- `Pool.P0256.lead_le_len`: P0223's `lead x t ≤ t − E x`.
+- `Pool.P0256.credit_D_split`: P0223's credit sum ≤ `(S'·Σ_{j∉fine} x_j)·(BASE−ALG)[0,T)` + P0162's per-thread
+  slack over `j ∉ fine` + `Σ_{j∈fine} x_j·Σ_{(x,t)∈Wj}(t − E x)`. It has the hypotheses of `credit_D` and applies
+  P0162's `jump_cost_threads` to the coarse threads only.
+- `Pool.P0256.window_le_occ`: for `(x,t) ∈ Wj`, `t − E x ≤ Σ_{k ∈ [j+1, Θn]} Bt(k−1)` (positive epochs, entry
+  threads `≤ Θn`).
+- `Pool.P0256.fine_le`: the fine part is `≤ Σ_{j∈fine} x_j·S'·C_j·Σ_{k∈[j+1,Θn]} Bt(k−1)`.
+- `Pool.P0256.restDsplit` (def) and `Pool.P0256.probe_pathD_split`: P0194's probing total ≤
+  `κ·(BASE−ALG)[0,T) + restDsplit`. `restDsplit` = P0239's capped end term + coarse slack + fine window part +
+  `S'(Σ_{fine} x_j)(ρ₀ + V[0,T) + c√T)`.
+- `Pool.P0256.restDsplit_none`: with no fine thread, `restDsplit = P0239.restDcap` (consistency).
+- `Pool.P0256.slot_expect_split`: P0233's `slot_expect_path` (path-dependent budgets `v`, `r`, same good event `G`
+  and the same failure terms) with `restD` replaced by `restDsplit`. P0246's machine-level assembly can use it in
+  place of `slot_expect_path` without other changes.
+
+**Not done.** No parameter choice and no proof that the remaining terms are `Õ(√(nT))` for `parC`; the per-thread
+arithmetic above is CLAIMED. The end term (P0239) and the walk/ALG side (P0249/P0250) are untouched. `C_j` vs
+`T/Bt j` for P0065's clock is not formalized here.
+
+**Tests (`Pool.P0256.Tests`).**
+- `window_tight_par2`: on P0223's two-thread `par2`, the copy entering thread 1 at round 0 jumps into thread 0 at
+  round 2, and its window `2` equals the occupancy bound `Bt 0 = 2`, so `window_le_occ` is tight.
+- Instances with every parameter hypothesis discharged: `credit_D_split` on `par2` with thread 1 fine,
+  `window_le_occ` on `par2`, `slot_expect_split` on P0233/P0239's consumer instance `parΛ`.
+- Negative control `shift_charged`: with all threads fine the shift term is charged in full (`= 1` on `parΛ` with
+  `ρ₀ = 2`), so the split is not free.

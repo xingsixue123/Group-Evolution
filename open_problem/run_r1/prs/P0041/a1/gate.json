@@ -1,0 +1,360 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 9078,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Bench.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "b229addbeb909d8e85464b73cc1fe7fdd1bcd17878cc568ad4df2ea1ad5557c2",
+ "head": "56c5f3423313d5822abb53f5f9bee3d2e8754f6f",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0030"
+  ],
+  "tags": [
+   "pool",
+   "covering",
+   "merge",
+   "infrastructure"
+  ],
+  "title": "Chain covers imply Peng\u2013Rubinstein's benchmark cover (Definition 4.2, benchmark computed recursively from pairwise interval losses)",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.bench_of_ge",
+   "external_refs": 50,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0041.nextBP",
+    "Pool.P0041.bench",
+    "Pool.P0041.bench.eq_def"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (F : Finset \u03b9) (a : Nat),\n  instLENat.le t a \u2192 Eq (Pool.P0041.bench E C t F a) 0",
+   "stmt_deps": [
+    "Pool.P0041.bench"
+   ],
+   "type_hash": "430127845",
+   "value_hash": "557504168"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0041.chain_le_t",
+   "external_refs": 18,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0030.ChainOK"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (t : Nat) [LinearOrder \u03b9] (ch : List \u03b9) (a : Nat),\n  Pool.P0030.ChainOK E t ch a \u2192 instLENat.le a t",
+   "stmt_deps": [
+    "Pool.P0030.ChainOK"
+   ],
+   "type_hash": "3462819620",
+   "value_hash": "1934132125"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.nextBP_le_entry",
+   "external_refs": 38,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0041.nextBP",
+    "Pool.P0041.nextBP_le",
+    "Pool.P0041.laterEntries"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (t : Nat) (F : Finset \u03b9) (a : Nat) (f : \u03b9),\n  SetLike.instMembership.mem F f \u2192\n    instLTNat.lt a (E f) \u2192 instLENat.le (E f) t \u2192 instLENat.le (Pool.P0041.nextBP E t F a) (E f)",
+   "stmt_deps": [
+    "Pool.P0041.nextBP"
+   ],
+   "type_hash": "3955757505",
+   "value_hash": "1217578257"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.laterEntries",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 Finset \u03b9 \u2192 Nat \u2192 Finset Nat",
+   "stmt_deps": [],
+   "type_hash": "1989062892",
+   "value_hash": "1380321009"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.bench.eq_def",
+   "external_refs": 100,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0041.nextBP_gt",
+    "Pool.P0030.Lint",
+    "Pool.P0041.nextBP",
+    "Pool.P0041.bench"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (F : Finset \u03b9) (a : Nat),\n  Eq (Pool.P0041.bench E C t F a)\n    (if h : instLTNat.lt a t then\n      instHAdd.hAdd\n        (if hne : (Finset.filter (fun f => instLENat.le (E f) a) F).Nonempty then\n          WithTop.some\n            ((Finset.image (fun f => Pool.P0030.Lint C f a (Pool.P0041.nextBP E t F a))\n                  (Finset.filter (fun f => instLENat.le (E f) a) F)).min'\n              \u22ef)\n        else WithTop.top.top)\n        (Pool.P0041.bench E C t F (Pool.P0041.nextBP E t F a))\n    else 0)",
+   "stmt_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0041.nextBP",
+    "Pool.P0041.bench"
+   ],
+   "type_hash": "2764636757",
+   "value_hash": "2174640726"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.pieceSum_at_t",
+   "external_refs": 95,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0041.chain_le_t",
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.Lint",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) [LinearOrder \u03b9] (ch : List \u03b9),\n  Pool.P0030.ChainOK E t ch t \u2192 Eq (Pool.P0030.pieceSum E C t ch t) 0",
+   "stmt_deps": [
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.pieceSum"
+   ],
+   "type_hash": "570242690",
+   "value_hash": "2247510452"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.BenchCovered",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Finset \u03b9 \u2192 Real \u2192 \u03b9 \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0041.bench"
+   ],
+   "type_hash": "3128983720",
+   "value_hash": "760219095"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.bench_le_pieceSum",
+   "external_refs": 159,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0041.chain_le_t",
+    "Pool.P0041.nextBP_gt",
+    "Pool.P0041.nextBP_le_entry",
+    "Pool.P0030.ChainOK",
+    "Pool.P0041.bench_of_ge",
+    "Pool.P0030.Lint",
+    "Pool.P0041.nextBP",
+    "Pool.P0041.bench_of_lt",
+    "Pool.P0041.pieceSum_at_t",
+    "Pool.P0041.nextBP_le",
+    "Pool.P0041.bench",
+    "Pool.P0030.Lint_add",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (F : Finset \u03b9) [LinearOrder \u03b9] (d a : Nat),\n  Eq (instHSub.hSub t a) d \u2192\n    \u2200 (ch : List \u03b9),\n      Pool.P0030.ChainOK E t ch a \u2192\n        (\u2200 (f : \u03b9), List.instMembership.mem ch f \u2192 SetLike.instMembership.mem F f) \u2192\n          WithTop.instPreorder.le (Pool.P0041.bench E C t F a) (WithTop.some (Pool.P0030.pieceSum E C t ch a))",
+   "stmt_deps": [
+    "Pool.P0030.ChainOK",
+    "Pool.P0041.bench",
+    "Pool.P0030.pieceSum"
+   ],
+   "type_hash": "4140215456",
+   "value_hash": "278831224"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.benchCovered_of_covered",
+   "external_refs": 125,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0030.Covered",
+    "Pool.P0030.ChainOK",
+    "Pool.P0030.Lint",
+    "Pool.P0041.BenchCovered",
+    "Pool.P0041.bench_le_pieceSum",
+    "Pool.P0041.bench",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (F : Finset \u03b9) [LinearOrder \u03b9] (\u03b8 : Real) (j : \u03b9)\n  (len : Nat), Pool.P0030.Covered E C t \u03b8 F j len \u2192 Pool.P0041.BenchCovered E C t F \u03b8 j",
+   "stmt_deps": [
+    "Pool.P0030.Covered",
+    "Pool.P0041.BenchCovered"
+   ],
+   "type_hash": "2025013045",
+   "value_hash": "4278651157"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.nextBP_gt",
+   "external_refs": 30,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0041.nextBP",
+    "Pool.P0041.laterEntries"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (t : Nat) (F : Finset \u03b9) (a : Nat),\n  instLTNat.lt a t \u2192 instLTNat.lt a (Pool.P0041.nextBP E t F a)",
+   "stmt_deps": [
+    "Pool.P0041.nextBP"
+   ],
+   "type_hash": "4085751683",
+   "value_hash": "131954007"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.nextBP_le",
+   "external_refs": 35,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0041.nextBP",
+    "Pool.P0041.laterEntries"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (t : Nat) (F : Finset \u03b9) (a : Nat), instLENat.le (Pool.P0041.nextBP E t F a) t",
+   "stmt_deps": [
+    "Pool.P0041.nextBP"
+   ],
+   "type_hash": "4268337388",
+   "value_hash": "2675785488"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.bench",
+   "external_refs": 99,
+   "kind": "def",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 Nat \u2192 Finset \u03b9 \u2192 Nat \u2192 WithTop Real",
+   "stmt_deps": [
+    "Pool.P0041.nextBP_gt",
+    "Pool.P0030.Lint",
+    "Pool.P0041.nextBP"
+   ],
+   "type_hash": "1281803453",
+   "value_hash": "458332640"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.nextBP",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 Finset \u03b9 \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0041.laterEntries"
+   ],
+   "type_hash": "1956494996",
+   "value_hash": "881046116"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0041.bench_of_lt",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0041.Bench",
+   "proof_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0041.nextBP",
+    "Pool.P0041.bench",
+    "Pool.P0041.bench.eq_def"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (E : \u03b9 \u2192 Nat) (C : \u03b9 \u2192 Nat \u2192 Real) (t : Nat) (F : Finset \u03b9) (a : Nat),\n  instLTNat.lt a t \u2192\n    \u2200 (f : \u03b9),\n      SetLike.instMembership.mem F f \u2192\n        instLENat.le (E f) a \u2192\n          WithTop.instPreorder.le (Pool.P0041.bench E C t F a)\n            (instHAdd.hAdd (WithTop.some (Pool.P0030.Lint C f a (Pool.P0041.nextBP E t F a)))\n              (Pool.P0041.bench E C t F (Pool.P0041.nextBP E t F a)))",
+   "stmt_deps": [
+    "Pool.P0030.Lint",
+    "Pool.P0041.nextBP",
+    "Pool.P0041.bench"
+   ],
+   "type_hash": "3883761085",
+   "value_hash": "799904246"
+  }
+ ],
+ "lines": 170,
+ "modules": [
+  "Pool.P0041.Bench"
+ ],
+ "pr": "P0041",
+ "replay": {
+  "Pool.P0041.Bench": {
+   "constants": 26,
+   "ok": true,
+   "replay": "Pool.P0041.Bench"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793760455.1616952,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 24.0,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0041-submit-ae50dd/ws"
+}

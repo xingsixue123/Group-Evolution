@@ -1,0 +1,367 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 13719,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Probing.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "73c4597ce36d0ea7057c6057b881c810ecea03fec7546a96e2a404baa8828763",
+ "head": "955b486ac43281529b5d6d555aa5bed9cf73dd64",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0187",
+   "P0181",
+   "P0156"
+  ],
+  "tags": [
+   "upper-bound",
+   "probes",
+   "accounting",
+   "process"
+  ],
+  "title": "Probing term of P0181's round-level process, pathwise (P0166's C9, probing part; uses P0187's probeVal): if every active member holds exactly one slot position, each member is active on an interval [E x, b x), and at every (b\u2033) check the true gap since entry is \u2264 the estimated gap + W, then \u03a3_{t<T} \u03a3_y probeVal \u2264 (\u039b\u0304 + W + Bmin)\u00b7#(members ever active); the step \"still active after a check \u21d2 rule (b\u2033) did not fire \u21d2 estimated gap < \u039b\" is proved from P0181's rule; placement, interval and concentration are hypotheses, not discharged",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0196.probe_total_le",
+   "external_refs": 109,
+   "kind": "theorem",
+   "module": "Pool.P0196.Probing",
+   "proof_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.active",
+    "Pool.P0196.nSlots",
+    "Pool.P0196.sum_probeVal_eq",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0181.RC P) (T : Nat) (\u0393 : \u03b9 \u2192 Real),\n  (\u2200 (t : Nat),\n      instLTNat.lt t T \u2192\n        \u2200 (x : \u03b9),\n          Eq (Pool.P0196.nSlots P \u2113 \u03c9s \u03c6 \u03c9 t x)\n            (ite (SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 t) x) 1 0)) \u2192\n    (\u2200 (x : \u03b9),\n        Real.instLE.le\n          ((Finset.filter (fun t => SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 t) x) (Finset.range T)).sum\n            fun t => instHSub.hSub (\u2113 t (P.arm x)).toNat.cast (Pool.P0181.bPol P \u2113 \u03c9 t))\n          (\u0393 x)) \u2192\n      Real.instLE.le ((Finset.range T).sum fun t => Finset.univ.sum fun y => Pool.P0187.probeVal P \u2113 \u03c9s \u03c6 \u03c9 t y)\n        ((Finset.filter\n              (fun x =>\n                Exists fun t => And (instLTNat.lt t T) (SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 t) x))\n              Finset.univ).sum\n          fun x => \u0393 x)",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.active",
+    "Pool.P0196.nSlots",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "2266734274",
+   "value_hash": "1369297684"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0196.estGap",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0196.Probing",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192\n        (P : Pool.P0181.Par n \u03b9) \u2192\n          Pool.P0001.LossSeq n \u2192\n            (\u03b9 \u2192 Bool) \u2192 (Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 Pool.P0181.RC P) \u2192 \u03b9 \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.E",
+    "Pool.P0181.RC",
+    "Pool.P0156.GSt.est",
+    "Pool.P0181.pool",
+    "Pool.P0181.Bh"
+   ],
+   "type_hash": "4141793481",
+   "value_hash": "3429955354"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0196.probe_total_le_count",
+   "external_refs": 158,
+   "kind": "theorem",
+   "module": "Pool.P0196.Probing",
+   "proof_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.active",
+    "Pool.P0196.probe_total_le",
+    "Pool.P0196.member_le",
+    "Pool.P0196.nSlots",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0196.estGap",
+    "Pool.P0181.Par.E",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC",
+    "Pool.P0181.Par.\u039b",
+    "Pool.P0181.Par.Bmin"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0181.RC P) (T : Nat) (b : \u03b9 \u2192 Nat),\n  instLTNat.lt 0 P.Bmin \u2192\n    \u2200 (\u039bb W : Real),\n      Real.instLE.le 0 (instHAdd.hAdd \u039bb W) \u2192\n        (\u2200 (x : \u03b9) (c : Nat), Real.instLE.le (P.\u039b x c) \u039bb) \u2192\n          (\u2200 (t : Nat),\n              instLTNat.lt t T \u2192\n                \u2200 (x : \u03b9),\n                  Eq (Pool.P0196.nSlots P \u2113 \u03c9s \u03c6 \u03c9 t x)\n                    (ite (SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 t) x) 1 0)) \u2192\n            (\u2200 (x : \u03b9), instLENat.le (b x) T) \u2192\n              (\u2200 (x : \u03b9), instLENat.le (P.E x) (b x)) \u2192\n                (\u2200 (x : \u03b9) (t : Nat),\n                    instLTNat.lt t T \u2192\n                      Iff (SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 t) x)\n                        (And (instLENat.le (P.E x) t) (instLTNat.lt t (b x)))) \u2192\n                  (\u2200 (x : \u03b9) (m : Nat),\n                      instLTNat.lt (P.E x) m \u2192\n                        instLTNat.lt m (b x) \u2192\n                          Nat.instDvd.dvd P.Bmin m \u2192\n                            Real.instLE.le\n                              ((Finset.Ico (P.E x) m).sum fun t =>\n                                instHSub.hSub (\u2113 t (P.arm x)).toNat.cast (Pool.P0181.bPol P \u2113 \u03c9 t))\n                              (instHAdd.hAdd (Pool.P0196.estGap P \u2113 \u03c9s \u03c6 \u03c9 x m) W)) \u2192\n                    Real.instLE.le\n                      ((Finset.range T).sum fun t => Finset.univ.sum fun y => Pool.P0187.probeVal P \u2113 \u03c9s \u03c6 \u03c9 t y)\n                      (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd \u039bb W) P.Bmin.cast)\n                        (Finset.filter\n                              (fun x =>\n                                Exists fun t =>\n                                  And (instLTNat.lt t T)\n                                    (SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 t) x))\n                              Finset.univ).card.cast)",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.active",
+    "Pool.P0196.nSlots",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0196.estGap",
+    "Pool.P0181.Par.E",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC",
+    "Pool.P0181.Par.\u039b",
+    "Pool.P0181.Par.Bmin"
+   ],
+   "type_hash": "2310700397",
+   "value_hash": "925891710"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0196.match_eq_sum",
+   "external_refs": 48,
+   "kind": "theorem",
+   "module": "Pool.P0196.Probing",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (o : Option \u03b9) (f : \u03b9 \u2192 Real),\n  Eq (Pool.P0196.match_eq_sum.match_1 (fun o => Real) o (fun x => f x) fun _ => 0)\n    (Finset.univ.sum fun x => ite (Eq o (Option.some x)) (f x) 0)",
+   "stmt_deps": [],
+   "type_hash": "1125984123",
+   "value_hash": "1861125518"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0196.nSlots",
+   "external_refs": 18,
+   "kind": "def",
+   "module": "Pool.P0196.Probing",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192\n        (P : Pool.P0181.Par n \u03b9) \u2192\n          Pool.P0001.LossSeq n \u2192\n            (\u03b9 \u2192 Bool) \u2192 (Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 Pool.P0181.RC P) \u2192 Nat \u2192 \u03b9 \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.isSlot",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.occAt",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "3449745531",
+   "value_hash": "1102259631"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0196.estGap_lt",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0196.Probing",
+   "proof_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par.R",
+    "Pool.P0181.Par",
+    "Pool.P0181.Par.N",
+    "Pool.P0065.startPools",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0181.Par.lev",
+    "Pool.P0156.zRun",
+    "Pool.P0181.active",
+    "Pool.P0181.rhZ",
+    "Pool.P0181.Par.occ",
+    "Pool.P0181.Par.S",
+    "Pool.P0050.CoinAlg.Z",
+    "Pool.P0156.mem_aux_succ",
+    "Pool.P0181.Par.Bt",
+    "Pool.P0181.Par.thr0",
+    "Pool.P0181.Par.\u03b8",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0181.Par.Lv",
+    "Pool.P0001.LossSeq",
+    "Pool.P0196.estGap",
+    "Pool.P0181.Par.E",
+    "Pool.P0181.RC",
+    "Pool.P0156.GSt.est",
+    "Pool.P0095.members",
+    "Pool.P0181.Par.D",
+    "Pool.P0181.Par.\u039b",
+    "Pool.P0181.pool",
+    "Pool.P0156.GSt.pools",
+    "Pool.P0181.Bh",
+    "Pool.P0181.sp",
+    "Pool.P0181.Lz",
+    "Pool.P0181.Par.Bmin"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0181.RC P) (x : \u03b9) (c : Nat),\n  SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 c) x \u2192\n    SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 (instHAdd.hAdd c 1)) x \u2192\n      instLENat.le (P.E x) c \u2192\n        Nat.instDvd.dvd P.Bmin (instHAdd.hAdd c 1) \u2192\n          Real.instLT.lt (Pool.P0196.estGap P \u2113 \u03c9s \u03c6 \u03c9 x (instHAdd.hAdd c 1)) (P.\u039b x c)",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.active",
+    "Pool.P0001.LossSeq",
+    "Pool.P0196.estGap",
+    "Pool.P0181.Par.E",
+    "Pool.P0181.RC",
+    "Pool.P0181.Par.\u039b",
+    "Pool.P0181.Par.Bmin"
+   ],
+   "type_hash": "1269010950",
+   "value_hash": "1559721442"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0196.member_le",
+   "external_refs": 256,
+   "kind": "theorem",
+   "module": "Pool.P0196.Probing",
+   "proof_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.Par.AB",
+    "Pool.P0050.CoinAlg.Y",
+    "Pool.P0181.active",
+    "Pool.P0050.CoinAlg.act",
+    "Pool.P0050.CoinAlg.fY",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0196.estGap",
+    "Pool.P0181.Par.E",
+    "Pool.P0181.sB",
+    "Pool.P0196.estGap_lt",
+    "Pool.P0181.RC",
+    "Pool.P0181.Par.\u039b",
+    "Pool.P0196.sum_le_of_checks",
+    "Pool.P0050.CoinAlg.\u03bc",
+    "Pool.P0181.Par.Bmin"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0181.RC P) (T : Nat) (x : \u03b9) (b : Nat),\n  instLENat.le b T \u2192\n    instLENat.le (P.E x) b \u2192\n      instLTNat.lt 0 P.Bmin \u2192\n        \u2200 (\u039bb W : Real),\n          Real.instLE.le 0 (instHAdd.hAdd \u039bb W) \u2192\n            (\u2200 (c : Nat), Real.instLE.le (P.\u039b x c) \u039bb) \u2192\n              (\u2200 (t : Nat),\n                  instLTNat.lt t T \u2192\n                    Iff (SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 t) x)\n                      (And (instLENat.le (P.E x) t) (instLTNat.lt t b))) \u2192\n                (\u2200 (m : Nat),\n                    instLTNat.lt (P.E x) m \u2192\n                      instLTNat.lt m b \u2192\n                        Nat.instDvd.dvd P.Bmin m \u2192\n                          Real.instLE.le\n                            ((Finset.Ico (P.E x) m).sum fun t =>\n                              instHSub.hSub (\u2113 t (P.arm x)).toNat.cast (Pool.P0181.bPol P \u2113 \u03c9 t))\n                            (instHAdd.hAdd (Pool.P0196.estGap P \u2113 \u03c9s \u03c6 \u03c9 x m) W)) \u2192\n                  Real.instLE.le\n                    ((Finset.filter (fun t => SetLike.instMembership.mem (Pool.P0181.active P \u2113 \u03c9 \u03c9s \u03c6 t) x)\n                          (Finset.range T)).sum\n                      fun t => instHSub.hSub (\u2113 t (P.arm x)).toNat.cast (Pool.P0181.bPol P \u2113 \u03c9 t))\n                    (instHAdd.hAdd (instHAdd.hAdd \u039bb W) P.Bmin.cast)",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.active",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0196.estGap",
+    "Pool.P0181.Par.E",
+    "Pool.P0181.RC",
+    "Pool.P0181.Par.\u039b",
+    "Pool.P0181.Par.Bmin"
+   ],
+   "type_hash": "2640967635",
+   "value_hash": "745081148"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0196.sum_probeVal_eq",
+   "external_refs": 90,
+   "kind": "theorem",
+   "module": "Pool.P0196.Probing",
+   "proof_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0181.Par.isSlot",
+    "Pool.P0196.nSlots",
+    "Pool.P0181.Par.S",
+    "Pool.P0196.match_eq_sum",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.occAt",
+    "Pool.P0181.RC"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0181.Par n \u03b9) (\u2113 : Pool.P0001.LossSeq n)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin P.K \u2192 \u03b9 \u2192 Bool) (\u03c9 : Nat \u2192 Pool.P0181.RC P) (t : Nat),\n  Eq (Finset.univ.sum fun y => Pool.P0187.probeVal P \u2113 \u03c9s \u03c6 \u03c9 t y)\n    (Finset.univ.sum fun x =>\n      instHMul.hMul (Pool.P0196.nSlots P \u2113 \u03c9s \u03c6 \u03c9 t x).cast\n        (instHSub.hSub (\u2113 t (P.arm x)).toNat.cast (Pool.P0181.bPol P \u2113 \u03c9 t)))",
+   "stmt_deps": [
+    "Pool.P0181.Par.K",
+    "Pool.P0181.Par",
+    "Pool.P0181.bPol",
+    "Pool.P0196.nSlots",
+    "Pool.P0181.Par.S",
+    "Pool.P0001.LossSeq",
+    "Pool.P0181.Par.arm",
+    "Pool.P0187.probeVal",
+    "Pool.P0181.RC"
+   ],
+   "type_hash": "3237592812",
+   "value_hash": "721583009"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0196.sum_le_of_checks",
+   "external_refs": 279,
+   "kind": "theorem",
+   "module": "Pool.P0196.Probing",
+   "proof_deps": [],
+   "statement": "\u2200 (g : Nat \u2192 Real),\n  (\u2200 (t : Nat), Real.instLE.le (g t) 1) \u2192\n    \u2200 (a b Bmin : Nat),\n      instLENat.le a b \u2192\n        instLTNat.lt 0 Bmin \u2192\n          \u2200 (M : Real),\n            Real.instLE.le 0 M \u2192\n              (\u2200 (m : Nat),\n                  instLTNat.lt a m \u2192\n                    instLTNat.lt m b \u2192 Nat.instDvd.dvd Bmin m \u2192 Real.instLE.le ((Finset.Ico a m).sum fun t => g t) M) \u2192\n                Real.instLE.le ((Finset.Ico a b).sum fun t => g t) (instHAdd.hAdd M Bmin.cast)",
+   "stmt_deps": [],
+   "type_hash": "3591632573",
+   "value_hash": "595745749"
+  }
+ ],
+ "lines": 181,
+ "modules": [
+  "Pool.P0196.Probing"
+ ],
+ "pr": "P0196",
+ "replay": {
+  "Pool.P0196.Probing": {
+   "constants": 28,
+   "ok": true,
+   "replay": "Pool.P0196.Probing"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793902472.1383638,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 27.0,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0196-submit-e768ad/ws"
+}

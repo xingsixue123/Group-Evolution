@@ -1,0 +1,2427 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 46466,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Params.lean",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "b1c26c83a0484c4ce828ab96e4dd2268edbcb83e60ecd3a8417f8d70d9fdad07",
+ "head": "ee02beb729b5703e45e7824bfe7f20029b545f91",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0194",
+   "P0065",
+   "P0121",
+   "P0079",
+   "P0063",
+   "P0062",
+   "P0085",
+   "P0207",
+   "P0238",
+   "P0191",
+   "P0222",
+   "P0221"
+  ],
+  "tags": [
+   "parameters",
+   "assembly",
+   "upper-bound"
+  ],
+  "title": "C11 part 1 (P0166's component C11): a concrete thread/rate/slot/weight/cover parameter family parC on P0194's process and its STATIC side conditions (BtHyp, IsLaw, cB\u00b7wB = 1, OneSlot, \u03ba \u2264 wE, positive antitone rates \u2264 1, kx\u00b7x = 1, P0222's occupancy hypotheses hx0/hx/h\u03c1 in P0222's exact xrN form, P0221's hT in its exact form, and the merge/sampling conditions hp, hs, h\u03c1S, hsl, hlev, hM0, hk of P0207/P0221); LIMITATION: its finest thread (epoch 1 round, forced by BtHyp.last with round units) receives a grid copy at every round (finest_thread_dense), so the MERGED per-item accounting (P0166 \u00a71.1's x\u00b7Bmin, P0222's range term, P0238's C_j term) is at least linear in T for this family; no ALG, no margins \u039b, no regret bound",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.qf_mem",
+   "external_refs": 179,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.qf",
+    "Pool.P0244.Qd",
+    "Pool.P0244.Rc",
+    "Pool.P0244.Rc_pos",
+    "Pool.P0244.Qd_ge"
+   ],
+   "statement": "\u2200 (n T : Nat), And (Real.instLE.le 0 (Pool.P0244.qf n T)) (Real.instLE.le (Pool.P0244.qf n T) 1)",
+   "stmt_deps": [
+    "Pool.P0244.qf"
+   ],
+   "type_hash": "584451468",
+   "value_hash": "2087267167"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC_hx",
+   "external_refs": 85,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.occ_hyp",
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0191.xrN",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] {Kc Sl : Nat} {wB \u03b8 : Real} {R K Lv Ld : Nat} {\u039b : Pool.P0244.CpG n T \u2192 Nat \u2192 Real}\n  {AB : Pool.P0050.CoinAlg n} {N : Nat} {\u03c3A : Type} {sA0 : \u03c3A}\n  {draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)}\n  {updA : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A}\n  {draw_mem :\n    \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x},\n  instLENat.le 1 Kc \u2192\n    \u2200 (i : Nat),\n      instLENat.le 1 i \u2192\n        Real.instLE.le\n          (instHDiv.hDiv 1\n            (Pool.P0191.xrN (Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).xr i))\n          (Real.instMax.max Kc.cast\n            (instHDiv.hDiv T.cast\n              (instHMul.hMul n.cast\n                ((Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).Bt i).cast)))",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0191.xrN",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "171516405",
+   "value_hash": "4202254155"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0244.Dp",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "2709907021"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.sum_slot_le",
+   "external_refs": 128,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.xr_le_cap",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T Kc Sl : Nat},\n  instLENat.le 1 Kc \u2192\n    Real.instLE.le (Finset.univ.sum fun j => instHMul.hMul Sl.cast (Pool.P0244.xr n T Kc j.val))\n      (instHDiv.hDiv (instHMul.hMul (Pool.P0244.Dn T).cast Sl.cast) Kc.cast)",
+   "stmt_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "1520964280",
+   "value_hash": "13615324"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0244.Ld",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "2709907021"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.Bm_pos",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "\u2200 (n T : Nat), instLTNat.lt 0 (Pool.P0244.Bm n T)",
+   "stmt_deps": [
+    "Pool.P0244.Bm"
+   ],
+   "type_hash": "61067930",
+   "value_hash": "2302190287"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC_cw",
+   "external_refs": 96,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0121.TM.E",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] {Kc Sl : Nat} {wB \u03b8 : Real} {R K Lv Ld : Nat} {\u039b : Pool.P0244.CpG n T \u2192 Nat \u2192 Real}\n  {AB : Pool.P0050.CoinAlg n} {N : Nat} {\u03c3A : Type} {sA0 : \u03c3A}\n  {draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)}\n  {updA : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A}\n  {draw_mem :\n    \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x},\n  Real.instLT.lt 0 wB \u2192\n    Eq\n      (instHMul.hMul (Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).cB\n        (Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).wB)\n      1",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0121.TM.E",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "498731137",
+   "value_hash": "3788828052"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC_kappa_le",
+   "external_refs": 338,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0244.xr",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.wE",
+    "Pool.P0244.sum_slot_le",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.sum_xr_le",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] {Kc Sl : Nat} {wB \u03b8 : Real} {R K Lv Ld : Nat} {\u039b : Pool.P0244.CpG n T \u2192 Nat \u2192 Real}\n  {AB : Pool.P0050.CoinAlg n} {N : Nat} {\u03c3A : Type} {sA0 : \u03c3A}\n  {draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)}\n  {updA : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A}\n  {draw_mem :\n    \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x},\n  instLENat.le 1 Kc \u2192\n    Real.instLE.le wB (1 / 2) \u2192\n      instLENat.le (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow (Pool.P0244.Dn T) 2)) Sl) Kc \u2192\n        Real.instLE.le\n          (instHMul.hMul\n            (Finset.univ.sum fun j =>\n              ((Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).sl j).cast)\n            (Finset.univ.sum fun j => (Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).xr j))\n          (Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).wE",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.wE",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "2960468466",
+   "value_hash": "1346552764"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.occ_hyp",
+   "external_refs": 92,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.xr",
+    "Pool.P0244.kx",
+    "Pool.P0244.Bt"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 n \u2192\n    instLENat.le 1 Kc \u2192\n      \u2200 (i : Nat),\n        Real.instLE.le (instHDiv.hDiv 1 (Pool.P0244.xr n T Kc i))\n          (Real.instMax.max Kc.cast (instHDiv.hDiv T.cast (instHMul.hMul n.cast (Pool.P0244.Bt T i).cast)))",
+   "stmt_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.Bt"
+   ],
+   "type_hash": "1872258410",
+   "value_hash": "4022222062"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Kc_pos",
+   "external_refs": 231,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Dp",
+    "Pool.P0244.Sl_pos",
+    "Pool.P0244.Kc",
+    "Pool.P0244.Sl",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T Kq : Nat}, instLENat.le 1 Kq \u2192 instLENat.le 1 (Pool.P0244.Kc n T Kq)",
+   "stmt_deps": [
+    "Pool.P0244.Kc"
+   ],
+   "type_hash": "2605313255",
+   "value_hash": "4002126565"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Lv_le",
+   "external_refs": 74,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Ld",
+    "Pool.P0244.Lam",
+    "Pool.P0244.Lv"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192 instLENat.le 1 T \u2192 instLENat.le (Pool.P0244.Lv T) (instHAdd.hAdd (Pool.P0244.Lam n T) 3)",
+   "stmt_deps": [
+    "Pool.P0244.Lam",
+    "Pool.P0244.Lv"
+   ],
+   "type_hash": "390506843",
+   "value_hash": "2907697987"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC_isLaw",
+   "external_refs": 189,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.xr_pos",
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0244.xr",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.wE",
+    "Pool.P0244.sum_slot_le",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] {Kc Sl : Nat} {wB \u03b8 : Real} {R K Lv Ld : Nat} {\u039b : Pool.P0244.CpG n T \u2192 Nat \u2192 Real}\n  {AB : Pool.P0050.CoinAlg n} {N : Nat} {\u03c3A : Type} {sA0 : \u03c3A}\n  {draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)}\n  {updA : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A}\n  {draw_mem :\n    \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x},\n  instLENat.le 1 Kc \u2192\n    Real.instLE.le 0 wB \u2192\n      Real.instLE.le (instHAdd.hAdd wB (instHDiv.hDiv (instHMul.hMul (Pool.P0244.Dn T).cast Sl.cast) Kc.cast)) 1 \u2192\n        (Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).IsLaw",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "2355908843",
+   "value_hash": "764394842"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0244.Rc_pos",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Rc"
+   ],
+   "statement": "\u2200 (T : Nat), instLENat.le 1 (Pool.P0244.Rc T)",
+   "stmt_deps": [
+    "Pool.P0244.Rc"
+   ],
+   "type_hash": "3447616212",
+   "value_hash": "668321546"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.btHyp",
+   "external_refs": 122,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Dp",
+    "Pool.P0065.BtHyp.mk",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 (T : Nat), Pool.P0065.BtHyp (Pool.P0244.Dn T) (Pool.P0244.Bt T)",
+   "stmt_deps": [
+    "Pool.P0065.BtHyp",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "401771415",
+   "value_hash": "3901455060"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.Sp",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.s0",
+    "Pool.P0244.M0"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "1914172098"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0244.Rc",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "2984100485"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.T_lt_Bt0",
+   "external_refs": 38,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Dp",
+    "Pool.P0244.Bt"
+   ],
+   "statement": "\u2200 (T : Nat), instLTNat.lt T (Pool.P0244.Bt T 0)",
+   "stmt_deps": [
+    "Pool.P0244.Bt"
+   ],
+   "type_hash": "2502972676",
+   "value_hash": "2927546492"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.CpG",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "(n : Nat) \u2192 Nat \u2192 [NeZero n] \u2192 Type",
+   "stmt_deps": [
+    "Pool.P0121.TM.Cp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "1203656288",
+   "value_hash": "2780735370"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.xr_anti",
+   "external_refs": 55,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.kx",
+    "Pool.P0244.kx_mono",
+    "Pool.P0244.kx_pos"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 Kc \u2192 \u2200 {i j : Nat}, instLENat.le i j \u2192 Real.instLE.le (Pool.P0244.xr n T Kc j) (Pool.P0244.xr n T Kc i)",
+   "stmt_deps": [
+    "Pool.P0244.xr"
+   ],
+   "type_hash": "680183167",
+   "value_hash": "339922263"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0244.Lam",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "9906956",
+   "value_hash": "3453184959"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.card_entG_le",
+   "external_refs": 106,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TPar.card_entT",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n],\n  instLENat.le 1 T \u2192\n    \u2200 {a r : Nat},\n      instLTNat.lt a T \u2192\n        instLTNat.lt r (Pool.P0244.Dn T) \u2192\n          instLENat.le\n            (Finset.filter\n                (fun c =>\n                  And (Eq (Pool.P0121.TM.E n T (Pool.P0244.Dn T) c.val) a)\n                    (Eq (Pool.P0121.TM.thr0 n T (Pool.P0244.Dn T) c.val) r))\n                Finset.univ).card\n            n",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "1322558970",
+   "value_hash": "2395802658"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.xr",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0244.kx"
+   ],
+   "type_hash": "2198543369",
+   "value_hash": "79285496"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC_oneSlot",
+   "external_refs": 84,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0121.TM.E",
+    "Pool.P0194.ParD.lay",
+    "Pool.P0095.occSort",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] {Kc Sl : Nat} {wB \u03b8 : Real} {R K Lv Ld : Nat} {\u039b : Pool.P0244.CpG n T \u2192 Nat \u2192 Real}\n  {AB : Pool.P0050.CoinAlg n} {N : Nat} {\u03c3A : Type} {sA0 : \u03c3A}\n  {draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)}\n  {updA : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A}\n  {draw_mem :\n    \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x},\n  (Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).OneSlot",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.OneSlot",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "2094093515",
+   "value_hash": "2032261199"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.kx_pos",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.kx",
+    "Pool.P0244.Bt"
+   ],
+   "statement": "\u2200 {n T Kc : Nat}, instLENat.le 1 Kc \u2192 \u2200 (j : Nat), instLTNat.lt 0 (Pool.P0244.kx n T Kc j)",
+   "stmt_deps": [
+    "Pool.P0244.kx"
+   ],
+   "type_hash": "1508291336",
+   "value_hash": "1031540760"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.hsl",
+   "external_refs": 48,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Sp",
+    "Pool.P0244.s0",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Sl",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 (n T : Nat),\n  Real.instLE.le\n    (instHAdd.hAdd\n      (instHAdd.hAdd\n        (instHMul.hMul (Pool.P0244.Dn T).cast\n          (instHAdd.hAdd\n            (instHAdd.hAdd (Pool.P0244.s0 n T).cast\n              (instHMul.hMul (instHMul.hMul (Pool.P0244.Dn T).cast (Pool.P0244.Lv T).cast) (Pool.P0244.Sp n T).cast))\n            (instHMul.hMul (instHSub.hSub (Pool.P0244.Lv T) 1).cast (Pool.P0244.Sp n T).cast)))\n        (instHMul.hMul (Pool.P0244.Dn T).cast (Pool.P0244.s0 n T).cast))\n      1)\n    (Pool.P0244.Sl n T).cast",
+   "stmt_deps": [
+    "Pool.P0244.Sp",
+    "Pool.P0244.s0",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Sl",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "3839740068",
+   "value_hash": "793912092"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0244.Lv",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Ld"
+   ],
+   "type_hash": "2546708756",
+   "value_hash": "2695647859"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.xr_pos",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.kx",
+    "Pool.P0244.kx_pos"
+   ],
+   "statement": "\u2200 {n T Kc : Nat}, instLENat.le 1 Kc \u2192 \u2200 (j : Nat), Real.instLT.lt 0 (Pool.P0244.xr n T Kc j)",
+   "stmt_deps": [
+    "Pool.P0244.xr"
+   ],
+   "type_hash": "1244527583",
+   "value_hash": "3834606945"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.Bt",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Dp"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "2912442854"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.\u03b8c",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.Kc"
+   ],
+   "type_hash": "3512939730",
+   "value_hash": "1238702600"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0244.s0",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Lam"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "965747078"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.kk",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Lam",
+    "Pool.P0244.Qd"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "280706481"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0244.Sl_pos",
+   "external_refs": 70,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Sp",
+    "Pool.P0244.s0",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Sl",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 (n T : Nat), instLENat.le 1 (Pool.P0244.Sl n T)",
+   "stmt_deps": [
+    "Pool.P0244.Sl"
+   ],
+   "type_hash": "22398347",
+   "value_hash": "1978671451"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.CpG_E_mono",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0121.TM.E_mono",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n], Monotone fun c => Pool.P0121.TM.E n T (Pool.P0244.Dn T) c.val",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "318832729",
+   "value_hash": "404304024"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.occ_hyp0",
+   "external_refs": 96,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.xr",
+    "Pool.P0244.kx",
+    "Pool.P0244.T_lt_Bt0",
+    "Pool.P0244.Bt"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 n \u2192 instLENat.le 1 Kc \u2192 Real.instLE.le (instHDiv.hDiv 1 (Pool.P0244.xr n T Kc 0)) Kc.cast",
+   "stmt_deps": [
+    "Pool.P0244.xr"
+   ],
+   "type_hash": "574431330",
+   "value_hash": "2792096540"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.hT_cover",
+   "external_refs": 167,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.T_le_R",
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Rc"
+   ],
+   "statement": "\u2200 (n T Kq : Nat),\n  Real.instLE.le (instHMul.hMul (Pool.P0244.\u03b8c n T Kq).cast T.cast)\n    (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub (Pool.P0244.Rc T) 1)) (Pool.P0244.\u03b8c n T Kq).cast)",
+   "stmt_deps": [
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Rc"
+   ],
+   "type_hash": "2192578325",
+   "value_hash": "1536775886"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.xr_le_one",
+   "external_refs": 142,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.kx",
+    "Pool.P0244.kx_pos"
+   ],
+   "statement": "\u2200 {n T Kc : Nat}, instLENat.le 1 Kc \u2192 \u2200 (j : Nat), Real.instLE.le (Pool.P0244.xr n T Kc j) 1",
+   "stmt_deps": [
+    "Pool.P0244.xr"
+   ],
+   "type_hash": "256487893",
+   "value_hash": "3388140464"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.qf_lt_one",
+   "external_refs": 167,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.qf",
+    "Pool.P0244.Qd",
+    "Pool.P0244.Rc",
+    "Pool.P0244.Rc_pos",
+    "Pool.P0244.Qd_ge"
+   ],
+   "statement": "\u2200 (n T : Nat), Real.instLT.lt (Pool.P0244.qf n T) 1",
+   "stmt_deps": [
+    "Pool.P0244.qf"
+   ],
+   "type_hash": "3284725123",
+   "value_hash": "1520016817"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Bt_anti",
+   "external_refs": 88,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Dp",
+    "Pool.P0244.Bt"
+   ],
+   "statement": "\u2200 (T : Nat) {i j : Nat}, instLENat.le i j \u2192 instLENat.le (Pool.P0244.Bt T j) (Pool.P0244.Bt T i)",
+   "stmt_deps": [
+    "Pool.P0244.Bt"
+   ],
+   "type_hash": "3618216728",
+   "value_hash": "3482085624"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.kx_mono",
+   "external_refs": 51,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.Dp",
+    "Pool.P0244.kx",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Bt_anti"
+   ],
+   "statement": "\u2200 {n T Kc i j : Nat}, instLENat.le i j \u2192 instLENat.le (Pool.P0244.kx n T Kc i) (Pool.P0244.kx n T Kc j)",
+   "stmt_deps": [
+    "Pool.P0244.kx"
+   ],
+   "type_hash": "1254828562",
+   "value_hash": "4258008162"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0244.Kf",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Lam",
+    "Pool.P0244.Rc"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "217985555"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.kx",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.Bt"
+   ],
+   "type_hash": "1123822840",
+   "value_hash": "620151884"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Bm_sq_le",
+   "external_refs": 121,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Bm"
+   ],
+   "statement": "\u2200 (n T : Nat),\n  Or (instLENat.le (instHMul.hMul (Pool.P0244.Bm n T) (Pool.P0244.Bm n T)) (instHDiv.hDiv T n))\n    (Eq (instHDiv.hDiv T n) 0)",
+   "stmt_deps": [
+    "Pool.P0244.Bm"
+   ],
+   "type_hash": "3744114025",
+   "value_hash": "2210562507"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.hp",
+   "external_refs": 266,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.qf",
+    "Pool.P0244.Qd",
+    "Pool.P0244.Rc",
+    "Pool.P0244.Rc_pos",
+    "Pool.P0244.Qd_ge"
+   ],
+   "statement": "\u2200 (n T : Nat),\n  Real.instLE.le (instHMul.hMul (Pool.P0244.qf n T) (instHSub.hSub (Real.exp 1) 1))\n    (instHDiv.hDiv 1 (instHMul.hMul 32 (Pool.P0244.Rc T).cast))",
+   "stmt_deps": [
+    "Pool.P0244.qf",
+    "Pool.P0244.Rc"
+   ],
+   "type_hash": "129876904",
+   "value_hash": "2662159240"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.hs",
+   "external_refs": 259,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.card_entG_le",
+    "Pool.P0244.s0",
+    "Pool.P0063.sample_tail_le",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n],\n  instLENat.le 1 T \u2192\n    \u2200 (a r : Nat),\n      instLTNat.lt a T \u2192\n        instLTNat.lt r (Pool.P0244.Dn T) \u2192\n          Real.instLE.le\n            ((Finset.filter\n                    (fun c =>\n                      And (Eq (Pool.P0121.TM.E n T (Pool.P0244.Dn T) c.val) a)\n                        (Eq (Pool.P0121.TM.thr0 n T (Pool.P0244.Dn T) c.val) r))\n                    Finset.univ).powerset.sum\n              fun F =>\n              instHMul.hMul\n                (instHMul.hMul (instHPow.hPow (instHDiv.hDiv 1 n.cast) F.card)\n                  (instHPow.hPow (instHSub.hSub 1 (instHDiv.hDiv 1 n.cast))\n                    (instHSub.hSub\n                      (Finset.filter\n                          (fun c =>\n                            And (Eq (Pool.P0121.TM.E n T (Pool.P0244.Dn T) c.val) a)\n                              (Eq (Pool.P0121.TM.thr0 n T (Pool.P0244.Dn T) c.val) r))\n                          Finset.univ).card\n                      F.card)))\n                (ite (instLTNat.lt (Pool.P0244.s0 n T) F.card) 1 0))\n            (Real.exp (instHSub.hSub (instHSub.hSub (Real.exp 1) 1) (instHAdd.hAdd (Pool.P0244.s0 n T).cast 1)))",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.s0",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "328386966",
+   "value_hash": "2593655854"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0244.Dn",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Dp"
+   ],
+   "type_hash": "2546708756",
+   "value_hash": "1813641543"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.sum_xr_le",
+   "external_refs": 123,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.xr_le_cap",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 Kc \u2192\n    Real.instLE.le (Finset.univ.sum fun j => Pool.P0244.xr n T Kc j.val) (instHDiv.hDiv (Pool.P0244.Dn T).cast Kc.cast)",
+   "stmt_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "1736384186",
+   "value_hash": "4143940082"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.four_pow_ge",
+   "external_refs": 187,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "\u2200 (x : Nat),\n  instLENat.le 2 x \u2192\n    instLENat.le (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul x x) (instHMul.hMul 2 x)) 2) (instHPow.hPow 4 x)",
+   "stmt_deps": [],
+   "type_hash": "3249046600",
+   "value_hash": "3939453756"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.T_le_R",
+   "external_refs": 99,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Rc"
+   ],
+   "statement": "\u2200 (T : Nat), instLENat.le T (instHPow.hPow 2 (instHSub.hSub (Pool.P0244.Rc T) 1))",
+   "stmt_deps": [
+    "Pool.P0244.Rc"
+   ],
+   "type_hash": "560795319",
+   "value_hash": "2909647097"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.hM0",
+   "external_refs": 165,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Lam",
+    "Pool.P0244.Rc",
+    "Pool.P0244.kk",
+    "Pool.P0244.M0"
+   ],
+   "statement": "\u2200 (n T : Nat), Real.instLE.le (instHMul.hMul 16 (Pool.P0244.Rc T).cast) (Pool.P0244.M0 n T).cast",
+   "stmt_deps": [
+    "Pool.P0244.Rc",
+    "Pool.P0244.M0"
+   ],
+   "type_hash": "3942350466",
+   "value_hash": "3026315512"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC_static",
+   "external_refs": 266,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Kc_pos",
+    "Pool.P0244.slot_weight_le",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0244.Kc",
+    "Pool.P0244.parC_cw",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0244.hKc4",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0244.parC_kappa_le",
+    "Pool.P0121.TM.E",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0244.Sl",
+    "Pool.P0244.parC_isLaw",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.wE",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] {wB \u03b8 : Real} {R K Lv Ld : Nat} {AB : Pool.P0050.CoinAlg n} {N : Nat} {\u03c3A : Type}\n  {sA0 : \u03c3A} {draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)}\n  {updA : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A} {Kq : Nat},\n  instLENat.le 1 Kq \u2192\n    Real.instLT.lt 0 wB \u2192\n      Real.instLE.le wB (1 / 2) \u2192\n        \u2200 {\u039b' : Pool.P0244.CpG n T \u2192 Nat \u2192 Real}\n          {draw_mem' :\n            \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n              Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x},\n          And\n            (Pool.P0244.parC n T (Pool.P0244.Kc n T Kq) (Pool.P0244.Sl n T) wB \u03b8 R K Lv Ld \u039b' AB N \u03c3A sA0 draw updA\n                draw_mem').IsLaw\n            (And\n              (Eq\n                (instHMul.hMul\n                  (Pool.P0244.parC n T (Pool.P0244.Kc n T Kq) (Pool.P0244.Sl n T) wB \u03b8 R K Lv Ld \u039b' AB N \u03c3A sA0 draw\n                      updA draw_mem').cB\n                  (Pool.P0244.parC n T (Pool.P0244.Kc n T Kq) (Pool.P0244.Sl n T) wB \u03b8 R K Lv Ld \u039b' AB N \u03c3A sA0 draw\n                      updA draw_mem').wB)\n                1)\n              (Real.instLE.le\n                (instHMul.hMul\n                  (Finset.univ.sum fun j =>\n                    ((Pool.P0244.parC n T (Pool.P0244.Kc n T Kq) (Pool.P0244.Sl n T) wB \u03b8 R K Lv Ld \u039b' AB N \u03c3A sA0 draw\n                            updA draw_mem').sl\n                        j).cast)\n                  (Finset.univ.sum fun j =>\n                    (Pool.P0244.parC n T (Pool.P0244.Kc n T Kq) (Pool.P0244.Sl n T) wB \u03b8 R K Lv Ld \u039b' AB N \u03c3A sA0 draw\n                          updA draw_mem').xr\n                      j))\n                (Pool.P0244.parC n T (Pool.P0244.Kc n T Kq) (Pool.P0244.Sl n T) wB \u03b8 R K Lv Ld \u039b' AB N \u03c3A sA0 draw updA\n                    draw_mem').wE))",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0244.Kc",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0121.TM.E",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0244.Sl",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.wE",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "4138383188",
+   "value_hash": "3419384468"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Bt0_le",
+   "external_refs": 98,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Dp",
+    "Pool.P0244.Bt"
+   ],
+   "statement": "\u2200 (T : Nat), instLENat.le 1 T \u2192 instLENat.le (Pool.P0244.Bt T 0) (instHMul.hMul 2 T)",
+   "stmt_deps": [
+    "Pool.P0244.Bt"
+   ],
+   "type_hash": "2825938887",
+   "value_hash": "3867404435"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.occSort_mem",
+   "external_refs": 58,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0095.occSort"
+   ],
+   "statement": "\u2200 {\u03b1 : Type} [inst : LinearOrder \u03b1] {s : Nat} {V : Finset \u03b1} {y : Fin s} {x : \u03b1},\n  Eq (Pool.P0095.occSort s V y) (Option.some x) \u2192 SetLike.instMembership.mem V x",
+   "stmt_deps": [
+    "Pool.P0095.occSort"
+   ],
+   "type_hash": "3063346969",
+   "value_hash": "1890873629"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.kx_xr",
+   "external_refs": 108,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.kx",
+    "Pool.P0244.kx_pos"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 Kc \u2192 \u2200 (j : Nat), Eq (instHMul.hMul (Pool.P0244.kx n T Kc j).cast (Pool.P0244.xr n T Kc j)) 1",
+   "stmt_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.kx"
+   ],
+   "type_hash": "2046494209",
+   "value_hash": "2384217845"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0244.Qd",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Ld",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Rc",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "3142389099"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.xmin_le",
+   "external_refs": 15,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Kc_pos",
+    "Pool.P0244.Kc",
+    "Pool.P0244.floor_le_xr"
+   ],
+   "statement": "\u2200 {n T Kq : Nat},\n  instLENat.le 1 Kq \u2192\n    \u2200 (j : Nat),\n      Real.instLE.le (instHDiv.hDiv 1 (Pool.P0244.\u03b8c n T Kq).cast) (Pool.P0244.xr n T (Pool.P0244.Kc n T Kq) j)",
+   "stmt_deps": [
+    "Pool.P0244.xr",
+    "Pool.P0244.Kc",
+    "Pool.P0244.\u03b8c"
+   ],
+   "type_hash": "2515858819",
+   "value_hash": "3409737003"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC",
+   "external_refs": 42,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "(n T : Nat) \u2192\n  [inst : NeZero n] \u2192\n    Nat \u2192\n      Nat \u2192\n        Real \u2192\n          Real \u2192\n            Nat \u2192\n              Nat \u2192\n                Nat \u2192\n                  Nat \u2192\n                    (Pool.P0244.CpG n T \u2192 Nat \u2192 Real) \u2192\n                      Pool.P0050.CoinAlg n \u2192\n                        (N : Nat) \u2192\n                          (\u03c3A : Type) \u2192\n                            \u03c3A \u2192\n                              (draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)) \u2192\n                                (\u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A) \u2192\n                                  (\u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n                                      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x) \u2192\n                                    Pool.P0194.ParD n (Pool.P0244.CpG n T)",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0244.Bm",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.occSort_mem",
+    "Pool.P0085.levTh",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0244.xr",
+    "Pool.P0121.TM.arm",
+    "Pool.P0194.ParD.mk",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0176.sortLay",
+    "Pool.P0194.ParD",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "4191578862",
+   "value_hash": "2912659635"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.M0",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Lam",
+    "Pool.P0244.Rc",
+    "Pool.P0244.kk"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "3420648599"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC.congr_simp",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 (n T : Nat) [inst : NeZero n] (Kc Kc_1 : Nat),\n  Eq Kc Kc_1 \u2192\n    \u2200 (Sl Sl_1 : Nat),\n      Eq Sl Sl_1 \u2192\n        \u2200 (wB wB_1 : Real),\n          Eq wB wB_1 \u2192\n            \u2200 (\u03b8 \u03b8_1 : Real),\n              Eq \u03b8 \u03b8_1 \u2192\n                \u2200 (R R_1 : Nat),\n                  Eq R R_1 \u2192\n                    \u2200 (K K_1 : Nat),\n                      Eq K K_1 \u2192\n                        \u2200 (Lv Lv_1 : Nat),\n                          Eq Lv Lv_1 \u2192\n                            \u2200 (Ld Ld_1 : Nat),\n                              Eq Ld Ld_1 \u2192\n                                \u2200 (\u039b \u039b_1 : Pool.P0244.CpG n T \u2192 Nat \u2192 Real),\n                                  Eq \u039b \u039b_1 \u2192\n                                    \u2200 (AB AB_1 : Pool.P0050.CoinAlg n),\n                                      Eq AB AB_1 \u2192\n                                        \u2200 (N : Nat) (\u03c3A : Type) (sA0 sA0_1 : \u03c3A),\n                                          Eq sA0 sA0_1 \u2192\n                                            \u2200\n                                              (draw draw_1 :\n                                                \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T))\n                                              (e_draw : Eq draw draw_1)\n                                              (updA updA_1 :\n                                                \u03c3A \u2192\n                                                  Finset (Pool.P0244.CpG n T) \u2192\n                                                    Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A),\n                                              Eq updA updA_1 \u2192\n                                                \u2200\n                                                  (draw_mem :\n                                                    \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N)\n                                                      (x : Pool.P0244.CpG n T),\n                                                      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x),\n                                                  Eq\n                                                    (Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA\n                                                      draw_mem)\n                                                    (Pool.P0244.parC n T Kc_1 Sl_1 wB_1 \u03b8_1 R_1 K_1 Lv_1 Ld_1 \u039b_1 AB_1 N\n                                                      \u03c3A sA0_1 draw_1 updA_1 \u22ef)",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "122860309",
+   "value_hash": "2885994352"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.entry_count_le",
+   "external_refs": 243,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] (j : Nat),\n  instLENat.le\n    (Finset.filter\n        (fun t =>\n          Exists fun y =>\n            And (Eq (Pool.P0121.TM.E n T (Pool.P0244.Dn T) y.val) t)\n              (Eq (Pool.P0121.TM.thr0 n T (Pool.P0244.Dn T) y.val) j))\n        (Finset.range T)).card\n    (instHAdd.hAdd (instHDiv.hDiv T (Pool.P0244.Bt T j)) 1)",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "2053465806",
+   "value_hash": "298643758"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.floor_le_xr",
+   "external_refs": 74,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.xr",
+    "Pool.P0244.kx",
+    "Pool.P0244.Bt",
+    "Pool.P0244.kx_pos"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 Kc \u2192\n    \u2200 (j : Nat), Real.instLE.le (instHDiv.hDiv 1 (Nat.instMax.max Kc (Pool.P0244.Bm n T)).cast) (Pool.P0244.xr n T Kc j)",
+   "stmt_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.xr"
+   ],
+   "type_hash": "4044282979",
+   "value_hash": "2784453403"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.Bm",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "9906956",
+   "value_hash": "1066239508"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.Sl",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Sp",
+    "Pool.P0244.s0",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "9906956",
+   "value_hash": "2881289578"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.xr_le_cap",
+   "external_refs": 69,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.xr",
+    "Pool.P0244.kx",
+    "Pool.P0244.Bt"
+   ],
+   "statement": "\u2200 {n T Kc : Nat}, instLENat.le 1 Kc \u2192 \u2200 (j : Nat), Real.instLE.le (Pool.P0244.xr n T Kc j) (instHDiv.hDiv 1 Kc.cast)",
+   "stmt_deps": [
+    "Pool.P0244.xr"
+   ],
+   "type_hash": "1782904542",
+   "value_hash": "2975133869"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Dn_le",
+   "external_refs": 74,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Dp",
+    "Pool.P0244.Lam",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192 instLENat.le 1 T \u2192 instLENat.le (Pool.P0244.Dn T) (instHAdd.hAdd (Pool.P0244.Lam n T) 1)",
+   "stmt_deps": [
+    "Pool.P0244.Lam",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "4190567948",
+   "value_hash": "910358694"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC_h\u03c1",
+   "external_refs": 171,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] {Kc Sl : Nat} {wB \u03b8 : Real} {R K Lv Ld : Nat} {\u039b : Pool.P0244.CpG n T \u2192 Nat \u2192 Real}\n  {AB : Pool.P0050.CoinAlg n} {N : Nat} {\u03c3A : Type} {sA0 : \u03c3A}\n  {draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)}\n  {updA : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A}\n  {draw_mem :\n    \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x}\n  (i : Nat),\n  instLENat.le 1 i \u2192\n    Real.instLE.le\n      ((Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).Bt (instHSub.hSub i 1)).cast\n      (instHMul.hMul 2 ((Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).Bt i).cast)",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "3582410455",
+   "value_hash": "548599128"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC_hT",
+   "external_refs": 62,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0244.Kc",
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Rc",
+    "Pool.P0121.TM.E",
+    "Pool.P0244.Sl",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.hT_cover",
+    "Pool.P0194.ParD.R",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] {wB : Real} {K Lv Ld : Nat} {AB : Pool.P0050.CoinAlg n} {N : Nat} {\u03c3A : Type} {sA0 : \u03c3A}\n  {draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)}\n  {updA : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A} {Kq : Nat}\n  {\u039b' : Pool.P0244.CpG n T \u2192 Nat \u2192 Real}\n  {draw_mem' :\n    \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x},\n  Real.instLE.le (instHMul.hMul (instHDiv.hDiv 1 (instHDiv.hDiv 1 (Pool.P0244.\u03b8c n T Kq).cast)) T.cast)\n    (instHMul.hMul\n      (instHPow.hPow 2\n        (instHSub.hSub\n          (Pool.P0244.parC n T (Pool.P0244.Kc n T Kq) (Pool.P0244.Sl n T) wB (Pool.P0244.\u03b8c n T Kq).cast\n              (Pool.P0244.Rc T) K Lv Ld \u039b' AB N \u03c3A sA0 draw updA draw_mem').R\n          1))\n      (Pool.P0244.parC n T (Pool.P0244.Kc n T Kq) (Pool.P0244.Sl n T) wB (Pool.P0244.\u03b8c n T Kq).cast (Pool.P0244.Rc T) K\n          Lv Ld \u039b' AB N \u03c3A sA0 draw updA draw_mem').\u03b8)",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0244.Kc",
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Rc",
+    "Pool.P0121.TM.E",
+    "Pool.P0244.Sl",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.R",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "2812193045",
+   "value_hash": "2767365753"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.finest_thread_dense",
+   "external_refs": 367,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0244.Bm",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0244.xr",
+    "Pool.P0244.Bm_sq_le",
+    "Pool.P0244.kx",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Bm_pos",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T Kc : Nat} [inst : NeZero n],\n  And (Eq (Pool.P0244.Bt T (Pool.P0244.Dp T)) 1)\n    (And\n      (Eq\n        (Finset.filter\n            (fun t =>\n              Exists fun y =>\n                And (Eq (Pool.P0121.TM.E n T (Pool.P0244.Dn T) y.val) t)\n                  (Eq (Pool.P0121.TM.thr0 n T (Pool.P0244.Dn T) y.val) (Pool.P0244.Dp T)))\n            (Finset.range T)).card\n        T)\n      (instLENat.le 1 Kc \u2192\n        instLENat.le Kc (Pool.P0244.Bm n T) \u2192\n          instLENat.le 1 (instHDiv.hDiv T n) \u2192\n            Eq (instHMul.hMul (Pool.P0244.xr n T Kc (Pool.P0244.Dp T)) (Pool.P0244.Bm n T).cast) 1))",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0244.Bm",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0244.xr",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "1492158546",
+   "value_hash": "2907412697"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Qd_ge",
+   "external_refs": 260,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Dp",
+    "Pool.P0244.Ld",
+    "Pool.P0244.Lam",
+    "Pool.P0244.Qd",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Rc",
+    "Pool.P0244.Rc_pos",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 (n T : Nat), Real.instLE.le (instHMul.hMul 64 (Pool.P0244.Rc T).cast) (Pool.P0244.Qd n T).cast",
+   "stmt_deps": [
+    "Pool.P0244.Qd",
+    "Pool.P0244.Rc"
+   ],
+   "type_hash": "4274579639",
+   "value_hash": "2337269606"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.hlev",
+   "external_refs": 67,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Ld",
+    "Pool.P0085.levTh",
+    "Pool.P0062.levPR",
+    "Pool.P0062.levPR_le",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Bt"
+   ],
+   "statement": "\u2200 (T r a : Nat),\n  instLTNat.lt (instHAdd.hAdd (Pool.P0085.levTh (Pool.P0244.Ld T) (Pool.P0244.Bt T) r a) 1) (Pool.P0244.Lv T)",
+   "stmt_deps": [
+    "Pool.P0244.Ld",
+    "Pool.P0085.levTh",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Bt"
+   ],
+   "type_hash": "2174319770",
+   "value_hash": "2998856863"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.hk",
+   "external_refs": 166,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Lam",
+    "Pool.P0244.Rc",
+    "Pool.P0244.kk",
+    "Pool.P0244.M0"
+   ],
+   "statement": "\u2200 (n T : Nat),\n  Real.instLE.le (instHMul.hMul (instHMul.hMul 4 (Pool.P0244.Rc T).cast) (Pool.P0244.kk n T).cast)\n    (Pool.P0244.M0 n T).cast",
+   "stmt_deps": [
+    "Pool.P0244.Rc",
+    "Pool.P0244.kk",
+    "Pool.P0244.M0"
+   ],
+   "type_hash": "2090770132",
+   "value_hash": "3197936109"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.qf",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0244.Qd"
+   ],
+   "type_hash": "1115136145",
+   "value_hash": "2368509635"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.h\u03c1S",
+   "external_refs": 386,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0079.rho_half",
+    "Pool.P0244.Lam",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Sp",
+    "Pool.P0244.s0",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0244.Lv_le",
+    "Pool.P0244.Dn_le",
+    "Pool.P0244.Rc_pos",
+    "Pool.P0244.M0",
+    "Pool.P0244.four_pow_ge",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat},\n  instLENat.le 1 n \u2192\n    instLENat.le 1 T \u2192\n      Real.instLE.le\n        (instHMul.hMul\n          (instHPow.hPow (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul 4 (Pool.P0244.Rc T).cast)))\n            (Pool.P0244.Kf n T))\n          (instHAdd.hAdd (Pool.P0244.Sp n T).cast\n            (instHAdd.hAdd (Pool.P0244.s0 n T).cast\n              (instHMul.hMul (instHMul.hMul (Pool.P0244.Dn T).cast (Pool.P0244.Lv T).cast) (Pool.P0244.Sp n T).cast))))\n        (Pool.P0244.Sp n T).cast",
+   "stmt_deps": [
+    "Pool.P0244.Kf",
+    "Pool.P0244.Sp",
+    "Pool.P0244.s0",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "3205833630",
+   "value_hash": "3827566111"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.Kc",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0244.Sl",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "3512939730",
+   "value_hash": "3538296144"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.slot_weight_le",
+   "external_refs": 275,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Dp",
+    "Pool.P0244.Kc_pos",
+    "Pool.P0244.Kc",
+    "Pool.P0244.Sl",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T Kq : Nat},\n  instLENat.le 1 Kq \u2192\n    Real.instLE.le\n      (instHDiv.hDiv (instHMul.hMul (Pool.P0244.Dn T).cast (Pool.P0244.Sl n T).cast) (Pool.P0244.Kc n T Kq).cast)\n      (instHDiv.hDiv 1 (instHMul.hMul 4 Kq.cast))",
+   "stmt_deps": [
+    "Pool.P0244.Kc",
+    "Pool.P0244.Sl",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "604763626",
+   "value_hash": "3710377737"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.hM0S",
+   "external_refs": 109,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Sp",
+    "Pool.P0244.s0",
+    "Pool.P0244.M0"
+   ],
+   "statement": "\u2200 (n T : Nat), Real.instLE.le (Pool.P0244.M0 n T).cast (Pool.P0244.Sp n T).cast",
+   "stmt_deps": [
+    "Pool.P0244.Sp",
+    "Pool.P0244.M0"
+   ],
+   "type_hash": "1103226377",
+   "value_hash": "1605112297"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0244.hKc4",
+   "external_refs": 63,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.Kc",
+    "Pool.P0244.Sl",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T Kq : Nat},\n  instLENat.le 1 Kq \u2192\n    instLENat.le (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow (Pool.P0244.Dn T) 2)) (Pool.P0244.Sl n T))\n      (Pool.P0244.Kc n T Kq)",
+   "stmt_deps": [
+    "Pool.P0244.Kc",
+    "Pool.P0244.Sl",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "1337394918",
+   "value_hash": "2808723453"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.parC_hx0",
+   "external_refs": 97,
+   "kind": "theorem",
+   "module": "Pool.P0244.Params",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0191.xrN",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.occ_hyp0",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 {n T : Nat} [inst : NeZero n] {Kc Sl : Nat} {wB \u03b8 : Real} {R K Lv Ld : Nat} {\u039b : Pool.P0244.CpG n T \u2192 Nat \u2192 Real}\n  {AB : Pool.P0050.CoinAlg n} {N : Nat} {\u03c3A : Type} {sA0 : \u03c3A}\n  {draw : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T)}\n  {updA : \u03c3A \u2192 Finset (Pool.P0244.CpG n T) \u2192 Fin N \u2192 Option (Pool.P0244.CpG n T) \u2192 Bool \u2192 \u03c3A}\n  {draw_mem :\n    \u2200 (\u03c3 : \u03c3A) (V : Finset (Pool.P0244.CpG n T)) (d : Fin N) (x : Pool.P0244.CpG n T),\n      Eq (draw \u03c3 V d) (Option.some x) \u2192 SetLike.instMembership.mem V x},\n  instLENat.le 1 Kc \u2192\n    Real.instLE.le\n      (instHDiv.hDiv 1\n        (Pool.P0191.xrN (Pool.P0244.parC n T Kc Sl wB \u03b8 R K Lv Ld \u039b AB N \u03c3A sA0 draw updA draw_mem).xr 0))\n      Kc.cast",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0050.CoinAlg",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0191.xrN",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "3308325032",
+   "value_hash": "2900712840"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.parT_isLaw",
+   "external_refs": 230,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0244.Kc_pos",
+    "Pool.P0244.slot_weight_le",
+    "Pool.P0244.Ld",
+    "Pool.P0244.Kc",
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0173.trivCoin",
+    "Pool.P0244.Sl",
+    "Pool.P0244.parC_isLaw",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 (T : Nat), (Pool.P0244.Tests.parT T).IsLaw",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Tests.parT",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "2666656361",
+   "value_hash": "154441596"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.CpG.congr_simp",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.CpG"
+   ],
+   "statement": "\u2200 (n n_1 : Nat) (e_n : Eq n n_1) (T T_1 : Nat),\n  Eq T T_1 \u2192 \u2200 [inst : NeZero n], Eq (Pool.P0244.CpG n T) (Pool.P0244.CpG n_1 T_1)",
+   "stmt_deps": [
+    "Pool.P0244.CpG"
+   ],
+   "type_hash": "814323447",
+   "value_hash": "4084914235"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.parT",
+   "external_refs": 65,
+   "kind": "def",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [],
+   "statement": "(T : Nat) \u2192 Pool.P0194.ParD 2 (Pool.P0244.CpG 2 T)",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Ld",
+    "Pool.P0244.Kc",
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0121.TM.E",
+    "Pool.P0173.trivCoin",
+    "Pool.P0244.Sl",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "2871366296",
+   "value_hash": "3910243053"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.parT_occ",
+   "external_refs": 77,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Kc_pos",
+    "Pool.P0244.parC_h\u03c1",
+    "Pool.P0244.Ld",
+    "Pool.P0244.Kc",
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0244.parC_hx0",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0244.parC_hx",
+    "Pool.P0191.xrN",
+    "Pool.P0121.TM.E",
+    "Pool.P0173.trivCoin",
+    "Pool.P0244.Sl",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Tests.parT",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 (T : Nat),\n  And (Real.instLE.le (instHDiv.hDiv 1 (Pool.P0191.xrN (Pool.P0244.Tests.parT T).xr 0)) (Pool.P0244.Kc 2 T 1).cast)\n    (And\n      (\u2200 (i : Nat),\n        instLENat.le 1 i \u2192\n          Real.instLE.le (instHDiv.hDiv 1 (Pool.P0191.xrN (Pool.P0244.Tests.parT T).xr i))\n            (Real.instMax.max (Pool.P0244.Kc 2 T 1).cast\n              (instHDiv.hDiv T.cast (instHMul.hMul (Nat.cast 2) ((Pool.P0244.Tests.parT T).Bt i).cast))))\n      (\u2200 (i : Nat),\n        instLENat.le 1 i \u2192\n          Real.instLE.le ((Pool.P0244.Tests.parT T).Bt (instHSub.hSub i 1)).cast\n            (instHMul.hMul 2 ((Pool.P0244.Tests.parT T).Bt i).cast)))",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Kc",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0191.xrN",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Tests.parT",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "1325603683",
+   "value_hash": "890305927"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.parT_cw",
+   "external_refs": 98,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0244.Ld",
+    "Pool.P0244.Kc",
+    "Pool.P0244.parC_cw",
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0173.trivCoin",
+    "Pool.P0244.Sl"
+   ],
+   "statement": "\u2200 (T : Nat), Eq (instHMul.hMul (Pool.P0244.Tests.parT T).cB (Pool.P0244.Tests.parT T).wB) 1",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0121.TM.E",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Tests.parT",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "3872649080",
+   "value_hash": "2067045684"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.parT_bt",
+   "external_refs": 14,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.btHyp"
+   ],
+   "statement": "\u2200 (T : Nat), Pool.P0065.BtHyp (Pool.P0244.Tests.parT T).D (Pool.P0244.Tests.parT T).Bt",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0065.BtHyp",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Tests.parT",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "3926506317",
+   "value_hash": "2769480012"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.grid_type_count",
+   "external_refs": 62,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.entry_count_le",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "instLENat.le\n  (Finset.filter\n      (fun t =>\n        Exists fun y =>\n          And (Eq (Pool.P0121.TM.E 1 4 (Pool.P0244.Dn 4) y.val) t)\n            (Eq (Pool.P0121.TM.thr0 1 4 (Pool.P0244.Dn 4) y.val) 0))\n      (Finset.range 4)).card\n  1",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "3811586867",
+   "value_hash": "2295272278"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.finest_dense16",
+   "external_refs": 35,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0244.Bm",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0244.xr",
+    "Pool.P0244.finest_thread_dense",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "Eq\n  (Finset.filter\n      (fun t =>\n        Exists fun y =>\n          And (Eq (Pool.P0121.TM.E 2 16 (Pool.P0244.Dn 16) y.val) t)\n            (Eq (Pool.P0121.TM.thr0 2 16 (Pool.P0244.Dn 16) y.val) (Pool.P0244.Dp 16)))\n      (Finset.range 16)).card\n  16",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "683147610",
+   "value_hash": "2786051801"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.Tests.values16",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "And (Eq (Pool.P0244.Dn 16) 6)\n  (And (Eq (Pool.P0244.Bt 16 0) 32) (And (Eq (Pool.P0244.Bt 16 5) 1) (Eq (Pool.P0244.Bm 2 16) 2)))",
+   "stmt_deps": [
+    "Pool.P0244.Bm",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "495009515",
+   "value_hash": "3506154692"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0244.Tests.kx16",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.kx"
+   ],
+   "statement": "And (Eq (Pool.P0244.kx 2 16 1 0) 1) (Eq (Pool.P0244.kx 2 16 1 5) 2)",
+   "stmt_deps": [
+    "Pool.P0244.kx"
+   ],
+   "type_hash": "2413983883",
+   "value_hash": "2517830386"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.no_cap_not_law",
+   "external_refs": 314,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.xr_pos",
+    "Pool.P0244.CpG",
+    "Pool.P0244.Bm",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Dp",
+    "Pool.P0244.Ld",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0244.xr",
+    "Pool.P0194.ParD.wB",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0244.kx",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0244.T_lt_Bt0",
+    "Pool.P0121.TM.E",
+    "Pool.P0173.trivCoin",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0194.ParD.wE",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "\u2200 (T : Nat),\n  Not\n    (Pool.P0244.parC 2 T 1 2 (1 / 4) 1 (Pool.P0244.Rc T) (Pool.P0244.Kf 2 T) (Pool.P0244.Lv T) (Pool.P0244.Ld T)\n        (fun x x_1 => 0) (Pool.P0173.trivCoin 2 \u22ef) 1 Unit Unit.unit (fun x x_1 x_2 => Option.none)\n        (fun x x_1 x_2 x_3 x_4 => Unit.unit) \u22ef).IsLaw",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0244.Ld",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0194.ParD.IsLaw",
+    "Pool.P0121.TM.E",
+    "Pool.P0173.trivCoin",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.parC",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "1029394898",
+   "value_hash": "1340186412"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.parT_oneSlot",
+   "external_refs": 65,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0244.Ld",
+    "Pool.P0244.Kc",
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Kf",
+    "Pool.P0244.parC_oneSlot",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0173.trivCoin",
+    "Pool.P0244.Sl"
+   ],
+   "statement": "\u2200 (T : Nat), (Pool.P0244.Tests.parT T).OneSlot",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0194.ParD.OneSlot",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Tests.parT",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "732799231",
+   "value_hash": "2668726286"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.parT_kappa",
+   "external_refs": 107,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0244.Kc_pos",
+    "Pool.P0244.Ld",
+    "Pool.P0244.Kc",
+    "Pool.P0244.\u03b8c",
+    "Pool.P0244.Kf",
+    "Pool.P0244.Lv",
+    "Pool.P0244.Rc",
+    "Pool.P0244.hKc4",
+    "Pool.P0244.parC_kappa_le",
+    "Pool.P0173.trivCoin",
+    "Pool.P0244.Sl"
+   ],
+   "statement": "\u2200 (T : Nat),\n  Real.instLE.le\n    (instHMul.hMul (Finset.univ.sum fun j => ((Pool.P0244.Tests.parT T).sl j).cast)\n      (Finset.univ.sum fun j => (Pool.P0244.Tests.parT T).xr j))\n    (Pool.P0244.Tests.parT T).wE",
+   "stmt_deps": [
+    "Pool.P0244.CpG",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0194.ParD.sl",
+    "Pool.P0194.ParD.xr",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Bt",
+    "Pool.P0244.Tests.parT",
+    "Pool.P0194.ParD.wE",
+    "Pool.P0194.ParD.D",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "451815468",
+   "value_hash": "1343456915"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0244.Tests.full_type_count",
+   "external_refs": 22,
+   "kind": "theorem",
+   "module": "Pool.P0244.Tests",
+   "proof_deps": [
+    "Pool.P0121.TM.Cp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Dn"
+   ],
+   "statement": "Eq\n  (Finset.filter\n      (fun t =>\n        Exists fun y =>\n          And (Eq (Pool.P0121.TM.E 1 4 (Pool.P0244.Dn 4) y) t) (Eq (Pool.P0121.TM.thr0 1 4 (Pool.P0244.Dn 4) y) 0))\n      (Finset.range 4)).card\n  4",
+   "stmt_deps": [
+    "Pool.P0121.TM.Cp",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0244.Dn"
+   ],
+   "type_hash": "2175886711",
+   "value_hash": "2282188396"
+  }
+ ],
+ "lines": 725,
+ "modules": [
+  "Pool.P0244.Params",
+  "Pool.P0244.Tests"
+ ],
+ "pr": "P0244",
+ "replay": {
+  "Pool.P0244.Params": {
+   "constants": 116,
+   "ok": true,
+   "replay": "Pool.P0244.Params"
+  },
+  "Pool.P0244.Tests": {
+   "constants": 20,
+   "ok": true,
+   "replay": "Pool.P0244.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793910248.4079132,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 37.6,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0244-merge-3ee269/ws"
+}

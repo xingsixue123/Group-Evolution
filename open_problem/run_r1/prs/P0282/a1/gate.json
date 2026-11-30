@@ -1,0 +1,853 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 36078,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "MargBound.lean",
+  "PR.md",
+  "Tests.lean",
+  "Threads.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "5d1e15772c6e76c010b745adda7195f0659b8a6f7df745945ad7ad393fdc0d31",
+ "head": "c991a8d8e38fa2682a44626a8d1a0d178b8dbe3d",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0261",
+   "P0255",
+   "P0275",
+   "P0250",
+   "P0238",
+   "P0065",
+   "P0222",
+   "P0158"
+  ],
+  "tags": [
+   "parameters",
+   "probing",
+   "margins",
+   "threads",
+   "upper-bound"
+  ],
+  "title": "Thread arithmetic for P0261's family (P0262's F7, part 1): above the rate floor xf = 1/max(Kc, Bm) every thread has x_j\u00b7T/Bt_j \u2264 2n, P0238's counts C_j, N_j \u2264 T/Bt_j + 1 (grid copies), lifetimes lenOf j \u2264 4\u00b7Bt_j, the floor costs xf\u00b7T \u2264 2\u221a(nT); hence P0255's restD2_le terms are \u2264 S'\u00b7D\u00b7((4n+2)\u03b1 + 5\u03b2\u221a(nT/Kc)) for any per-thread charges \u2264 \u03b1 + \u03b2\u221aBt_j, and P0275's margins satisfy \u039bbarP j \u2264 \u03b1\u2080 + \u03b2\u2080\u221aBt_j",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.\u039bbarP_le",
+   "external_refs": 194,
+   "kind": "theorem",
+   "module": "Pool.P0282.MargBound",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0261.Bt",
+    "Pool.P0250.BP",
+    "Pool.P0282.\u03b2\u2080",
+    "Pool.P0275.\u039bbarP",
+    "Pool.P0282.\u03b1\u2080",
+    "Pool.P0282.lenOf_le'",
+    "Pool.P0282.\u039bP_le",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0275.\u039bbar_eq",
+    "Pool.P0275.\u039bbar",
+    "Pool.P0238.lenOf",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0282.BP_nonneg",
+    "Pool.P0261.Dn",
+    "Pool.P0261.Dp",
+    "Pool.P0261.Bt_anti",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0194.ParD.D",
+    "Pool.P0250.\u039bP"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0194.ParD n \u03b9) (\u03b7 : Real) (L N G : Nat)\n  (\u03b3 wE : Real) (\u03c1G : Pool.P0212.AState \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Real) (T : Nat),\n  instLENat.le 1 T \u2192\n    Eq P.Bt (Pool.P0261.Bt T) \u2192\n      Eq P.D (Pool.P0261.Dn T) \u2192\n        \u2200 {\u03b4 Ls Lb Lc Lt \u03ba xmin M \u03c1 nn TT \u0398 : Real},\n          Real.instLT.lt 0 \u03b7 \u2192\n            Real.instLE.le 0 \u03b4 \u2192\n              Real.instLT.lt 0 \u03b3 \u2192\n                Real.instLT.lt 0 wE \u2192\n                  Real.instLE.le 0 Ls \u2192\n                    Real.instLE.le 0 Lb \u2192\n                      Real.instLE.le 0 Lc \u2192\n                        Real.instLE.le 0 Lt \u2192\n                          Real.instLT.lt 0 \u03ba \u2192\n                            Real.instLT.lt 0 xmin \u2192\n                              Real.instLE.le 0 M \u2192\n                                Real.instLE.le 0 P.\u03b8 \u2192\n                                  Real.instLE.le 0 P.cB \u2192\n                                    Real.instLE.le 0 (instHMul.hMul \u0398 (instHDiv.hDiv (instHMul.hMul \u03c1 TT) nn)) \u2192\n                                      \u2200 (\u0398n : Nat),\n                                        instLENat.le \u0398n (Pool.P0261.Dp T) \u2192\n                                          \u2200 (i : Nat),\n                                            instLENat.le i (instHSub.hSub (Pool.P0261.Dn T) 1) \u2192\n                                              Real.instLE.le\n                                                (Pool.P0275.\u039bbarP P \u03b7 L N G \u03b3 wE \u03c1G T \u03b4 Ls Lb Lc Lt \u03ba xmin M \u03c1 nn TT \u0398\n                                                  \u0398n i)\n                                                (instHAdd.hAdd\n                                                  (Pool.P0282.\u03b1\u2080 P \u03b7 L N G \u03b3 wE \u03c1G T \u03b4 Ls Lb Lc Lt \u03ba xmin M \u03c1 nn TT \u0398)\n                                                  (instHMul.hMul (Pool.P0282.\u03b2\u2080 P \u03b7 L N G \u03b3 wE \u03c1G T Ls Lb M)\n                                                    (Pool.P0261.Bt T i).cast.sqrt))",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0261.Bt",
+    "Pool.P0282.\u03b2\u2080",
+    "Pool.P0275.\u039bbarP",
+    "Pool.P0282.\u03b1\u2080",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0261.Dn",
+    "Pool.P0261.Dp",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0194.ParD.D"
+   ],
+   "type_hash": "2428888353",
+   "value_hash": "1797777409"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.\u03b1\u2080",
+   "external_refs": 31,
+   "kind": "def",
+   "module": "Pool.P0282.MargBound",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192\n        Pool.P0194.ParD n \u03b9 \u2192\n          Real \u2192\n            Nat \u2192\n              Nat \u2192\n                Nat \u2192\n                  Real \u2192\n                    Real \u2192\n                      (Pool.P0212.AState \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Real) \u2192\n                        Nat \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0226.\u03b1T",
+    "Pool.P0250.AP",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0261.Dn",
+    "Pool.P0194.ParD"
+   ],
+   "type_hash": "3664110068",
+   "value_hash": "4194175438"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.AP_nonneg",
+   "external_refs": 174,
+   "kind": "theorem",
+   "module": "Pool.P0282.MargBound",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0226.\u03b1T",
+    "Pool.P0250.AP",
+    "Pool.P0225.withAlgG",
+    "Pool.P0226.\u03b1T_nonneg",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.R",
+    "Pool.P0194.ParD.\u03b8"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0194.ParD n \u03b9) (\u03b7 : Real) (L N G : Nat)\n  (\u03b3 wE : Real) (\u03c1G : Pool.P0212.AState \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Real) (T : Nat)\n  {\u03b4 Ls Lc Lt \u03ba xmin M \u03c1 nn TT \u0398 : Real},\n  Real.instLT.lt 0 \u03b7 \u2192\n    Real.instLE.le 0 \u03b4 \u2192\n      Real.instLT.lt 0 \u03b3 \u2192\n        Real.instLT.lt 0 wE \u2192\n          Real.instLE.le 0 Ls \u2192\n            Real.instLE.le 0 Lc \u2192\n              Real.instLE.le 0 Lt \u2192\n                Real.instLT.lt 0 \u03ba \u2192\n                  Real.instLT.lt 0 xmin \u2192\n                    Real.instLE.le 0 P.\u03b8 \u2192\n                      Real.instLE.le 0 (Pool.P0250.AP P \u03b7 L N G \u03b3 wE \u03c1G T \u03b4 Ls Lc Lt \u03ba xmin M \u03c1 nn TT \u0398)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0250.AP",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.\u03b8"
+   ],
+   "type_hash": "3053450569",
+   "value_hash": "802278118"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.\u039bP_le",
+   "external_refs": 223,
+   "kind": "theorem",
+   "module": "Pool.P0282.MargBound",
+   "proof_deps": [
+    "Pool.P0282.sqrt_mul_le_two",
+    "Pool.P0212.AState",
+    "Pool.P0261.Bt",
+    "Pool.P0250.BP",
+    "Pool.P0282.\u03b2\u2080",
+    "Pool.P0222.Wocc",
+    "Pool.P0282.\u03b1\u2080",
+    "Pool.P0226.\u03b1T",
+    "Pool.P0250.AP",
+    "Pool.P0282.AP_nonneg",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0282.sqrt_add_le'",
+    "Pool.P0225.withAlgG",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0250.wP",
+    "Pool.P0226.\u03b1T_nonneg",
+    "Pool.P0282.BP_nonneg",
+    "Pool.P0261.Dn",
+    "Pool.P0282.wP_le",
+    "Pool.P0158.widV",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0194.ParD.D",
+    "Pool.P0250.\u039bP"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0194.ParD n \u03b9) (\u03b7 : Real) (L N G : Nat)\n  (\u03b3 wE : Real) (\u03c1G : Pool.P0212.AState \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Real) (T : Nat),\n  Eq P.Bt (Pool.P0261.Bt T) \u2192\n    Eq P.D (Pool.P0261.Dn T) \u2192\n      \u2200 {\u03b4 Ls Lb Lc Lt \u03ba xmin M \u03c1 nn TT \u0398 : Real},\n        Real.instLT.lt 0 \u03b7 \u2192\n          Real.instLE.le 0 \u03b4 \u2192\n            Real.instLT.lt 0 \u03b3 \u2192\n              Real.instLT.lt 0 wE \u2192\n                Real.instLE.le 0 Ls \u2192\n                  Real.instLE.le 0 Lb \u2192\n                    Real.instLE.le 0 Lc \u2192\n                      Real.instLE.le 0 Lt \u2192\n                        Real.instLT.lt 0 \u03ba \u2192\n                          Real.instLT.lt 0 xmin \u2192\n                            Real.instLE.le 0 M \u2192\n                              Real.instLE.le 0 P.\u03b8 \u2192\n                                Real.instLE.le 0 P.cB \u2192\n                                  Real.instLE.le 0 (instHMul.hMul \u0398 (instHDiv.hDiv (instHMul.hMul \u03c1 TT) nn)) \u2192\n                                    \u2200 (j m : Nat),\n                                      instLENat.le j (instHSub.hSub (Pool.P0261.Dn T) 1) \u2192\n                                        instLENat.le m (instHMul.hMul 4 (Pool.P0261.Bt T j)) \u2192\n                                          Real.instLE.le\n                                            (Pool.P0250.\u039bP P \u03b7 L N G \u03b3 wE \u03c1G T \u03b4 Ls Lb Lc Lt \u03ba xmin M \u03c1 nn TT \u0398 j m)\n                                            (instHAdd.hAdd\n                                              (Pool.P0282.\u03b1\u2080 P \u03b7 L N G \u03b3 wE \u03c1G T \u03b4 Ls Lb Lc Lt \u03ba xmin M \u03c1 nn TT \u0398)\n                                              (instHMul.hMul (Pool.P0282.\u03b2\u2080 P \u03b7 L N G \u03b3 wE \u03c1G T Ls Lb M)\n                                                (Pool.P0261.Bt T j).cast.sqrt))",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0261.Bt",
+    "Pool.P0282.\u03b2\u2080",
+    "Pool.P0282.\u03b1\u2080",
+    "Pool.P0194.ParD.Bt",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0261.Dn",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.\u03b8",
+    "Pool.P0194.ParD.D",
+    "Pool.P0250.\u039bP"
+   ],
+   "type_hash": "942666009",
+   "value_hash": "2696738079"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.wP_le",
+   "external_refs": 389,
+   "kind": "theorem",
+   "module": "Pool.P0282.MargBound",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0282.Bt_last",
+    "Pool.P0250.wP",
+    "Pool.P0261.Dn",
+    "Pool.P0261.Dp",
+    "Pool.P0250.ccP",
+    "Pool.P0261.Bt_anti",
+    "Pool.P0250.aaP"
+   ],
+   "statement": "\u2200 (T : Nat) {A B : Real},\n  Real.instLE.le 0 A \u2192\n    Real.instLE.le 0 B \u2192\n      \u2200 (i : Nat),\n        instLENat.le i (instHSub.hSub (Pool.P0261.Dn T) 1) \u2192\n          Real.instLE.le (Pool.P0250.wP A B (Pool.P0261.Bt T) (Pool.P0261.Dn T) i)\n            (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 (Pool.P0261.Dn T).cast) 1)\n              (instHAdd.hAdd A (instHMul.hMul B (Pool.P0261.Bt T i).cast.sqrt)))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0250.wP",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "4169375665",
+   "value_hash": "4037747741"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.BP_nonneg",
+   "external_refs": 60,
+   "kind": "theorem",
+   "module": "Pool.P0282.MargBound",
+   "proof_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0250.BP",
+    "Pool.P0225.withAlgG",
+    "Pool.P0194.ParD",
+    "Pool.P0194.ParD.R"
+   ],
+   "statement": "\u2200 {n : Nat} {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (P : Pool.P0194.ParD n \u03b9) (\u03b7 : Real) (L N G : Nat)\n  (\u03b3 wE : Real) (\u03c1G : Pool.P0212.AState \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Real) (Ls M : Real),\n  Real.instLE.le 0 (Pool.P0250.BP P \u03b7 L N G \u03b3 wE \u03c1G Ls M)",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0250.BP",
+    "Pool.P0194.ParD"
+   ],
+   "type_hash": "403469295",
+   "value_hash": "4254844968"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.\u03b2\u2080",
+   "external_refs": 25,
+   "kind": "def",
+   "module": "Pool.P0282.MargBound",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {\u03b9 : Type} \u2192\n    [inst : LinearOrder \u03b9] \u2192\n      [inst_1 : Fintype \u03b9] \u2192\n        Pool.P0194.ParD n \u03b9 \u2192\n          Real \u2192\n            Nat \u2192\n              Nat \u2192\n                Nat \u2192\n                  Real \u2192\n                    Real \u2192 (Pool.P0212.AState \u03b9 \u2192 Finset \u03b9 \u2192 Option \u03b9 \u2192 Bool \u2192 Real) \u2192 Nat \u2192 Real \u2192 Real \u2192 Real \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0212.AState",
+    "Pool.P0250.BP",
+    "Pool.P0194.ParD.cB",
+    "Pool.P0261.Dn",
+    "Pool.P0194.ParD"
+   ],
+   "type_hash": "167944823",
+   "value_hash": "1106816397"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.sqrt_add_le'",
+   "external_refs": 174,
+   "kind": "theorem",
+   "module": "Pool.P0282.MargBound",
+   "proof_deps": [],
+   "statement": "\u2200 {a b : Real},\n  Real.instLE.le 0 a \u2192 Real.instLE.le 0 b \u2192 Real.instLE.le (instHAdd.hAdd a b).sqrt (instHAdd.hAdd a.sqrt b.sqrt)",
+   "stmt_deps": [],
+   "type_hash": "350667877",
+   "value_hash": "1161943913"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.sqrt_mul_le_two",
+   "external_refs": 177,
+   "kind": "theorem",
+   "module": "Pool.P0282.MargBound",
+   "proof_deps": [],
+   "statement": "\u2200 {m b X : Real},\n  Real.instLE.le 0 X \u2192\n    Real.instLE.le 0 b \u2192\n      Real.instLE.le 0 m \u2192\n        Real.instLE.le m (instHMul.hMul 4 b) \u2192\n          Real.instLE.le (instHMul.hMul m X).sqrt (instHMul.hMul (instHMul.hMul 2 X.sqrt) b.sqrt)",
+   "stmt_deps": [],
+   "type_hash": "3219349789",
+   "value_hash": "1379487235"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.Tests.lenOf_16",
+   "external_refs": 52,
+   "kind": "theorem",
+   "module": "Pool.P0282.Tests",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0238.lenOf",
+    "Pool.P0261.Dp"
+   ],
+   "statement": "Eq (Pool.P0238.lenOf 4 16 (Pool.P0261.Bt 16) 1) 30",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0238.lenOf"
+   ],
+   "type_hash": "1741105968",
+   "value_hash": "970988927"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.Tests.thread1_16",
+   "external_refs": 108,
+   "kind": "theorem",
+   "module": "Pool.P0282.Tests",
+   "proof_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0261.Bt",
+    "Pool.P0261.xr",
+    "Pool.P0261.kx",
+    "Pool.P0261.Dp"
+   ],
+   "statement": "And (Eq (Pool.P0261.xr 1 16 1 1) (1 / 2))\n  (Eq (instHMul.hMul (Pool.P0261.xr 1 16 1 1) (instHDiv.hDiv (Nat.cast 16) (Pool.P0261.Bt 16 1).cast)) 1)",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0261.xr"
+   ],
+   "type_hash": "3863839164",
+   "value_hash": "2273275225"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.Tests.floor_thread_16",
+   "external_refs": 112,
+   "kind": "theorem",
+   "module": "Pool.P0282.Tests",
+   "proof_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0261.Bt",
+    "Pool.P0261.xr",
+    "Pool.P0261.kx",
+    "Pool.P0282.xf",
+    "Pool.P0261.Dp",
+    "Pool.P0282.Tests.xf_16"
+   ],
+   "statement": "And (Eq (Pool.P0261.xr 1 16 1 4) (Pool.P0282.xf 1 16 1))\n  (Real.instLT.lt (instHMul.hMul 2 1)\n    (instHMul.hMul (Pool.P0261.xr 1 16 1 4) (instHDiv.hDiv (Nat.cast 16) (Pool.P0261.Bt 16 4).cast)))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0261.xr",
+    "Pool.P0282.xf"
+   ],
+   "type_hash": "4133463902",
+   "value_hash": "1347602530"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.Tests.xf_16",
+   "external_refs": 95,
+   "kind": "theorem",
+   "module": "Pool.P0282.Tests",
+   "proof_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0282.xf"
+   ],
+   "statement": "Eq (Pool.P0282.xf 1 16 1) (1 / 4)",
+   "stmt_deps": [
+    "Pool.P0282.xf"
+   ],
+   "type_hash": "2127468108",
+   "value_hash": "3926757516"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.xr_Cp_le",
+   "external_refs": 224,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.xr_le_one",
+    "Pool.P0261.Bt",
+    "Pool.P0261.xr_pos",
+    "Pool.P0065.canonT",
+    "Pool.P0282.xr_mul_le",
+    "Pool.P0261.xr",
+    "Pool.P0261.Dn",
+    "Pool.P0282.xf",
+    "Pool.P0282.card_canon_le"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 n \u2192\n    instLENat.le 1 Kc \u2192\n      \u2200 (j : Nat),\n        Real.instLE.le\n          (instHMul.hMul (Pool.P0261.xr n T Kc j)\n            (ite (Real.instLE.le (Pool.P0261.xr n T Kc j) (Pool.P0282.xf n T Kc)) 0\n                (Finset.filter (fun t => Eq (Pool.P0065.canonT (Pool.P0261.Dn T) (Pool.P0261.Bt T) t) j)\n                    (Finset.range T)).card).cast)\n          (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1)",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0065.canonT",
+    "Pool.P0261.xr",
+    "Pool.P0261.Dn",
+    "Pool.P0282.xf"
+   ],
+   "type_hash": "2497658189",
+   "value_hash": "3936837289"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.card_entry_le",
+   "external_refs": 74,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0282.card_dvd_le",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0261.Dp"
+   ],
+   "statement": "\u2200 (n T T' : Nat) [inst : NeZero n] (j : Nat),\n  Real.instLE.le\n    (Finset.filter\n          (fun t =>\n            Exists fun y =>\n              And (Eq (Pool.P0121.TM.E n T (Pool.P0261.Dn T) y.val) t)\n                (Eq (Pool.P0121.TM.thr0 n T (Pool.P0261.Dn T) y.val) j))\n          (Finset.range T')).card.cast\n    (instHAdd.hAdd (instHDiv.hDiv T'.cast (Pool.P0261.Bt T j).cast) 1)",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "2245092398",
+   "value_hash": "3265274171"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.sum_Bt_geom",
+   "external_refs": 166,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0261.Dp"
+   ],
+   "statement": "\u2200 (T j : Nat),\n  instLENat.le 1 j \u2192\n    instLENat.le j (Pool.P0261.Dp T) \u2192\n      \u2200 (d : Nat),\n        instLENat.le (instHAdd.hAdd (instHSub.hSub j 1) d) (Pool.P0261.Dp T) \u2192\n          Eq\n            (instHAdd.hAdd\n              ((Finset.Icc j (instHAdd.hAdd (instHSub.hSub j 1) d)).sum fun i => Pool.P0261.Bt T (instHSub.hSub i 1))\n              (instHPow.hPow 2\n                (instHAdd.hAdd (instHSub.hSub (Pool.P0261.Dp T) (instHAdd.hAdd (instHSub.hSub j 1) d)) 1)))\n            (instHPow.hPow 2 (instHAdd.hAdd (instHSub.hSub (Pool.P0261.Dp T) j) 2))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0261.Dp"
+   ],
+   "type_hash": "3467467440",
+   "value_hash": "52849182"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.lenOf_le",
+   "external_refs": 178,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0238.lenOf",
+    "Pool.P0261.Dp",
+    "Pool.P0282.sum_Bt_geom"
+   ],
+   "statement": "\u2200 (T T' \u0398n : Nat),\n  instLENat.le \u0398n (Pool.P0261.Dp T) \u2192\n    \u2200 (j : Nat),\n      instLENat.le 1 j \u2192 instLENat.le (Pool.P0238.lenOf \u0398n T' (Pool.P0261.Bt T) j) (instHMul.hMul 4 (Pool.P0261.Bt T j))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0238.lenOf",
+    "Pool.P0261.Dp"
+   ],
+   "type_hash": "1140918011",
+   "value_hash": "1877951445"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.xf_mul_T_le",
+   "external_refs": 280,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0282.T_lt_Bm_sq",
+    "Pool.P0261.Bm_pos",
+    "Pool.P0282.xf"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 n \u2192\n    Real.instLE.le (instHMul.hMul (Pool.P0282.xf n T Kc) T.cast) (instHMul.hMul 2 (instHMul.hMul n.cast T.cast).sqrt)",
+   "stmt_deps": [
+    "Pool.P0282.xf"
+   ],
+   "type_hash": "1699863265",
+   "value_hash": "3761963976"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.dvd_of_canonT",
+   "external_refs": 91,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0282.Bt_last",
+    "Pool.P0065.canonT",
+    "Pool.P0065.canonT_le",
+    "Pool.P0261.Dn"
+   ],
+   "statement": "\u2200 {T a j : Nat}, Eq (Pool.P0065.canonT (Pool.P0261.Dn T) (Pool.P0261.Bt T) a) j \u2192 Nat.instDvd.dvd (Pool.P0261.Bt T j) a",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0065.canonT",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "3669747903",
+   "value_hash": "1203019368"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.xr_mul_le",
+   "external_refs": 390,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bm",
+    "Pool.P0261.Bt",
+    "Pool.P0261.xr",
+    "Pool.P0261.kx_pos",
+    "Pool.P0261.kx",
+    "Pool.P0282.xf",
+    "Pool.P0261.Dp"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 n \u2192\n    instLENat.le 1 Kc \u2192\n      \u2200 (j : Nat),\n        Real.instLT.lt (Pool.P0282.xf n T Kc) (Pool.P0261.xr n T Kc j) \u2192\n          Real.instLE.le (instHMul.hMul (Pool.P0261.xr n T Kc j) (instHDiv.hDiv T.cast (Pool.P0261.Bt T j).cast))\n            (instHMul.hMul 2 n.cast)",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0261.xr",
+    "Pool.P0282.xf"
+   ],
+   "type_hash": "598313407",
+   "value_hash": "1022377543"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.lenOf_le'",
+   "external_refs": 92,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0282.lenOf_le",
+    "Pool.P0261.T_lt_two_Bt0",
+    "Pool.P0238.lenOf",
+    "Pool.P0261.Dp"
+   ],
+   "statement": "\u2200 (T \u0398n : Nat),\n  instLENat.le 1 T \u2192\n    instLENat.le \u0398n (Pool.P0261.Dp T) \u2192\n      \u2200 (j : Nat), instLENat.le (Pool.P0238.lenOf \u0398n T (Pool.P0261.Bt T) j) (instHMul.hMul 4 (Pool.P0261.Bt T j))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0238.lenOf",
+    "Pool.P0261.Dp"
+   ],
+   "type_hash": "220549062",
+   "value_hash": "973476640"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.T_lt_Bm_sq",
+   "external_refs": 264,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bm"
+   ],
+   "statement": "\u2200 (n T : Nat),\n  instLENat.le 1 n \u2192\n    instLTNat.lt T (instHMul.hMul (instHMul.hMul 4 n) (instHMul.hMul (Pool.P0261.Bm n T) (Pool.P0261.Bm n T)))",
+   "stmt_deps": [
+    "Pool.P0261.Bm"
+   ],
+   "type_hash": "2462210324",
+   "value_hash": "3394492725"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.Bt_last",
+   "external_refs": 51,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0261.Dn",
+    "Pool.P0261.Dp"
+   ],
+   "statement": "\u2200 (T : Nat), Eq (Pool.P0261.Bt T (instHSub.hSub (Pool.P0261.Dn T) 1)) 1",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "619871842",
+   "value_hash": "4054336342"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.card_canon_le",
+   "external_refs": 56,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0282.card_dvd_le",
+    "Pool.P0065.canonT",
+    "Pool.P0261.Dn",
+    "Pool.P0282.dvd_of_canonT",
+    "Pool.P0261.Dp"
+   ],
+   "statement": "\u2200 (T T' j : Nat),\n  Real.instLE.le\n    (Finset.filter (fun t => Eq (Pool.P0065.canonT (Pool.P0261.Dn T) (Pool.P0261.Bt T) t) j)\n          (Finset.range T')).card.cast\n    (instHAdd.hAdd (instHDiv.hDiv T'.cast (Pool.P0261.Bt T j).cast) 1)",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0065.canonT",
+    "Pool.P0261.Dn"
+   ],
+   "type_hash": "1039272589",
+   "value_hash": "3712650136"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.rest_sum_le",
+   "external_refs": 226,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.xr_le_one",
+    "Pool.P0261.Bt",
+    "Pool.P0261.xr_pos",
+    "Pool.P0065.canonT",
+    "Pool.P0261.xr",
+    "Pool.P0261.Dn",
+    "Pool.P0282.xf",
+    "Pool.P0282.xr_Cp_le"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 n \u2192\n    instLENat.le 1 Kc \u2192\n      \u2200 {S' \u03c1\u2080 V c \u03c1\u2081 : Real},\n        Real.instLE.le 0 S' \u2192\n          Real.instLE.le 0 \u03c1\u2080 \u2192\n            Real.instLE.le 0 V \u2192\n              Real.instLE.le 0 c \u2192\n                Real.instLE.le 0 \u03c1\u2081 \u2192\n                  Real.instLE.le\n                    (Finset.univ.sum fun j =>\n                      instHMul.hMul (Pool.P0261.xr n T Kc j.val)\n                        (instHAdd.hAdd\n                          (instHAdd.hAdd\n                            (instHAdd.hAdd\n                              (instHAdd.hAdd\n                                (instHMul.hMul (instHMul.hMul S' \u03c1\u2080)\n                                  (instHAdd.hAdd\n                                    (instHMul.hMul 2\n                                      (instHMul.hMul S'\n                                        (ite (Real.instLE.le (Pool.P0261.xr n T Kc j.val) (Pool.P0282.xf n T Kc)) 0\n                                            (Finset.filter\n                                                (fun t =>\n                                                  Eq (Pool.P0065.canonT (Pool.P0261.Dn T) (Pool.P0261.Bt T) t) j.val)\n                                                (Finset.range T)).card).cast))\n                                    1))\n                                (instHMul.hMul S' V))\n                              (instHMul.hMul (instHMul.hMul S' c)\n                                (instHMul.hMul T.cast.sqrt\n                                  (instHAdd.hAdd\n                                      (instHMul.hMul 2\n                                        (instHMul.hMul S'\n                                          (ite (Real.instLE.le (Pool.P0261.xr n T Kc j.val) (Pool.P0282.xf n T Kc)) 0\n                                              (Finset.filter\n                                                  (fun t =>\n                                                    Eq (Pool.P0065.canonT (Pool.P0261.Dn T) (Pool.P0261.Bt T) t) j.val)\n                                                  (Finset.range T)).card).cast))\n                                      1).sqrt)))\n                            (instHMul.hMul\n                              (instHMul.hMul S'\n                                (ite (Real.instLE.le (Pool.P0261.xr n T Kc j.val) (Pool.P0282.xf n T Kc)) 0\n                                    (Finset.filter\n                                        (fun t => Eq (Pool.P0065.canonT (Pool.P0261.Dn T) (Pool.P0261.Bt T) t) j.val)\n                                        (Finset.range T)).card).cast)\n                              \u03c1\u2081))\n                          (instHMul.hMul S' V)))\n                    (instHMul.hMul (Pool.P0261.Dn T).cast\n                      (instHAdd.hAdd\n                        (instHAdd.hAdd\n                          (instHAdd.hAdd\n                            (instHMul.hMul (instHMul.hMul S' \u03c1\u2080)\n                              (instHAdd.hAdd\n                                (instHMul.hMul (instHMul.hMul 2 S') (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1)) 1))\n                            (instHMul.hMul 2 (instHMul.hMul S' V)))\n                          (instHMul.hMul (instHMul.hMul S' c)\n                            (instHMul.hMul T.cast.sqrt\n                              (instHAdd.hAdd\n                                  (instHMul.hMul (instHMul.hMul 2 S') (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1))\n                                  1).sqrt)))\n                        (instHMul.hMul (instHMul.hMul S' (instHAdd.hAdd (instHMul.hMul 2 n.cast) 1)) \u03c1\u2081)))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0065.canonT",
+    "Pool.P0261.xr",
+    "Pool.P0261.Dn",
+    "Pool.P0282.xf"
+   ],
+   "type_hash": "2907019478",
+   "value_hash": "1875350853"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.xf",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0261.Bm"
+   ],
+   "type_hash": "3299353064",
+   "value_hash": "2308047925"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.thread_term_le",
+   "external_refs": 375,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0261.Bt0_le",
+    "Pool.P0261.xr_pos",
+    "Pool.P0282.xr_mul_le",
+    "Pool.P0261.xr",
+    "Pool.P0261.xr_le_cap",
+    "Pool.P0282.xf",
+    "Pool.P0261.Dp",
+    "Pool.P0261.Bt_anti"
+   ],
+   "statement": "\u2200 {n T Kc : Nat},\n  instLENat.le 1 n \u2192\n    instLENat.le 1 Kc \u2192\n      instLENat.le 1 T \u2192\n        \u2200 {\u03b1 \u03b2 : Real},\n          Real.instLE.le 0 \u03b1 \u2192\n            Real.instLE.le 0 \u03b2 \u2192\n              \u2200 (j : Nat),\n                Real.instLT.lt (Pool.P0282.xf n T Kc) (Pool.P0261.xr n T Kc j) \u2192\n                  Real.instLE.le\n                    (instHMul.hMul\n                      (instHMul.hMul (instHMul.hMul 2 (Pool.P0261.xr n T Kc j))\n                        (instHAdd.hAdd (instHDiv.hDiv T.cast (Pool.P0261.Bt T j).cast) 1))\n                      (instHAdd.hAdd \u03b1 (instHMul.hMul \u03b2 (Pool.P0261.Bt T j).cast.sqrt)))\n                    (instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 4 n.cast) 2) \u03b1)\n                      (instHMul.hMul (instHMul.hMul 5 \u03b2) (instHDiv.hDiv (instHMul.hMul n.cast T.cast) Kc.cast).sqrt))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0261.xr",
+    "Pool.P0282.xf"
+   ],
+   "type_hash": "4122259681",
+   "value_hash": "3926205118"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.card_dvd_le",
+   "external_refs": 216,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [],
+   "statement": "\u2200 (T b : Nat),\n  instLTNat.lt 0 b \u2192\n    Real.instLE.le (Finset.filter (fun t => Nat.instDvd.dvd b t) (Finset.range T)).card.cast\n      (instHAdd.hAdd (instHDiv.hDiv T.cast b.cast) 1)",
+   "stmt_deps": [],
+   "type_hash": "738125570",
+   "value_hash": "719061482"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0282.thread_sum_le",
+   "external_refs": 269,
+   "kind": "theorem",
+   "module": "Pool.P0282.Threads",
+   "proof_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0282.thread_term_le",
+    "Pool.P0261.xr_pos",
+    "Pool.P0065.canonT",
+    "Pool.P0261.xr",
+    "Pool.P0121.TM.E",
+    "Pool.P0282.card_entry_le",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0282.xf",
+    "Pool.P0282.card_canon_le"
+   ],
+   "statement": "\u2200 {n T Kc : Nat} [inst : NeZero n],\n  instLENat.le 1 n \u2192\n    instLENat.le 1 Kc \u2192\n      instLENat.le 1 T \u2192\n        \u2200 {S' \u03b1 \u03b2 : Real},\n          Real.instLE.le 0 S' \u2192\n            Real.instLE.le 0 \u03b1 \u2192\n              Real.instLE.le 0 \u03b2 \u2192\n                \u2200 (Mb : Fin (Pool.P0261.Dn T) \u2192 Real),\n                  (\u2200 (j : Fin (Pool.P0261.Dn T)),\n                      Real.instLT.lt (Pool.P0282.xf n T Kc) (Pool.P0261.xr n T Kc j.val) \u2192\n                        Real.instLE.le (Mb j) (instHAdd.hAdd \u03b1 (instHMul.hMul \u03b2 (Pool.P0261.Bt T j.val).cast.sqrt))) \u2192\n                    Real.instLE.le\n                      (Finset.univ.sum fun j =>\n                        instHMul.hMul\n                          (instHMul.hMul (Pool.P0261.xr n T Kc j.val)\n                            (instHMul.hMul S'\n                              (instHAdd.hAdd\n                                (Finset.filter\n                                      (fun t => Eq (Pool.P0065.canonT (Pool.P0261.Dn T) (Pool.P0261.Bt T) t) j.val)\n                                      (Finset.range T)).card.cast\n                                (Finset.filter\n                                      (fun t =>\n                                        Exists fun y =>\n                                          And (Eq (Pool.P0121.TM.E n T (Pool.P0261.Dn T) y.val) t)\n                                            (Eq (Pool.P0121.TM.thr0 n T (Pool.P0261.Dn T) y.val) j.val))\n                                      (Finset.range T)).card.cast)))\n                          (ite (Real.instLT.lt (Pool.P0282.xf n T Kc) (Pool.P0261.xr n T Kc j.val)) (Mb j) 0))\n                      (instHMul.hMul (instHMul.hMul S' (Pool.P0261.Dn T).cast)\n                        (instHAdd.hAdd (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 4 n.cast) 2) \u03b1)\n                          (instHMul.hMul (instHMul.hMul 5 \u03b2)\n                            (instHDiv.hDiv (instHMul.hMul n.cast T.cast) Kc.cast).sqrt)))",
+   "stmt_deps": [
+    "Pool.P0261.Bt",
+    "Pool.P0121.TM.Cp",
+    "Pool.P0261.CpG",
+    "Pool.P0065.canonT",
+    "Pool.P0261.xr",
+    "Pool.P0121.TM.E",
+    "Pool.P0121.TM.thr0",
+    "Pool.P0261.Dn",
+    "Pool.P0282.xf"
+   ],
+   "type_hash": "4070800604",
+   "value_hash": "2436029767"
+  }
+ ],
+ "lines": 564,
+ "modules": [
+  "Pool.P0282.MargBound",
+  "Pool.P0282.Tests",
+  "Pool.P0282.Threads"
+ ],
+ "pr": "P0282",
+ "replay": {
+  "Pool.P0282.MargBound": {
+   "constants": 13,
+   "ok": true,
+   "replay": "Pool.P0282.MargBound"
+  },
+  "Pool.P0282.Tests": {
+   "constants": 4,
+   "ok": true,
+   "replay": "Pool.P0282.Tests"
+  },
+  "Pool.P0282.Threads": {
+   "constants": 49,
+   "ok": true,
+   "replay": "Pool.P0282.Threads"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793913675.5018768,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 40.4,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0282-submit-9d93e3/ws"
+}

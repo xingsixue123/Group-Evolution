@@ -1,0 +1,348 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 18366,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "CostB.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "f5a63214d8977f4ff232e87c4d3bfcc8eaf0fc3183df4772fd06e865e1c58eba",
+ "head": "c46e2d9834b9ffc46388f2fdeeb2741e1bd83416",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0135",
+   "P0057",
+   "P0131"
+  ],
+  "tags": [
+   "walk",
+   "upper-bound",
+   "probes",
+   "boosting"
+  ],
+  "title": "Cost assembly for P0135's walk with (b\u2032)-ends (part 2 of 2): over the covered and finest-bad records, \u03a3\u221a|I| \u2264 T/\u221aB\u2080 + \u03a3_{1\u2264j<R} B_{j\u22121}\u00b7K_{j\u22121}/\u221aB_j + K_{R\u22121}\u00b7\u221aB_{R\u22121}, with K_j = #bad level-j epochs + #(b\u2032)-records of thread \u2264 j; COUNTED records shorter than the finest epoch number \u2264 K_{R\u22121} (free bad records of length 1 are not bounded by it). Free bad rounds and the (b\u2032)-records themselves are NOT in the sum (paid separately); abstract and combinatorial, no process, certificate or probability",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0137.KB",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0137.CostB",
+   "proof_deps": [],
+   "statement": "Nat \u2192 (Nat \u2192 Nat) \u2192 (Nat \u2192 Nat \u2192 Pool.P0135.Out) \u2192 List Pool.P0135.RecB \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.bevLe",
+    "Pool.P0135.RecB"
+   ],
+   "type_hash": "1287387848",
+   "value_hash": "3195579928"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0137.chainB_stop_unique",
+   "external_refs": 102,
+   "kind": "theorem",
+   "module": "Pool.P0137.CostB",
+   "proof_deps": [
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0137.chainB_stop_gt"
+   ],
+   "statement": "\u2200 {T : Nat} (L : List Pool.P0135.RecB) (\u03c4 : Nat),\n  Pool.P0135.ChainB T \u03c4 L \u2192\n    \u2200 (c : Nat), instLENat.le (List.filter (fun x => (instDecidableEqNat x.stop c).decide (Eq x.stop c)) L).length 1",
+   "stmt_deps": [
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.RecB.stop"
+   ],
+   "type_hash": "3045453080",
+   "value_hash": "3620135265"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0137.chainB_stop_gt",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0137.CostB",
+   "proof_deps": [
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.RecB.stop"
+   ],
+   "statement": "\u2200 {T : Nat} (L : List Pool.P0135.RecB) (\u03c4 : Nat),\n  Pool.P0135.ChainB T \u03c4 L \u2192 \u2200 (y : Pool.P0135.RecB), List.instMembership.mem L y \u2192 instLTNat.lt \u03c4 y.stop",
+   "stmt_deps": [
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.RecB.stop"
+   ],
+   "type_hash": "3267630161",
+   "value_hash": "2697453999"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0137.card_shortB_finest",
+   "external_refs": 254,
+   "kind": "theorem",
+   "module": "Pool.P0137.CostB",
+   "proof_deps": [
+    "Pool.P0135.instDecidableEqOut",
+    "Pool.P0135.Out.bad",
+    "Pool.P0135.Out",
+    "Pool.P0135.Out.casesOn",
+    "Pool.P0135.RecOKB.short",
+    "Pool.P0135.len",
+    "Pool.P0057.B_le_of_le",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.HypB.hR",
+    "Pool.P0135.bevLe",
+    "Pool.P0135.RecB.start",
+    "Pool.P0135.HypB.pos",
+    "Pool.P0135.Out.cov",
+    "Pool.P0057.sum_filter_mono",
+    "Pool.P0135.HypB.base",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Out.ctorIdx",
+    "Pool.P0057.lt_est_add",
+    "Pool.P0135.Out.rec",
+    "Pool.P0057.est",
+    "Pool.P0057.sum_fiber",
+    "Pool.P0135.RecB.lvl",
+    "Pool.P0135.RecOKB.cov",
+    "Pool.P0135.HypB.lb",
+    "Pool.P0135.ChainB",
+    "Pool.P0137.chainB_stop_unique",
+    "Pool.P0135.RecOKB.free",
+    "Pool.P0135.Out.bev",
+    "Pool.P0135.RecOKB",
+    "Pool.P0135.IsBevEnd",
+    "Pool.P0135.counted",
+    "Pool.P0135.Wit",
+    "Pool.P0135.RecOKB.bev",
+    "Pool.P0057.est_le",
+    "Pool.P0135.RecOKB.bad",
+    "Pool.P0135.RecB.stop",
+    "Pool.P0135.RecB.out",
+    "Pool.P0057.est_dvd",
+    "Pool.P0057.est_eq_of",
+    "Pool.P0135.HypB",
+    "Pool.P0135.RecOKB.lt",
+    "Pool.P0135.RecB.free",
+    "Pool.P0135.HypB.flt",
+    "Pool.P0135.RecOKB.grid",
+    "Pool.P0135.RecOKB.le"
+   ],
+   "statement": "\u2200 {R T : Nat} {B : Nat \u2192 Nat} {t : Nat \u2192 Nat \u2192 Pool.P0135.Out} {g : Nat \u2192 Pool.P0135.Out},\n  Pool.P0135.HypB R T B t g \u2192\n    \u2200 {L : List Pool.P0135.RecB} {\u03c40 : Nat},\n      Pool.P0135.ChainB T \u03c40 L \u2192\n        (\u2200 (x : Pool.P0135.RecB),\n            List.instMembership.mem L x \u2192 Pool.P0135.RecOKB R T B t g (fun p j => Pool.P0135.IsBevEnd L p j) x) \u2192\n          instLENat.le\n            (List.filter\n                (fun x =>\n                  (Pool.P0135.counted x).and\n                    (((Pool.P0135.len x).decLt (B (instHSub.hSub R 1))).decide\n                      (instLTNat.lt (Pool.P0135.len x) (B (instHSub.hSub R 1)))))\n                L).length\n            (instHAdd.hAdd (Pool.P0135.nBadB T B t (instHSub.hSub R 1))\n              (List.countP (Pool.P0135.bevLe (instHSub.hSub R 1)) L))",
+   "stmt_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.bevLe",
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.RecOKB",
+    "Pool.P0135.IsBevEnd",
+    "Pool.P0135.counted",
+    "Pool.P0135.HypB"
+   ],
+   "type_hash": "69604847",
+   "value_hash": "3242448139"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0137.sum_sqrtB_le",
+   "external_refs": 372,
+   "kind": "theorem",
+   "module": "Pool.P0137.CostB",
+   "proof_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0137.card_shortB_finest",
+    "Pool.P0135.HypB.hR",
+    "Pool.P0135.theWalkB_spec",
+    "Pool.P0135.bevLe",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.HypB.pos",
+    "Pool.P0137.KB",
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.RecOKB",
+    "Pool.P0135.IsBevEnd",
+    "Pool.P0135.counted",
+    "Pool.P0135.HypB"
+   ],
+   "statement": "\u2200 {R T : Nat} {B : Nat \u2192 Nat} {t : Nat \u2192 Nat \u2192 Pool.P0135.Out} {g : Nat \u2192 Pool.P0135.Out},\n  Pool.P0135.HypB R T B t g \u2192\n    Real.instLE.le\n      (List.map (fun x => (Pool.P0135.len x).cast.sqrt)\n          (List.filter Pool.P0135.counted (Pool.P0135.theWalkB R T B t g))).sum\n      (instHAdd.hAdd\n        (instHAdd.hAdd (instHDiv.hDiv T.cast (B 0).cast.sqrt)\n          ((Finset.Ico 1 R).sum fun j =>\n            instHDiv.hDiv\n              (instHMul.hMul (B (instHSub.hSub j 1)).cast\n                (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub j 1)).cast)\n              (B j).cast.sqrt))\n        (instHMul.hMul (Pool.P0137.KB T B t (Pool.P0135.theWalkB R T B t g) (instHSub.hSub R 1)).cast\n          (B (instHSub.hSub R 1)).cast.sqrt))",
+   "stmt_deps": [
+    "Pool.P0135.Out",
+    "Pool.P0135.len",
+    "Pool.P0135.theWalkB",
+    "Pool.P0137.KB",
+    "Pool.P0135.RecB",
+    "Pool.P0135.counted",
+    "Pool.P0135.HypB"
+   ],
+   "type_hash": "2294932526",
+   "value_hash": "1900396610"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0137.Tests.not_chain_same_stop",
+   "external_refs": 47,
+   "kind": "theorem",
+   "module": "Pool.P0137.Tests",
+   "proof_deps": [
+    "Pool.P0135.RecB.mk",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB",
+    "Pool.P0137.chainB_stop_unique",
+    "Pool.P0135.RecB.stop"
+   ],
+   "statement": "Not\n  (Pool.P0135.ChainB 8 0\n    (List.cons { start := 0, stop := 4, lvl := 0, free := Bool.false, out := Pool.P0135.Out.cov 4 }\n      (List.cons { start := 2, stop := 4, lvl := 1, free := Bool.false, out := Pool.P0135.Out.cov 4 } List.nil)))",
+   "stmt_deps": [
+    "Pool.P0135.RecB.mk",
+    "Pool.P0135.Out.cov",
+    "Pool.P0135.RecB",
+    "Pool.P0135.ChainB"
+   ],
+   "type_hash": "2696572419",
+   "value_hash": "1004869082"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0137.Tests.sqrt_J",
+   "external_refs": 52,
+   "kind": "theorem",
+   "module": "Pool.P0137.Tests",
+   "proof_deps": [
+    "Pool.P0135.Tests.tJ",
+    "Pool.P0135.len",
+    "Pool.P0135.theWalkB",
+    "Pool.P0137.sum_sqrtB_le",
+    "Pool.P0137.KB",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Tests.BI",
+    "Pool.P0135.counted",
+    "Pool.P0135.Tests.hyp_J",
+    "Pool.P0135.Tests.gI"
+   ],
+   "statement": "Real.instLE.le\n  (List.map (fun x => (Pool.P0135.len x).cast.sqrt)\n      (List.filter Pool.P0135.counted\n        (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI))).sum\n  (instHAdd.hAdd\n    (instHAdd.hAdd (instHDiv.hDiv 8 (Pool.P0135.Tests.BI 0).cast.sqrt)\n      ((Finset.Ico 1 2).sum fun j =>\n        instHDiv.hDiv\n          (instHMul.hMul (Pool.P0135.Tests.BI (instHSub.hSub j 1)).cast\n            (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ\n                (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)\n                (instHSub.hSub j 1)).cast)\n          (Pool.P0135.Tests.BI j).cast.sqrt))\n    (instHMul.hMul\n      (Pool.P0137.KB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ\n          (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)\n          (instHSub.hSub 2 1)).cast\n      (Pool.P0135.Tests.BI (instHSub.hSub 2 1)).cast.sqrt))",
+   "stmt_deps": [
+    "Pool.P0135.Tests.tJ",
+    "Pool.P0135.len",
+    "Pool.P0135.theWalkB",
+    "Pool.P0137.KB",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Tests.BI",
+    "Pool.P0135.counted",
+    "Pool.P0135.Tests.gI"
+   ],
+   "type_hash": "3025503685",
+   "value_hash": "2018446706"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0137.Tests.card_J",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0137.Tests",
+   "proof_deps": [
+    "Pool.P0135.Tests.tJ",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0137.card_shortB_finest",
+    "Pool.P0135.theWalkB_spec",
+    "Pool.P0135.bevLe",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Tests.BI",
+    "Pool.P0135.ChainB",
+    "Pool.P0135.RecOKB",
+    "Pool.P0135.IsBevEnd",
+    "Pool.P0135.counted",
+    "Pool.P0135.Tests.hyp_J",
+    "Pool.P0135.Tests.gI"
+   ],
+   "statement": "instLENat.le\n  (List.filter\n      (fun x =>\n        (Pool.P0135.counted x).and\n          (((Pool.P0135.len x).decLt (Pool.P0135.Tests.BI (instHSub.hSub 2 1))).decide\n            (instLTNat.lt (Pool.P0135.len x) (Pool.P0135.Tests.BI (instHSub.hSub 2 1)))))\n      (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)).length\n  (instHAdd.hAdd (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ (instHSub.hSub 2 1))\n    (List.countP (Pool.P0135.bevLe (instHSub.hSub 2 1))\n      (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI)))",
+   "stmt_deps": [
+    "Pool.P0135.Tests.tJ",
+    "Pool.P0135.len",
+    "Pool.P0135.nBadB",
+    "Pool.P0135.bevLe",
+    "Pool.P0135.theWalkB",
+    "Pool.P0135.RecB",
+    "Pool.P0135.Tests.BI",
+    "Pool.P0135.counted",
+    "Pool.P0135.Tests.gI"
+   ],
+   "type_hash": "4143434502",
+   "value_hash": "735651670"
+  }
+ ],
+ "lines": 303,
+ "modules": [
+  "Pool.P0137.CostB",
+  "Pool.P0137.Tests"
+ ],
+ "pr": "P0137",
+ "replay": {
+  "Pool.P0137.CostB": {
+   "constants": 27,
+   "ok": true,
+   "replay": "Pool.P0137.CostB"
+  },
+  "Pool.P0137.Tests": {
+   "constants": 3,
+   "ok": true,
+   "replay": "Pool.P0137.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793776272.1609998,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 32.8,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0137-revision-2abee5/ws"
+}

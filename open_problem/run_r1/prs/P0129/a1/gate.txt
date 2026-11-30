@@ -1,0 +1,115 @@
+=== Gate report for P0129 (pool HEAD d1fbc61333; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, ProbeCost.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (27; statements printed without notations; axioms walked):
+  [def] Pool.P0129.Probe.g   axioms: propext, Quot.sound, Classical.choice
+      {Z : Type} → Pool.P0129.Probe Z → (s : Nat) → (Fin s → Z) → Real
+  [def] Pool.P0129.rate   axioms: propext, Quot.sound, Classical.choice
+      {Z : Type} → [Fintype Z] → PMF Z → Pool.P0129.Probe Z → Real
+  [def] Pool.P0129.ag   axioms: propext, Quot.sound, Classical.choice
+      {Z : Type} → Pool.P0129.Probe Z → (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real
+  [theorem] Pool.P0129.expect_runSum_mul   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (A : (s : Nat) → (Fin s → Z) → Real) (h : Z → Real) (t : Nat),
+        Eq (Pool.P0129.expect ν t (Pool.P0092.runSum (fun s ω => instHMul.hMul (A s (Fin.init ω)) (h (ω (Fin.last s)))) t))
+          (instHMul.hMul (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe ν z).toReal (h z))
+            (Pool.P0129.expect ν t (Pool.P0092.runSum (fun s ω => A s (Fin.init ω)) t)))
+  [def] Pool.P0129.Probe.alive   axioms: propext, Quot.sound, Classical.choice
+      {Z : Type} → Pool.P0129.Probe Z → (s : Nat) → (Fin s → Z) → Bool
+  [constructor] Pool.P0129.Probe.mk   axioms: propext, Quot.sound, Classical.choice
+      {Z : Type} → ((s : Nat) → (Fin s → Z) → Bool) → ((s : Nat) → (Fin s → Z) → Real) → (Z → Bool) → Pool.P0129.Probe Z
+  [theorem] Pool.P0129.rate_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (P : Pool.P0129.Probe Z), Real.instLE.le 0 (Pool.P0129.rate ν P)
+  [theorem] Pool.P0129.abs_runSum_ag_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Z : Type} (P : Pool.P0129.Probe Z),
+        (∀ (t : Nat) (ω : Fin t → Z), Real.instLE.le (abs (P.g t ω)) 1) →
+          ∀ (t : Nat) (ω : Fin t → Z), Real.instLE.le (abs (Pool.P0092.runSum (Pool.P0129.ag P) t ω)) t.cast
+  [theorem] Pool.P0129.runSum_ag_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Z : Type} (P : Pool.P0129.Probe Z) (G : (t : Nat) → (Fin t → Z) → Prop) (Ψ : (t : Nat) → (Fin t → Z) → Real),
+        (∀ (t : Nat) (ω : Fin t → Z) (z : Z), G (instHAdd.hAdd t 1) (Fin.snoc ω z) → G t ω) →
+          (∀ (t : Nat) (ω : Fin t → Z) (z : Z), Real.instLE.le (Ψ t ω) (Ψ (instHAdd.hAdd t 1) (Fin.snoc ω z))) →
+            (∀ (ω : Fin 0 → Z), Real.instLE.le 0 (instHAdd.hAdd (Ψ 0 ω) 1)) →
+              (∀ (t : Nat) (ω : Fin t → Z),
+                  G t ω → Eq (P.alive t ω) Bool.true → Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t ω) (Ψ t ω)) →
+                (∀ (t : Nat) (ω : Fin t → Z), Real.instLE.le (P.g t ω) 1) →
+                  ∀ (t : Nat) (ω : Fin t → Z),
+                    G t ω → Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t ω) (instHAdd.hAdd (Ψ t ω) 1)
+  [theorem] Pool.P0129.expect_runSum_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (D : (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real) (t : Nat),
+        Eq (Pool.P0129.expect ν (instHAdd.hAdd t 1) (Pool.P0092.runSum D (instHAdd.hAdd t 1)))
+          (instHAdd.hAdd (Pool.P0129.expect ν t (Pool.P0092.runSum D t))
+            (Finset.univ.sum fun ω' =>
+              instHMul.hMul (Pool.P0092.wgt ν ω')
+                (Finset.univ.sum fun z => instHMul.hMul (PMF.instFunLike.coe ν z).toReal (D t (Fin.snoc ω' z)))))
+  [theorem] Pool.P0129.probe_cost_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (P : Pool.P0129.Probe Z) (T : Nat) (G : (t : Nat) → (Fin t → Z) → Prop)
+        [inst_1 : (t : Nat) → (ω : Fin t → Z) → Decidable (G t ω)] (Ψ : (t : Nat) → (Fin t → Z) → Real),
+        (∀ (t : Nat) (ω : Fin t → Z) (z : Z), G (instHAdd.hAdd t 1) (Fin.snoc ω z) → G t ω) →
+          (∀ (t : Nat) (ω : Fin t → Z) (z : Z), Real.instLE.le (Ψ t ω) (Ψ (instHAdd.hAdd t 1) (Fin.snoc ω z))) →
+            (∀ (ω : Fin 0 → Z), Real.instLE.le 0 (instHAdd.hAdd (Ψ 0 ω) 1)) →
+              (∀ (t : Nat) (ω : Fin t → Z),
+                  G t ω → Eq (P.alive t ω) Bool.true → Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t ω) (Ψ t ω)) →
+                (∀ (t : Nat) (ω : Fin t → Z), Real.instLE.le (abs (P.g t ω)) 1) →
+                  Real.instLE.le (Pool.P0129.expect ν T (Pool.P0092.runSum (Pool.P0129.pc P) T))
+                    (instHMul.hMul (Pool.P0129.rate ν P)
+                      (Pool.P0129.expect ν T fun ω => ite (G T ω) (instHAdd.hAdd (Ψ T ω) 1) T.cast))
+  [theorem] Pool.P0129.halive_of_rule   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Z : Type} (P : Pool.P0129.Probe Z) (G : (t : Nat) → (Fin t → Z) → Prop) (Ψ : (t : Nat) → (Fin t → Z) → Real)
+        (est : (t : Nat) → (Fin (instHAdd.hAdd t 1) → Z) → Real) (Λ W : (t : Nat) → (Fin t → Z) → Real),
+        (∀ (t : Nat) (ω : Fin t → Z) (z : Z),
+            Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc ω z)) Bool.true →
+              Eq (P.alive t ω) Bool.true → Real.instLT.lt (est t (Fin.snoc ω z)) (Λ t ω)) →
+          (∀ (t : Nat) (ω : Fin t → Z) (z : Z),
+              Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc ω z)) Bool.true →
+                Not (Eq (P.alive t ω) Bool.true) → Eq (Pool.P0092.runSum (Pool.P0129.ag P) t ω) 0) →
+            (∀ (t : Nat) (ω : Fin t → Z) (z : Z),
+                G (instHAdd.hAdd t 1) (Fin.snoc ω z) →
+                  Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) (instHAdd.hAdd t 1) (Fin.snoc ω z))
+                    (instHAdd.hAdd (est t (Fin.snoc ω z)) (W t ω))) →
+              (∀ (t : Nat) (ω : Fin t → Z) (z : Z),
+                  Real.instLE.le (instHAdd.hAdd (Λ t ω) (W t ω)) (Ψ (instHAdd.hAdd t 1) (Fin.snoc ω z))) →
+                (∀ (t : Nat) (ω : Fin t → Z), Real.instLE.le 0 (Ψ t ω)) →
+                  ∀ (t : Nat) (ω : Fin t → Z),
+                    G t ω → Eq (P.alive t ω) Bool.true → Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t ω) (Ψ t ω)
+  [def] Pool.P0129.pc   axioms: propext, Quot.sound, Classical.choice
+      {Z : Type} → Pool.P0129.Probe Z → (s : Nat) → (Fin (instHAdd.hAdd s 1) → Z) → Real
+  [def] Pool.P0129.expect   axioms: propext, Quot.sound, Classical.choice
+      {Z : Type} → [Fintype Z] → PMF Z → (t : Nat) → ((Fin t → Z) → Real) → Real
+  [inductive] Pool.P0129.Probe   axioms: propext, Quot.sound, Classical.choice
+      Type → Type
+  [def] Pool.P0129.Probe.hit   axioms: propext, Quot.sound, Classical.choice
+      {Z : Type} → Pool.P0129.Probe Z → Z → Bool
+  [theorem] Pool.P0129.probe_cost_identity   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Z : Type} [inst : Fintype Z] (ν : PMF Z) (P : Pool.P0129.Probe Z) (T : Nat),
+        Eq (Pool.P0129.expect ν T (Pool.P0092.runSum (Pool.P0129.pc P) T))
+          (instHMul.hMul (Pool.P0129.rate ν P) (Pool.P0129.expect ν T (Pool.P0092.runSum (Pool.P0129.ag P) T)))
+  [theorem] Pool.P0129.Tests.bound_P0   axioms: propext, Quot.sound, Classical.choice
+      ∀ (T : Nat),
+        Real.instLE.le (Pool.P0129.expect Pool.P0092.Tests.fair T (Pool.P0092.runSum (Pool.P0129.pc Pool.P0129.Tests.P0) T))
+          (instHMul.hMul (Pool.P0129.rate Pool.P0092.Tests.fair Pool.P0129.Tests.P0)
+            (Pool.P0129.expect Pool.P0092.Tests.fair T fun ω =>
+              ite ((fun x x_1 => True) T ω) (instHAdd.hAdd ((fun t x => t.cast) T ω) 1) T.cast))
+  [def] Pool.P0129.Tests.P0   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0129.Probe Bool
+  [theorem] Pool.P0129.Tests.expect_const   axioms: propext, Quot.sound, Classical.choice
+      ∀ (t : Nat) (c : Real), Eq (Pool.P0129.expect Pool.P0092.Tests.fair t fun x => c) c
+  [theorem] Pool.P0129.Tests.cost_P0   axioms: propext, Quot.sound, Classical.choice
+      ∀ (T : Nat),
+        Eq (Pool.P0129.expect Pool.P0092.Tests.fair T (Pool.P0092.runSum (Pool.P0129.pc Pool.P0129.Tests.P0) T))
+          (instHDiv.hDiv T.cast 2)
+  [theorem] Pool.P0129.Tests.runSum_ag_P0   axioms: propext, Quot.sound, Classical.choice
+      ∀ (t : Nat) (ω : Fin t → Bool), Eq (Pool.P0092.runSum (Pool.P0129.ag Pool.P0129.Tests.P0) t ω) t.cast
+  [def] Pool.P0129.Tests.P1   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0129.Probe Bool
+  [theorem] Pool.P0129.Tests.halive_P1   axioms: propext, Quot.sound, Classical.choice
+      ∀ (t : Nat) (ω : Fin t → Bool),
+        True →
+          Eq (Pool.P0129.Tests.P1.alive t ω) Bool.true →
+            Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag Pool.P0129.Tests.P1) t ω) ((fun x x_1 => 2) t ω)
+  [theorem] Pool.P0129.Tests.rate_P0   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0129.rate Pool.P0092.Tests.fair Pool.P0129.Tests.P0) (1 / 2)
+  [theorem] Pool.P0129.Tests.cost_P0_ne_alive_rounds   axioms: propext, Quot.sound, Classical.choice
+      Ne (Pool.P0129.expect Pool.P0092.Tests.fair 1 (Pool.P0092.runSum (Pool.P0129.pc Pool.P0129.Tests.P0) 1)) 1
+  [theorem] Pool.P0129.Tests.half_nn   axioms: propext, Quot.sound, Classical.choice
+      Eq (instHSub.hSub 1 (1 / 2)) (1 / 2)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

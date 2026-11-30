@@ -1,0 +1,35 @@
+=== Gate report for P0278 (pool HEAD 992a26c2a8; gate version a4b47974b0d9f0dd) ===
+type: conditional; files: Family.lean, PR.md, Statement.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (8; statements printed without notations; axioms walked):
+  [theorem] Pool.P0278.qOf_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ (c : Real) (k n T : Nat), instLENat.le 1 n → instLENat.le 1 T → Real.instLT.lt 0 (Pool.P0161.qOf c k n T)
+  [theorem] Pool.P0278.stepAtIn_of_famHyp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {C : Real} {k : Nat},
+        Pool.P0278.FamHyp C k →
+          Pool.P0173.StepAtIn (fun {n} M => Pool.P0173.CoinCls M) (instHAdd.hAdd (Real.instMax.max C 0) 6) k
+  [def] Pool.P0278.FamHyp   axioms: propext, Quot.sound, Classical.choice
+      Real → Nat → Prop
+  [theorem] Pool.P0278.qOf_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (c : Real) (k n T : Nat), instLENat.le 1 n → instLENat.le 1 T → Real.instLE.le (Pool.P0161.qOf c k n T) (1 / 32)
+  [theorem] Pool.P0278.T_exp_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {q : Real},
+        Real.instLT.lt 0 q →
+          ∀ (T : Nat),
+            Real.instLE.le (instHMul.hMul T.cast (Real.exp (Real.instNeg.neg (instHMul.hMul q T.cast)))) (instHDiv.hDiv 1 q)
+  [theorem] Pool.P0278.inv_le_sqrt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n T : Nat} {q : Real},
+        instLENat.le 1 n →
+          instLENat.le 1 T →
+            Real.instLT.lt 0 q →
+              Real.instLE.le (instHDiv.hDiv n.cast T.cast) q →
+                Real.instLE.le (instHDiv.hDiv 1 q) (instHDiv.hDiv (instHMul.hMul n.cast T.cast) q).sqrt
+  [theorem] Pool.P0278.stepAtIn   axioms: propext, Quot.sound, Classical.choice
+      ∀ {C : Real} {k : Nat},
+        Pool.P0278.FamHyp C k →
+          Pool.P0173.StepAtIn (fun {n} M => Pool.P0173.CoinCls M) (instHAdd.hAdd (Real.instMax.max C 0) 6) k
+  [theorem] Pool.P0278.main   axioms: propext, Quot.sound, Classical.choice
+      ∀ {C : Real} {k : Nat}, Pool.P0278.FamHyp C k → Pool.P0001.MinimaxPolylogAchievable
+  CLAIM Pool.P0278.main (upper bound: Õ(√(nT)) regret with polylog(nT) bits, conditional on FamHyp C k): found
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

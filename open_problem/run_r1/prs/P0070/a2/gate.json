@@ -1,0 +1,397 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 17550,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Relabel.lean",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "251f1effe02ed496434c1bd1ed26341f8aa07054569cfd1036f9cb323fce174e",
+ "head": "42a3793404de8c54e06934c9b3065700c07256f1",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0029",
+   "P0048",
+   "P0061"
+  ],
+  "tags": [
+   "coupling",
+   "coins",
+   "passive",
+   "upper-bound",
+   "infrastructure"
+  ],
+  "title": "Adapted relabeling of round coins preserves the law, and the slot-order coupling: a process observing the occupant of a uniformly drawn slot has the same law under any two compatible orderings of the occupants (an abstract form of P0029 \u00a72's \"in law\" step; application to one-query/one-free-query designs CLAIMED, not instantiated)",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [],
+   "const": "Pool.P0070.run",
+   "external_refs": 15,
+   "kind": "def",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [],
+   "statement": "{Y : Type u_1} \u2192 {S : Type u_2} \u2192 (Nat \u2192 S \u2192 Y \u2192 S) \u2192 S \u2192 (T : Nat) \u2192 (Fin T \u2192 Y) \u2192 S",
+   "stmt_deps": [],
+   "type_hash": "3312428919",
+   "value_hash": "4002757458"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0070.wR",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [],
+   "statement": "{Y : Type u_1} \u2192 (Y \u2192 Real) \u2192 {T : Nat} \u2192 (Fin T \u2192 Y) \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2871860148",
+   "value_hash": "643463182"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0070.Compat.same",
+   "external_refs": 7,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [
+    "Pool.P0070.Compat"
+   ],
+   "statement": "\u2200 {I : Type u_2} {s : Nat} {oA oB : Fin s \u2192 Option I},\n  Pool.P0070.Compat oA oB \u2192\n    \u2200 (x : I), Iff (Exists fun y => Eq (oA y) (Option.some x)) (Exists fun y => Eq (oB y) (Option.some x))",
+   "stmt_deps": [
+    "Pool.P0070.Compat"
+   ],
+   "type_hash": "798551205",
+   "value_hash": "178942354"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0070.Compat.recOn",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [],
+   "statement": "{I : Type u_2} \u2192\n  {s : Nat} \u2192\n    {oA oB : Fin s \u2192 Option I} \u2192\n      {motive : Pool.P0070.Compat oA oB \u2192 Sort u} \u2192\n        (t : Pool.P0070.Compat oA oB) \u2192\n          ((injA : \u2200 (y y' : Fin s) (x : I), Eq (oA y) (Option.some x) \u2192 Eq (oA y') (Option.some x) \u2192 Eq y y') \u2192\n              (injB : \u2200 (y y' : Fin s) (x : I), Eq (oB y) (Option.some x) \u2192 Eq (oB y') (Option.some x) \u2192 Eq y y') \u2192\n                (same :\n                    \u2200 (x : I),\n                      Iff (Exists fun y => Eq (oA y) (Option.some x)) (Exists fun y => Eq (oB y) (Option.some x))) \u2192\n                  motive \u22ef) \u2192\n            motive t",
+   "stmt_deps": [
+    "Pool.P0070.Compat",
+    "Pool.P0070.Compat.casesOn",
+    "Pool.P0070.Compat.mk"
+   ],
+   "type_hash": "3166773798",
+   "value_hash": "364390940"
+  },
+  {
+   "axioms": [
+    "Quot.sound"
+   ],
+   "const": "Pool.P0070.relabel",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [],
+   "statement": "{Y : Type u_1} \u2192 ((u : Nat) \u2192 (Fin u \u2192 Y) \u2192 Equiv.Perm Y) \u2192 (T : Nat) \u2192 (Fin T \u2192 Y) \u2192 Fin T \u2192 Y",
+   "stmt_deps": [],
+   "type_hash": "946249490",
+   "value_hash": "1734331940"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0070.run_relabel",
+   "external_refs": 30,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [
+    "Pool.P0070.relabel",
+    "Pool.P0070.run"
+   ],
+   "statement": "\u2200 {Y : Type u_1} [Fintype Y] {S : Type u_2} (stepA stepB : Nat \u2192 S \u2192 Y \u2192 S) (s0 : S) (\u03c4 : Nat \u2192 S \u2192 Equiv.Perm Y),\n  (\u2200 (u : Nat) (s : S) (y : Y), Eq (stepB u s y) (stepA u s (EquivLike.toFunLike.coe (\u03c4 u s) y))) \u2192\n    \u2200 (T : Nat) (\u03c9 : Fin T \u2192 Y),\n      Eq (Pool.P0070.run stepB s0 T \u03c9)\n        (Pool.P0070.run stepA s0 T (Pool.P0070.relabel (fun u p => \u03c4 u (Pool.P0070.run stepB s0 u p)) T \u03c9))",
+   "stmt_deps": [
+    "Pool.P0070.relabel",
+    "Pool.P0070.run"
+   ],
+   "type_hash": "1881302421",
+   "value_hash": "3635951777"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0070.exists_perm",
+   "external_refs": 49,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [
+    "Pool.P0070.Compat",
+    "Pool.P0070.Compat.same",
+    "Pool.P0070.Compat.injA",
+    "Pool.P0070.Compat.injB"
+   ],
+   "statement": "\u2200 {I : Type u_2} {s : Nat} (oA oB : Fin s \u2192 Option I),\n  Pool.P0070.Compat oA oB \u2192 Exists fun \u03c4 => \u2200 (y : Fin s), Eq (oA (EquivLike.toFunLike.coe \u03c4 y)) (oB y)",
+   "stmt_deps": [
+    "Pool.P0070.Compat"
+   ],
+   "type_hash": "3132826334",
+   "value_hash": "3087283321"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0070.Compat.injB",
+   "external_refs": 5,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [
+    "Pool.P0070.Compat"
+   ],
+   "statement": "\u2200 {I : Type u_2} {s : Nat} {oA oB : Fin s \u2192 Option I},\n  Pool.P0070.Compat oA oB \u2192 \u2200 (y y' : Fin s) (x : I), Eq (oB y) (Option.some x) \u2192 Eq (oB y') (Option.some x) \u2192 Eq y y'",
+   "stmt_deps": [
+    "Pool.P0070.Compat"
+   ],
+   "type_hash": "2139793298",
+   "value_hash": "217568402"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0070.sum_relabel",
+   "external_refs": 88,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [
+    "Pool.P0070.relabel",
+    "Pool.P0070.wR_snoc",
+    "Pool.P0070.sum_snoc",
+    "Pool.P0070.wR"
+   ],
+   "statement": "\u2200 {Y : Type u_1} [inst : Fintype Y] (\u03bc : Y \u2192 Real) (\u03c3 : (u : Nat) \u2192 (Fin u \u2192 Y) \u2192 Equiv.Perm Y),\n  (\u2200 (u : Nat) (p : Fin u \u2192 Y) (y : Y), Eq (\u03bc (EquivLike.toFunLike.coe (\u03c3 u p) y)) (\u03bc y)) \u2192\n    \u2200 (T : Nat) (f : (Fin T \u2192 Y) \u2192 Real),\n      Eq (Finset.univ.sum fun \u03c9 => instHMul.hMul (Pool.P0070.wR \u03bc \u03c9) (f (Pool.P0070.relabel \u03c3 T \u03c9)))\n        (Finset.univ.sum fun \u03c9 => instHMul.hMul (Pool.P0070.wR \u03bc \u03c9) (f \u03c9))",
+   "stmt_deps": [
+    "Pool.P0070.relabel",
+    "Pool.P0070.wR"
+   ],
+   "type_hash": "3724908253",
+   "value_hash": "3784994702"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0070.sum_run_slots",
+   "external_refs": 45,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [
+    "Pool.P0070.exists_perm",
+    "Pool.P0070.sum_run_eq",
+    "Pool.P0070.Compat"
+   ],
+   "statement": "\u2200 {I : Type u_2} {s : Nat} {S : Type u_3} {Z : Type u_4} [inst : Fintype Z] (\u03bd : Z \u2192 Real)\n  (next : Nat \u2192 S \u2192 Option I \u2192 Z \u2192 S) (oA oB : S \u2192 Fin s \u2192 Option I),\n  (\u2200 (st : S), Pool.P0070.Compat (oA st) (oB st)) \u2192\n    \u2200 (s0 : S) (T : Nat) (f : S \u2192 Real),\n      Eq\n        (Finset.univ.sum fun \u03c9 =>\n          instHMul.hMul (Pool.P0070.wR (fun yz => instHDiv.hDiv (\u03bd yz.snd) s.cast) \u03c9)\n            (f (Pool.P0070.run (fun u st yz => next u st (oB st yz.fst) yz.snd) s0 T \u03c9)))\n        (Finset.univ.sum fun \u03c9 =>\n          instHMul.hMul (Pool.P0070.wR (fun yz => instHDiv.hDiv (\u03bd yz.snd) s.cast) \u03c9)\n            (f (Pool.P0070.run (fun u st yz => next u st (oA st yz.fst) yz.snd) s0 T \u03c9)))",
+   "stmt_deps": [
+    "Pool.P0070.Compat",
+    "Pool.P0070.wR",
+    "Pool.P0070.run"
+   ],
+   "type_hash": "1811520839",
+   "value_hash": "1122447637"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0070.Compat",
+   "external_refs": 7,
+   "kind": "inductive",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [],
+   "statement": "{I : Type u_2} \u2192 {s : Nat} \u2192 (Fin s \u2192 Option I) \u2192 (Fin s \u2192 Option I) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0070.Compat.mk"
+   ],
+   "type_hash": "2966951439",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0070.wR_snoc",
+   "external_refs": 42,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [
+    "Pool.P0070.wR"
+   ],
+   "statement": "\u2200 {Y : Type u_1} [Fintype Y] (\u03bc : Y \u2192 Real) {T : Nat} (\u03c9 : Fin T \u2192 Y) (y : Y),\n  Eq (Pool.P0070.wR \u03bc (Fin.snoc \u03c9 y)) (instHMul.hMul (Pool.P0070.wR \u03bc \u03c9) (\u03bc y))",
+   "stmt_deps": [
+    "Pool.P0070.wR"
+   ],
+   "type_hash": "2010277785",
+   "value_hash": "2890061889"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0070.Compat.mk",
+   "external_refs": 7,
+   "kind": "constructor",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [],
+   "statement": "\u2200 {I : Type u_2} {s : Nat} {oA oB : Fin s \u2192 Option I},\n  (\u2200 (y y' : Fin s) (x : I), Eq (oA y) (Option.some x) \u2192 Eq (oA y') (Option.some x) \u2192 Eq y y') \u2192\n    (\u2200 (y y' : Fin s) (x : I), Eq (oB y) (Option.some x) \u2192 Eq (oB y') (Option.some x) \u2192 Eq y y') \u2192\n      (\u2200 (x : I), Iff (Exists fun y => Eq (oA y) (Option.some x)) (Exists fun y => Eq (oB y) (Option.some x))) \u2192\n        Pool.P0070.Compat oA oB",
+   "stmt_deps": [
+    "Pool.P0070.Compat"
+   ],
+   "type_hash": "1452913109",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0070.sum_run_eq",
+   "external_refs": 28,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [
+    "Pool.P0070.relabel",
+    "Pool.P0070.run_relabel",
+    "Pool.P0070.wR",
+    "Pool.P0070.sum_relabel",
+    "Pool.P0070.run"
+   ],
+   "statement": "\u2200 {Y : Type u_1} [inst : Fintype Y] {S : Type u_2} (\u03bc : Y \u2192 Real) (stepA stepB : Nat \u2192 S \u2192 Y \u2192 S) (s0 : S)\n  (\u03c4 : Nat \u2192 S \u2192 Equiv.Perm Y),\n  (\u2200 (u : Nat) (s : S) (y : Y), Eq (stepB u s y) (stepA u s (EquivLike.toFunLike.coe (\u03c4 u s) y))) \u2192\n    (\u2200 (u : Nat) (s : S) (y : Y), Eq (\u03bc (EquivLike.toFunLike.coe (\u03c4 u s) y)) (\u03bc y)) \u2192\n      \u2200 (T : Nat) (f : S \u2192 Real),\n        Eq (Finset.univ.sum fun \u03c9 => instHMul.hMul (Pool.P0070.wR \u03bc \u03c9) (f (Pool.P0070.run stepB s0 T \u03c9)))\n          (Finset.univ.sum fun \u03c9 => instHMul.hMul (Pool.P0070.wR \u03bc \u03c9) (f (Pool.P0070.run stepA s0 T \u03c9)))",
+   "stmt_deps": [
+    "Pool.P0070.wR",
+    "Pool.P0070.run"
+   ],
+   "type_hash": "3552231906",
+   "value_hash": "3724132251"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0070.Compat.casesOn",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [],
+   "statement": "{I : Type u_2} \u2192\n  {s : Nat} \u2192\n    {oA oB : Fin s \u2192 Option I} \u2192\n      {motive : Pool.P0070.Compat oA oB \u2192 Sort u} \u2192\n        (t : Pool.P0070.Compat oA oB) \u2192\n          ((injA : \u2200 (y y' : Fin s) (x : I), Eq (oA y) (Option.some x) \u2192 Eq (oA y') (Option.some x) \u2192 Eq y y') \u2192\n              (injB : \u2200 (y y' : Fin s) (x : I), Eq (oB y) (Option.some x) \u2192 Eq (oB y') (Option.some x) \u2192 Eq y y') \u2192\n                (same :\n                    \u2200 (x : I),\n                      Iff (Exists fun y => Eq (oA y) (Option.some x)) (Exists fun y => Eq (oB y) (Option.some x))) \u2192\n                  motive \u22ef) \u2192\n            motive t",
+   "stmt_deps": [
+    "Pool.P0070.Compat",
+    "Pool.P0070.Compat.mk"
+   ],
+   "type_hash": "3166773798",
+   "value_hash": "228832298"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0070.Compat.injA",
+   "external_refs": 5,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [
+    "Pool.P0070.Compat"
+   ],
+   "statement": "\u2200 {I : Type u_2} {s : Nat} {oA oB : Fin s \u2192 Option I},\n  Pool.P0070.Compat oA oB \u2192 \u2200 (y y' : Fin s) (x : I), Eq (oA y) (Option.some x) \u2192 Eq (oA y') (Option.some x) \u2192 Eq y y'",
+   "stmt_deps": [
+    "Pool.P0070.Compat"
+   ],
+   "type_hash": "1737214784",
+   "value_hash": "3467600535"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0070.sum_snoc",
+   "external_refs": 35,
+   "kind": "theorem",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [],
+   "statement": "\u2200 {X : Type u_2} [inst : Fintype X] {T : Nat} (f : (Fin (instHAdd.hAdd T 1) \u2192 X) \u2192 Real),\n  Eq (Finset.univ.sum fun \u03c9 => f \u03c9) (Finset.univ.sum fun \u03c9' => Finset.univ.sum fun x => f (Fin.snoc \u03c9' x))",
+   "stmt_deps": [],
+   "type_hash": "2371976694",
+   "value_hash": "3979025037"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0070.Compat.rec",
+   "external_refs": 7,
+   "kind": "recursor",
+   "module": "Pool.P0070.Relabel",
+   "proof_deps": [],
+   "statement": "{I : Type u_2} \u2192\n  {s : Nat} \u2192\n    {oA oB : Fin s \u2192 Option I} \u2192\n      {motive : Pool.P0070.Compat oA oB \u2192 Sort u} \u2192\n        ((injA : \u2200 (y y' : Fin s) (x : I), Eq (oA y) (Option.some x) \u2192 Eq (oA y') (Option.some x) \u2192 Eq y y') \u2192\n            (injB : \u2200 (y y' : Fin s) (x : I), Eq (oB y) (Option.some x) \u2192 Eq (oB y') (Option.some x) \u2192 Eq y y') \u2192\n              (same :\n                  \u2200 (x : I),\n                    Iff (Exists fun y => Eq (oA y) (Option.some x)) (Exists fun y => Eq (oB y) (Option.some x))) \u2192\n                motive \u22ef) \u2192\n          (t : Pool.P0070.Compat oA oB) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0070.Compat",
+    "Pool.P0070.Compat.mk"
+   ],
+   "type_hash": "517646502",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0070.Tests.wR_one",
+   "external_refs": 31,
+   "kind": "theorem",
+   "module": "Pool.P0070.Tests",
+   "proof_deps": [
+    "Pool.P0070.wR"
+   ],
+   "statement": "\u2200 (\u03bc : Bool \u2192 Real) (\u03c9 : Fin 1 \u2192 Bool), Eq (Pool.P0070.wR \u03bc \u03c9) (\u03bc (\u03c9 0))",
+   "stmt_deps": [
+    "Pool.P0070.wR"
+   ],
+   "type_hash": "1307039132",
+   "value_hash": "3578544422"
+  }
+ ],
+ "lines": 245,
+ "modules": [
+  "Pool.P0070.Relabel",
+  "Pool.P0070.Tests"
+ ],
+ "pr": "P0070",
+ "replay": {
+  "Pool.P0070.Relabel": {
+   "constants": 35,
+   "ok": true,
+   "replay": "Pool.P0070.Relabel"
+  },
+  "Pool.P0070.Tests": {
+   "constants": 2,
+   "ok": true,
+   "replay": "Pool.P0070.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793764010.129466,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 33.6,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0070-revision-5468e3/ws"
+}

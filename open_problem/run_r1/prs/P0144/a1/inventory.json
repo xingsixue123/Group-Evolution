@@ -1,0 +1,608 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.card_le_two_rpow",
+  "external_refs": 83,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.memBits",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) {b : Real},\n  Real.instLE.le M.memBits b \u2192 Real.instLE.le (Fintype.card M.State).cast (instHPow.hPow 2 b)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.memBits",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "2461487075",
+  "value_hash": "1361948896"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.SubBaseRate",
+  "external_refs": 43,
+  "kind": "def",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [],
+  "statement": "Prop",
+  "stmt_deps": [
+   "Pool.P0055.Sub",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.IsHomogeneous",
+   "Pool.P0001.Machine.memBits",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret"
+  ],
+  "type_hash": "3944470172",
+  "value_hash": "3559322780"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.rate",
+  "external_refs": 26,
+  "kind": "def",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [],
+  "statement": "Real \u2192 Real \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "2687296866",
+  "value_hash": "1510014249"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.anyM_regret_le",
+  "external_refs": 351,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0069.start",
+   "Pool.P0069.regret_chain_le",
+   "Pool.P0001.Machine",
+   "Pool.P0069.chain",
+   "Pool.P0144.regret_zero_seq",
+   "Pool.P0144.regret_prefix_le",
+   "Pool.P0001.Family",
+   "Pool.P0001.Machine.withClock",
+   "Pool.P0144.epM",
+   "Pool.P0144.rate",
+   "Pool.P0001.LossSeq",
+   "Pool.P0144.rate_nonneg",
+   "Pool.P0069.start_pow",
+   "Pool.P0001.regret",
+   "Pool.P0001.RegretBound",
+   "Pool.P0144.rate_mono",
+   "Pool.P0001.regret_le",
+   "Pool.P0144.anyM",
+   "Pool.P0069.regret_withClock_of_le"
+  ],
+  "statement": "\u2200 (F : Pool.P0001.Family) (C' : Real) (k' : Nat),\n  (Pool.P0001.RegretBound F fun n T =>\n      instHMul.hMul (instHMul.hMul C' (Pool.P0144.rate n.cast T.cast))\n        (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k')) \u2192\n    \u2200 (n T : Nat) (hn : instLENat.le 1 n),\n      instLENat.le n T \u2192\n        \u2200 (\u2113 : Pool.P0001.LossSeq n) (m : Nat),\n          instLENat.le m T \u2192\n            Real.instLE.le (Pool.P0001.regret (Pool.P0144.anyM F n T hn) \u2113 m)\n              (instHMul.hMul (instHAdd.hAdd (Nat.log 2 T).cast 1)\n                (instHAdd.hAdd\n                  (instHMul.hMul (instHMul.hMul (Real.instMax.max C' 0) (Pool.P0144.rate n.cast m.cast))\n                    (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k'))\n                  n.cast))",
+  "stmt_deps": [
+   "Pool.P0001.Family",
+   "Pool.P0144.rate",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret",
+   "Pool.P0001.RegretBound",
+   "Pool.P0144.anyM"
+  ],
+  "type_hash": "2362054674",
+  "value_hash": "4267779449"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.regret_padZ",
+  "external_refs": 111,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0144.padZ",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0144.cumLoss_padZ",
+   "Pool.P0001.regret",
+   "Pool.P0001.bestLoss",
+   "Pool.P0144.expLoss_padZ"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) {m H : Nat},\n  instLENat.le m H \u2192 Eq (Pool.P0001.regret M \u2113 m) (Pool.P0001.regret M (Pool.P0144.padZ \u2113 m) H)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0144.padZ",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret"
+  ],
+  "type_hash": "3006784390",
+  "value_hash": "3980479971"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.rate_mono",
+  "external_refs": 203,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0144.rate"
+  ],
+  "statement": "\u2200 {n a b : Real},\n  Real.instLE.le 0 n \u2192\n    Real.instLE.le 0 a \u2192 Real.instLE.le a b \u2192 Real.instLE.le (Pool.P0144.rate n a) (Pool.P0144.rate n b)",
+  "stmt_deps": [
+   "Pool.P0144.rate"
+  ],
+  "type_hash": "1037710917",
+  "value_hash": "1229889696"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.anyM.congr_simp",
+  "external_refs": 8,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Family",
+   "Pool.P0144.anyM"
+  ],
+  "statement": "\u2200 (F F_1 : Pool.P0001.Family),\n  Eq F F_1 \u2192\n    \u2200 (n T T_1 : Nat),\n      Eq T T_1 \u2192 \u2200 (hn : instLENat.le 1 n), Eq (Pool.P0144.anyM F n T hn) (Pool.P0144.anyM F_1 n T_1 hn)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Family",
+   "Pool.P0144.anyM"
+  ],
+  "type_hash": "3057239549",
+  "value_hash": "848896601"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.regret_zero_seq",
+  "external_refs": 71,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0001.regret",
+   "Pool.P0001.bestLoss"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (T : Nat), Eq (Pool.P0001.regret M (fun x x_1 => Bool.false) T) 0",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.regret"
+  ],
+  "type_hash": "2755752757",
+  "value_hash": "989437970"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.anyM",
+  "external_refs": 11,
+  "kind": "def",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [],
+  "statement": "Pool.P0001.Family \u2192 (n : Nat) \u2192 Nat \u2192 instLENat.le 1 n \u2192 Pool.P0001.Machine n",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0069.chain",
+   "Pool.P0001.Family",
+   "Pool.P0001.Machine.withClock",
+   "Pool.P0144.epM"
+  ],
+  "type_hash": "3815169586",
+  "value_hash": "2140305634"
+ },
+ {
+  "axioms": [],
+  "const": "Pool.P0144.padZ",
+  "external_refs": 8,
+  "kind": "def",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 Pool.P0001.LossSeq n",
+  "stmt_deps": [
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "1212253179",
+  "value_hash": "2221770169"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.cumLoss_padZ",
+  "external_refs": 121,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0144.padZ",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq"
+  ],
+  "statement": "\u2200 {n : Nat} (\u2113 : Pool.P0001.LossSeq n) {m H : Nat},\n  instLENat.le m H \u2192 \u2200 (i : Fin n), Eq (Pool.P0001.cumLoss (Pool.P0144.padZ \u2113 m) H i) (Pool.P0001.cumLoss \u2113 m i)",
+  "stmt_deps": [
+   "Pool.P0144.padZ",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "2257167929",
+  "value_hash": "1777293651"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.epM",
+  "external_refs": 12,
+  "kind": "def",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [],
+  "statement": "Pool.P0001.Family \u2192 (n : Nat) \u2192 instLENat.le 1 n \u2192 Nat \u2192 Pool.P0001.Machine n",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Family"
+  ],
+  "type_hash": "3261625393",
+  "value_hash": "487314167"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.anyM_memBits_le",
+  "external_refs": 329,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0069.card_chain",
+   "Pool.P0001.Machine.memBits_withClock",
+   "Pool.P0001.Machine",
+   "Pool.P0069.chain",
+   "Pool.P0144.card_le_two_rpow",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Family",
+   "Pool.P0001.Machine.withClock",
+   "Pool.P0001.Machine.memBits",
+   "Pool.P0144.epM",
+   "Pool.P0001.MemoryBound",
+   "Pool.P0144.anyM",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 (F : Pool.P0001.Family) (C : Real) (k : Nat),\n  Pool.P0001.MemoryBound F C k \u2192\n    \u2200 (n T : Nat) (hn : instLENat.le 1 n),\n      instLENat.le n T \u2192\n        Real.instLE.le (Pool.P0144.anyM F n T hn).memBits\n          (instHAdd.hAdd\n            (instHAdd.hAdd (Real.logb 2 (instHAdd.hAdd (Nat.log 2 T).cast 1))\n              (instHMul.hMul (Real.instMax.max C 0) (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k)))\n            (Real.logb 2 (instHAdd.hAdd T.cast 1)))",
+  "stmt_deps": [
+   "Pool.P0001.Family",
+   "Pool.P0001.Machine.memBits",
+   "Pool.P0001.MemoryBound",
+   "Pool.P0144.anyM"
+  ],
+  "type_hash": "425498351",
+  "value_hash": "299084958"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.subBaseRate",
+  "external_refs": 353,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0144.anyM_isHomogeneous",
+   "Pool.P0055.Sub",
+   "Pool.P0001.Machine",
+   "Pool.P0144.logb_succ_le",
+   "Pool.P0001.Family",
+   "Pool.P0001.Machine.IsHomogeneous",
+   "Pool.P0001.Machine.memBits",
+   "Pool.P0144.sub_anyM_regret_le",
+   "Pool.P0144.anyM_memBits_le",
+   "Pool.P0144.rate",
+   "Pool.P0001.LossSeq",
+   "Pool.P0144.rate_nonneg",
+   "Pool.P0121.SingleQueryRate",
+   "Pool.P0121.TClaim.singleQueryRate",
+   "Pool.P0144.anyM_regret_le",
+   "Pool.P0001.MemoryBound",
+   "Pool.P0144.natLog_add_one_le",
+   "Pool.P0001.regret",
+   "Pool.P0001.RegretBound",
+   "Pool.P0144.SubBaseRate",
+   "Pool.P0144.anyM"
+  ],
+  "statement": "Pool.P0144.SubBaseRate",
+  "stmt_deps": [
+   "Pool.P0144.SubBaseRate"
+  ],
+  "type_hash": "3893026285",
+  "value_hash": "3248980078"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.anyM_isHomogeneous",
+  "external_refs": 11,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0001.Machine.withClock_isHomogeneous",
+   "Pool.P0069.chain",
+   "Pool.P0001.Family",
+   "Pool.P0144.epM"
+  ],
+  "statement": "\u2200 (F : Pool.P0001.Family) (n T : Nat) (hn : instLENat.le 1 n), (Pool.P0144.anyM F n T hn).IsHomogeneous",
+  "stmt_deps": [
+   "Pool.P0001.Family",
+   "Pool.P0001.Machine.IsHomogeneous",
+   "Pool.P0144.anyM"
+  ],
+  "type_hash": "174745967",
+  "value_hash": "4232562261"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.rate_nonneg",
+  "external_refs": 46,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0144.rate"
+  ],
+  "statement": "\u2200 {n m : Real}, Real.instLE.le 0 n \u2192 Real.instLE.le 0 m \u2192 Real.instLE.le 0 (Pool.P0144.rate n m)",
+  "stmt_deps": [
+   "Pool.P0144.rate"
+  ],
+  "type_hash": "2127401658",
+  "value_hash": "4109690222"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.epM.congr_simp",
+  "external_refs": 8,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Family",
+   "Pool.P0144.epM"
+  ],
+  "statement": "\u2200 (F F_1 : Pool.P0001.Family),\n  Eq F F_1 \u2192\n    \u2200 (n : Nat) (hn : instLENat.le 1 n) (j j_1 : Nat),\n      Eq j j_1 \u2192 Eq (Pool.P0144.epM F n hn j) (Pool.P0144.epM F_1 n hn j_1)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Family",
+   "Pool.P0144.epM"
+  ],
+  "type_hash": "1573305404",
+  "value_hash": "1367206738"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.natLog_add_one_le",
+  "external_refs": 176,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0144.logb_two_le"
+  ],
+  "statement": "\u2200 (n T : Nat),\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192\n      Real.instLE.le (instHAdd.hAdd (Nat.log 2 T).cast 1)\n        (instHMul.hMul 2 (instHAdd.hAdd (Real.log (instHMul.hMul n.cast T.cast)) 1))",
+  "stmt_deps": [],
+  "type_hash": "140158384",
+  "value_hash": "2909913177"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.rate_concave",
+  "external_refs": 121,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0144.rate"
+  ],
+  "statement": "\u2200 {n : Real}, Real.instLE.le 0 n \u2192 ConcaveOn Real (Set.Ici 0) (Pool.P0144.rate n)",
+  "stmt_deps": [
+   "Pool.P0144.rate"
+  ],
+  "type_hash": "295037670",
+  "value_hash": "682248686"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.logb_succ_le",
+  "external_refs": 167,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0144.logb_two_le"
+  ],
+  "statement": "\u2200 (n T : Nat),\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192\n      Real.instLE.le (Real.logb 2 (instHAdd.hAdd T.cast 1))\n        (instHMul.hMul 2 (instHAdd.hAdd (Real.log (instHMul.hMul n.cast T.cast)) 1))",
+  "stmt_deps": [],
+  "type_hash": "2264177196",
+  "value_hash": "3415102553"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.expLoss_padZ",
+  "external_refs": 134,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0055.stateDist_congr",
+   "Pool.P0001.Machine.armDist",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0144.padZ",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (m t : Nat),\n  Eq (M.expLoss (Pool.P0144.padZ \u2113 m) t) (ite (instLTNat.lt t m) (M.expLoss \u2113 t) 0)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0144.padZ",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.expLoss"
+  ],
+  "type_hash": "3023571174",
+  "value_hash": "2003831302"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.sub_anyM_regret_le",
+  "external_refs": 305,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0144.anyM_isHomogeneous",
+   "Pool.P0055.Sub",
+   "Pool.P0055.wt",
+   "Pool.P0055.sum_wt_cnt",
+   "Pool.P0055.regret_Sub_le",
+   "Pool.P0055.ext",
+   "Pool.P0144.rate_concave",
+   "Pool.P0001.Family",
+   "Pool.P0055.cnt",
+   "Pool.P0144.rate",
+   "Pool.P0001.LossSeq",
+   "Pool.P0144.anyM_regret_le",
+   "Pool.P0001.regret",
+   "Pool.P0055.sum_wt",
+   "Pool.P0001.RegretBound",
+   "Pool.P0055.wt_nonneg",
+   "Pool.P0144.anyM"
+  ],
+  "statement": "\u2200 (F : Pool.P0001.Family) (C' : Real) (k' : Nat),\n  (Pool.P0001.RegretBound F fun n T =>\n      instHMul.hMul (instHMul.hMul C' (Pool.P0144.rate n.cast T.cast))\n        (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k')) \u2192\n    \u2200 (n T : Nat) (hn : instLENat.le 1 n),\n      instLENat.le n T \u2192\n        \u2200 {\u03b3 : Real} (h\u03b3 : Real.instLT.lt 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (\u2113 : Pool.P0001.LossSeq n),\n          Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub (Pool.P0144.anyM F n T hn) \u03b3 \u22ef h1) \u2113 T)\n            (instHMul.hMul (instHDiv.hDiv 1 \u03b3)\n              (instHMul.hMul (instHAdd.hAdd (Nat.log 2 T).cast 1)\n                (instHAdd.hAdd\n                  (instHMul.hMul\n                    (instHMul.hMul (Real.instMax.max C' 0) (Pool.P0144.rate n.cast (instHMul.hMul \u03b3 T.cast)))\n                    (instHPow.hPow (Real.log (instHMul.hMul n.cast T.cast)) k'))\n                  n.cast)))",
+  "stmt_deps": [
+   "Pool.P0055.Sub",
+   "Pool.P0001.Family",
+   "Pool.P0144.rate",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret",
+   "Pool.P0001.RegretBound",
+   "Pool.P0144.anyM"
+  ],
+  "type_hash": "3362983165",
+  "value_hash": "829437396"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.regret_prefix_le",
+  "external_refs": 9,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0144.padZ",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret",
+   "Pool.P0144.regret_padZ"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) {H : Nat} {b : Real},\n  (\u2200 (\u2113 : Pool.P0001.LossSeq n), Real.instLE.le (Pool.P0001.regret M \u2113 H) b) \u2192\n    \u2200 (\u2113 : Pool.P0001.LossSeq n) {m : Nat}, instLENat.le m H \u2192 Real.instLE.le (Pool.P0001.regret M \u2113 m) b",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.regret"
+  ],
+  "type_hash": "1130651103",
+  "value_hash": "2137086770"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0144.logb_two_le",
+  "external_refs": 251,
+  "kind": "theorem",
+  "module": "Pool.P0144.AnyBase",
+  "proof_deps": [],
+  "statement": "\u2200 (n T : Nat),\n  instLENat.le 1 n \u2192\n    instLENat.le n T \u2192 Real.instLE.le (Real.logb 2 T.cast) (instHMul.hMul 2 (Real.log (instHMul.hMul n.cast T.cast)))",
+  "stmt_deps": [],
+  "type_hash": "2046824273",
+  "value_hash": "1323494288"
+ }
+]

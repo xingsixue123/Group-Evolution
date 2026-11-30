@@ -1,0 +1,180 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 15127,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "CreditSqrt.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "ad6e92ce5d12f28b85b5211261d20987c51cb5e04c8fb90886be64c887bf00fe",
+ "head": "8e48a0aa80838677f460853332311011d65b2400",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0154",
+   "P0150"
+  ],
+  "tags": [
+   "upper-bound",
+   "probes",
+   "rates",
+   "accounting"
+  ],
+  "title": "Credit lemma with \u221a-width interval guarantees and grouping by destination thread (P0150's N4, deterministic part, kernel-checked): if ALG is within \u03c1\u2080 + V[a,b) + c\u00b7\u221a(b\u2212a) of BASE on every interval in [0,T), rate jumps \u0394 \u2264 x_j with lead windows of multiplicity \u2264 S per destination thread j cost \u2264 (S\u00b7\u03a3_j x_j)\u00b7F[0,T) (= Reg_BASE \u2212 Reg_ALG when f = b \u2212 a, unformalized use) + \u03a3_j x_j\u00b7(S\u00b7\u03c1\u2080\u00b7(2N_j+1) + S\u00b7V[0,T) + S\u00b7c\u00b7\u221aT\u00b7\u221a(2N_j+1) + \u03a3 r\u207a); extends P0154 (affine case only); no process, no probability",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0162.isum_add_const",
+   "external_refs": 114,
+   "kind": "theorem",
+   "module": "Pool.P0162.CreditSqrt",
+   "proof_deps": [
+    "Pool.P0154.isum"
+   ],
+   "statement": "\u2200 (v : Nat \u2192 Real) (\u03ba : Real) (a b : Nat),\n  instLENat.le a b \u2192\n    Eq (Pool.P0154.isum (fun u => instHAdd.hAdd (v u) \u03ba) a b)\n      (instHAdd.hAdd (Pool.P0154.isum v a b) (instHMul.hMul \u03ba (instHSub.hSub b.cast a.cast)))",
+   "stmt_deps": [
+    "Pool.P0154.isum"
+   ],
+   "type_hash": "3151472669",
+   "value_hash": "1301704345"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0162.jump_cost_threads",
+   "external_refs": 109,
+   "kind": "theorem",
+   "module": "Pool.P0162.CreditSqrt",
+   "proof_deps": [
+    "Pool.P0162.jump_cost_sqrt",
+    "Pool.P0154.mult",
+    "Pool.P0154.isum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (s e : \u03b9 \u2192 Nat) {\u03ba : Type u_2} (\u0398 : Finset \u03ba) (Wj : \u03ba \u2192 Finset \u03b9) (f v : Nat \u2192 Real) (\u03c1\u2080 S c : Real)\n  (xj : \u03ba \u2192 Real) (T : Nat),\n  instLENat.le 1 T \u2192\n    (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192\n      Real.instLE.le 0 \u03c1\u2080 \u2192\n        Real.instLE.le 0 c \u2192\n          Real.instLE.le 0 S \u2192\n            (\u2200 (a b : Nat),\n                instLENat.le a b \u2192\n                  instLENat.le b T \u2192\n                    Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b))\n                      (instHAdd.hAdd (instHAdd.hAdd \u03c1\u2080 (Pool.P0154.isum v a b))\n                        (instHMul.hMul c (instHSub.hSub b.cast a.cast).sqrt))) \u2192\n              (\u2200 (j : \u03ba),\n                  SetLike.instMembership.mem \u0398 j \u2192\n                    \u2200 (i : \u03b9), SetLike.instMembership.mem (Wj j) i \u2192 instLENat.le (e i) T) \u2192\n                (\u2200 (j : \u03ba),\n                    SetLike.instMembership.mem \u0398 j \u2192\n                      \u2200 (u : Nat), Real.instLE.le (Pool.P0154.mult (Wj j) s e u).cast S) \u2192\n                  (\u2200 (j : \u03ba), SetLike.instMembership.mem \u0398 j \u2192 Real.instLE.le 0 (xj j)) \u2192\n                    \u2200 (\u0394 lead r : \u03b9 \u2192 Real),\n                      (\u2200 (j : \u03ba),\n                          SetLike.instMembership.mem \u0398 j \u2192\n                            \u2200 (i : \u03b9),\n                              SetLike.instMembership.mem (Wj j) i \u2192\n                                And (Real.instLE.le 0 (\u0394 i)) (Real.instLE.le (\u0394 i) (xj j))) \u2192\n                        (\u2200 (j : \u03ba),\n                            SetLike.instMembership.mem \u0398 j \u2192\n                              \u2200 (i : \u03b9),\n                                SetLike.instMembership.mem (Wj j) i \u2192\n                                  Real.instLE.le (lead i) (instHAdd.hAdd (Pool.P0154.isum f (s i) (e i)) (r i))) \u2192\n                          Real.instLE.le\n                            (\u0398.sum fun j => (Wj j).sum fun i => instHMul.hMul (\u0394 i) (Real.instMax.max 0 (lead i)))\n                            (instHAdd.hAdd\n                              (instHMul.hMul (instHMul.hMul S (\u0398.sum fun j => xj j)) (Pool.P0154.isum f 0 T))\n                              (\u0398.sum fun j =>\n                                instHMul.hMul (xj j)\n                                  (instHAdd.hAdd\n                                    (instHAdd.hAdd\n                                      (instHAdd.hAdd\n                                        (instHMul.hMul (instHMul.hMul S \u03c1\u2080)\n                                          (instHAdd.hAdd (instHMul.hMul 2 (Wj j).card.cast) 1))\n                                        (instHMul.hMul S (Pool.P0154.isum v 0 T)))\n                                      (instHMul.hMul (instHMul.hMul S c)\n                                        (instHMul.hMul T.cast.sqrt\n                                          (instHAdd.hAdd (instHMul.hMul 2 (Wj j).card.cast) 1).sqrt)))\n                                    ((Wj j).sum fun i => Real.instMax.max 0 (r i)))))",
+   "stmt_deps": [
+    "Pool.P0154.mult",
+    "Pool.P0154.isum"
+   ],
+   "type_hash": "1813278102",
+   "value_hash": "504079723"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0162.sqrt_le_amgm",
+   "external_refs": 280,
+   "kind": "theorem",
+   "module": "Pool.P0162.CreditSqrt",
+   "proof_deps": [],
+   "statement": "\u2200 (c lam : Real),\n  Real.instLE.le 0 c \u2192\n    Real.instLT.lt 0 lam \u2192\n      \u2200 (\u2113 : Real),\n        Real.instLE.le 0 \u2113 \u2192\n          Real.instLE.le (instHMul.hMul c \u2113.sqrt)\n            (instHAdd.hAdd (instHMul.hMul c lam) (instHMul.hMul (instHDiv.hDiv c (instHMul.hMul 4 lam)) \u2113))",
+   "stmt_deps": [],
+   "type_hash": "2932871294",
+   "value_hash": "4042170357"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0162.windows_sqrt",
+   "external_refs": 317,
+   "kind": "theorem",
+   "module": "Pool.P0162.CreditSqrt",
+   "proof_deps": [
+    "Pool.P0154.mult",
+    "Pool.P0154.isum",
+    "Pool.P0162.windows_sqrt_lam"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (W : Finset \u03b9) (s e : \u03b9 \u2192 Nat) (f v : Nat \u2192 Real) (\u03c1\u2080 S c : Real) (T : Nat),\n  instLENat.le 1 T \u2192\n    (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192\n      Real.instLE.le 0 \u03c1\u2080 \u2192\n        Real.instLE.le 0 c \u2192\n          Real.instLE.le 0 S \u2192\n            (\u2200 (a b : Nat),\n                instLENat.le a b \u2192\n                  instLENat.le b T \u2192\n                    Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b))\n                      (instHAdd.hAdd (instHAdd.hAdd \u03c1\u2080 (Pool.P0154.isum v a b))\n                        (instHMul.hMul c (instHSub.hSub b.cast a.cast).sqrt))) \u2192\n              (\u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLENat.le (e i) T) \u2192\n                (\u2200 (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) \u2192\n                  Real.instLE.le (W.sum fun i => Pool.P0154.isum f (s i) (e i))\n                    (instHAdd.hAdd\n                      (instHAdd.hAdd\n                        (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))\n                          (instHMul.hMul (instHMul.hMul S \u03c1\u2080) (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))\n                        (instHMul.hMul S (Pool.P0154.isum v 0 T)))\n                      (instHMul.hMul (instHMul.hMul S c)\n                        (instHMul.hMul T.cast.sqrt (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1).sqrt)))",
+   "stmt_deps": [
+    "Pool.P0154.mult",
+    "Pool.P0154.isum"
+   ],
+   "type_hash": "373718156",
+   "value_hash": "2707648683"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0162.jump_cost_sqrt",
+   "external_refs": 213,
+   "kind": "theorem",
+   "module": "Pool.P0162.CreditSqrt",
+   "proof_deps": [
+    "Pool.P0162.windows_sqrt",
+    "Pool.P0154.mult",
+    "Pool.P0154.isum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (W : Finset \u03b9) (s e : \u03b9 \u2192 Nat) (f v : Nat \u2192 Real) (\u03c1\u2080 S c xbar : Real) (T : Nat),\n  instLENat.le 1 T \u2192\n    (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192\n      Real.instLE.le 0 \u03c1\u2080 \u2192\n        Real.instLE.le 0 c \u2192\n          Real.instLE.le 0 S \u2192\n            (\u2200 (a b : Nat),\n                instLENat.le a b \u2192\n                  instLENat.le b T \u2192\n                    Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b))\n                      (instHAdd.hAdd (instHAdd.hAdd \u03c1\u2080 (Pool.P0154.isum v a b))\n                        (instHMul.hMul c (instHSub.hSub b.cast a.cast).sqrt))) \u2192\n              (\u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLENat.le (e i) T) \u2192\n                (\u2200 (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) \u2192\n                  Real.instLE.le 0 xbar \u2192\n                    \u2200 (\u0394 lead r : \u03b9 \u2192 Real),\n                      (\u2200 (i : \u03b9),\n                          SetLike.instMembership.mem W i \u2192 And (Real.instLE.le 0 (\u0394 i)) (Real.instLE.le (\u0394 i) xbar)) \u2192\n                        (\u2200 (i : \u03b9),\n                            SetLike.instMembership.mem W i \u2192\n                              Real.instLE.le (lead i) (instHAdd.hAdd (Pool.P0154.isum f (s i) (e i)) (r i))) \u2192\n                          Real.instLE.le (W.sum fun i => instHMul.hMul (\u0394 i) (Real.instMax.max 0 (lead i)))\n                            (instHMul.hMul xbar\n                              (instHAdd.hAdd\n                                (instHAdd.hAdd\n                                  (instHAdd.hAdd\n                                    (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))\n                                      (instHMul.hMul (instHMul.hMul S \u03c1\u2080)\n                                        (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))\n                                    (instHMul.hMul S (Pool.P0154.isum v 0 T)))\n                                  (instHMul.hMul (instHMul.hMul S c)\n                                    (instHMul.hMul T.cast.sqrt (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1).sqrt)))\n                                (W.sum fun i => Real.instMax.max 0 (r i))))",
+   "stmt_deps": [
+    "Pool.P0154.mult",
+    "Pool.P0154.isum"
+   ],
+   "type_hash": "1193213867",
+   "value_hash": "493950593"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0162.windows_sqrt_lam",
+   "external_refs": 233,
+   "kind": "theorem",
+   "module": "Pool.P0162.CreditSqrt",
+   "proof_deps": [
+    "Pool.P0154.windows",
+    "Pool.P0162.isum_add_const",
+    "Pool.P0162.sqrt_le_amgm",
+    "Pool.P0154.mult",
+    "Pool.P0154.isum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} (W : Finset \u03b9) (s e : \u03b9 \u2192 Nat) (f v : Nat \u2192 Real) (\u03c1\u2080 S c lam : Real) (T : Nat),\n  (\u2200 (u : Nat), Real.instLE.le 0 (v u)) \u2192\n    Real.instLE.le 0 \u03c1\u2080 \u2192\n      Real.instLE.le 0 c \u2192\n        Real.instLT.lt 0 lam \u2192\n          (\u2200 (a b : Nat),\n              instLENat.le a b \u2192\n                instLENat.le b T \u2192\n                  Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b))\n                    (instHAdd.hAdd (instHAdd.hAdd \u03c1\u2080 (Pool.P0154.isum v a b))\n                      (instHMul.hMul c (instHSub.hSub b.cast a.cast).sqrt))) \u2192\n            (\u2200 (i : \u03b9), SetLike.instMembership.mem W i \u2192 instLENat.le (e i) T) \u2192\n              (\u2200 (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) \u2192\n                Real.instLE.le (W.sum fun i => Pool.P0154.isum f (s i) (e i))\n                  (instHAdd.hAdd\n                    (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))\n                      (instHMul.hMul (instHMul.hMul S (instHAdd.hAdd \u03c1\u2080 (instHMul.hMul c lam)))\n                        (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))\n                    (instHMul.hMul S\n                      (instHAdd.hAdd (Pool.P0154.isum v 0 T)\n                        (instHMul.hMul (instHDiv.hDiv c (instHMul.hMul 4 lam)) T.cast))))",
+   "stmt_deps": [
+    "Pool.P0154.mult",
+    "Pool.P0154.isum"
+   ],
+   "type_hash": "874318132",
+   "value_hash": "41277049"
+  }
+ ],
+ "lines": 204,
+ "modules": [
+  "Pool.P0162.CreditSqrt"
+ ],
+ "pr": "P0162",
+ "replay": {
+  "Pool.P0162.CreditSqrt": {
+   "constants": 13,
+   "ok": true,
+   "replay": "Pool.P0162.CreditSqrt"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793779568.9163759,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 29.4,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0162-revision-385b73/ws"
+}

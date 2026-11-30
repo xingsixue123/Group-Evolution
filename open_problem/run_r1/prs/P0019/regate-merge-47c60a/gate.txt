@@ -1,0 +1,91 @@
+=== Gate report for P0019 (pool HEAD 1ff37c5e82; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, SleepingHedge.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (16; statements printed without notations; axioms walked):
+  [def] Pool.P0019.sw   axioms: propext, Classical.choice, Quot.sound
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → Real → (Nat → ι → Bool) → (Nat → ι → Real) → Nat → ι → Real
+  [theorem] Pool.P0019.sum_sw   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (t : Nat), Eq (Finset.univ.sum fun j => Pool.P0019.sw q η aw c t j) (Finset.univ.sum fun j => q j)
+  [theorem] Pool.P0019.sw_eq_weight_of_always_awake   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          (∀ (t : Nat) (i : ι), Eq (aw t i) Bool.true) →
+            ∀ (t : Nat) (i : ι),
+              Eq (Pool.P0019.sw q η aw c t i)
+                (instHMul.hMul (Pool.P0009.weight q η c t i)
+                  (instHDiv.hDiv (Finset.univ.sum fun j => q j) (Finset.univ.sum fun j => Pool.P0009.weight q η c t j)))
+  [theorem] Pool.P0019.sum_sw_succ   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (t : Nat),
+            Eq (Finset.univ.sum fun j => Pool.P0019.sw q η aw c (instHAdd.hAdd t 1) j)
+              (Finset.univ.sum fun j => Pool.P0019.sw q η aw c t j)
+  [theorem] Pool.P0019.log_sw_succ_ge   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            (∀ (t : Nat) (i : ι), Real.instLE.le 0 (c t i)) →
+              ∀ (t : Nat) (i : ι),
+                Eq (aw t i) Bool.true →
+                  Real.instLE.le
+                    (instHSub.hSub
+                      (instHSub.hSub
+                        (instHAdd.hAdd (Real.log (Pool.P0019.sw q η aw c t i))
+                          (instHMul.hMul η (Finset.univ.sum fun j => instHMul.hMul (Pool.P0019.sprob q η aw c t j) (c t j))))
+                        (instHMul.hMul (instHDiv.hDiv (instHPow.hPow η 2) 2)
+                          (Finset.univ.sum fun j => instHMul.hMul (Pool.P0019.sprob q η aw c t j) (instHPow.hPow (c t j) 2))))
+                      (instHMul.hMul η (c t i)))
+                    (Real.log (Pool.P0019.sw q η aw c (instHAdd.hAdd t 1) i))
+  [def] Pool.P0019.awakeMass   axioms: propext, Classical.choice, Quot.sound
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → (ι → Bool) → Real
+  [def] Pool.P0019.expMass   axioms: propext, Classical.choice, Quot.sound
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → (ι → Bool) → Real → (ι → Real) → Real
+  [theorem] Pool.P0019.sleeping_hedge_regret   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            (∀ (t : Nat) (i : ι), Real.instLE.le 0 (c t i)) →
+              ∀ (T : Nat) (i : ι),
+                Real.instLE.le
+                  ((Finset.range T).sum fun t =>
+                    ite (Eq (aw t i) Bool.true)
+                      (instHSub.hSub (Finset.univ.sum fun j => instHMul.hMul (Pool.P0019.sprob q η aw c t j) (c t j)) (c t i))
+                      0)
+                  (instHAdd.hAdd (instHDiv.hDiv (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q i))) η)
+                    (instHMul.hMul (instHDiv.hDiv η 2)
+                      ((Finset.range T).sum fun t =>
+                        ite (Eq (aw t i) Bool.true)
+                          (Finset.univ.sum fun j => instHMul.hMul (Pool.P0019.sprob q η aw c t j) (instHPow.hPow (c t j) 2))
+                          0)))
+  [theorem] Pool.P0019.awakeMass_pos_of_awake   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {w : ι → Real},
+        (∀ (j : ι), Real.instLT.lt 0 (w j)) →
+          ∀ {a : ι → Bool} {i : ι}, Eq (a i) Bool.true → Real.instLT.lt 0 (Pool.P0019.awakeMass w a)
+  [theorem] Pool.P0019.sprob_eq_prob_of_always_awake   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          (∀ (t : Nat) (i : ι), Eq (aw t i) Bool.true) →
+            ∀ (t : Nat) (i : ι), Eq (Pool.P0019.sprob q η aw c t i) (Pool.P0009.prob q η c t i)
+  [theorem] Pool.P0019.sw_eq_prior   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real} (t : Nat)
+        (i : ι), (∀ (s : Nat), instLTNat.lt s t → Eq (aw s i) Bool.false) → Eq (Pool.P0019.sw q η aw c t i) (q i)
+  [theorem] Pool.P0019.sprob_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) → ∀ (t : Nat) (i : ι), Real.instLE.le 0 (Pool.P0019.sprob q η aw c t i)
+  [theorem] Pool.P0019.sw_pos   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) → ∀ (t : Nat) (i : ι), Real.instLT.lt 0 (Pool.P0019.sw q η aw c t i)
+  [def] Pool.P0019.sprob   axioms: propext, Classical.choice, Quot.sound
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → Real → (Nat → ι → Bool) → (Nat → ι → Real) → Nat → ι → Real
+  [theorem] Pool.P0019.expMass_pos_of_awake   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {η : Real} {w : ι → Real},
+        (∀ (j : ι), Real.instLT.lt 0 (w j)) →
+          ∀ {a : ι → Bool} {i : ι}, Eq (a i) Bool.true → ∀ (c' : ι → Real), Real.instLT.lt 0 (Pool.P0019.expMass w a η c')
+  [theorem] Pool.P0019.sum_sprob   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (t : Nat) {i : ι}, Eq (aw t i) Bool.true → Eq (Finset.univ.sum fun j => Pool.P0019.sprob q η aw c t j) 1
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,231 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0081.mem_mergeUpTo_level",
+  "external_refs": 99,
+  "kind": "theorem",
+  "module": "Pool.P0081.Threads",
+  "proof_deps": [
+   "Pool.P0065.mem_mergeOne",
+   "Pool.P0052.mergeUpTo",
+   "Pool.P0052.mergeOne"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [Fintype \u03b9] {E : \u03b9 \u2192 Nat} {C : \u03b9 \u2192 Nat \u2192 Real} {\u03b8 : Real} {R K : Nat}\n  {\u03c6 : Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} {a : Nat} {c : \u03b9} {\u21130 : Nat} (m : Nat) (P : Nat \u2192 Finset \u03b9),\n  (\u2200 (j : Nat), SetLike.instMembership.mem (P j) c \u2192 Eq j \u21130) \u2192\n    \u2200 (j : Nat),\n      SetLike.instMembership.mem (Pool.P0052.mergeUpTo E C \u03b8 R K \u03c6 a m P j) c \u2192\n        Eq j (Nat.instMax.max \u21130 (instHAdd.hAdd m 1))",
+  "stmt_deps": [
+   "Pool.P0052.mergeUpTo"
+  ],
+  "type_hash": "2957146031",
+  "value_hash": "972685929"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0081.inSlotsT_of_mem_input",
+  "external_refs": 117,
+  "kind": "theorem",
+  "module": "Pool.P0081.Threads",
+  "proof_deps": [
+   "Pool.P0081.InSlotsT",
+   "Pool.P0065.startPools",
+   "Pool.P0065.curT",
+   "Pool.P0081.mem_mergeUpTo_level",
+   "Pool.P0065.mem_mergeUpTo",
+   "Pool.P0052.stage",
+   "Pool.P0065.tpools",
+   "Pool.P0081.mem_tlevel",
+   "Pool.P0081.tpost",
+   "Pool.P0081.tl"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {C : \u03b9 \u2192 Nat \u2192 Real} {\u03b8 : Real}\n  {R K D Lv : Nat} {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat} {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool}\n  {c : \u03b9} {x r \u2113 : Nat},\n  Nat.instDvd.dvd (Bt r) (instHAdd.hAdd x 1) \u2192\n    instLENat.le \u2113 (lev r x) \u2192\n      SetLike.instMembership.mem\n          (Finset.instUnion.union\n            (Pool.P0052.stage E C \u03b8 R K (\u03c6 r) x\n              (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s x (Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt lev \u03c9s \u03c6 x) r) \u2113\n              (instHAdd.hAdd \u2113 1))\n            (Pool.P0052.stage E C \u03b8 R K (\u03c6 r) x\n              (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s x (Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt lev \u03c9s \u03c6 x) r) \u2113 \u2113))\n          c \u2192\n        And (Eq r (Pool.P0065.curT E thr0 D Bt c x)) (Pool.P0081.InSlotsT E thr0 D Bt lev c x \u2113)",
+  "stmt_deps": [
+   "Pool.P0081.InSlotsT",
+   "Pool.P0065.startPools",
+   "Pool.P0065.curT",
+   "Pool.P0052.stage",
+   "Pool.P0065.tpools"
+  ],
+  "type_hash": "729726682",
+  "value_hash": "1072721078"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0081.bd_of_start",
+  "external_refs": 44,
+  "kind": "theorem",
+  "module": "Pool.P0081.Threads",
+  "proof_deps": [
+   "Pool.P0065.startPools",
+   "Pool.P0065.curT",
+   "Pool.P0081.mem_mergeUpTo_level",
+   "Pool.P0065.mem_mergeUpTo",
+   "Pool.P0052.mergeUpTo",
+   "Pool.P0065.tpools",
+   "Pool.P0081.tpost",
+   "Pool.P0081.tl"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {C : \u03b9 \u2192 Nat \u2192 Real} {\u03b8 : Real}\n  {R K D Lv : Nat} {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat} {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool}\n  {c : \u03b9} {x : Nat},\n  (\u2200 (r \u2113 : Nat),\n      SetLike.instMembership.mem\n          (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s x (Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt lev \u03c9s \u03c6 x) r \u2113) c \u2192\n        And (instLENat.le (E c) x)\n          (And (Eq r (Pool.P0065.curT E thr0 D Bt c x)) (Eq \u2113 (Pool.P0081.tl E thr0 D Bt lev c x)))) \u2192\n    \u2200 (r \u2113 : Nat),\n      SetLike.instMembership.mem (Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt lev \u03c9s \u03c6 (instHAdd.hAdd x 1) r \u2113) c \u2192\n        And (instLENat.le (E c) x) (And (Eq r (Pool.P0065.curT E thr0 D Bt c x)) (Eq \u2113 (Pool.P0081.tpost c x)))",
+  "stmt_deps": [
+   "Pool.P0065.startPools",
+   "Pool.P0065.curT",
+   "Pool.P0065.tpools",
+   "Pool.P0081.tpost",
+   "Pool.P0081.tl"
+  ],
+  "type_hash": "3732208193",
+  "value_hash": "1032934864"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0081.tl_succ_of_lt",
+  "external_refs": 81,
+  "kind": "theorem",
+  "module": "Pool.P0081.Threads",
+  "proof_deps": [
+   "Pool.P0065.curT",
+   "Pool.P0081.tl"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {c : \u03b9} {x : Nat},\n  instLTNat.lt (E c) (instHAdd.hAdd x 1) \u2192\n    Eq (Pool.P0081.tl E thr0 D Bt lev c (instHAdd.hAdd x 1))\n      (ite (instLTNat.lt (Pool.P0065.curT E thr0 D Bt c (instHAdd.hAdd x 1)) (Pool.P0065.curT E thr0 D Bt c x)) 0\n        (Pool.P0081.tpost c x))",
+  "stmt_deps": [
+   "Pool.P0065.curT",
+   "Pool.P0081.tpost",
+   "Pool.P0081.tl"
+  ],
+  "type_hash": "3267280204",
+  "value_hash": "2326646173"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0081.mem_tlevel",
+  "external_refs": 171,
+  "kind": "theorem",
+  "module": "Pool.P0081.Threads",
+  "proof_deps": [
+   "Pool.P0081.tl_succ_of_lt",
+   "Pool.P0065.inherit",
+   "Pool.P0065.startPools",
+   "Pool.P0065.curT",
+   "Pool.P0065.canonT",
+   "Pool.P0065.curT_of_le",
+   "Pool.P0065.curT_succ",
+   "Pool.P0065.newAtT",
+   "Pool.P0081.bd_of_start",
+   "Pool.P0065.tpools",
+   "Pool.P0081.tpost",
+   "Pool.P0081.tl"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {C : \u03b9 \u2192 Nat \u2192 Real} {\u03b8 : Real}\n  {R K D Lv : Nat} {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat} {\u03c9s : \u03b9 \u2192 Bool} {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool}\n  {c : \u03b9} (x : Nat),\n  And\n    (\u2200 (r \u2113 : Nat),\n      SetLike.instMembership.mem\n          (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s x (Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt lev \u03c9s \u03c6 x) r \u2113) c \u2192\n        And (instLENat.le (E c) x)\n          (And (Eq r (Pool.P0065.curT E thr0 D Bt c x)) (Eq \u2113 (Pool.P0081.tl E thr0 D Bt lev c x))))\n    (\u2200 (r \u2113 : Nat),\n      SetLike.instMembership.mem (Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt lev \u03c9s \u03c6 (instHAdd.hAdd x 1) r \u2113) c \u2192\n        And (instLENat.le (E c) x) (And (Eq r (Pool.P0065.curT E thr0 D Bt c x)) (Eq \u2113 (Pool.P0081.tpost c x))))",
+  "stmt_deps": [
+   "Pool.P0065.startPools",
+   "Pool.P0065.curT",
+   "Pool.P0065.tpools",
+   "Pool.P0081.tpost",
+   "Pool.P0081.tl"
+  ],
+  "type_hash": "2311556149",
+  "value_hash": "1969148216"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "const": "Pool.P0081.InSlotsT",
+  "external_refs": 11,
+  "kind": "def",
+  "module": "Pool.P0081.Threads",
+  "proof_deps": [],
+  "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 (Nat \u2192 Nat) \u2192 (Nat \u2192 Nat \u2192 Nat) \u2192 \u03b9 \u2192 Nat \u2192 Nat \u2192 Prop",
+  "stmt_deps": [
+   "Pool.P0065.curT",
+   "Pool.P0081.tl"
+  ],
+  "type_hash": "2609669941",
+  "value_hash": "170540433"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0081.tpools_erase_of_slots",
+  "external_refs": 55,
+  "kind": "theorem",
+  "module": "Pool.P0081.Threads",
+  "proof_deps": [
+   "Pool.P0081.inSlotsT_of_mem_input",
+   "Pool.P0081.InSlotsT",
+   "Pool.P0065.startPools",
+   "Pool.P0052.mergeUpTo_erase_of_passive",
+   "Pool.P0065.curT",
+   "Pool.P0065.startPools_erase",
+   "Pool.P0052.PassiveIter",
+   "Pool.P0052.AgreeOff",
+   "Pool.P0062.passiveIter_of_not_mem",
+   "Pool.P0052.stage",
+   "Pool.P0052.mergeUpTo",
+   "Pool.P0065.tpools",
+   "Pool.P0052.passiveIter_of_false"
+  ],
+  "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {C : \u03b9 \u2192 Nat \u2192 Real} {\u03b8 : Real}\n  {R K D Lv : Nat} {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat} (c : \u03b9) (\u03c9s \u03c9s' : \u03b9 \u2192 Bool),\n  Pool.P0052.AgreeOff c \u03c9s \u03c9s' \u2192\n    Eq (\u03c9s' c) Bool.false \u2192\n      \u2200 (\u03c6 \u03c6' : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n        (\u2200 (x \u2113 : Nat) (k : Fin K),\n            Pool.P0081.InSlotsT E thr0 D Bt lev c x \u2113 \u2192 Eq (\u03c6 (Pool.P0065.curT E thr0 D Bt c x) x \u2113 k c) Bool.false) \u2192\n          (\u2200 (r a \u2113 : Nat) (k : Fin K), Pool.P0052.AgreeOff c (\u03c6 r a \u2113 k) (\u03c6' r a \u2113 k)) \u2192\n            \u2200 (a r \u2113 : Nat),\n              Eq ((Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt lev \u03c9s \u03c6 a r \u2113).erase c)\n                (Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt lev \u03c9s' \u03c6' a r \u2113)",
+  "stmt_deps": [
+   "Pool.P0081.InSlotsT",
+   "Pool.P0065.curT",
+   "Pool.P0052.AgreeOff",
+   "Pool.P0065.tpools"
+  ],
+  "type_hash": "2347870330",
+  "value_hash": "1073113907"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "const": "Pool.P0081.tl",
+  "external_refs": 25,
+  "kind": "def",
+  "module": "Pool.P0081.Threads",
+  "proof_deps": [],
+  "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 (Nat \u2192 Nat) \u2192 (Nat \u2192 Nat \u2192 Nat) \u2192 \u03b9 \u2192 Nat \u2192 Nat",
+  "stmt_deps": [
+   "Pool.P0065.curT"
+  ],
+  "type_hash": "1524066777",
+  "value_hash": "549288261"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "const": "Pool.P0081.tpost",
+  "external_refs": 12,
+  "kind": "def",
+  "module": "Pool.P0081.Threads",
+  "proof_deps": [],
+  "statement": "{\u03b9 : Type u_1} \u2192 {E thr0 : \u03b9 \u2192 Nat} \u2192 {D : Nat} \u2192 {Bt : Nat \u2192 Nat} \u2192 {lev : Nat \u2192 Nat \u2192 Nat} \u2192 \u03b9 \u2192 Nat \u2192 Nat",
+  "stmt_deps": [
+   "Pool.P0065.curT",
+   "Pool.P0081.tl"
+  ],
+  "type_hash": "1524066777",
+  "value_hash": "2283186830"
+ }
+]

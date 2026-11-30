@@ -1,0 +1,311 @@
+=== Gate report for P0078 (pool HEAD 46818d3ec6; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Machine.lean, PR.md, State.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (69; statements printed without notations; axioms walked):
+  [def] Pool.P0078.Jd   axioms: none
+      Nat → Nat → Nat → Nat → Type
+  [theorem] Pool.P0078.mem_lst   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt : Nat} [NeZero n] {x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B}
+        {c : Pool.P0078.Cp n NE},
+        Iff (List.instMembership.mem (Pool.P0078.lst x) c) (SetLike.instMembership.mem (Pool.P0078.U x) c)
+  [def] Pool.P0078.addB   axioms: propext
+      {m : Nat} → Fin (instHAdd.hAdd m 1) → Bool → Fin (instHAdd.hAdd m 1)
+  [theorem] Pool.P0078.U_dayUpd   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt : Nat} [NeZero n] (Ns : Nat) (x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B)
+        (o : Fin Ns → Bool), Eq (Pool.P0078.U (Pool.P0078.dayUpd Ns x o)) (Pool.P0078.U x)
+  [theorem] Pool.P0078.U_of_P   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K R : Nat} [inst : NeZero n] (θ : Real) (lev : Nat → Nat) (ℓs : Pool.P0001.LossSeq n)
+        {x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B}
+        {ω : Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool} {a : Nat},
+        (∀ (ℓ : Fin (instHAdd.hAdd Lt 1)), Eq (x.fst ℓ) (Pool.P0078.SP θ lev ℓs ω a ℓ.val)) →
+          Eq (Pool.P0078.U x) (Finset.univ.biUnion fun ℓ => Pool.P0078.SP θ lev ℓs ω a ℓ.val)
+  [theorem] Pool.P0078.addB_val   axioms: propext
+      ∀ {m : Nat} (v : Fin (instHAdd.hAdd m 1)) (b : Bool),
+        instLENat.le (instHAdd.hAdd v.val (ite (Eq b Bool.true) 1 0)) m →
+          Eq (Pool.P0078.addB v b).val (instHAdd.hAdd v.val (ite (Eq b Bool.true) 1 0))
+  [theorem] Pool.P0078.mergeUpTo_congrC   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [Fintype ι] (E' : ι → Nat) (C C' : ι → Nat → Real) (θ : Real) (R K : Nat)
+        (φ : Nat → Nat → Fin K → ι → Bool) (a : Nat) (Q : Finset ι),
+        Pool.P0068.AgreeOn E' C C' Q (Pool.P0068.bp E' (instHAdd.hAdd a 1) Q) →
+          ∀ (m : Nat) (P : Nat → Finset ι),
+            (∀ (ℓ : Nat), Finset.instPartialOrder.le (P ℓ) Q) →
+              Eq (Pool.P0052.mergeUpTo E' C θ R K φ a m P) (Pool.P0052.mergeUpTo E' C' θ R K φ a m P)
+  [def] Pool.P0078.arm   axioms: propext
+      (n NE : Nat) → [NeZero n] → Pool.P0078.Cp n NE → Fin n
+  [theorem] Pool.P0078.lv_le_one   axioms: propext
+      ∀ {n : Nat} [NeZero n] (ℓs : Pool.P0001.LossSeq n) (t : Nat) (i : Fin n), instLENat.le (Pool.P0078.lv ℓs t i) 1
+  [theorem] Pool.P0078.qd_mem   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE Lt K : Nat} [NeZero n] {ps p : Real},
+        And (Real.instLE.le 0 ps) (Real.instLE.le ps 1) →
+          And (Real.instLE.le 0 p) (Real.instLE.le p 1) →
+            ∀ (j : Pool.P0078.Jd n NE Lt K),
+              And (Real.instLE.le 0 (Pool.P0078.qd ps p j)) (Real.instLE.le (Pool.P0078.qd ps p j) 1)
+  [def] Pool.P0078.Inv   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt K : Nat} →
+        {R : Nat} →
+          [NeZero n] →
+            Real →
+              (Nat → Nat) →
+                Pool.P0001.LossSeq n →
+                  (Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool) →
+                    Nat → Nat → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → Prop
+  [theorem] Pool.P0078.valid_dayUpd   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt : Nat} [NeZero n] (Ns : Nat) {x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B},
+        Pool.P0078.Valid Ns x → ∀ (o : Fin Ns → Bool), Pool.P0078.Valid Ns (Pool.P0078.dayUpd Ns x o)
+  [theorem] Pool.P0078.ωsOf_Φ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K : Nat} [NeZero n] (x : Pool.P0078.Cp n NE → Bool) (zz : Nat → Pool.P0078.Jd n NE Lt K → Bool)
+        (c : Pool.P0078.Cp n NE),
+        Eq (Pool.P0063.ωsOf (Pool.P0078.E n NE) K (Pool.P0078.Φ x zz) c)
+          (ite (Eq (Pool.P0078.E n NE c) 0) (x c) (zz (instHSub.hSub (instHMul.hMul (Pool.P0078.E n NE c) B) 1) (Sum.inr c)))
+  [theorem] Pool.P0078.Pf_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K R : Nat} [inst : NeZero n] (Ns : Nat) (θ : Real) (lev : Nat → Nat) (ℓs : Pool.P0001.LossSeq n)
+        {x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B}
+        {ω : Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool} {a r : Nat},
+        Pool.P0078.Inv θ lev ℓs ω a r x → Pool.P0078.Good Ns θ lev ℓs ω a → Eq (Pool.P0078.Pf x) (Pool.P0078.SP θ lev ℓs ω a)
+  [def] Pool.P0078.lst   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → List (Pool.P0078.Cp n NE)
+  [def] Pool.P0078.epochEnd   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt K : Nat} →
+        {R : Nat} →
+          Real →
+            (Nat → Nat) →
+              Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B →
+                Nat → (Pool.P0078.Jd n NE Lt K → Bool) → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B
+  [def] Pool.P0078.mach   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {NE B Lt K R : Nat} →
+          [NeZero n] →
+            (Ns : Nat) →
+              Real →
+                Real →
+                  (Nat → Nat) →
+                    {ps p : Real} →
+                      And (Real.instLE.le 0 ps) (Real.instLE.le ps 1) →
+                        And (Real.instLE.le 0 p) (Real.instLE.le p 1) → Pool.P0064.QCoinAlg n Ns
+  [def] Pool.P0078.φz   axioms: none
+      {n NE Lt K : Nat} →
+        (Fin (instHAdd.hAdd Lt 1) → Fin K → Pool.P0078.Cp n NE → Bool) → Nat → Nat → Fin K → Pool.P0078.Cp n NE → Bool
+  [theorem] Pool.P0078.E_mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n NE : Nat) [NeZero n], Monotone (Pool.P0078.E n NE)
+  [def] Pool.P0078.St   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} → Nat → Type
+  [theorem] Pool.P0078.E_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE : Nat} [NeZero n] (c : Pool.P0078.Cp n NE), instLTNat.lt (Pool.P0078.E n NE c) NE
+  [def] Pool.P0078.Cp   axioms: none
+      Nat → Nat → Type
+  [def] Pool.P0078.Good   axioms: propext, Quot.sound, Classical.choice
+      {n NE : Nat} →
+        {B : Nat} →
+          {Lt K : Nat} →
+            {R : Nat} →
+              [NeZero n] →
+                Nat →
+                  Real →
+                    (Nat → Nat) → Pool.P0001.LossSeq n → (Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool) → Nat → Prop
+  [theorem] Pool.P0078.agreeOn_Cm   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K R : Nat} [inst : NeZero n] (θ : Real) (lev : Nat → Nat) (ℓs : Pool.P0001.LossSeq n)
+        {x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B}
+        {ω : Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool} {a : Nat},
+        Pool.P0078.Inv θ lev ℓs ω a B x →
+          Pool.P0068.AgreeOn (Pool.P0078.E n NE) (Pool.P0078.Ctrue ℓs) (Pool.P0078.Cm x a) (Pool.P0078.U x)
+            (Pool.P0068.bp (Pool.P0078.E n NE) (instHAdd.hAdd a 1) (Pool.P0078.U x))
+  [def] Pool.P0078.Pf   axioms: propext, Quot.sound
+      {n NE B Lt : Nat} → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → Nat → Finset (Pool.P0078.Cp n NE)
+  [theorem] Pool.P0078.newAt_Φ_zero   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K : Nat} [NeZero n] (x : Pool.P0078.Cp n NE → Bool) (zz : Nat → Pool.P0078.Jd n NE Lt K → Bool),
+        Eq (Pool.P0052.newAt (Pool.P0078.E n NE) (Pool.P0063.ωsOf (Pool.P0078.E n NE) K (Pool.P0078.Φ x zz)) 0)
+          (Pool.P0052.newAt (Pool.P0078.E n NE) x 0)
+  [def] Pool.P0078.initRaw   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} → (Pool.P0078.Cp n NE → Bool) → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B
+  [theorem] Pool.P0078.φz_Φ   axioms: propext, Quot.sound
+      ∀ {n NE B Lt K : Nat} [NeZero n] (x : Pool.P0078.Cp n NE → Bool) (zz : Nat → Pool.P0078.Jd n NE Lt K → Bool) (a : Nat),
+        instLTNat.lt a NE →
+          ∀ (ℓ : Nat),
+            instLTNat.lt ℓ (instHAdd.hAdd Lt 1) →
+              Eq
+                (Pool.P0078.φz
+                  (fun ℓ k c =>
+                    zz (instHSub.hSub (instHAdd.hAdd (instHMul.hMul a B) B) 1)
+                      (Sum.inl { fst := ℓ, snd := { fst := k, snd := c } }))
+                  a ℓ)
+                (Pool.P0063.φOf K (Pool.P0078.Φ x zz) a ℓ)
+  [theorem] Pool.P0078.E_le_of_mem_SP   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K R : Nat} [inst : NeZero n] (θ : Real) (lev : Nat → Nat) (ℓs : Pool.P0001.LossSeq n)
+        (ω : Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool) (a ℓ : Nat) (c : Pool.P0078.Cp n NE),
+        SetLike.instMembership.mem (Pool.P0078.SP θ lev ℓs ω a ℓ) c → instLENat.le (Pool.P0078.E n NE c) a
+  [def] Pool.P0078.bitOf   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} →
+        (Ns : Nat) →
+          Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → (Fin Ns → Bool) → Pool.P0078.Cp n NE → Bool
+  [theorem] Pool.P0078.armW_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt : Nat} [inst : NeZero n] (η : Real) (x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B)
+        (i : Fin n), Real.instLE.le 0 (Pool.P0078.armW η x i)
+  [def] Pool.P0078.qry   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} →
+        [NeZero n] → (Ns : Nat) → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → Fin Ns → Fin n
+  [def] Pool.P0078.Ctrue   axioms: propext, Quot.sound, Classical.choice
+      {n NE : Nat} → {B : Nat} → [NeZero n] → Pool.P0001.LossSeq n → Pool.P0078.Cp n NE → Nat → Real
+  [def] Pool.P0078.emptyRaw   axioms: propext, Quot.sound
+      {n NE B Lt : Nat} → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B
+  [theorem] Pool.P0078.day_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K R : Nat} [inst : NeZero n] (Ns : Nat) (θ : Real) (lev : Nat → Nat) (ℓs : Pool.P0001.LossSeq n)
+        {x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B},
+        Pool.P0078.Valid Ns x →
+          ∀ {ω : Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool} {a r : Nat},
+            Pool.P0078.Inv θ lev ℓs ω a r x →
+              instLTNat.lt (instHAdd.hAdd (instHMul.hMul a B) r) (instHMul.hMul NE B) →
+                instLTNat.lt r B →
+                  Pool.P0078.Inv θ lev ℓs ω a (instHAdd.hAdd r 1)
+                    (Pool.P0078.dayUpd Ns x fun k => ℓs (instHAdd.hAdd (instHMul.hMul a B) r) (Pool.P0078.qry Ns x k))
+  [theorem] Pool.P0078.sum_Ico_mul   axioms: propext, Quot.sound, Classical.choice
+      ∀ {B : Nat} (f : Nat → Nat) (u v : Nat),
+        instLENat.le u v →
+          Eq ((Finset.Ico (instHMul.hMul u B) (instHMul.hMul v B)).sum fun w => f w)
+            ((Finset.Ico u v).sum fun e => (Finset.range B).sum fun r => f (instHAdd.hAdd (instHMul.hMul e B) r))
+  [def] Pool.P0078.epL   axioms: propext, Quot.sound, Classical.choice
+      {n NE : Nat} → {B : Nat} → [NeZero n] → Pool.P0001.LossSeq n → Nat → Pool.P0078.Cp n NE → Real
+  [theorem] Pool.P0078.Ctrue_sub   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B : Nat} [inst : NeZero n] (ℓs : Pool.P0001.LossSeq n) (i : Pool.P0078.Cp n NE) (u v : Nat),
+        instLENat.le u v →
+          Eq (instHSub.hSub (Pool.P0078.Ctrue ℓs i v) (Pool.P0078.Ctrue ℓs i u))
+            ((Finset.Ico (instHMul.hMul u B) (instHMul.hMul v B)).sum fun w =>
+                Pool.P0078.lv ℓs w (Pool.P0078.arm n NE i)).cast
+  [def] Pool.P0078.SP   axioms: propext, Quot.sound, Classical.choice
+      {n NE : Nat} →
+        {B : Nat} →
+          {Lt K : Nat} →
+            {R : Nat} →
+              [NeZero n] →
+                Real →
+                  (Nat → Nat) →
+                    Pool.P0001.LossSeq n →
+                      (Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool) → Nat → Nat → Finset (Pool.P0078.Cp n NE)
+  [def] Pool.P0078.Cm   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} →
+        Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → Nat → Pool.P0078.Cp n NE → Nat → Real
+  [def] Pool.P0078.playL   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} → [NeZero n] → Real → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → PMF (Fin n)
+  [theorem] Pool.P0078.newAt_Φ_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K : Nat} [NeZero n] (x : Pool.P0078.Cp n NE → Bool) (zz : Nat → Pool.P0078.Jd n NE Lt K → Bool) (a : Nat),
+        Eq
+          (Pool.P0052.newAt (Pool.P0078.E n NE) (Pool.P0063.ωsOf (Pool.P0078.E n NE) K (Pool.P0078.Φ x zz))
+            (instHAdd.hAdd a 1))
+          (Pool.P0052.newAt (Pool.P0078.E n NE)
+            (fun c => zz (instHSub.hSub (instHAdd.hAdd (instHMul.hMul a B) B) 1) (Sum.inr c)) (instHAdd.hAdd a 1))
+  [def] Pool.P0078.E   axioms: none
+      (n NE : Nat) → Pool.P0078.Cp n NE → Nat
+  [theorem] Pool.P0078.valid_empty   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt : Nat} [NeZero n] (Ns : Nat), Pool.P0078.Valid Ns Pool.P0078.emptyRaw
+  [theorem] Pool.P0078.init_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K R : Nat} [inst : NeZero n] (Ns : Nat) (θ : Real) (lev : Nat → Nat) (ℓs : Pool.P0001.LossSeq n)
+        (x : Pool.P0078.Cp n NE → Bool) (zz : Nat → Pool.P0078.Jd n NE Lt K → Bool),
+        Pool.P0078.Good Ns θ lev ℓs (Pool.P0078.Φ x zz) 0 →
+          And (Pool.P0078.Valid Ns (Pool.P0078.initRaw x))
+            (Pool.P0078.Inv θ lev ℓs (Pool.P0078.Φ x zz) 0 0 (Pool.P0078.initRaw x))
+  [def] Pool.P0078.Φ   axioms: none
+      {n NE : Nat} →
+        {B : Nat} →
+          {Lt K : Nat} →
+            (Pool.P0078.Cp n NE → Bool) →
+              (Nat → Pool.P0078.Jd n NE Lt K → Bool) → Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool
+  [theorem] Pool.P0078.toNat_eq_ite   axioms: none
+      ∀ (b : Bool), Eq b.toNat (ite (Eq b Bool.true) 1 0)
+  [theorem] Pool.P0078.lst_length_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt : Nat} [NeZero n] (Ns : Nat) {x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B},
+        Pool.P0078.Valid Ns x → instLENat.le (Pool.P0078.lst x).length Ns
+  [theorem] Pool.P0078.run_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K R : Nat} [inst : NeZero n] (Ns : Nat) (θ η : Real) (lev : Nat → Nat) {ps p : Real}
+        (hps : And (Real.instLE.le 0 ps) (Real.instLE.le ps 1)) (hp : And (Real.instLE.le 0 p) (Real.instLE.le p 1)),
+        instLTNat.lt 0 B →
+          (∀ (a : Nat), instLTNat.lt a NE → instLTNat.lt (lev a) (instHAdd.hAdd Lt 1)) →
+            ∀ (ℓ : Pool.P0001.LossSeq n) (zf : Nat → Pool.P0078.Jd n NE Lt K → Bool) (t : Nat),
+              instLTNat.lt t (instHMul.hMul NE B) →
+                (∀ (a : Nat),
+                    instLENat.le a (instHDiv.hDiv t B) →
+                      Pool.P0078.Good Ns θ lev (fun u => ℓ (instHAdd.hAdd u 1))
+                        (Pool.P0078.Φ (fun c => zf 0 (Sum.inr c)) fun u => zf (instHAdd.hAdd u 1)) a) →
+                  Pool.P0078.Inv θ lev (fun u => ℓ (instHAdd.hAdd u 1))
+                    (Pool.P0078.Φ (fun c => zf 0 (Sum.inr c)) fun u => zf (instHAdd.hAdd u 1)) (instHDiv.hDiv t B)
+                    (instHMod.hMod t B)
+                    ((Pool.P0078.mach Ns θ η lev hps hp).runFin ℓ (instHAdd.hAdd t 1) fun i => zf i.val).val
+  [theorem] Pool.P0078.sum_armW   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt : Nat} [inst : NeZero n] (η : Real) (x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B),
+        (Pool.P0078.U x).Nonempty → Eq (Finset.univ.sum fun i => Pool.P0078.armW η x i) 1
+  [theorem] Pool.P0078.SP_zero   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K R : Nat} [inst : NeZero n] (θ : Real) (lev : Nat → Nat) (ℓs : Pool.P0001.LossSeq n)
+        (ω : Pool.P0063.Slot NE Lt K → Pool.P0078.Cp n NE → Bool) (ℓ : Nat),
+        Eq (Pool.P0078.SP θ lev ℓs ω 0 ℓ)
+          (ite (Eq ℓ 0) (Pool.P0052.newAt (Pool.P0078.E n NE) (Pool.P0063.ωsOf (Pool.P0078.E n NE) K ω) 0)
+            Finset.instEmptyCollection.emptyCollection)
+  [theorem] Pool.P0078.bitOf_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt : Nat} [inst : NeZero n] (Ns : Nat) {x : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B},
+        Pool.P0078.Valid Ns x →
+          ∀ (v : Fin n → Bool) {c : Pool.P0078.Cp n NE},
+            SetLike.instMembership.mem (Pool.P0078.U x) c →
+              Eq (Pool.P0078.bitOf Ns x (fun k => v (Pool.P0078.qry Ns x k)) c) (v (Pool.P0078.arm n NE c))
+  [def] Pool.P0078.lv   axioms: none
+      {n : Nat} → Pool.P0001.LossSeq n → Nat → Fin n → Nat
+  [theorem] Pool.P0078.end_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n NE B Lt K R : Nat} [inst : NeZero n] (Ns : Nat) (θ : Real) (lev : Nat → Nat) (ℓs : Pool.P0001.LossSeq n)
+        {x' : Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B} (xx : Pool.P0078.Cp n NE → Bool)
+        (zz : Nat → Pool.P0078.Jd n NE Lt K → Bool) {a : Nat},
+        instLTNat.lt (instHAdd.hAdd a 1) NE →
+          instLTNat.lt (lev a) (instHAdd.hAdd Lt 1) →
+            Pool.P0078.Inv θ lev ℓs (Pool.P0078.Φ xx zz) a B x' →
+              Pool.P0078.Good Ns θ lev ℓs (Pool.P0078.Φ xx zz) a →
+                Pool.P0078.Good Ns θ lev ℓs (Pool.P0078.Φ xx zz) (instHAdd.hAdd a 1) →
+                  And
+                    (Pool.P0078.Valid Ns
+                      (Pool.P0078.epochEnd θ lev x' a (zz (instHSub.hSub (instHAdd.hAdd (instHMul.hMul a B) B) 1))))
+                    (Pool.P0078.Inv θ lev ℓs (Pool.P0078.Φ xx zz) (instHAdd.hAdd a 1) 0
+                      (Pool.P0078.epochEnd θ lev x' a (zz (instHSub.hSub (instHAdd.hAdd (instHMul.hMul a B) B) 1))))
+  [def] Pool.P0078.validate   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} →
+        [NeZero n] → (Ns : Nat) → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → Pool.P0078.St Ns
+  [def] Pool.P0078.dayUpd   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} →
+        (Ns : Nat) →
+          Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B →
+            (Fin Ns → Bool) → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B
+  [def] Pool.P0078.qd   axioms: propext, Quot.sound, Classical.choice
+      {n NE Lt K : Nat} → Real → Real → Pool.P0078.Jd n NE Lt K → Real
+  [theorem] Pool.P0078.sum_lv_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (ℓs : Pool.P0001.LossSeq n) (m k : Nat) (i : Fin n),
+        instLENat.le ((Finset.Ico m k).sum fun w => Pool.P0078.lv ℓs w i) (instHSub.hSub k m)
+  [def] Pool.P0078.armW   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} → [NeZero n] → Real → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → Fin n → Real
+  [def] Pool.P0078.wt   axioms: propext, Quot.sound, Classical.choice
+      {n NE B Lt : Nat} → Real → Pool.P0078.Raw (Pool.P0078.Cp n NE) Lt (instHMul.hMul NE B) B → Pool.P0078.Cp n NE → Real
+  [theorem] Pool.P0078.card_PState_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {Lt Ns TT BB : Nat},
+        instLENat.le (Fintype.card (Pool.P0078.PState ι Lt Ns TT BB))
+          (instHMul.hMul
+            (instHPow.hPow
+              (instHAdd.hAdd
+                (instHMul.hMul (instHMul.hMul (Fintype.card ι) (instHPow.hPow 2 (instHAdd.hAdd Lt 1))) (instHAdd.hAdd BB 1))
+                1)
+              Ns)
+            (instHPow.hPow (instHAdd.hAdd TT 1) (instHMul.hMul Ns Ns)))
+  [def] Pool.P0078.PState   axioms: propext, Quot.sound, Classical.choice
+      (ι : Type) → [Fintype ι] → [DecidableEq ι] → [LinearOrder ι] → Nat → Nat → Nat → Nat → Type
+  [theorem] Pool.P0078.enc_inj   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [Fintype ι] [inst : DecidableEq ι] [inst_1 : LinearOrder ι] {Lt Ns TT BB : Nat}
+        {x y : Pool.P0078.Raw ι Lt TT BB},
+        Pool.P0078.Valid Ns x → Pool.P0078.Valid Ns y → Eq (Pool.P0078.enc Ns x) (Pool.P0078.enc Ns y) → Eq x y
+  [def] Pool.P0078.Valid   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [DecidableEq ι] → {Lt TT BB : Nat} → Nat → Pool.P0078.Raw ι Lt TT BB → Prop
+  [def] Pool.P0078.Raw   axioms: propext, Quot.sound
+      Type → Nat → Nat → Nat → Type
+  [def] Pool.P0078.U   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [DecidableEq ι] → {Lt TT BB : Nat} → Pool.P0078.Raw ι Lt TT BB → Finset ι
+  [def] Pool.P0078.enc   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [DecidableEq ι] →
+          [LinearOrder ι] → {Lt TT BB : Nat} → (Ns : Nat) → Pool.P0078.Raw ι Lt TT BB → Pool.P0078.Arr ι Lt Ns TT BB
+  [def] Pool.P0078.Arr   axioms: none
+      Type → Nat → Nat → Nat → Nat → Type
+  [theorem] Pool.P0078.mem_U   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [Fintype ι] [inst : DecidableEq ι] [LinearOrder ι] {Lt TT BB : Nat} {x : Pool.P0078.Raw ι Lt TT BB}
+        {c : ι}, Iff (SetLike.instMembership.mem (Pool.P0078.U x) c) (Exists fun ℓ => SetLike.instMembership.mem (x.fst ℓ) c)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

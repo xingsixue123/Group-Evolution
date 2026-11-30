@@ -1,0 +1,292 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 14463,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Count.lean",
+  "PR.md"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "644fed9543dece31d97af123f8a7fa6b5ab071a5b84972a438489e189102195e",
+ "head": "b6d1384d03e9a841d11425a025cb2d6bcfbe3896",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0065",
+   "P0081",
+   "P0062"
+  ],
+  "tags": [
+   "pool",
+   "threads",
+   "counting",
+   "upper-bound"
+  ],
+  "title": "Thread slot count for P0065's threaded process (completes P0081): under a PR23-type per-thread schedule (\u03bd\u2082 of the global thread-epoch index, capped; as read here) a copy has at most D\u00b7(2L + NE/2^L + 1) thread-merge slots before unit NE, so false filter bits on that many fixed coordinates per filter index give non-interference up to NE",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0085.tl_step_same",
+   "external_refs": 77,
+   "kind": "theorem",
+   "module": "Pool.P0085.Count",
+   "proof_deps": [
+    "Pool.P0081.tl_succ_of_lt",
+    "Pool.P0065.curT",
+    "Pool.P0081.tpost",
+    "Pool.P0081.tl"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  {c : \u03b9} {x : Nat},\n  instLENat.le (E c) x \u2192\n    Eq (Pool.P0065.curT E thr0 D Bt c (instHAdd.hAdd x 1)) (Pool.P0065.curT E thr0 D Bt c x) \u2192\n      Eq (Pool.P0081.tl E thr0 D Bt lev c (instHAdd.hAdd x 1))\n        (ite (Nat.instDvd.dvd (Bt (Pool.P0065.curT E thr0 D Bt c x)) (instHAdd.hAdd x 1))\n          (Nat.instMax.max (Pool.P0081.tl E thr0 D Bt lev c x)\n            (instHAdd.hAdd (lev (Pool.P0065.curT E thr0 D Bt c x) x) 1))\n          (Pool.P0081.tl E thr0 D Bt lev c x))",
+   "stmt_deps": [
+    "Pool.P0065.curT",
+    "Pool.P0081.tl"
+   ],
+   "type_hash": "1311684150",
+   "value_hash": "2901120913"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0085.tl_entry",
+   "external_refs": 99,
+   "kind": "theorem",
+   "module": "Pool.P0085.Count",
+   "proof_deps": [
+    "Pool.P0065.curT",
+    "Pool.P0081.tl"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat}\n  (c : \u03b9), Eq (Pool.P0081.tl E thr0 D Bt lev c (E c)) 0",
+   "stmt_deps": [
+    "Pool.P0081.tl"
+   ],
+   "type_hash": "2296873540",
+   "value_hash": "1144382170"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0085.tpools_erase_of_slotsT",
+   "external_refs": 22,
+   "kind": "theorem",
+   "module": "Pool.P0085.Count",
+   "proof_deps": [
+    "Pool.P0085.levTh",
+    "Pool.P0081.InSlotsT",
+    "Pool.P0081.tpools_erase_of_slots_lt",
+    "Pool.P0065.curT",
+    "Pool.P0052.AgreeOff",
+    "Pool.P0085.slotsT",
+    "Pool.P0085.mem_slotsT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat}\n  {C : \u03b9 \u2192 Nat \u2192 Real} {\u03b8 : Real} {R K Lv L NE : Nat} (c : \u03b9) (\u03c9s \u03c9s' : \u03b9 \u2192 Bool),\n  Pool.P0052.AgreeOff c \u03c9s \u03c9s' \u2192\n    Eq (\u03c9s' c) Bool.false \u2192\n      \u2200 (\u03c6 \u03c6' : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n        (\u2200 (p : Prod Nat Nat),\n            SetLike.instMembership.mem (Pool.P0085.slotsT E thr0 D Bt L NE c) p \u2192\n              \u2200 (k : Fin K), Eq (\u03c6 (Pool.P0065.curT E thr0 D Bt c p.fst) p.fst p.snd k c) Bool.false) \u2192\n          (\u2200 (r a \u2113 : Nat) (k : Fin K), Pool.P0052.AgreeOff c (\u03c6 r a \u2113 k) (\u03c6' r a \u2113 k)) \u2192\n            \u2200 (a : Nat),\n              instLENat.le a NE \u2192\n                \u2200 (r \u2113 : Nat),\n                  Eq ((Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt (Pool.P0085.levTh L Bt) \u03c9s \u03c6 a r \u2113).erase c)\n                    (Pool.P0065.tpools E thr0 C \u03b8 R K D Lv Bt (Pool.P0085.levTh L Bt) \u03c9s' \u03c6' a r \u2113)",
+   "stmt_deps": [
+    "Pool.P0085.levTh",
+    "Pool.P0065.curT",
+    "Pool.P0052.AgreeOff",
+    "Pool.P0085.slotsT",
+    "Pool.P0065.tpools"
+   ],
+   "type_hash": "2706051782",
+   "value_hash": "3662128964"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0085.tl_eq_lvl",
+   "external_refs": 113,
+   "kind": "theorem",
+   "module": "Pool.P0085.Count",
+   "proof_deps": [
+    "Pool.P0062.lvl_self",
+    "Pool.P0085.levTh",
+    "Pool.P0062.levPR",
+    "Pool.P0065.curT",
+    "Pool.P0062.lvl_succ",
+    "Pool.P0062.lvl",
+    "Pool.P0085.tl_step_same",
+    "Pool.P0081.tl"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} {L : Nat} {c : \u03b9}\n  {r s : Nat},\n  instLTNat.lt 0 (Bt r) \u2192\n    Nat.instDvd.dvd (Bt r) s \u2192\n      instLENat.le (E c) s \u2192\n        Eq (Pool.P0081.tl E thr0 D Bt (Pool.P0085.levTh L Bt) c s) 0 \u2192\n          \u2200 (d : Nat),\n            (\u2200 (y : Nat),\n                instLENat.le s y \u2192 instLENat.le y (instHAdd.hAdd s d) \u2192 Eq (Pool.P0065.curT E thr0 D Bt c y) r) \u2192\n              Eq (Pool.P0081.tl E thr0 D Bt (Pool.P0085.levTh L Bt) c (instHAdd.hAdd s d))\n                (Pool.P0062.lvl (Pool.P0062.levPR L) (instHDiv.hDiv s (Bt r))\n                  (instHDiv.hDiv (instHAdd.hAdd s d) (Bt r)))",
+   "stmt_deps": [
+    "Pool.P0085.levTh",
+    "Pool.P0062.levPR",
+    "Pool.P0065.curT",
+    "Pool.P0062.lvl",
+    "Pool.P0081.tl"
+   ],
+   "type_hash": "1672911398",
+   "value_hash": "118548099"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0085.card_slotsT_le",
+   "external_refs": 215,
+   "kind": "theorem",
+   "module": "Pool.P0085.Count",
+   "proof_deps": [
+    "Pool.P0085.tl_eq_lvl",
+    "Pool.P0085.levTh",
+    "Pool.P0081.InSlotsT",
+    "Pool.P0062.levPR",
+    "Pool.P0065.BtHyp.pos",
+    "Pool.P0065.curT",
+    "Pool.P0062.slots",
+    "Pool.P0065.BtHyp",
+    "Pool.P0062.card_slots_le",
+    "Pool.P0085.visit_start",
+    "Pool.P0062.lvl",
+    "Pool.P0085.slotsT",
+    "Pool.P0065.curT_le_thr0",
+    "Pool.P0062.mem_slots",
+    "Pool.P0081.tl"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} {L NE : Nat},\n  Pool.P0065.BtHyp D Bt \u2192\n    \u2200 {c : \u03b9},\n      Nat.instDvd.dvd (Bt (thr0 c)) (E c) \u2192\n        instLTNat.lt (thr0 c) D \u2192\n          instLENat.le (Pool.P0085.slotsT E thr0 D Bt L NE c).card\n            (instHMul.hMul D\n              (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 L) (instHDiv.hDiv NE (instHPow.hPow 2 L))) 1))",
+   "stmt_deps": [
+    "Pool.P0065.BtHyp",
+    "Pool.P0085.slotsT"
+   ],
+   "type_hash": "2900996140",
+   "value_hash": "965081734"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0085.visit_start",
+   "external_refs": 138,
+   "kind": "theorem",
+   "module": "Pool.P0085.Count",
+   "proof_deps": [
+    "Pool.P0081.tl_succ_of_lt",
+    "Pool.P0065.BtHyp.last",
+    "Pool.P0085.levTh",
+    "Pool.P0065.curT",
+    "Pool.P0065.curT_mono",
+    "Pool.P0065.BtHyp",
+    "Pool.P0065.canonT",
+    "Pool.P0065.curT_of_le",
+    "Pool.P0065.curT_succ",
+    "Pool.P0085.tl_entry",
+    "Pool.P0065.curT_le_thr0",
+    "Pool.P0081.tpost",
+    "Pool.P0081.tl"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} {L : Nat},\n  Pool.P0065.BtHyp D Bt \u2192\n    \u2200 {c : \u03b9},\n      Nat.instDvd.dvd (Bt (thr0 c)) (E c) \u2192\n        instLTNat.lt (thr0 c) D \u2192\n          \u2200 {r NE : Nat},\n            (Exists fun x =>\n                And (instLENat.le (E c) x) (And (instLTNat.lt x NE) (Eq (Pool.P0065.curT E thr0 D Bt c x) r))) \u2192\n              Exists fun s =>\n                And (instLENat.le (E c) s)\n                  (And (Nat.instDvd.dvd (Bt r) s)\n                    (And (Eq (Pool.P0081.tl E thr0 D Bt (Pool.P0085.levTh L Bt) c s) 0)\n                      (\u2200 (x : Nat),\n                        instLENat.le (E c) x \u2192\n                          instLTNat.lt x NE \u2192\n                            Eq (Pool.P0065.curT E thr0 D Bt c x) r \u2192\n                              And (instLENat.le s x)\n                                (\u2200 (y : Nat),\n                                  instLENat.le s y \u2192 instLENat.le y x \u2192 Eq (Pool.P0065.curT E thr0 D Bt c y) r))))",
+   "stmt_deps": [
+    "Pool.P0085.levTh",
+    "Pool.P0065.curT",
+    "Pool.P0065.BtHyp",
+    "Pool.P0081.tl"
+   ],
+   "type_hash": "1990593563",
+   "value_hash": "457455641"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0085.levTh",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0085.Count",
+   "proof_deps": [],
+   "statement": "Nat \u2192 (Nat \u2192 Nat) \u2192 Nat \u2192 Nat \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0062.levPR"
+   ],
+   "type_hash": "4130062236",
+   "value_hash": "200944448"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0085.mem_slotsT",
+   "external_refs": 107,
+   "kind": "theorem",
+   "module": "Pool.P0085.Count",
+   "proof_deps": [
+    "Pool.P0085.levTh",
+    "Pool.P0081.InSlotsT",
+    "Pool.P0062.levPR",
+    "Pool.P0065.curT",
+    "Pool.P0062.levPR_le",
+    "Pool.P0085.slotsT",
+    "Pool.P0081.tl"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} {L NE x \u2113 : Nat} {c : \u03b9},\n  instLTNat.lt x NE \u2192\n    Pool.P0081.InSlotsT E thr0 D Bt (Pool.P0085.levTh L Bt) c x \u2113 \u2192\n      SetLike.instMembership.mem (Pool.P0085.slotsT E thr0 D Bt L NE c) { fst := x, snd := \u2113 }",
+   "stmt_deps": [
+    "Pool.P0085.levTh",
+    "Pool.P0081.InSlotsT",
+    "Pool.P0085.slotsT"
+   ],
+   "type_hash": "1172880022",
+   "value_hash": "3581162950"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0085.slotsT",
+   "external_refs": 18,
+   "kind": "def",
+   "module": "Pool.P0085.Count",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type u_1} \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat) \u2192 Nat \u2192 (Nat \u2192 Nat) \u2192 Nat \u2192 Nat \u2192 \u03b9 \u2192 Finset (Prod Nat Nat)",
+   "stmt_deps": [
+    "Pool.P0085.levTh",
+    "Pool.P0081.InSlotsT"
+   ],
+   "type_hash": "2525312022",
+   "value_hash": "395303847"
+  }
+ ],
+ "lines": 195,
+ "modules": [
+  "Pool.P0085.Count"
+ ],
+ "pr": "P0085",
+ "replay": {
+  "Pool.P0085.Count": {
+   "constants": 42,
+   "ok": true,
+   "replay": "Pool.P0085.Count"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793766203.7059803,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 28.5,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0085-merge-551e78/ws"
+}

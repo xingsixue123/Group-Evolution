@@ -1,0 +1,61 @@
+=== Gate report for P0125 (pool HEAD c32ce400b0; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Homog.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (13; statements printed without notations; axioms walked):
+  [theorem] Pool.P0125.tpools_sc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) {σ : Real},
+        Real.instLT.lt 0 σ →
+          ∀ (θ : Real) (R K : Nat) (thr0 : ι → Nat) (D Lv : Nat) (Bt : Nat → Nat) (lev : Nat → Nat → Nat) (ωs : ι → Bool)
+            (φ : Nat → Nat → Nat → Fin K → ι → Bool) (a : Nat),
+            Eq (Pool.P0065.tpools E thr0 (Pool.P0125.sc σ C) (instHMul.hMul σ θ) R K D Lv Bt lev ωs φ a)
+              (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ a)
+  [theorem] Pool.P0125.mergeUpTo_sc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) {σ : Real},
+        Real.instLT.lt 0 σ →
+          ∀ (θ : Real) (R K : Nat) (φ : Nat → Nat → Fin K → ι → Bool) (a m : Nat) (P : Nat → Finset ι),
+            Eq (Pool.P0052.mergeUpTo E (Pool.P0125.sc σ C) (instHMul.hMul σ θ) R K φ a m P)
+              (Pool.P0052.mergeUpTo E C θ R K φ a m P)
+  [def] Pool.P0125.sc   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → Real → (ι → Nat → Real) → ι → Nat → Real
+  [theorem] Pool.P0125.covered_sc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (t : Nat) (C : ι → Nat → Real) {σ : Real},
+        Real.instLT.lt 0 σ →
+          ∀ (θ : Real) (F : Finset ι) (j : ι) (len : Nat),
+            Iff (Pool.P0030.Covered E (Pool.P0125.sc σ C) t (instHMul.hMul σ θ) F j len) (Pool.P0030.Covered E C t θ F j len)
+  [theorem] Pool.P0125.mergeOne_sc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) {σ : Real},
+        Real.instLT.lt 0 σ →
+          ∀ (θ : Real) (R K : Nat) (φ : Nat → Nat → Fin K → ι → Bool) (a ℓ : Nat) (P : Nat → Finset ι),
+            Eq (Pool.P0052.mergeOne E (Pool.P0125.sc σ C) (instHMul.hMul σ θ) R K φ a ℓ P)
+              (Pool.P0052.mergeOne E C θ R K φ a ℓ P)
+  [theorem] Pool.P0125.mstep_sc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) {σ : Real},
+        Real.instLT.lt 0 σ →
+          ∀ (θ : Real) (R t : Nat) (Q : Finset ι) (y : ι → Bool),
+            Eq (Pool.P0042.mstep E (Pool.P0125.sc σ C) t (instHMul.hMul σ θ) R Q y) (Pool.P0042.mstep E C t θ R Q y)
+  [theorem] Pool.P0125.pieceSum_sc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (E : ι → Nat) (t : Nat) (C : ι → Nat → Real) {σ : Real} (ch : List ι) (a : Nat),
+        Eq (Pool.P0030.pieceSum E (Pool.P0125.sc σ C) t ch a) (instHMul.hMul σ (Pool.P0030.pieceSum E C t ch a))
+  [theorem] Pool.P0125.iter_sc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) {σ : Real},
+        Real.instLT.lt 0 σ →
+          ∀ (θ : Real) (R t : Nat) (Q : Finset ι) (K : Nat) (φ : Fin K → ι → Bool),
+            Eq (Pool.P0042.iter (Pool.P0042.mstep E (Pool.P0125.sc σ C) t (instHMul.hMul σ θ) R) Q K φ)
+              (Pool.P0042.iter (Pool.P0042.mstep E C t θ R) Q K φ)
+  [theorem] Pool.P0125.Lint_sc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (C : ι → Nat → Real) {σ : Real} (i : ι) (a b : Nat),
+        Eq (Pool.P0030.Lint (Pool.P0125.sc σ C) i a b) (instHMul.hMul σ (Pool.P0030.Lint C i a b))
+  [theorem] Pool.P0125.filterRound_sc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) {σ : Real},
+        Real.instLT.lt 0 σ →
+          ∀ (θ : Real) (t : Nat) (Q F : Finset ι) (len : Nat),
+            Eq (Pool.P0030.filterRound E (Pool.P0125.sc σ C) t (instHMul.hMul σ θ) Q F len)
+              (Pool.P0030.filterRound E C t θ Q F len)
+  [theorem] Pool.P0125.Tests.covered_C2   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0030.Covered (fun x => 0) Pool.P0125.Tests.C2 1 1 (Finset.instSingleton.singleton 0) 1 1
+  [theorem] Pool.P0125.Tests.not_covered_sc2   axioms: propext, Quot.sound, Classical.choice
+      Not (Pool.P0030.Covered (fun x => 0) (Pool.P0125.sc 2 Pool.P0125.Tests.C2) 1 1 (Finset.instSingleton.singleton 0) 1 1)
+  [def] Pool.P0125.Tests.C2   axioms: propext, Quot.sound, Classical.choice
+      Fin 2 → Nat → Real
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

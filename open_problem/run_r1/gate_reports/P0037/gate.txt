@@ -1,0 +1,250 @@
+=== Gate report for P0037 (pool HEAD 56c5f34233; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Filter.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (33; statements printed without notations; axioms walked):
+  [theorem] Pool.P0037.mem_prefixes   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] (Q : Finset ι) (r : Nat) (js : List ι),
+        instLENat.le js.length r →
+          (∀ (x : ι), List.instMembership.mem js x → SetLike.instMembership.mem Q x) →
+            SetLike.instMembership.mem (Pool.P0037.prefixes Q r) js
+  [theorem] Pool.P0037.covered_of_D   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real},
+        (∀ (i : ι) (a b c : Nat), instLENat.le a b → instLENat.le b c → Eq (Lf i a c) (instHAdd.hAdd (Lf i a b) (Lf i b c))) →
+          ∀ {F W : Finset ι} {τ r : Nat} {tc : Real},
+            Pool.P0037.Inv F W τ r tc →
+              ∀ {i k : ι},
+                SetLike.instMembership.mem W i →
+                  SetLike.instMembership.mem (Pool.P0037.Dset ent Lf W τ r i) k →
+                    SetLike.instMembership.mem F k → Pool.P0037.Covered ent t Lf F i
+  [constructor] Pool.P0037.ChainCov.last   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F : Finset ι} {f : ι} {a : Nat} {c : Real},
+        SetLike.instMembership.mem F f →
+          instLENat.le (ent f) a → Real.instLE.le (Lf f a t) c → Pool.P0037.ChainCov ent t Lf F a c
+  [theorem] Pool.P0037.sum_filter_or_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {β : Type} [DecidableEq β] (s : Finset β) (f : β → Real),
+        (∀ (x : β), Real.instLE.le 0 (f x)) →
+          ∀ (P R : β → Prop) [inst : DecidablePred P] [inst_1 : DecidablePred R],
+            Real.instLE.le ((Finset.filter (fun x => Or (P x) (R x)) s).sum fun x => f x)
+              (instHAdd.hAdd ((Finset.filter P s).sum fun x => f x) ((Finset.filter R s).sum fun x => f x))
+  [theorem] Pool.P0037.sum_wt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [DecidableEq ι] (p : Real) (Q : Finset ι), Eq (Q.powerset.sum fun F => Pool.P0037.wt p Q F) 1
+  [def] Pool.P0037.st   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [DecidableEq ι] → (ι → Nat) → Nat → (ι → Nat → Nat → Real) → Nat → Finset ι → List ι → Prod (Finset ι) Nat
+  [theorem] Pool.P0037.st_cons   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} (d : Nat) (Q : Finset ι)
+        (j : ι) (js : List ι),
+        Eq (Pool.P0037.st ent t Lf d Q (List.cons j js))
+          {
+            fst :=
+              Finset.instSDiff.sdiff (Pool.P0037.st ent t Lf d Q js).fst
+                (Finset.instUnion.union
+                  (Finset.instUnion.union
+                    (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst (Pool.P0037.st ent t Lf d Q js).snd
+                      js.length)
+                    (Finset.filter (fun i => instLENat.le (ent j) (ent i))
+                      (Finset.instSDiff.sdiff (Pool.P0037.st ent t Lf d Q js).fst
+                        (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst (Pool.P0037.st ent t Lf d Q js).snd
+                          js.length))))
+                  (Pool.P0037.Dset ent Lf (Pool.P0037.st ent t Lf d Q js).fst (Pool.P0037.st ent t Lf d Q js).snd js.length
+                    j)),
+            snd := ent j }
+  [theorem] Pool.P0037.prob_miss   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] (p : Real) {Q S : Finset ι},
+        Finset.instPartialOrder.le S Q →
+          Eq
+            ((Finset.filter (fun F => Eq (Finset.instInter.inter S F) Finset.instEmptyCollection.emptyCollection)
+                  Q.powerset).sum
+              fun F => Pool.P0037.wt p Q F)
+            (instHPow.hPow (instHSub.hSub 1 p) S.card)
+  [inductive] Pool.P0037.ChainCov   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → (ι → Nat) → Nat → (ι → Nat → Nat → Real) → Finset ι → Nat → Real → Prop
+  [def] Pool.P0037.Rset   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [DecidableEq ι] → (ι → Nat) → (ι → Nat → Nat → Real) → Nat → Finset ι → Nat → Nat → Finset ι
+  [theorem] Pool.P0037.card_prefixes   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] (Q : Finset ι) (r : Nat),
+        instLENat.le (Pool.P0037.prefixes Q r).card (instHPow.hPow (instHAdd.hAdd Q.card 1) r)
+  [constructor] Pool.P0037.ChainCov.below.last   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F : Finset ι}
+        {motive : (a : Nat) → (a_1 : Real) → Pool.P0037.ChainCov ent t Lf F a a_1 → Prop} {f : ι} {a : Nat} {c : Real}
+        (a_1 : SetLike.instMembership.mem F f) (a_2 : instLENat.le (ent f) a) (a_3 : Real.instLE.le (Lf f a t) c),
+        Pool.P0037.ChainCov.below ⋯
+  [theorem] Pool.P0037.Inv.hbound   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F W : Finset ι} {τ r : Nat} {tc : Real},
+        Pool.P0037.Inv F W τ r tc →
+          ∀ (i : ι),
+            SetLike.instMembership.mem W i →
+              Real.instLE.le tc (instHSub.hSub (Lf i τ t) (instHSub.hSub (instHPow.hPow 2 r) 1))
+  [constructor] Pool.P0037.ChainCov.below.cons   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F : Finset ι}
+        {motive : (a : Nat) → (a_1 : Real) → Pool.P0037.ChainCov ent t Lf F a a_1 → Prop} {f : ι} {a : Nat} {c : Real} (g : ι)
+        (c' : Real) (a_1 : SetLike.instMembership.mem F f) (a_2 : instLENat.le (ent f) a)
+        (a_3 : SetLike.instMembership.mem F g) (a_4 : instLTNat.lt a (ent g))
+        (a_5 : Pool.P0037.ChainCov ent t Lf F (ent g) c') (a_6 : Real.instLE.le (instHAdd.hAdd (Lf f a (ent g)) c') c),
+        Pool.P0037.ChainCov.below a_5 → motive (ent g) c' a_5 → Pool.P0037.ChainCov.below ⋯
+  [theorem] Pool.P0037.Inv.hτ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F W : Finset ι} {τ r : Nat} {tc : Real},
+        Pool.P0037.Inv F W τ r tc → instLENat.le τ t
+  [theorem] Pool.P0037.wt_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [DecidableEq ι] {p : Real},
+        Real.instLE.le 0 p → Real.instLE.le p 1 → ∀ (Q F : Finset ι), Real.instLE.le 0 (Pool.P0037.wt p Q F)
+  [def] Pool.P0037.Dset   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [DecidableEq ι] → (ι → Nat) → (ι → Nat → Nat → Real) → Finset ι → Nat → Nat → ι → Finset ι
+  [constructor] Pool.P0037.Inv.mk   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F W : Finset ι} {τ r : Nat} {tc : Real},
+        instLENat.le τ t →
+          (∀ (i : ι), SetLike.instMembership.mem W i → instLTNat.lt (ent i) τ) →
+            Or (And (Eq r 0) (And (Eq τ t) (Eq tc 0)))
+                (Exists fun g =>
+                  And (SetLike.instMembership.mem F g) (And (Eq τ (ent g)) (Pool.P0037.ChainCov ent t Lf F τ tc))) →
+              (∀ (i : ι),
+                  SetLike.instMembership.mem W i →
+                    Real.instLE.le tc (instHSub.hSub (Lf i τ t) (instHSub.hSub (instHPow.hPow 2 r) 1))) →
+                Pool.P0037.Inv F W τ r tc
+  [inductive] Pool.P0037.Inv   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → {ent : ι → Nat} → {t : Nat} → {Lf : ι → Nat → Nat → Real} → Finset ι → Finset ι → Nat → Nat → Real → Prop
+  [theorem] Pool.P0037.st_sub   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} (d : Nat) (Q : Finset ι)
+        (js : List ι), Finset.instPartialOrder.le (Pool.P0037.st ent t Lf d Q js).fst Q
+  [theorem] Pool.P0037.card_sdiff_R_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] {ent : ι → Nat} {Lf : ι → Nat → Nat → Real} (W : Finset ι),
+        Set.InjOn ent (Finset.instSetLike.coe W) →
+          ∀ (τ r d : Nat) (Λ : Real),
+            (∀ (i : ι) (a b : Nat), Real.instLE.le 0 (Lf i a b)) →
+              (∀ (k : ι),
+                  SetLike.instMembership.mem W k →
+                    ∀ (i : ι), SetLike.instMembership.mem W i → Real.instLE.le (Lf k (ent i) τ) Λ) →
+                Real.instLE.le Λ (instHPow.hPow 2 r) →
+                  instLENat.le (Finset.instSDiff.sdiff W (Pool.P0037.Rset ent Lf d W τ r)).card d
+  [theorem] Pool.P0037.card_few_earlier   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} (W : Finset ι),
+        Set.InjOn ent (Finset.instSetLike.coe W) →
+          ∀ (d : Nat),
+            instLENat.le
+              (Finset.filter (fun i => instLTNat.lt (Finset.filter (fun k => instLTNat.lt (ent k) (ent i)) W).card d) W).card
+              d
+  [def] Pool.P0037.prefixes   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [DecidableEq ι] → Finset ι → Nat → Finset (List ι)
+  [def] Pool.P0037.wt   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → Real → Finset ι → Finset ι → Real
+  [theorem] Pool.P0037.Inv.htail   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F W : Finset ι} {τ r : Nat} {tc : Real},
+        Pool.P0037.Inv F W τ r tc →
+          Or (And (Eq r 0) (And (Eq τ t) (Eq tc 0)))
+            (Exists fun g => And (SetLike.instMembership.mem F g) (And (Eq τ (ent g)) (Pool.P0037.ChainCov ent t Lf F τ tc)))
+  [theorem] Pool.P0037.ChainCov.mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [DecidableEq ι] {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F : Finset ι} {a : Nat}
+        {c c' : Real}, Pool.P0037.ChainCov ent t Lf F a c → Real.instLE.le c c' → Pool.P0037.ChainCov ent t Lf F a c'
+  [theorem] Pool.P0037.inv_step   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real},
+        (∀ (i : ι) (a b c : Nat), instLENat.le a b → instLENat.le b c → Eq (Lf i a c) (instHAdd.hAdd (Lf i a b) (Lf i b c))) →
+          ∀ {F W : Finset ι} {τ r : Nat} {tc : Real} (d : Nat),
+            Pool.P0037.Inv F W τ r tc →
+              ∀ {j : ι},
+                SetLike.instMembership.mem (Finset.instSDiff.sdiff W (Pool.P0037.Rset ent Lf d W τ r)) j →
+                  SetLike.instMembership.mem F j →
+                    Pool.P0037.Inv F
+                      (Finset.instSDiff.sdiff W
+                        (Finset.instUnion.union
+                          (Finset.instUnion.union (Pool.P0037.Rset ent Lf d W τ r)
+                            (Finset.filter (fun i => instLENat.le (ent j) (ent i))
+                              (Finset.instSDiff.sdiff W (Pool.P0037.Rset ent Lf d W τ r))))
+                          (Pool.P0037.Dset ent Lf W τ r j)))
+                      (ent j) (instHAdd.hAdd r 1) (instHAdd.hAdd (Lf j (ent j) τ) tc)
+  [theorem] Pool.P0037.filter_det   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real},
+        (∀ (i : ι) (a b c : Nat), instLENat.le a b → instLENat.le b c → Eq (Lf i a c) (instHAdd.hAdd (Lf i a b) (Lf i b c))) →
+          ∀ (Q F : Finset ι),
+            Finset.instPartialOrder.le F Q →
+              Set.InjOn ent (Finset.instSetLike.coe Q) →
+                (∀ (i : ι), SetLike.instMembership.mem Q i → instLTNat.lt (ent i) t) →
+                  (∀ (i : ι) (a b : Nat), Real.instLE.le 0 (Lf i a b)) →
+                    ∀ (Λ : Real),
+                      (∀ (i : ι),
+                          SetLike.instMembership.mem Q i → ∀ (a b : Nat), instLENat.le b t → Real.instLE.le (Lf i a b) Λ) →
+                        ∀ (c d rmax : Nat),
+                          Real.instLE.le Λ (instHPow.hPow 2 rmax) →
+                            (∀ (js : List ι),
+                                instLENat.le js.length rmax →
+                                  (∀ (x : ι), List.instMembership.mem js x → SetLike.instMembership.mem Q x) →
+                                    ∀ (i : ι),
+                                      SetLike.instMembership.mem
+                                          (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst
+                                            (Pool.P0037.st ent t Lf d Q js).snd js.length)
+                                          i →
+                                        (Finset.instInter.inter
+                                            (Pool.P0037.Dset ent Lf (Pool.P0037.st ent t Lf d Q js).fst
+                                              (Pool.P0037.st ent t Lf d Q js).snd js.length i)
+                                            F).Nonempty) →
+                              (∀ (js : List ι),
+                                  instLENat.le js.length rmax →
+                                    (∀ (x : ι), List.instMembership.mem js x → SetLike.instMembership.mem Q x) →
+                                      ∀ (i : ι),
+                                        SetLike.instMembership.mem
+                                            (Finset.instSDiff.sdiff (Pool.P0037.st ent t Lf d Q js).fst
+                                              (Pool.P0037.Rset ent Lf d (Pool.P0037.st ent t Lf d Q js).fst
+                                                (Pool.P0037.st ent t Lf d Q js).snd js.length))
+                                            i →
+                                          instLENat.le (instHAdd.hAdd d 1)
+                    
+  [theorem] Pool.P0037.prob_exists_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [DecidableEq ι] {α : Type} (p : Real),
+        Real.instLE.le 0 p →
+          Real.instLE.le p 1 →
+            ∀ (Q : Finset ι) (X : Finset α) (bad : α → Finset ι → Prop)
+              [inst : (x : α) → (F : Finset ι) → Decidable (bad x F)],
+              Real.instLE.le
+                ((Finset.filter (fun F => Exists fun x => And (SetLike.instMembership.mem X x) (bad x F)) Q.powerset).sum
+                  fun F => Pool.P0037.wt p Q F)
+                (X.sum fun x => (Finset.filter (fun F => bad x F) Q.powerset).sum fun F => Pool.P0037.wt p Q F)
+  [def] Pool.P0037.Covered   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → (ι → Nat) → Nat → (ι → Nat → Nat → Real) → Finset ι → ι → Prop
+  [constructor] Pool.P0037.ChainCov.cons   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F : Finset ι} {f : ι} {a : Nat} {c : Real} (g : ι)
+        (c' : Real),
+        SetLike.instMembership.mem F f →
+          instLENat.le (ent f) a →
+            SetLike.instMembership.mem F g →
+              instLTNat.lt a (ent g) →
+                Pool.P0037.ChainCov ent t Lf F (ent g) c' →
+                  Real.instLE.le (instHAdd.hAdd (Lf f a (ent g)) c') c → Pool.P0037.ChainCov ent t Lf F a c
+  [theorem] Pool.P0037.Inv.hlt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real} {F W : Finset ι} {τ r : Nat} {tc : Real},
+        Pool.P0037.Inv F W τ r tc → ∀ (i : ι), SetLike.instMembership.mem W i → instLTNat.lt (ent i) τ
+  [theorem] Pool.P0037.filter_prob   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : DecidableEq ι] {ent : ι → Nat} {t : Nat} {Lf : ι → Nat → Nat → Real},
+        (∀ (i : ι) (a b c : Nat), instLENat.le a b → instLENat.le b c → Eq (Lf i a c) (instHAdd.hAdd (Lf i a b) (Lf i b c))) →
+          ∀ (Q : Finset ι),
+            Set.InjOn ent (Finset.instSetLike.coe Q) →
+              (∀ (i : ι), SetLike.instMembership.mem Q i → instLTNat.lt (ent i) t) →
+                (∀ (i : ι) (a b : Nat), Real.instLE.le 0 (Lf i a b)) →
+                  ∀ (Λ : Real),
+                    (∀ (i : ι),
+                        SetLike.instMembership.mem Q i → ∀ (a b : Nat), instLENat.le b t → Real.instLE.le (Lf i a b) Λ) →
+                      ∀ (c d rmax : Nat),
+                        Real.instLE.le Λ (instHPow.hPow 2 rmax) →
+                          instLENat.le
+                              (instHAdd.hAdd
+                                (instHAdd.hAdd
+                                  (instHAdd.hAdd (instHMul.hMul rmax (instHAdd.hAdd (instHAdd.hAdd c (instHMul.hMul 2 d)) 1))
+                                    c)
+                                  d)
+                                1)
+                              Q.card →
+                            ∀ (p : Real),
+                              Real.instLE.le 0 p →
+                                Real.instLE.le p 1 →
+                                  Real.instLE.le
+                                    ((Finset.filter
+                                          (fun F =>
+                                            Not
+                                              (instLENat.le c
+                                                (instHAdd.hAdd
+                                                  (Finset.filter (fun i => Pool.P0037.Covered ent t Lf F i)
+                                                      (Finset.instSDiff.sdiff Q F)).card
+                                                  F.card)))
+                                          Q.powerset).sum
+                                      fun F => Pool.P0037.wt p Q F)
+                                    (instHMul.hMul (instHPow.hPow (instHAdd.hAdd Q.card.cast 1) rmax)
+                                      (instHMul.hMul (instHMul.hMul 2 Q.card.cast) (instHPow.hPow (instHSub.hSub 1 p) d)))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

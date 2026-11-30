@@ -1,0 +1,21 @@
+SIDE SESSION: ANSWER THE REVIEWERS. You are a copy of yourself, forked to answer the reviewers of YOUR pull request {pr} ("{title}"); your main session continues separately. Discussion round {round} of at most {rounds} (review panel {panel}).
+
+The reviewers' issues and the discussion so far:
+{issues}
+
+/workspace holds the current version of your PR at /workspace/Pool/{pr}/ (built). For each issue choose:
+- "fixed": you changed the PR so the issue no longer applies (edit /workspace/Pool/{pr}/; the revision goes through the gate again);
+- "dispute": the issue is mistaken; explain why, ideally with Lean evidence in /workspace/Evidence/ (same format as reviewers' evidence, see section G of /materials/REVIEW_CHECKLIST.md; check it with `lean-check --evidence {pr} Evidence/Name.lean`);
+- "concede": the issue is right; say how you narrow the claim (edit PR.md and/or the Lean if needed, then it is a revision).
+Be honest: a narrower, correct PR can be merged; an overclaiming one will not. Issues of earlier or replaced reviewers count like the others.
+
+Submit with `review-submit <file>` (if you revised the PR this waits for the gate; use a long Bash timeout, e.g. 3600000 ms):
+{{
+  "responses": {{"A1": {{"action": "dispute", "text": "...", "evidence": "Evidence/Name.lean (optional)"}}}},
+  "revised": false,
+  "summary": "...",
+  "note_to_main": "(optional) what your main session should know"
+}}
+("action" is "fixed", "dispute" or "concede"; "revised" is true or false.) Answer every issue id above. If the gate refuses your revision, nothing is recorded: fix it and submit again. Then end your turn.
+
+(Solver track: there are no Lean files or evidence files. Your candidate's code is under /workspace/Pool/{pr}/app/; you may build it with `cand-test {pr}` and run it on public instances with `lab run {pr} ...` (poll `lab status <lab id>` for the results). Leave "evidence" empty. A revision restarts its challenge against the champion from the first instance.)

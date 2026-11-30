@@ -1,0 +1,245 @@
+=== Gate report for P0138 (pool HEAD c5fdc442b0; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Tests.lean, VarHyp.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (10; statements printed without notations; axioms walked):
+  [theorem] Pool.P0138.Tests.hedge_interval_hyp_of_var   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type u_1} [inst : Fintype ι₀] {L : Nat} (present : Nat → ι₀ → Prop) (cu : Nat → ι₀ → Real),
+        (∀ (t : Nat) (f : ι₀), Real.instLE.le 0 (cu t f)) →
+          (∀ (t : Nat) (f : ι₀), Real.instLE.le (cu t f) 1) →
+            ∀ {η : Real},
+              Real.instLT.lt 0 η →
+                ∀ {δ : Real},
+                  Real.instLE.le 0 δ →
+                    ∀ (ρ : Nat → Real),
+                      (∀ (t : Nat), Real.instLE.le (abs (ρ t)) δ) →
+                        ∀ (T : Nat),
+                          instLENat.le T (instHPow.hPow 2 L) →
+                            ∀ [Nonempty (Pool.P0089.Spec ι₀ L)] (f : ι₀) (s s' : Nat),
+                              instLENat.le s s' →
+                                (∀ (u : Nat), instLENat.le s u → instLTNat.lt u s' → present u f) →
+                                  have A := fun u =>
+                                    ite (instLTNat.lt u T)
+                                      (Pool.P0089.palgLoss (fun x => 1) η (Pool.P0089.specAw present) (Pool.P0089.specLoss cu)
+                                        ρ u)
+                                      0;
+                                  Real.instLE.le ((Finset.Ico s s').sum fun u => A u)
+                                    (instHAdd.hAdd
+                                      (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f)
+                                        (instHDiv.hDiv
+                                          (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1)
+                                            (instHAdd.hAdd (Real.log (Fintype.card (Pool.P0089.Spec ι₀ L)).cast)
+                                              (instHMul.hMul (instHMul.hMul 2 δ) T.cast)))
+                                          η))
+                                      (instHMul.hMul (instHDiv.hDiv η 2) (instHSub.hSub s' s).cast))
+  [theorem] Pool.P0138.Tests.palgVar_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real} {ρ : Nat → Real} {M : Real},
+            (∀ (t : Nat) (i : ι), Real.instLE.le 0 (c t i)) →
+              (∀ (t : Nat) (i : ι), Real.instLE.le (c t i) M) →
+                ∀ (t : Nat), Real.instLE.le (Pool.P0089.palgVar q η aw c ρ t) (instHPow.hPow M 2)
+  [theorem] Pool.P0138.Tests.run_bound_closed_hedge_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ (ωs : Fin 4 → Bool) (φ : Nat → Nat → Nat → Fin 1 → Fin 4 → Bool),
+        have present := fun u f =>
+          Exists fun r =>
+            Exists fun ℓ =>
+              SetLike.instMembership.mem
+                (Pool.P0065.startPools Pool.P0065.Tests.Ec Pool.P0065.Tests.Thc 2 2 Pool.P0065.Tests.Bx ωs u
+                  (Pool.P0065.tpools Pool.P0065.Tests.Ec Pool.P0065.Tests.Thc (Pool.P0061.cumL fun x x_1 => 3) 0 1 1 2 2
+                    Pool.P0065.Tests.Bx (fun x x_1 => 0) ωs φ u)
+                  r ℓ)
+                f;
+        have A := fun u =>
+          ite (instLTNat.lt u 2)
+            (Pool.P0089.palgLoss (fun x => 1) 1 (Pool.P0089.specAw present) (Pool.P0089.specLoss fun x x_1 => 3) (fun x => 0)
+              u)
+            0;
+        have Vr := fun u =>
+          ite (instLTNat.lt u 2)
+            (Pool.P0089.palgVar (fun x => 1) 1 (Pool.P0089.specAw present) (Pool.P0089.specLoss fun x x_1 => 3) (fun x => 0)
+              u)
+            0;
+        have α :=
+          instHDiv.hDiv
+            (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 (Nat.cast 1)) 1)
+              (instHAdd.hAdd (Real.log (Fintype.card (Pool.P0089.Spec (Fin 4) 1)).cast)
+                (instHMul.hMul (instHMul.hMul 2 0) (Nat.cast 2))))
+            1;
+        have H :=
+          Pool.P0057.nBad 2 Pool.P0065.Tests.Bx
+            (Pool.P0086.evW Pool.P0065.Tests.Ec Pool.P0065.Tests.Thc (Pool.P0061.cumL fun x x_1 => 3) 0 1 1 2 2
+              Pool.P0065.Tests.Bx (fun x x_1 => 0) 2 Pool.P0065.Tests.cst ωs φ);
+        Real.instLE.le ((Finset.range 2).sum fun u => instHSub.hSub (A u) 3)
+          (instHAdd.hAdd
+            (instHAdd.hAdd
+              (instHMul.hMul (instHAdd.hAdd 0 (instHMul.hMul (Nat.cast 1) α))
+                (instHAdd.hAdd (instHDiv.hDiv 2 (Pool.P0065.Tests.Bx 0).cast)
+                  ((Finset.range (instHSub.hSub 2 1)).sum fun j =>
+                    instHDiv.hDiv (instHMul.hMul (Pool.P0065.Tests.Bx j).cast (H j).cast)
+                      (Pool.P0065.Tests.Bx (instHAdd.hAdd j 1)).cast)))
+              (instHMul.hMul (1 / 2) ((Finset.range 2).sum fun u => Vr u)))
+            (instHMul.hMul 0 (instHMul.hMul (Pool.P0065.Tests.Bx (instHSub.hSub 2 1)) (H (instHSub.hSub 2 1))).cast))
+  [theorem] Pool.P0138.Tests.palgLoss_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real} {ρ : Nat → Real} {M : Real},
+            Real.instLE.le 0 M →
+              (∀ (t : Nat) (i : ι), Real.instLE.le (c t i) M) →
+                ∀ (t : Nat), Real.instLE.le (Pool.P0089.palgLoss q η aw c ρ t) M
+  [theorem] Pool.P0138.Tests.instance_not_bounded   axioms: propext, Quot.sound, Classical.choice
+      Not (∀ (t : Nat) (f : Fin 4), Real.instLE.le ((fun x x_1 => 3) t f) 1)
+  [theorem] Pool.P0138.run_bound_closed_hedge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_2} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat} [Nonempty ι],
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ {T L : Nat},
+                instLENat.le T (instHPow.hPow 2 L) →
+                  Nat.instDvd.dvd (Bt 0) T →
+                    ∀ (cu : Nat → ι → Real),
+                      (∀ (t : Nat) (f : ι), Real.instLE.le 0 (cu t f)) →
+                        ∀ (cstar : Nat → Nat → ι),
+                          (∀ (j a : Nat),
+                              instLENat.le j (instHSub.hSub D 1) →
+                                Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                            (∀ (j a : Nat),
+                                instLENat.le j (instHSub.hSub D 1) →
+                                  Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                              ∀ (g : Nat → Real),
+                                (∀ (j a u : Nat),
+                                    instLENat.le j (instHSub.hSub D 1) →
+                                      Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (cu u (cstar j a)) (g u)) →
+                                  ∀ (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin K → ι → Bool) {η : Real},
+                                    Real.instLT.lt 0 η →
+                                      ∀ {δ : Real},
+                                        Real.instLE.le 0 δ →
+                                          ∀ (ρ : Nat → Real),
+                                            (∀ (t : Nat), Real.instLE.le (abs (ρ t)) δ) →
+                                              Real.instLE.le 0 θ →
+                                                instLENat.le 1 R →
+                                                  ∀ (Bep : Real),
+                                                    Real.instLE.le 0 Bep →
+                                                      have present := fun u f =>
+                                                        Exists fun r =>
+                                                          Exists fun ℓ =>
+                                                            SetLike.instMembership.mem
+                                                              (Pool.P0065.startPools E thr0 D Lv Bt ωs u
+                                                        
+  [theorem] Pool.P0138.palgVar_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_2} [inst : Fintype ι] {q : ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (η : Real) (aw : Nat → ι → Bool) (c : Nat → ι → Real) (ρ : Nat → Real) (t : Nat),
+            Real.instLE.le 0 (Pool.P0089.palgVar q η aw c ρ t)
+  [theorem] Pool.P0138.run_bound_var   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_2} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ {T : Nat},
+                Nat.instDvd.dvd (Bt 0) T →
+                  ∀ (cu : Nat → ι → Real) (cstar : Nat → Nat → ι),
+                    (∀ (j a : Nat),
+                        instLENat.le j (instHSub.hSub D 1) →
+                          Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                      (∀ (j a : Nat),
+                          instLENat.le j (instHSub.hSub D 1) →
+                            Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                        ∀ (g : Nat → Real),
+                          (∀ (j a u : Nat),
+                              instLENat.le j (instHSub.hSub D 1) →
+                                Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (cu u (cstar j a)) (g u)) →
+                            ∀ (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin K → ι → Bool) (A V : Nat → Real) (α Bep : Real),
+                              Real.instLE.le 0 α →
+                                Real.instLE.le 0 θ →
+                                  instLENat.le 1 R →
+                                    (∀ (u : Nat), Real.instLE.le 0 (V u)) →
+                                      (∀ (f : ι) (s s' : Nat),
+                                          instLENat.le s s' →
+                                            (∀ (u : Nat),
+                                                instLENat.le s u →
+                                                  instLTNat.lt u s' →
+                                                    Exists fun r =>
+                                                      Exists fun ℓ =>
+                                                        SetLike.instMembership.mem
+                                                          (Pool.P0065.startPools E thr0 D Lv Bt ωs u
+                                                            (Pool.P0065.tpools E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev
+                                                              ωs φ u)
+                                                            r ℓ)
+                                                          f) →
+                                              Real.instLE.le ((Finset.Ico s s').sum fun u
+  [theorem] Pool.P0138.run_bound_closed_var   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_2} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ {T : Nat},
+                Nat.instDvd.dvd (Bt 0) T →
+                  ∀ (cu : Nat → ι → Real) (cstar : Nat → Nat → ι),
+                    (∀ (j a : Nat),
+                        instLENat.le j (instHSub.hSub D 1) →
+                          Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                      (∀ (j a : Nat),
+                          instLENat.le j (instHSub.hSub D 1) →
+                            Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                        ∀ (g : Nat → Real),
+                          (∀ (j a u : Nat),
+                              instLENat.le j (instHSub.hSub D 1) →
+                                Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (cu u (cstar j a)) (g u)) →
+                            ∀ (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin K → ι → Bool) (A V : Nat → Real) (α Bep : Real),
+                              Real.instLE.le 0 α →
+                                Real.instLE.le 0 θ →
+                                  instLENat.le 1 R →
+                                    Real.instLE.le 0 Bep →
+                                      (∀ (u : Nat), Real.instLE.le 0 (V u)) →
+                                        (∀ (f : ι) (s s' : Nat),
+                                            instLENat.le s s' →
+                                              (∀ (u : Nat),
+                                                  instLENat.le s u →
+                                                    instLTNat.lt u s' →
+                                                      Exists fun r =>
+                                                        Exists fun ℓ =>
+                                                          SetLike.instMembership.mem
+                                                            (Pool.P0065.startPools E thr0 D Lv Bt ωs u
+                                                              (Pool.P0065.tpools E thr0 (Pool.P0061.cumL cu) θ R K D Lv Bt lev
+                                                                ωs φ u)
+                                                              r ℓ)
+                                                            f) →
+  
+  [theorem] Pool.P0138.hedge_interval_hyp_var   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι₀ : Type u_1} [inst : Fintype ι₀] {L : Nat} (present : Nat → ι₀ → Prop) (cu : Nat → ι₀ → Real),
+        (∀ (t : Nat) (f : ι₀), Real.instLE.le 0 (cu t f)) →
+          ∀ {η : Real},
+            Real.instLT.lt 0 η →
+              ∀ {δ : Real},
+                Real.instLE.le 0 δ →
+                  ∀ (ρ : Nat → Real),
+                    (∀ (t : Nat), Real.instLE.le (abs (ρ t)) δ) →
+                      ∀ (T : Nat),
+                        instLENat.le T (instHPow.hPow 2 L) →
+                          ∀ [Nonempty (Pool.P0089.Spec ι₀ L)] (f : ι₀) (s s' : Nat),
+                            instLENat.le s s' →
+                              (∀ (u : Nat), instLENat.le s u → instLTNat.lt u s' → present u f) →
+                                have A := fun u =>
+                                  ite (instLTNat.lt u T)
+                                    (Pool.P0089.palgLoss (fun x => 1) η (Pool.P0089.specAw present) (Pool.P0089.specLoss cu) ρ
+                                      u)
+                                    0;
+                                have V := fun u =>
+                                  ite (instLTNat.lt u T)
+                                    (Pool.P0089.palgVar (fun x => 1) η (Pool.P0089.specAw present) (Pool.P0089.specLoss cu) ρ
+                                      u)
+                                    0;
+                                Real.instLE.le ((Finset.Ico s s').sum fun u => A u)
+                                  (instHAdd.hAdd
+                                    (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f)
+                                      (instHDiv.hDiv
+                                        (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1)
+                                          (instHAdd.hAdd (Real.log (Fintype.card (Pool.P0089.Spec ι₀ L)).cast)
+                                            (instHMul.hMul (instHMul.hMul 2 δ) T.cast)))
+                                        η))
+                                    (instHMul.hMul (instHDiv.hDiv η 2) ((Finset.Ico s s').sum fun u => V u)))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

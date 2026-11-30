@@ -1,0 +1,95 @@
+=== Gate report for P0077 (pool HEAD 446e252cfb; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Threads.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (9; statements printed without notations; axioms walked):
+  [def] Pool.P0077.spT   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                (ι → Nat → Real) →
+                  Real →
+                    Nat →
+                      (K : Nat) →
+                        Nat →
+                          Nat →
+                            (Nat → Nat) →
+                              (Nat → Nat → Nat) →
+                                (ι → Bool) → (Nat → Nat → Nat → Fin K → ι → Bool) → Nat → Nat → Nat → Finset ι
+  [theorem] Pool.P0077.up_interval   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {C : ι → Nat → Real} {θ : Real}
+        {R K D Lv : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool}
+        {f : ι} (d a : Nat),
+        Eq (instHSub.hSub a (E f)) d →
+          Pool.P0077.UP (Pool.P0077.spT E thr0 C θ R K D Lv Bt lev ωs φ a) f →
+            ∀ (u : Nat),
+              instLENat.le (E f) u → instLENat.le u a → Pool.P0077.UP (Pool.P0077.spT E thr0 C θ R K D Lv Bt lev ωs φ u) f
+  [theorem] Pool.P0077.forced_chain   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {C : ι → Nat → Real} {θ : Real}
+        {R K D Lv : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {ωs : ι → Bool} {c : ι},
+        Eq (ωs c) Bool.false →
+          ∀ {φ : Nat → Nat → Nat → Fin K → ι → Bool} {x : Nat},
+            Pool.P0077.UP (Pool.P0077.spT E thr0 C θ R K D Lv Bt lev (Pool.P0065.forceS ωs c) (Pool.P0065.forceF K φ c) x) c →
+              Not
+                  (Pool.P0077.UP
+                    (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev (Pool.P0065.forceS ωs c) (Pool.P0065.forceF K φ c)
+                      (instHAdd.hAdd x 1))
+                    c) →
+                Exists fun ch =>
+                  And (instLENat.le ch.length R)
+                    (And (Pool.P0030.ChainOK E (instHAdd.hAdd x 1) ch (E c))
+                      (And
+                        (Real.instLE.le (instHSub.hSub (Pool.P0030.pieceSum E C (instHAdd.hAdd x 1) ch (E c)) θ)
+                          (Pool.P0030.Lint C c (E c) (instHAdd.hAdd x 1)))
+                        (∀ (f : ι),
+                          List.instMembership.mem ch f →
+                            ∀ (u : Nat),
+                              instLENat.le (E f) u →
+                                instLENat.le u x → Pool.P0077.UP (Pool.P0077.spT E thr0 C θ R K D Lv Bt lev ωs φ u) f)))
+  [theorem] Pool.P0077.actual_chain   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {C : ι → Nat → Real} {θ : Real}
+        {R K D Lv : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool}
+        {x : Nat} {c : ι},
+        Pool.P0077.UP (Pool.P0077.spT E thr0 C θ R K D Lv Bt lev ωs φ x) c →
+          Not (Pool.P0077.UP (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ (instHAdd.hAdd x 1)) c) →
+            Exists fun ch =>
+              And (instLENat.le ch.length R)
+                (And (Pool.P0030.ChainOK E (instHAdd.hAdd x 1) ch (E c))
+                  (And
+                    (Real.instLE.le (instHSub.hSub (Pool.P0030.pieceSum E C (instHAdd.hAdd x 1) ch (E c)) θ)
+                      (Pool.P0030.Lint C c (E c) (instHAdd.hAdd x 1)))
+                    (And (∀ (f : ι), List.instMembership.mem ch f → Ne f c)
+                      (∀ (f : ι),
+                        List.instMembership.mem ch f →
+                          ∀ (u : Nat),
+                            instLENat.le (E f) u →
+                              instLENat.le u x → Pool.P0077.UP (Pool.P0077.spT E thr0 C θ R K D Lv Bt lev ωs φ u) f))))
+  [theorem] Pool.P0077.up_start   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {D Lv : Nat} {Bt : Nat → Nat}
+        {ωs : ι → Bool} {a : Nat} {P : Nat → Nat → Finset ι} {f : ι},
+        Pool.P0077.UP (Pool.P0065.startPools E thr0 D Lv Bt ωs a P) f → Ne (E f) a → Pool.P0077.UP P f
+  [theorem] Pool.P0077.up_tpools_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {C : ι → Nat → Real} {θ : Real}
+        {R K D Lv : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool}
+        {a : Nat} {f : ι},
+        Pool.P0077.UP (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ (instHAdd.hAdd a 1)) f →
+          Pool.P0077.UP (Pool.P0077.spT E thr0 C θ R K D Lv Bt lev ωs φ a) f
+  [def] Pool.P0077.UP   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (Nat → Nat → Finset ι) → ι → Prop
+  [theorem] Pool.P0077.up_inherit   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [Fintype ι] {D Lv : Nat} {Bt : Nat → Nat} {a : Nat} {P : Nat → Nat → Finset ι}
+        {f : ι}, Pool.P0077.UP (Pool.P0065.inherit D Lv Bt a P) f → Pool.P0077.UP P f
+  [theorem] Pool.P0077.cover_of_removed   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {C : ι → Nat → Real} {θ : Real}
+        {R K D Lv : Nat} {Bt : Nat → Nat} {lev : Nat → Nat → Nat} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool}
+        {x : Nat} {c : ι},
+        Pool.P0077.UP (Pool.P0077.spT E thr0 C θ R K D Lv Bt lev ωs φ x) c →
+          Not (Pool.P0077.UP (Pool.P0065.tpools E thr0 C θ R K D Lv Bt lev ωs φ (instHAdd.hAdd x 1)) c) →
+            Exists fun F =>
+              And
+                (∀ (f : ι),
+                  SetLike.instMembership.mem F f → Pool.P0077.UP (Pool.P0077.spT E thr0 C θ R K D Lv Bt lev ωs φ x) f)
+                (And (Not (SetLike.instMembership.mem F c)) (Pool.P0030.Covered E C (instHAdd.hAdd x 1) θ F c R))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

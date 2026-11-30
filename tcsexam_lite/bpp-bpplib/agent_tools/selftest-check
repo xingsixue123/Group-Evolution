@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""selftest-check: run the gate's build and the fair public self-test on a DRAFT claim before you submit it.
+
+  selftest-check <id>        queue your draft /workspace/Pool/<id>/ (a copy is taken now); returns at once
+  selftest-check --status    the state of your draft self-test
+  selftest-check --cancel    cancel your queued or running draft self-test
+
+The fair public self-test is the one a submitted claim gets: `python3 /app/run_public.py` in a fresh offline
+container with the task's own CPU and memory limits, on the self-test queue's own cores (your own `cand-test` runs on
+your container's cores and is only an estimate). One draft self-test per agent at a time; submitted claims are tested
+first. The result arrives as a message: the gate's report and the self-test output. Nothing is reviewed or merged,
+and a draft self-test does not count as a submission. Content tested before gets its earlier result at once, and a
+claim you then submit with exactly the tested content reuses that self-test.
+"""
+import sys
+sys.path.insert(0, "/opt/tools")
+from _broker import request, show  # noqa: E402
+
+
+def main(a):
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if a == ["--status"]:
+        return show(request("draft_check", action="status"))
+    if a == ["--cancel"]:
+        return show(request("draft_check", action="cancel"))
+    if len(a) == 1 and not a[0].startswith("-"):
+        return show(request("draft_check", action="queue", pr=a[0].upper()))
+    print(__doc__)
+    return 1
+
+
+sys.exit(main(sys.argv[1:]))

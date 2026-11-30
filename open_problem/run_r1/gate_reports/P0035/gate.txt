@@ -1,0 +1,80 @@
+=== Gate report for P0035 (pool HEAD b9fbea1d21; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: FinKL.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (14; statements printed without notations; axioms walked):
+  [theorem] Pool.P0035.bin_pinsker   axioms: propext, Quot.sound, Classical.choice
+      ∀ (P Q : Real),
+        Real.instLE.le 0 P →
+          Real.instLE.le P 1 →
+            Real.instLT.lt 0 Q →
+              Real.instLT.lt Q 1 →
+                Real.instLE.le (instHMul.hMul 2 (instHPow.hPow (instHSub.hSub P Q) 2))
+                  (instHAdd.hAdd (instHMul.hMul P (Real.log (instHDiv.hDiv P Q)))
+                    (instHMul.hMul (instHSub.hSub 1 P) (Real.log (instHDiv.hDiv (instHSub.hSub 1 P) (instHSub.hSub 1 Q)))))
+  [theorem] Pool.P0035.klv_bern_half_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (ε : Real),
+        Real.instLE.le 0 ε →
+          Real.instLE.le (instHMul.hMul 4 (instHPow.hPow ε 2)) (1 / 2) →
+            Real.instLE.le (Pool.P0035.klv (Pool.P0035.bern (1 / 2)) (Pool.P0035.bern (instHSub.hSub (1 / 2) ε)))
+              (instHMul.hMul 4 (instHPow.hPow ε 2))
+  [def] Pool.P0035.push   axioms: propext, Quot.sound, Classical.choice
+      {X : Type u_2} → {Y : Type u_3} → [Fintype X] → (X → Real) → (X → Y → Real) → Y → Real
+  [theorem] Pool.P0035.sum_bern   axioms: propext, Quot.sound, Classical.choice
+      ∀ (p : Real), Eq (Finset.univ.sum fun b => Pool.P0035.bern p b) 1
+  [theorem] Pool.P0035.pinsker   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] (p q : α → Real),
+        (∀ (a : α), Real.instLE.le 0 (p a)) →
+          (∀ (a : α), Real.instLE.le 0 (q a)) →
+            (∀ (a : α), Eq (q a) 0 → Eq (p a) 0) →
+              Eq (Finset.univ.sum fun a => p a) 1 →
+                Eq (Finset.univ.sum fun a => q a) 1 →
+                  Real.instLE.le (instHPow.hPow (Finset.univ.sum fun a => abs (instHSub.hSub (p a) (q a))) 2)
+                    (instHMul.hMul 2 (Pool.P0035.klv p q))
+  [theorem] Pool.P0035.klv_self   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] (p : α → Real), (∀ (a : α), Real.instLE.le 0 (p a)) → Eq (Pool.P0035.klv p p) 0
+  [theorem] Pool.P0035.klv_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type u_1} [inst : Fintype α] (p q : α → Real),
+        (∀ (a : α), Real.instLE.le 0 (p a)) →
+          (∀ (a : α), Real.instLE.le 0 (q a)) →
+            (∀ (a : α), Eq (q a) 0 → Eq (p a) 0) →
+              Eq (Finset.univ.sum fun a => p a) 1 →
+                Eq (Finset.univ.sum fun a => q a) 1 → Real.instLE.le 0 (Pool.P0035.klv p q)
+  [def] Pool.P0035.bern   axioms: propext, Quot.sound, Classical.choice
+      Real → Bool → Real
+  [theorem] Pool.P0035.log_sum_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_2} (s : Finset ι) (a b : ι → Real),
+        (∀ (i : ι), SetLike.instMembership.mem s i → Real.instLE.le 0 (a i)) →
+          (∀ (i : ι), SetLike.instMembership.mem s i → Real.instLE.le 0 (b i)) →
+            (∀ (i : ι), SetLike.instMembership.mem s i → Eq (b i) 0 → Eq (a i) 0) →
+              Real.instLE.le
+                (instHMul.hMul (s.sum fun i => a i) (Real.log (instHDiv.hDiv (s.sum fun i => a i) (s.sum fun i => b i))))
+                (s.sum fun i => instHMul.hMul (a i) (Real.log (instHDiv.hDiv (a i) (b i))))
+  [def] Pool.P0035.klv   axioms: propext, Quot.sound, Classical.choice
+      {α : Type u_1} → [Fintype α] → (α → Real) → (α → Real) → Real
+  [theorem] Pool.P0035.bern_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {p : Real}, Real.instLT.lt 0 p → Real.instLT.lt p 1 → ∀ (b : Bool), Real.instLT.lt 0 (Pool.P0035.bern p b)
+  [theorem] Pool.P0035.bern_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {p : Real}, Real.instLE.le 0 p → Real.instLE.le p 1 → ∀ (b : Bool), Real.instLE.le 0 (Pool.P0035.bern p b)
+  [theorem] Pool.P0035.bin_pinsker_aux   axioms: propext, Quot.sound, Classical.choice
+      ∀ (P Q : Real),
+        Real.instLE.le 0 P →
+          Real.instLE.le P Q →
+            Real.instLT.lt Q 1 →
+              Real.instLT.lt 0 Q →
+                Real.instLE.le (instHMul.hMul 2 (instHPow.hPow (instHSub.hSub P Q) 2))
+                  (instHAdd.hAdd (instHMul.hMul P (Real.log (instHDiv.hDiv P Q)))
+                    (instHMul.hMul (instHSub.hSub 1 P) (Real.log (instHDiv.hDiv (instHSub.hSub 1 P) (instHSub.hSub 1 Q)))))
+  [theorem] Pool.P0035.klv_push_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {X : Type u_2} {Y : Type u_3} [inst : Fintype X] [inst_1 : Fintype Y] (μ μ' : X → Real) (K K' : X → Y → Real),
+        (∀ (x : X), Real.instLE.le 0 (μ x)) →
+          (∀ (x : X), Real.instLE.le 0 (μ' x)) →
+            (∀ (x : X) (y : Y), Real.instLE.le 0 (K x y)) →
+              (∀ (x : X) (y : Y), Real.instLE.le 0 (K' x y)) →
+                (∀ (x : X), Ne (μ x) 0 → Eq (Finset.univ.sum fun y => K x y) 1) →
+                  (∀ (x : X), Eq (μ' x) 0 → Eq (μ x) 0) →
+                    (∀ (x : X) (y : Y), Ne (μ x) 0 → Eq (K' x y) 0 → Eq (K x y) 0) →
+                      Real.instLE.le (Pool.P0035.klv (Pool.P0035.push μ K) (Pool.P0035.push μ' K'))
+                        (instHAdd.hAdd (Pool.P0035.klv μ μ')
+                          (Finset.univ.sum fun x => instHMul.hMul (μ x) (Pool.P0035.klv (K x) (K' x))))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

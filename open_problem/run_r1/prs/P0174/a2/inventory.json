@@ -1,0 +1,694 @@
+[
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.HasRateV",
+  "external_refs": 25,
+  "kind": "def",
+  "module": "Pool.P0174.RateProbe",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192 [Fintype Z] \u2192 PMF Z \u2192 Pool.P0129.Probe Z \u2192 ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) \u2192 Prop",
+  "stmt_deps": [
+   "Pool.P0129.Probe.hit",
+   "Pool.P0129.Probe"
+  ],
+  "type_hash": "569247890",
+  "value_hash": "2161180358"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.halive_unit",
+  "external_refs": 200,
+  "kind": "theorem",
+  "module": "Pool.P0174.RateProbe",
+  "proof_deps": [
+   "Pool.P0174.mod_succ_of_ne",
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.g",
+   "Pool.P0129.Probe"
+  ],
+  "statement": "\u2200 {Z : Type} (P : Pool.P0129.Probe Z) (B : Nat),\n  instLENat.le 1 B \u2192\n    \u2200 (G : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prop) (\u03a8 : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real)\n      (est : (t : Nat) \u2192 (Fin (instHAdd.hAdd t 1) \u2192 Z) \u2192 Real) (\u039b W : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real),\n      (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), G (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192 G t \u03c9) \u2192\n        (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), Real.instLE.le (\u03a8 t \u03c9) (\u03a8 (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))) \u2192\n          (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n              Eq (instHMod.hMod (instHAdd.hAdd t 1) B) 0 \u2192\n                Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n                  Eq (P.alive t \u03c9) Bool.true \u2192 Real.instLT.lt (est t (Fin.snoc \u03c9 z)) (\u039b t \u03c9)) \u2192\n            (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n                  Not (Eq (P.alive t \u03c9) Bool.true) \u2192 Eq (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) 0) \u2192\n              (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                  G (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192\n                    Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))\n                      (instHAdd.hAdd (est t (Fin.snoc \u03c9 z)) (W t \u03c9))) \u2192\n                (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                    Real.instLE.le (instHAdd.hAdd (\u039b t \u03c9) (W t \u03c9)) (\u03a8 (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))) \u2192\n                  (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le 0 (\u03a8 t \u03c9)) \u2192\n                    (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le (P.g t \u03c9) 1) \u2192\n                      \u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z),\n                        G t \u03c9 \u2192\n                          Eq (P.alive t \u03c9) Bool.true \u2192\n                            Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9)\n                              (instHAdd.hAdd (\u03a8 t \u03c9) (instHMod.hMod t B).cast)",
+  "stmt_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.g",
+   "Pool.P0129.Probe"
+  ],
+  "type_hash": "398251720",
+  "value_hash": "3072873797"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.probe_cost_identityV",
+  "external_refs": 121,
+  "kind": "theorem",
+  "module": "Pool.P0174.RateProbe",
+  "proof_deps": [
+   "Pool.P0174.HasRateV",
+   "Pool.P0129.expect_runSum_succ",
+   "Pool.P0129.pc",
+   "Pool.P0129.expect",
+   "Pool.P0174.rag",
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.wgt",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.hit",
+   "Pool.P0129.Probe.g",
+   "Pool.P0129.Probe",
+   "Pool.P0092.sum_toReal_one"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (P : Pool.P0129.Probe Z) {r : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real},\n  Pool.P0174.HasRateV \u03bd P r \u2192\n    \u2200 (T : Nat),\n      Eq (Pool.P0129.expect \u03bd T (Pool.P0092.runSum (Pool.P0129.pc P) T))\n        (Pool.P0129.expect \u03bd T (Pool.P0092.runSum (Pool.P0174.rag P r) T))",
+  "stmt_deps": [
+   "Pool.P0174.HasRateV",
+   "Pool.P0129.pc",
+   "Pool.P0129.expect",
+   "Pool.P0174.rag",
+   "Pool.P0092.runSum",
+   "Pool.P0129.Probe"
+  ],
+  "type_hash": "950827827",
+  "value_hash": "3769412858"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "const": "Pool.P0174.mod_succ_of_ne",
+  "external_refs": 99,
+  "kind": "theorem",
+  "module": "Pool.P0174.RateProbe",
+  "proof_deps": [],
+  "statement": "\u2200 (B t : Nat),\n  instLTNat.lt 0 B \u2192\n    Not (Eq (instHMod.hMod (instHAdd.hAdd t 1) B) 0) \u2192\n      Eq (instHMod.hMod (instHAdd.hAdd t 1) B) (instHAdd.hAdd (instHMod.hMod t B) 1)",
+  "stmt_deps": [],
+  "type_hash": "1926848982",
+  "value_hash": "1694439465"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.crd",
+  "external_refs": 22,
+  "kind": "def",
+  "module": "Pool.P0174.RateProbe",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192 Pool.P0129.Probe Z \u2192 ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe"
+  ],
+  "type_hash": "3847857691",
+  "value_hash": "2371942390"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.probe_cost_le_rate",
+  "external_refs": 217,
+  "kind": "theorem",
+  "module": "Pool.P0174.RateProbe",
+  "proof_deps": [
+   "Pool.P0174.HasRateV",
+   "Pool.P0129.pc",
+   "Pool.P0129.expect",
+   "Pool.P0174.probe_cost_identityV",
+   "Pool.P0174.rag",
+   "Pool.P0174.abel_path",
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.wgt",
+   "Pool.P0129.abs_runSum_ag_le",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0092.wgt_nonneg",
+   "Pool.P0129.Probe.g",
+   "Pool.P0129.Probe",
+   "Pool.P0174.runSum_ag_le_unit",
+   "Pool.P0174.crd"
+  ],
+  "statement": "\u2200 {Z : Type} [inst : Fintype Z] (\u03bd : PMF Z) (P : Pool.P0129.Probe Z) {r : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real},\n  Pool.P0174.HasRateV \u03bd P r \u2192\n    \u2200 {xbar : Real},\n      (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z), Real.instLE.le 0 (r s \u03c9)) \u2192\n        (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Z), Real.instLE.le (r s \u03c9) xbar) \u2192\n          \u2200 (T B : Nat),\n            instLENat.le 1 B \u2192\n              \u2200 (G : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prop) [inst_1 : (t : Nat) \u2192 (\u03c9 : Fin t \u2192 Z) \u2192 Decidable (G t \u03c9)]\n                (\u03a8 : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real) (est : (t : Nat) \u2192 (Fin (instHAdd.hAdd t 1) \u2192 Z) \u2192 Real)\n                (\u039b W : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real),\n                (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), G (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192 G t \u03c9) \u2192\n                  (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), Real.instLE.le (\u03a8 t \u03c9) (\u03a8 (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))) \u2192\n                    (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                        Eq (instHMod.hMod (instHAdd.hAdd t 1) B) 0 \u2192\n                          Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n                            Eq (P.alive t \u03c9) Bool.true \u2192 Real.instLT.lt (est t (Fin.snoc \u03c9 z)) (\u039b t \u03c9)) \u2192\n                      (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                          Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n                            Not (Eq (P.alive t \u03c9) Bool.true) \u2192 Eq (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) 0) \u2192\n                        (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                            G (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192\n                              Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))\n                                (instHAdd.hAdd (est t (Fin.snoc \u03c9 z)) (W t \u03c9))) \u2192\n                          (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                              Real.instLE.le (instHAdd.hAdd (\u039b t \u03c9) (W t \u03c9)) (\u03a8 (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))) \u2192\n                            (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le 0 (\u03a8 t \u03c9)) \u2192\n                              (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le (abs (P.g t \u03c9)) 1) \u2192\n                                Real.instLE.le (Pool.P0129.expect \u03bd T (Pool.P0092.runSum (Pool.P0129.pc P) T))\n                                  (instHAdd.hAdd\n                                    (instHMul.hMul xbar\n                                      (Pool.P0129.expect \u03bd T fun \u03c9 =>\n                                        ite (G T \u03c9) (instHAdd.hAdd (\u03a8 T \u03c9) B.cast) T.cast))\n                                    (Pool.P0129.expect \u03bd T (Pool.P0092.runSum (Pool.P0174.crd P r) T)))",
+  "stmt_deps": [
+   "Pool.P0174.HasRateV",
+   "Pool.P0129.pc",
+   "Pool.P0129.expect",
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.g",
+   "Pool.P0129.Probe",
+   "Pool.P0174.crd"
+  ],
+  "type_hash": "3212454560",
+  "value_hash": "2319928298"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.runSum_ag_le_unit",
+  "external_refs": 181,
+  "kind": "theorem",
+  "module": "Pool.P0174.RateProbe",
+  "proof_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.runSum_ag_le",
+   "Pool.P0129.Probe.g",
+   "Pool.P0129.Probe",
+   "Pool.P0174.halive_unit"
+  ],
+  "statement": "\u2200 {Z : Type} (P : Pool.P0129.Probe Z) (B : Nat),\n  instLENat.le 1 B \u2192\n    \u2200 (G : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Prop) (\u03a8 : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real)\n      (est : (t : Nat) \u2192 (Fin (instHAdd.hAdd t 1) \u2192 Z) \u2192 Real) (\u039b W : (t : Nat) \u2192 (Fin t \u2192 Z) \u2192 Real),\n      (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), G (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192 G t \u03c9) \u2192\n        (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z), Real.instLE.le (\u03a8 t \u03c9) (\u03a8 (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))) \u2192\n          (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n              Eq (instHMod.hMod (instHAdd.hAdd t 1) B) 0 \u2192\n                Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n                  Eq (P.alive t \u03c9) Bool.true \u2192 Real.instLT.lt (est t (Fin.snoc \u03c9 z)) (\u039b t \u03c9)) \u2192\n            (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                Eq (P.alive (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z)) Bool.true \u2192\n                  Not (Eq (P.alive t \u03c9) Bool.true) \u2192 Eq (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) 0) \u2192\n              (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                  G (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z) \u2192\n                    Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))\n                      (instHAdd.hAdd (est t (Fin.snoc \u03c9 z)) (W t \u03c9))) \u2192\n                (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z) (z : Z),\n                    Real.instLE.le (instHAdd.hAdd (\u039b t \u03c9) (W t \u03c9)) (\u03a8 (instHAdd.hAdd t 1) (Fin.snoc \u03c9 z))) \u2192\n                  (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le 0 (\u03a8 t \u03c9)) \u2192\n                    (\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z), Real.instLE.le (P.g t \u03c9) 1) \u2192\n                      \u2200 (t : Nat) (\u03c9 : Fin t \u2192 Z),\n                        G t \u03c9 \u2192 Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9) (instHAdd.hAdd (\u03a8 t \u03c9) B.cast)",
+  "stmt_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.g",
+   "Pool.P0129.Probe"
+  ],
+  "type_hash": "2994225453",
+  "value_hash": "3296301818"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.rag",
+  "external_refs": 12,
+  "kind": "def",
+  "module": "Pool.P0174.RateProbe",
+  "proof_deps": [],
+  "statement": "{Z : Type} \u2192 Pool.P0129.Probe Z \u2192 ((s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Z) \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe"
+  ],
+  "type_hash": "3847857691",
+  "value_hash": "583418882"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.abel_path",
+  "external_refs": 176,
+  "kind": "theorem",
+  "module": "Pool.P0174.RateProbe",
+  "proof_deps": [
+   "Pool.P0174.rag",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe",
+   "Pool.P0174.crd"
+  ],
+  "statement": "\u2200 {Z : Type} (P : Pool.P0129.Probe Z) (r : (s : Nat) \u2192 (Fin s \u2192 Z) \u2192 Real) (t : Nat) (\u03c9 : Fin t \u2192 Z),\n  Real.instLE.le (Pool.P0092.runSum (Pool.P0174.rag P r) t \u03c9)\n    (instHAdd.hAdd (instHMul.hMul (r t \u03c9) (Pool.P0092.runSum (Pool.P0129.ag P) t \u03c9))\n      (Pool.P0092.runSum (Pool.P0174.crd P r) t \u03c9))",
+  "stmt_deps": [
+   "Pool.P0174.rag",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe",
+   "Pool.P0174.crd"
+  ],
+  "type_hash": "2315780028",
+  "value_hash": "535796571"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.credit_Pj",
+  "external_refs": 119,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.g",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.crd"
+  ],
+  "statement": "Eq (Pool.P0092.runSum (Pool.P0174.crd Pool.P0174.Tests.Pj Pool.P0174.Tests.rj) 2 fun x => Unit.unit) 1",
+  "stmt_deps": [
+   "Pool.P0092.runSum",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.crd"
+  ],
+  "type_hash": "3805870039",
+  "value_hash": "1402890798"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.rate_P0V",
+  "external_refs": 78,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0092.Tests.fair",
+   "Pool.P0129.Tests.P0",
+   "Pool.P0129.Probe.hit",
+   "Pool.P0129.Tests.rate_P0"
+  ],
+  "statement": "Pool.P0174.HasRateV Pool.P0092.Tests.fair Pool.P0129.Tests.P0 fun x x_1 => 1 / 2",
+  "stmt_deps": [
+   "Pool.P0174.HasRateV",
+   "Pool.P0092.Tests.fair",
+   "Pool.P0129.Tests.P0"
+  ],
+  "type_hash": "4021772564",
+  "value_hash": "661419112"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.\u03bd1",
+  "external_refs": 4,
+  "kind": "def",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [],
+  "statement": "PMF Unit",
+  "stmt_deps": [],
+  "type_hash": "218724608",
+  "value_hash": "2258135249"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.rag_Pj",
+  "external_refs": 80,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0174.rag",
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.g",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj"
+  ],
+  "statement": "Eq (Pool.P0092.runSum (Pool.P0174.rag Pool.P0174.Tests.Pj Pool.P0174.Tests.rj) 2 fun x => Unit.unit) 1",
+  "stmt_deps": [
+   "Pool.P0174.rag",
+   "Pool.P0092.runSum",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj"
+  ],
+  "type_hash": "3449790067",
+  "value_hash": "480420333"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.cost_Pv",
+  "external_refs": 152,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0174.Tests.rate_Pv",
+   "Pool.P0129.ag",
+   "Pool.P0174.probe_cost_le_rate",
+   "Pool.P0129.Probe.g",
+   "Pool.P0174.Tests.Pv",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.Tests.\u03bd1"
+  ],
+  "statement": "Real.instLE.le (Pool.P0129.expect Pool.P0174.Tests.\u03bd1 3 (Pool.P0092.runSum (Pool.P0129.pc Pool.P0174.Tests.Pv) 3))\n  (instHAdd.hAdd\n    (instHMul.hMul 1\n      (Pool.P0129.expect Pool.P0174.Tests.\u03bd1 3 fun \u03c9 =>\n        ite ((fun x x_1 => True) 3 \u03c9) (instHAdd.hAdd ((fun x x_1 => 1) 3 \u03c9) (Nat.cast 3)) (Nat.cast 3)))\n    (Pool.P0129.expect Pool.P0174.Tests.\u03bd1 3\n      (Pool.P0092.runSum (Pool.P0174.crd Pool.P0174.Tests.Pv Pool.P0174.Tests.rj) 3)))",
+  "stmt_deps": [
+   "Pool.P0129.pc",
+   "Pool.P0129.expect",
+   "Pool.P0092.runSum",
+   "Pool.P0174.Tests.Pv",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.Tests.\u03bd1",
+   "Pool.P0174.crd"
+  ],
+  "type_hash": "829113232",
+  "value_hash": "2311262869"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.Pj",
+  "external_refs": 18,
+  "kind": "def",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [],
+  "statement": "Pool.P0129.Probe Unit",
+  "stmt_deps": [
+   "Pool.P0129.Probe",
+   "Pool.P0129.Probe.mk"
+  ],
+  "type_hash": "2491398527",
+  "value_hash": "2235714648"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.Pu",
+  "external_refs": 13,
+  "kind": "def",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [],
+  "statement": "Pool.P0129.Probe Unit",
+  "stmt_deps": [
+   "Pool.P0129.Probe",
+   "Pool.P0129.Probe.mk"
+  ],
+  "type_hash": "2491398527",
+  "value_hash": "143114857"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.runSum_ag_Pu",
+  "external_refs": 133,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.g",
+   "Pool.P0174.Tests.Pu"
+  ],
+  "statement": "\u2200 (t : Nat),\n  instLENat.le t 3 \u2192 \u2200 (\u03c9 : Fin t \u2192 Unit), Eq (Pool.P0092.runSum (Pool.P0129.ag Pool.P0174.Tests.Pu) t \u03c9) t.cast",
+  "stmt_deps": [
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0174.Tests.Pu"
+  ],
+  "type_hash": "641230543",
+  "value_hash": "880035978"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.Pv",
+  "external_refs": 12,
+  "kind": "def",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [],
+  "statement": "Pool.P0129.Probe Unit",
+  "stmt_deps": [
+   "Pool.P0129.Probe",
+   "Pool.P0129.Probe.mk"
+  ],
+  "type_hash": "2491398527",
+  "value_hash": "3099223340"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.abel_needs_credit",
+  "external_refs": 39,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0174.rag",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0174.Tests.final_Pj",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.Tests.rag_Pj"
+  ],
+  "statement": "Not\n  (Real.instLE.le (Pool.P0092.runSum (Pool.P0174.rag Pool.P0174.Tests.Pj Pool.P0174.Tests.rj) 2 fun x => Unit.unit)\n    (instHMul.hMul (Pool.P0174.Tests.rj 2 fun x => Unit.unit)\n      (Pool.P0092.runSum (Pool.P0129.ag Pool.P0174.Tests.Pj) 2 fun x => Unit.unit)))",
+  "stmt_deps": [
+   "Pool.P0174.rag",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj"
+  ],
+  "type_hash": "1332935348",
+  "value_hash": "644873910"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.rate_Pj",
+  "external_refs": 65,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0174.Tests.\u03bd1_toReal",
+   "Pool.P0129.Probe.hit",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.Tests.\u03bd1"
+  ],
+  "statement": "Pool.P0174.HasRateV Pool.P0174.Tests.\u03bd1 Pool.P0174.Tests.Pj Pool.P0174.Tests.rj",
+  "stmt_deps": [
+   "Pool.P0174.HasRateV",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.Tests.\u03bd1"
+  ],
+  "type_hash": "2456151134",
+  "value_hash": "2374494230"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.final_Pj",
+  "external_refs": 66,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.g",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj"
+  ],
+  "statement": "Eq\n  (instHMul.hMul (Pool.P0174.Tests.rj 2 fun x => Unit.unit)\n    (Pool.P0092.runSum (Pool.P0129.ag Pool.P0174.Tests.Pj) 2 fun x => Unit.unit))\n  0",
+  "stmt_deps": [
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj"
+  ],
+  "type_hash": "2521824003",
+  "value_hash": "1700494860"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.abel_Pj_tight",
+  "external_refs": 33,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0174.rag",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0174.Tests.final_Pj",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.credit_Pj",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.Tests.rag_Pj",
+   "Pool.P0174.crd"
+  ],
+  "statement": "Eq (Pool.P0092.runSum (Pool.P0174.rag Pool.P0174.Tests.Pj Pool.P0174.Tests.rj) 2 fun x => Unit.unit)\n  (instHAdd.hAdd\n    (instHMul.hMul (Pool.P0174.Tests.rj 2 fun x => Unit.unit)\n      (Pool.P0092.runSum (Pool.P0129.ag Pool.P0174.Tests.Pj) 2 fun x => Unit.unit))\n    (Pool.P0092.runSum (Pool.P0174.crd Pool.P0174.Tests.Pj Pool.P0174.Tests.rj) 2 fun x => Unit.unit))",
+  "stmt_deps": [
+   "Pool.P0174.rag",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0174.Tests.Pj",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.crd"
+  ],
+  "type_hash": "2481148727",
+  "value_hash": "3382479352"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.\u03bd1_toReal",
+  "external_refs": 23,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0174.Tests.\u03bd1"
+  ],
+  "statement": "\u2200 (z : Unit), Eq (PMF.instFunLike.coe Pool.P0174.Tests.\u03bd1 z).toReal 1",
+  "stmt_deps": [
+   "Pool.P0174.Tests.\u03bd1"
+  ],
+  "type_hash": "2750108514",
+  "value_hash": "3323612911"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.halive_Pu",
+  "external_refs": 139,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0129.Probe.g",
+   "Pool.P0174.Tests.Pu",
+   "Pool.P0174.halive_unit"
+  ],
+  "statement": "\u2200 (t : Nat) (\u03c9 : Fin t \u2192 Unit),\n  True \u2192\n    Eq (Pool.P0174.Tests.Pu.alive t \u03c9) Bool.true \u2192\n      Real.instLE.le (Pool.P0092.runSum (Pool.P0129.ag Pool.P0174.Tests.Pu) t \u03c9)\n        (instHAdd.hAdd 1 (instHMod.hMod t 3).cast)",
+  "stmt_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0174.Tests.Pu"
+  ],
+  "type_hash": "208230131",
+  "value_hash": "850059424"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.rate_Pv",
+  "external_refs": 65,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0174.Tests.\u03bd1_toReal",
+   "Pool.P0129.Probe.hit",
+   "Pool.P0174.Tests.Pv",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.Tests.\u03bd1"
+  ],
+  "statement": "Pool.P0174.HasRateV Pool.P0174.Tests.\u03bd1 Pool.P0174.Tests.Pv Pool.P0174.Tests.rj",
+  "stmt_deps": [
+   "Pool.P0174.HasRateV",
+   "Pool.P0174.Tests.Pv",
+   "Pool.P0174.Tests.rj",
+   "Pool.P0174.Tests.\u03bd1"
+  ],
+  "type_hash": "3946877572",
+  "value_hash": "2916261490"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.rj",
+  "external_refs": 14,
+  "kind": "def",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [],
+  "statement": "(s : Nat) \u2192 (Fin s \u2192 Unit) \u2192 Real",
+  "stmt_deps": [],
+  "type_hash": "1550175316",
+  "value_hash": "3538020050"
+ },
+ {
+  "axioms": [
+   "propext",
+   "Quot.sound",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0174.Tests.unit_gap_exceeds",
+  "external_refs": 61,
+  "kind": "theorem",
+  "module": "Pool.P0174.Tests",
+  "proof_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0174.Tests.Pu",
+   "Pool.P0174.Tests.runSum_ag_Pu"
+  ],
+  "statement": "And (Eq (Pool.P0174.Tests.Pu.alive 2 fun x => Unit.unit) Bool.true)\n  (Real.instLT.lt 1 (Pool.P0092.runSum (Pool.P0129.ag Pool.P0174.Tests.Pu) 2 fun x => Unit.unit))",
+  "stmt_deps": [
+   "Pool.P0129.Probe.alive",
+   "Pool.P0092.runSum",
+   "Pool.P0129.ag",
+   "Pool.P0174.Tests.Pu"
+  ],
+  "type_hash": "3529839541",
+  "value_hash": "2132083903"
+ }
+]

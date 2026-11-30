@@ -1,0 +1,85 @@
+=== Gate report for P0013 (pool HEAD e8f6f5b5f1; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Drift.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (16; statements printed without notations; axioms walked):
+  [theorem] Pool.P0013.pexp_stateDist_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (f : M.State → Real),
+        Eq (Pool.P0013.pexp (M.stateDist ℓ (instHAdd.hAdd t 1)) f)
+          (Pool.P0013.pexp (M.stateDist ℓ t) fun s =>
+            Pool.P0013.pexp (M.act t s) fun a => Pool.P0013.pexp (M.next t s a (ℓ t a)) f)
+  [theorem] Pool.P0013.pexp_const   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (μ : PMF α) (c : Real), Eq (Pool.P0013.pexp μ fun x => c) c
+  [theorem] Pool.P0013.pexp_add   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (μ : PMF α) (f g : α → Real),
+        Eq (Pool.P0013.pexp μ fun a => instHAdd.hAdd (f a) (g a)) (instHAdd.hAdd (Pool.P0013.pexp μ f) (Pool.P0013.pexp μ g))
+  [theorem] Pool.P0013.pexp_stateDist_zero   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (f : M.State → Real),
+        Eq (Pool.P0013.pexp (M.stateDist ℓ 0) f) (Pool.P0013.pexp M.init f)
+  [theorem] Pool.P0013.pexp_sub   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (μ : PMF α) (f g : α → Real),
+        Eq (Pool.P0013.pexp μ fun a => instHSub.hSub (f a) (g a)) (instHSub.hSub (Pool.P0013.pexp μ f) (Pool.P0013.pexp μ g))
+  [theorem] Pool.P0013.pexp_mul_left   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (μ : PMF α) (c : Real) (f : α → Real),
+        Eq (Pool.P0013.pexp μ fun a => instHMul.hMul c (f a)) (instHMul.hMul c (Pool.P0013.pexp μ f))
+  [theorem] Pool.P0013.expLoss_eq_pexp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq (M.expLoss ℓ t)
+          (Pool.P0013.pexp (M.stateDist ℓ t) fun s => Pool.P0013.pexp (M.act t s) fun a => (ℓ t a).toNat.cast)
+  [theorem] Pool.P0013.pexp_toReal_sum   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (μ : PMF α), Eq (Finset.univ.sum fun a => (PMF.instFunLike.coe μ a).toReal) 1
+  [theorem] Pool.P0013.pexp_congr   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (μ : PMF α) {f g : α → Real},
+        (∀ (a : α), Ne (PMF.instFunLike.coe μ a) 0 → Eq (f a) (g a)) → Eq (Pool.P0013.pexp μ f) (Pool.P0013.pexp μ g)
+  [theorem] Pool.P0013.pexp_stateDist_eq_of_step   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (T : Nat) (P : Nat → M.State → Prop),
+        (∀ (t : Nat) (s : M.State), Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 → P t s) →
+          ∀ (g : Nat → M.State → Real) (e : Nat → Real),
+            (∀ (t : Nat),
+                instLTNat.lt t T →
+                  ∀ (s : M.State),
+                    P t s →
+                      Eq (Pool.P0013.pexp (M.act t s) fun a => Pool.P0013.pexp (M.next t s a (ℓ t a)) (g (instHAdd.hAdd t 1)))
+                        (instHAdd.hAdd (g t s) (e t))) →
+              Eq (Pool.P0013.pexp (M.stateDist ℓ T) (g T))
+                (instHAdd.hAdd (Pool.P0013.pexp (M.stateDist ℓ 0) (g 0)) ((Finset.range T).sum fun t => e t))
+  [theorem] Pool.P0013.pexp_mono   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (μ : PMF α) {f g : α → Real},
+        (∀ (a : α), Ne (PMF.instFunLike.coe μ a) 0 → Real.instLE.le (f a) (g a)) →
+          Real.instLE.le (Pool.P0013.pexp μ f) (Pool.P0013.pexp μ g)
+  [def] Pool.P0013.pexp   axioms: propext, Quot.sound, Classical.choice
+      {α : Type} → [Fintype α] → PMF α → (α → Real) → Real
+  [theorem] Pool.P0013.stateDist_support_of_invariant   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (P : Nat → M.State → Prop),
+        (∀ (s : M.State), Ne (PMF.instFunLike.coe M.init s) 0 → P 0 s) →
+          (∀ (t : Nat) (s : M.State),
+              P t s →
+                ∀ (a : Fin n),
+                  Ne (PMF.instFunLike.coe (M.act t s) a) 0 →
+                    ∀ (s' : M.State), Ne (PMF.instFunLike.coe (M.next t s a (ℓ t a)) s') 0 → P (instHAdd.hAdd t 1) s') →
+            ∀ (t : Nat) (s : M.State), Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 → P t s
+  [theorem] Pool.P0013.regret_le_of_forall_arm   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (T : Nat) (B : Real),
+        (∀ (i : Fin n),
+            Real.instLE.le ((Finset.range T).sum fun t => M.expLoss ℓ t) (instHAdd.hAdd (Pool.P0001.cumLoss ℓ T i) B)) →
+          Real.instLE.le (Pool.P0001.regret M ℓ T) B
+  [theorem] Pool.P0013.sum_expLoss_le_of_drift   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (T : Nat) (P : Nat → M.State → Prop),
+        (∀ (t : Nat) (s : M.State), Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 → P t s) →
+          ∀ (V : Nat → M.State → Real) (δ : Nat → Real),
+            (∀ (t : Nat),
+                instLTNat.lt t T →
+                  ∀ (s : M.State),
+                    P t s →
+                      Real.instLE.le
+                        (Pool.P0013.pexp (M.act t s) fun a =>
+                          instHAdd.hAdd (ℓ t a).toNat.cast (Pool.P0013.pexp (M.next t s a (ℓ t a)) (V (instHAdd.hAdd t 1))))
+                        (instHAdd.hAdd (V t s) (δ t))) →
+              Real.instLE.le ((Finset.range T).sum fun t => M.expLoss ℓ t)
+                (instHAdd.hAdd
+                  (instHSub.hSub (Pool.P0013.pexp (M.stateDist ℓ 0) (V 0)) (Pool.P0013.pexp (M.stateDist ℓ T) (V T)))
+                  ((Finset.range T).sum fun t => δ t))
+  [theorem] Pool.P0013.pexp_bind   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] (μ : PMF α) (κ : α → PMF β) (f : β → Real),
+        Eq (Pool.P0013.pexp (μ.bind κ) f) (Pool.P0013.pexp μ fun a => Pool.P0013.pexp (κ a) f)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

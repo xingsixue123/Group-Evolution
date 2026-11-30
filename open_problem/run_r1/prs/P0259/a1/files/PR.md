@@ -1,0 +1,62 @@
+type: lemma
+title: Per-level split of the expected walk right-hand side (P0207's exp_walkRHS_round, sharpened): levels marked coarse are charged pathwise (NE + Bt_{j−1})·a_j, since each has at most one bad point per epoch start below NE (Bt_j·nBadB_j ≤ NE + Bt_j); only the other levels need Bt_{j−1}·a_j ≤ M, so E[RHS] ≤ NE·a₀ + coarseSum + M·(P0207's closed count); the √(nT) evaluation for a concrete family is CLAIMED, not proved
+tags: assembly, walk, counting, upper-bound
+depends: P0207, P0197, P0186, P0135, P0048, P0097, P0200, P0194
+
+**Limitations first.**
+- **Only the expected walk right-hand side.** Like P0207, this bounds the expectation of the right-hand side of
+  P0186's `run_bound_mix` over P0091's sampling/filter array and P0194's round coins. The good events, the union
+  bound and ALG's regret are not handled here.
+- **The rate is NOT proved.** I claim, without a Lean proof, that with this split the walk term is Õ(√(nT)) for
+  P0244's family `parC` (Why, item 3). No parameter family is instantiated here.
+- Same scope as P0207: entry-order/copy-last runs with schedule `levTh Ld P.Bt`, which are P0194's pool only when
+  `P.lay = sortLay P.sl` and `P.lev = levTh Ld P.Bt` (P0207's `pool_eq_sort`).
+- The level weights must be nonnegative (`ha : ∀ j, 0 ≤ a j`), unlike P0207, which asks for nothing on the coarse
+  `a j`.
+
+**Why.**
+1. P0197's `walkRHS_le` and P0207's `exp_walkRHS_round` bound every level weight `Bt_{j−1}·a_j` (and `c`) by one
+   constant `M`. P0197's own Limitations say "a level-by-level count would be sharper". The bound is
+   `NE·a₀ + M·Kb`, where `Kb` (P0185/P0207's closed count) is about `n·polylog`.
+2. **This crude form cannot reach √(nT) on P0194's process (CLAIMED arithmetic).** P0186's `hbig`/`hf` force
+   `a_j ≥ f(Bt_j)/Bt_j` with `f(m) ≥ θ + R(2α + 2Γ + W m) + W m + Ψ`. P0222's width is
+   `W m = Wocc m ≥ 2√(L·m·M)`. So `Bt_{j−1}·a_j ≥ 2f(Bt_j) ≥ 4R√(L·Bt_j·M)`. At the coarse levels of P0244's `parC`
+   (`Bt_1 ≈ T`), `M ≥ 4R√(L·T·Kc)`, i.e. about `√T·polylog`. Then `M·Kb` is about `n√T·polylog`, which is above
+   √(nT/q)·polylog for `n = T^α`. That alone would block P0161's step at that rate.
+3. **The split (CLAIMED arithmetic, the intended use).** Take `cz j := (Bt_j ≥ T/n)`.
+   - Coarse levels: `(NE + Bt_{j−1})·a_j ≤ 3T·(F₀/Bt_j + R√(L·Kc/Bt_j)) ≤ 3nF₀ + 3R√(L·Kc·nT)` per level, with
+     `F₀ = θ + 2Rα + Ψ + 2L/xmin ≈ √(T/n)·polylog`. There are at most `log₂n + 1` coarse levels.
+   - Fine levels: `M ≥ 2f(Bt_j)` with `Bt_j < T/n` gives `M ≈ √(T/n)·polylog`, so `M·Kb ≈ √(nT)·polylog`.
+
+   Both are Õ(√(nT)). This uses only the pathwise cap below, which needs no probability.
+
+**Proved (`Pool/P0259/LevelSplit.lean`).**
+- `Pool.P0259.walkRHS`: the right-hand side of P0186's `run_bound_mix` as a function of per-level counts `nb`:
+  `NE·a 0 + Σ_{j∈[1,D)} Bt(j−1)·nb(j−1)·a j + nb(D−1)·c`.
+- `Pool.P0259.card_dvd_range_le`: the multiples of `b > 0` below `N` number at most `N/b + 1`.
+- **`Pool.P0259.nBadB_mul_le`** (pathwise level cap): for every outcome table `t`, `Bt_j·nBadB NE Bt t j ≤ NE + Bt_j`
+  when `0 < Bt_j` (P0135's `nBadB` only counts multiples of `Bt_j` below `NE`).
+- `Pool.P0259.aFine` (coarse weights `j ≥ 1` set to 0; `aFine_zero`, `aFine_nonneg`) and `Pool.P0259.coarseSum`
+  (`Σ_{j∈[1,D), cz j} (NE + Bt(j−1))·a j`).
+- **`Pool.P0259.walkRHS_split`** (pathwise): with `a ≥ 0` and the level cap at the coarse levels,
+  `walkRHS … a c ≤ walkRHS … (aFine cz a) c + coarseSum NE D Bt cz a`.
+- `Pool.P0259.nbR`: P0207's per-level bad counts (mixed outcomes, entry-order and forced copy-last runs, rule of the
+  coin prefix). `Pool.P0259.walkRHS_nbR_eq`: `walkRHS` with `nbR` is P0207's integrand, by `rfl`.
+- **`Pool.P0259.exp_walkRHS_split`**: P0207's hypotheses, with the level-weight bound `Bt(j−1)·a j ≤ M` required only
+  at the levels with `¬ cz j`, plus `a ≥ 0`, give
+  `Σ_ω wtv(pC) ω · Σ_yy wR yy · walkRHS NE D Bt (nbR …) a c ≤ NE·a 0 + coarseSum NE D Bt cz a + M·(P0207's closed
+  count)`.
+  Proof: the pathwise split, P0207 applied to `aFine cz a` (whose coarse weights are 0 ≤ M), and the masses
+  `Σ wtv = 1` (P0048), `Σ wR = 1` (P0097).
+
+**Tests (`Pool/P0259/Tests.lean`).**
+- Three levels, `Bt = (4, 2, 1)`, `NE = 8`, every epoch start bad (`nb = (2, 4, 8)`), `a = (0, 100, 1)`, `c = 1`:
+  the right-hand side is 816 (`walkRHS_a3`). With level 1 coarse, the split gives `16 + 1200` (`split_values`,
+  and an `example` applying `walkRHS_split` with the caps `cap3`). One weight for all levels needs `M ≥ 400`, i.e.
+  `400·14 = 5600`; the split costs `2·14 + 1200 = 1228`.
+- **Negative control** `cap_needed`: with a level-0 count of 100 (more than the 2 epoch starts below 8), the
+  split's conclusion is false. So the level cap is what the split uses.
+- `card_dvd_range_le` is attained (`0, 2, 4` below 5). With no coarse level, `aFine = a` and `coarseSum = 0`
+  (P0207's bound).
+- `exp_walkRHS_split` instantiated on P0207's test instance `parBig` (one level, every level coarse): a joint
+  satisfiability check only (with `D = 1` there is no level `j ≥ 1`).

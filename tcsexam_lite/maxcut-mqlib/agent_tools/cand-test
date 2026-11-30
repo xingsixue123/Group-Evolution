@@ -1,0 +1,77 @@
+#!/bin/bash
+# cand-test: build a solver candidate over a pristine /app (solver track), optionally run it on up to 3 public instances.
+#
+# usage: cand-test <PR id | directory> [--instances a,b,c --seconds S]
+#   <PR id>      /workspace/Pool/<id>/app is the candidate (a draft PR or a merged one)
+#   <directory>  any directory whose files are copied over /app (e.g. /workspace/Scratch/mysolver); /app = the baseline
+#   (default)    build only: `bash /app/build.sh` must produce /app/solver
+#   --instances  also run the built solver on these public instances (at most 3, names as in
+#                /app/public_reference.json) with the task's own runner and validator (/opt/maxcut/public_runner.py),
+#                one after another, each with a wall-clock limit of --seconds S (1..60, default 60). The runner kills
+#                the solver at S seconds: give it a shorter internal budget, e.g.
+#                MAXCUT_SECONDS=50 cand-test P0042 --instances G56.txt --seconds 60
+# Your container shares 4 hardware threads with every agent's container, the builds and the harness: it is for editing
+# and building. Longer or larger experiments (up to 600 s, many instances, the champion for comparison) go through
+# `lab` on the shared test threads (`lab --help`).
+# /app is reset from the task's pristine copy (/opt/app-pristine) every time, so earlier runs leave nothing behind.
+# The copy only adds or replaces files: a pristine file you do not overwrite stays in /app (see /materials/BRIEF.md).
+set -u
+src="${1:-}"
+[ -n "$src" ] || { sed -n '2,17p' "$0"; exit 2; }
+shift
+insts=""; secs=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --build-only) ;;
+    --instances) insts="${2:-}"; shift ;;
+    --seconds) secs="${2:-}"; shift ;;
+    *) echo "unknown option $1"; exit 2 ;;
+  esac
+  shift
+done
+if [ -n "$secs" ] && [ -z "$insts" ]; then
+  echo "--seconds needs --instances (cand-test builds only by default; experiments: \`lab --help\`)"; exit 2
+fi
+if [ -n "$insts" ]; then
+  secs="${secs:-60}"
+  if ! [[ "$secs" =~ ^[0-9]+$ ]] || [ "$secs" -lt 1 ] || [ "$secs" -gt 60 ]; then
+    echo "--seconds takes 1..60 here; longer runs: \`lab run <target> --instances ... --seconds S\` (up to 600)"; exit 2
+  fi
+  n=$(echo "$insts" | tr ',' '\n' | grep -c .)
+  if [ "$n" -gt 3 ]; then
+    echo "at most 3 instances here; more: \`lab run <target> --instances ...\` (see \`lab --help\`)"; exit 2
+  fi
+  sub=$(mktemp /tmp/cand-test-ref.XXXXXX.json)
+  python3 -I - "$insts" "$sub" <<'EOF' || exit 2
+import json, sys
+names = [x.strip() for x in sys.argv[1].split(",") if x.strip()]
+ref = json.load(open("/app/public_reference.json"))
+inst = ref["instances"]
+out = {}
+for x in names:
+    if x not in inst and x + ".txt" in inst:
+        x += ".txt"
+    if x not in inst:
+        sys.exit(f"{x!r} is not a public instance (see /app/public_reference.json)")
+    out[x] = inst[x]
+json.dump(dict(ref, instances=out), open(sys.argv[2], "w"))
+EOF
+fi
+if [[ "$src" =~ ^P[0-9]{4}$ ]]; then dir="/workspace/Pool/$src/app"; else dir="$src"; fi
+[ -d "$dir" ] || { echo "no candidate directory $dir"; exit 2; }
+# `cand-test /app`: the pristine baseline itself (copying /app onto itself would fail)
+[ "$(realpath "$dir")" = /app ] && dir=/opt/app-pristine
+[ -d /opt/app-pristine ] || { echo "no /opt/app-pristine in this image"; exit 3; }
+rsync -a --delete /opt/app-pristine/ /app/ || exit 3
+cp -a "$dir"/. /app/ || exit 3
+cd /app || exit 3
+echo "== build (bash /app/build.sh)"
+timeout 600 bash /app/build.sh; rc=$?
+echo "__BUILD_RC=$rc"
+[ $rc -eq 0 ] && [ -x /app/solver ] || { echo "build failed or no executable /app/solver"; exit 1; }
+[ -z "$insts" ] && exit 0
+echo "== public instances $insts (/opt/maxcut/public_runner.py, PER_INSTANCE_SECONDS=$secs, one at a time)"
+JUDGE_JOBS=1 PER_INSTANCE_SECONDS="$secs" python3 /opt/maxcut/public_runner.py /app /app/instances "$sub"
+rc=$?
+rm -f "$sub"
+echo "__RUN_RC=$rc"

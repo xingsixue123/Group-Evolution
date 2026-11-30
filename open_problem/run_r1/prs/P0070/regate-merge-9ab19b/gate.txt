@@ -1,0 +1,73 @@
+=== Gate report for P0070 (pool HEAD 8fa03b4f92; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Relabel.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (16; statements printed without notations; axioms walked):
+  [def] Pool.P0070.run   axioms: none
+      {Y : Type u_1} → {S : Type u_2} → (Nat → S → Y → S) → S → (T : Nat) → (Fin T → Y) → S
+  [def] Pool.P0070.wR   axioms: propext, Quot.sound, Classical.choice
+      {Y : Type u_1} → (Y → Real) → {T : Nat} → (Fin T → Y) → Real
+  [theorem] Pool.P0070.Compat.same   axioms: none
+      ∀ {I : Type u_2} {s : Nat} {oA oB : Fin s → Option I},
+        Pool.P0070.Compat oA oB →
+          ∀ (x : I), Iff (Exists fun y => Eq (oA y) (Option.some x)) (Exists fun y => Eq (oB y) (Option.some x))
+  [def] Pool.P0070.relabel   axioms: Quot.sound
+      {Y : Type u_1} → ((u : Nat) → (Fin u → Y) → Equiv.Perm Y) → (T : Nat) → (Fin T → Y) → Fin T → Y
+  [theorem] Pool.P0070.run_relabel   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Y : Type u_1} [Fintype Y] {S : Type u_2} (stepA stepB : Nat → S → Y → S) (s0 : S) (τ : Nat → S → Equiv.Perm Y),
+        (∀ (u : Nat) (s : S) (y : Y), Eq (stepB u s y) (stepA u s (EquivLike.toFunLike.coe (τ u s) y))) →
+          ∀ (T : Nat) (ω : Fin T → Y),
+            Eq (Pool.P0070.run stepB s0 T ω)
+              (Pool.P0070.run stepA s0 T (Pool.P0070.relabel (fun u p => τ u (Pool.P0070.run stepB s0 u p)) T ω))
+  [theorem] Pool.P0070.exists_perm   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_2} {s : Nat} (oA oB : Fin s → Option I),
+        Pool.P0070.Compat oA oB → Exists fun τ => ∀ (y : Fin s), Eq (oA (EquivLike.toFunLike.coe τ y)) (oB y)
+  [theorem] Pool.P0070.Compat.injB   axioms: none
+      ∀ {I : Type u_2} {s : Nat} {oA oB : Fin s → Option I},
+        Pool.P0070.Compat oA oB → ∀ (y y' : Fin s) (x : I), Eq (oB y) (Option.some x) → Eq (oB y') (Option.some x) → Eq y y'
+  [theorem] Pool.P0070.sum_relabel   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Y : Type u_1} [inst : Fintype Y] (μ : Y → Real) (σ : (u : Nat) → (Fin u → Y) → Equiv.Perm Y),
+        (∀ (u : Nat) (p : Fin u → Y) (y : Y), Eq (μ (EquivLike.toFunLike.coe (σ u p) y)) (μ y)) →
+          ∀ (T : Nat) (f : (Fin T → Y) → Real),
+            Eq (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0070.wR μ ω) (f (Pool.P0070.relabel σ T ω)))
+              (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0070.wR μ ω) (f ω))
+  [theorem] Pool.P0070.sum_run_slots   axioms: propext, Quot.sound, Classical.choice
+      ∀ {I : Type u_2} {s : Nat} {S : Type u_3} {Z : Type u_4} [inst : Fintype Z] (ν : Z → Real)
+        (next : Nat → S → Option I → Z → S) (oA oB : S → Fin s → Option I),
+        (∀ (st : S), Pool.P0070.Compat (oA st) (oB st)) →
+          ∀ (s0 : S) (T : Nat) (f : S → Real),
+            Eq
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun yz => instHDiv.hDiv (ν yz.snd) s.cast) ω)
+                  (f (Pool.P0070.run (fun u st yz => next u st (oB st yz.fst) yz.snd) s0 T ω)))
+              (Finset.univ.sum fun ω =>
+                instHMul.hMul (Pool.P0070.wR (fun yz => instHDiv.hDiv (ν yz.snd) s.cast) ω)
+                  (f (Pool.P0070.run (fun u st yz => next u st (oA st yz.fst) yz.snd) s0 T ω)))
+  [inductive] Pool.P0070.Compat   axioms: none
+      {I : Type u_2} → {s : Nat} → (Fin s → Option I) → (Fin s → Option I) → Prop
+  [theorem] Pool.P0070.wR_snoc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Y : Type u_1} [Fintype Y] (μ : Y → Real) {T : Nat} (ω : Fin T → Y) (y : Y),
+        Eq (Pool.P0070.wR μ (Fin.snoc ω y)) (instHMul.hMul (Pool.P0070.wR μ ω) (μ y))
+  [constructor] Pool.P0070.Compat.mk   axioms: none
+      ∀ {I : Type u_2} {s : Nat} {oA oB : Fin s → Option I},
+        (∀ (y y' : Fin s) (x : I), Eq (oA y) (Option.some x) → Eq (oA y') (Option.some x) → Eq y y') →
+          (∀ (y y' : Fin s) (x : I), Eq (oB y) (Option.some x) → Eq (oB y') (Option.some x) → Eq y y') →
+            (∀ (x : I), Iff (Exists fun y => Eq (oA y) (Option.some x)) (Exists fun y => Eq (oB y) (Option.some x))) →
+              Pool.P0070.Compat oA oB
+  [theorem] Pool.P0070.sum_run_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Y : Type u_1} [inst : Fintype Y] {S : Type u_2} (μ : Y → Real) (stepA stepB : Nat → S → Y → S) (s0 : S)
+        (τ : Nat → S → Equiv.Perm Y),
+        (∀ (u : Nat) (s : S) (y : Y), Eq (stepB u s y) (stepA u s (EquivLike.toFunLike.coe (τ u s) y))) →
+          (∀ (u : Nat) (s : S) (y : Y), Eq (μ (EquivLike.toFunLike.coe (τ u s) y)) (μ y)) →
+            ∀ (T : Nat) (f : S → Real),
+              Eq (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0070.wR μ ω) (f (Pool.P0070.run stepB s0 T ω)))
+                (Finset.univ.sum fun ω => instHMul.hMul (Pool.P0070.wR μ ω) (f (Pool.P0070.run stepA s0 T ω)))
+  [theorem] Pool.P0070.Compat.injA   axioms: none
+      ∀ {I : Type u_2} {s : Nat} {oA oB : Fin s → Option I},
+        Pool.P0070.Compat oA oB → ∀ (y y' : Fin s) (x : I), Eq (oA y) (Option.some x) → Eq (oA y') (Option.some x) → Eq y y'
+  [theorem] Pool.P0070.sum_snoc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {X : Type u_2} [inst : Fintype X] {T : Nat} (f : (Fin (instHAdd.hAdd T 1) → X) → Real),
+        Eq (Finset.univ.sum fun ω => f ω) (Finset.univ.sum fun ω' => Finset.univ.sum fun x => f (Fin.snoc ω' x))
+  [theorem] Pool.P0070.Tests.wR_one   axioms: propext, Quot.sound, Classical.choice
+      ∀ (μ : Bool → Real) (ω : Fin 1 → Bool), Eq (Pool.P0070.wR μ ω) (μ (ω 0))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

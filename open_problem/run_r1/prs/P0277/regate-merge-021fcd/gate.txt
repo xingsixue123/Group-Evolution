@@ -1,0 +1,120 @@
+=== Gate report for P0277 (pool HEAD cc352f2ec6; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Bad.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (11; statements printed without notations; axioms walked):
+  [theorem] Pool.P0277.notFits_twin_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (P : Pool.P0194.ParD n ι) (η ε : Real) (L N G : Nat)
+        (γ wE : Real) (S KM : Nat) (ℓ : Pool.P0001.LossSeq n) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin (Pool.P0236.PG P η ε L N G γ wE).K → ι → Bool) (T : Nat)
+        (rc₀ : Pool.P0194.RC (Pool.P0236.withTwin P η ε L N G γ wE S KM)),
+        Eq
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (Pool.P0202.pw (Pool.P0194.wR (Pool.P0236.withTwin P η ε L N G γ wE S KM)) ω)
+              (ite
+                (∀ (t : Nat),
+                  instLTNat.lt t T →
+                    Pool.P0176.Fits (Pool.P0236.withTwin P η ε L N G γ wE S KM).Lv
+                      (Pool.P0236.withTwin P η ε L N G γ wE S KM).sl
+                      (Pool.P0194.sp (Pool.P0236.withTwin P η ε L N G γ wE S KM) ℓ
+                        (Pool.P0210.extR (Pool.P0236.withTwin P η ε L N G γ wE S KM) rc₀ ω) ωs φ t))
+                0 1))
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (Pool.P0202.pw (Pool.P0194.wR (Pool.P0236.PG P η ε L N G γ wE)) ω)
+              (ite
+                (∀ (t : Nat),
+                  instLTNat.lt t T →
+                    Pool.P0176.Fits (Pool.P0236.PG P η ε L N G γ wE).Lv (Pool.P0236.PG P η ε L N G γ wE).sl
+                      (Pool.P0194.sp (Pool.P0236.PG P η ε L N G γ wE) ℓ
+                        (Pool.P0210.extR (Pool.P0236.PG P η ε L N G γ wE) rc₀ ω) ωs φ t))
+                0 1))
+  [theorem] Pool.P0277.badTermP_twin_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (P : Pool.P0194.ParD n ι) (η ε : Real) (L N G : Nat)
+        (γ wE : Real) (S KM : Nat) (ℓ : Pool.P0001.LossSeq n) (ωs : ι → Bool)
+        (φ : Nat → Nat → Nat → Fin (Pool.P0236.PG P η ε L N G γ wE).K → ι → Bool),
+        instLTNat.lt 0 P.D →
+          instLTNat.lt 0 P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv) →
+              instLTNat.lt 0 G →
+                Real.instLT.lt 0 γ →
+                  Real.instLT.lt 0 wE →
+                    Real.instLT.lt 0 ε →
+                      Real.instLE.le 0 η →
+                        Real.instLE.le (instHAdd.hAdd (Finset.univ.sum fun j => (P.sl j).cast) 1) S.cast →
+                          (Pool.P0236.PG P η ε L N G γ wE).IsLaw →
+                            instLTNat.lt 0 (Pool.P0236.PG P η ε L N G γ wE).N →
+                              Real.instLT.lt 0 η →
+                                Eq P.wE wE →
+                                  ∀ (T : Nat),
+                                    instLENat.le T (instHPow.hPow 2 L) →
+                                      instLENat.le T KM →
+                                        ∀ (rc₀ : Pool.P0194.RC (Pool.P0236.withTwin P η ε L N G γ wE S KM)) {κ : Real},
+                                          Real.instLT.lt 0 κ →
+                                            Real.instLE.le κ 1 →
+                                              ∀ (Ls Lc : Real),
+                                                Real.instLE.le
+                                                  (Pool.P0246.badTermP (Pool.P0236.withTwin P η ε L N G γ wE S KM) ℓ ωs φ rc₀
+                                                    T Ls
+                                                    (Pool.P0243.vOK P η L N G γ wE (Pool.P0225.ρStar η L N G γ wE ε) ℓ ωs φ
+                                                      rc₀ T κ)
+                                                    (Pool.P0243.ρOK η L γ wE T ε κ Lc) 0
+                                                    (Pool.P0243.rOK P η L N G γ wE (Pool.P0225.ρStar η L N G γ wE ε) ℓ ωs φ
+                                                      rc₀ T ε κ Lc))
+                                                  (instHAdd.hAdd
+                                                    (instHAdd.hAdd
+                                                      (instHAdd.hAdd
+                                                        (instHMul.hMul 2
+                                                        
+  [theorem] Pool.P0277.exp_badTermP_twin   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] (M0 : Pool.P0201.MPar n ι) (η ε : Real) (L N G : Nat)
+        (γ wE : Real) (KM : Nat) [inst_2 : NeZero N],
+        instLTNat.lt 0 M0.P.D →
+          instLTNat.lt 0 M0.P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (M0.P.lev r a) 1) M0.P.Lv) →
+              instLTNat.lt 0 G →
+                Real.instLT.lt 0 γ →
+                  Real.instLT.lt 0 wE →
+                    Real.instLT.lt 0 ε →
+                      Real.instLT.lt 0 η →
+                        Eq M0.P.wE wE →
+                          Real.instLE.le (Finset.univ.sum fun j => (M0.P.sl j).cast) M0.Ns.cast →
+                            (Pool.P0245.mTwin M0 η ε L N G γ wE KM).P.IsLaw →
+                              ∀ {T : Nat},
+                                instLENat.le T (instHPow.hPow 2 L) →
+                                  instLENat.le T KM →
+                                    ∀ (ℓ : Pool.P0001.LossSeq n)
+                                      (rc₀ : Pool.P0194.RC (Pool.P0245.mTwin M0 η ε L N G γ wE KM).P) {κ : Real},
+                                      Real.instLT.lt 0 κ →
+                                        Real.instLE.le κ 1 →
+                                          ∀ (Ls Lc : Real),
+                                            Eq (Pool.P0245.mTwin M0 η ε L N G γ wE KM).P.lay
+                                                (Pool.P0176.sortLay (Pool.P0245.mTwin M0 η ε L N G γ wE KM).P.sl) →
+                                              Monotone (Pool.P0245.mTwin M0 η ε L N G γ wE KM).P.E →
+                                                Pool.P0065.BtHyp (Pool.P0245.mTwin M0 η ε L N G γ wE KM).P.D
+                                                    (Pool.P0245.mTwin M0 η ε L N G γ wE KM).P.Bt →
+                                                  ∀ {xmin : Real},
+                                                    Real.instLT.lt 0 xmin →
+                                                      (∀ (j : Fin (Pool.P0245.mTwin M0 η ε L N G γ wE KM).P.D),
+                                                          Real.instLE.le xmin
+                                                            ((Pool.P0245.mTwin M0 η ε L N G γ wE KM).P.xr j)) →
+                                                        Real.instLE.le 1 (instHDiv.hDiv 1 xmin) →
+                                                          instLENat.le 1 (Pool.P0245.mTwin M0 η ε L N G γ wE KM).P.R →
+                                                          
+  [theorem] Pool.P0277.Tests.mT_sl   axioms: propext, Quot.sound, Classical.choice
+      ∀ (j : Fin (Pool.P0245.mTwin Pool.P0221.Tests.mB 1 (1 / 2) 1 2 1 1 (1 / 4) 2).P.D),
+        Eq ((Pool.P0245.mTwin Pool.P0221.Tests.mB 1 (1 / 2) 1 2 1 1 (1 / 4) 2).P.sl j) 53
+  [theorem] Pool.P0277.Tests.mT_K   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0245.mTwin Pool.P0221.Tests.mB 1 (1 / 2) 1 2 1 1 (1 / 4) 2).P.K 20
+  [theorem] Pool.P0277.Tests.mT_D   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0245.mTwin Pool.P0221.Tests.mB 1 (1 / 2) 1 2 1 1 (1 / 4) 2).P.D 1
+  [theorem] Pool.P0277.Tests.isLaw_twin_mB   axioms: propext, Quot.sound, Classical.choice
+      (Pool.P0245.mTwin Pool.P0221.Tests.mB 1 (1 / 2) 1 2 1 1 (1 / 4) 2).P.IsLaw
+  [theorem] Pool.P0277.Tests.mT_θ   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0245.mTwin Pool.P0221.Tests.mB 1 (1 / 2) 1 2 1 1 (1 / 4) 2).P.θ 212
+  [theorem] Pool.P0277.Tests.mT_R   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0245.mTwin Pool.P0221.Tests.mB 1 (1 / 2) 1 2 1 1 (1 / 4) 2).P.R 1
+  [theorem] Pool.P0277.Tests.mT_Lv   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0245.mTwin Pool.P0221.Tests.mB 1 (1 / 2) 1 2 1 1 (1 / 4) 2).P.Lv 2
+  [theorem] Pool.P0277.Tests.mT_q   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0245.mTwin Pool.P0221.Tests.mB 1 (1 / 2) 1 2 1 1 (1 / 4) 2).q 0
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

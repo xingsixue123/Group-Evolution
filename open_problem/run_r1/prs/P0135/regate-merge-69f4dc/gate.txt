@@ -1,0 +1,433 @@
+=== Gate report for P0135 (pool HEAD c8e0d7cb95; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Tests.lean, WalkB.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (100; statements printed without notations; axioms walked):
+  [theorem] Pool.P0135.Tests.hyp_J   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0135.HypB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI
+  [theorem] Pool.P0135.Tests.est_one_three   axioms: none
+      Eq (Pool.P0057.est Pool.P0135.Tests.BI 1 3) 2
+  [def] Pool.P0135.Tests.gI   axioms: none
+      Nat → Pool.P0135.Out
+  [def] Pool.P0135.Tests.BI   axioms: none
+      Nat → Nat
+  [def] Pool.P0135.Tests.tJ   axioms: none
+      Nat → Nat → Pool.P0135.Out
+  [theorem] Pool.P0135.Tests.not_hyp_cross   axioms: propext, Quot.sound, Classical.choice
+      Not
+        (Pool.P0135.HypB 2 8 Pool.P0135.Tests.BI (fun x x_1 => Pool.P0135.Out.bad) fun u =>
+          ite (Eq u 1) (Pool.P0135.Out.cov 6) Pool.P0135.Out.bad)
+  [theorem] Pool.P0135.Tests.count_J   axioms: propext, Quot.sound, Classical.choice
+      instLENat.le
+        (List.map Pool.P0135.len
+            (List.filter
+              (fun x =>
+                (Pool.P0135.counted x).and
+                  (((Pool.P0135.len x).decLt (Pool.P0135.Tests.BI 1)).decide
+                    (instLTNat.lt (Pool.P0135.len x) (Pool.P0135.Tests.BI 1))))
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI))).sum
+        (instHMul.hMul (Pool.P0135.Tests.BI 1)
+          (instHAdd.hAdd (Pool.P0135.nBadB 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ 1)
+            (List.countP (Pool.P0135.bevLe 1)
+              (Pool.P0135.theWalkB 2 8 Pool.P0135.Tests.BI Pool.P0135.Tests.tJ Pool.P0135.Tests.gI))))
+  [theorem] Pool.P0135.Tests.wit_needed   axioms: propext, Quot.sound, Classical.choice
+      And
+        (Pool.P0135.Wit Pool.P0135.Tests.tJ Pool.P0135.Tests.BI
+          (fun p j => Or ((fun x x_1 => False) p j) (And (Eq p 3) (Eq j 0))) 1 3)
+        (Ne (Pool.P0135.Tests.tJ (Pool.P0057.est Pool.P0135.Tests.BI 1 3) 1) Pool.P0135.Out.bad)
+  [theorem] Pool.P0135.Tests.not_hyp_thread   axioms: propext, Quot.sound, Classical.choice
+      Not
+        (Pool.P0135.HypB 2 8 Pool.P0135.Tests.BI
+          (fun τ r => ite (And (Eq τ 0) (Eq r 0)) (Pool.P0135.Out.bev 3 1) Pool.P0135.Out.bad) fun x => Pool.P0135.Out.bad)
+  [inductive] Pool.P0135.HypB   axioms: none
+      Nat → Nat → (Nat → Nat) → (Nat → Nat → Pool.P0135.Out) → (Nat → Pool.P0135.Out) → Prop
+  [def] Pool.P0135.Pos.free.elim   axioms: none
+      {motive : Pool.P0135.Pos → Sort u} →
+        (t : Pool.P0135.Pos) → Eq t.ctorIdx 1 → ((u : Nat) → motive (Pool.P0135.Pos.free u)) → motive t
+  [def] Pool.P0135.Out.ctorElim   axioms: none
+      {motive : Pool.P0135.Out → Sort u} →
+        (ctorIdx : Nat) → (t : Pool.P0135.Out) → Eq ctorIdx t.ctorIdx → Pool.P0135.Out.ctorElimType ctorIdx → motive t
+  [theorem] Pool.P0135.HypB.dvd   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (r : Nat), instLTNat.lt (instHAdd.hAdd r 1) R → Nat.instDvd.dvd (B (instHAdd.hAdd r 1)) (B r)
+  [def] Pool.P0135.RecB.start   axioms: none
+      Pool.P0135.RecB → Nat
+  [def] Pool.P0135.RecB.stop   axioms: none
+      Pool.P0135.RecB → Nat
+  [theorem] Pool.P0135.HypB.lb   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (τ r e : Nat),
+            Nat.instDvd.dvd (B r) τ →
+              instLTNat.lt τ T → instLTNat.lt r R → Eq (t τ r) (Pool.P0135.Out.cov e) → instLENat.le (instHAdd.hAdd τ (B r)) e
+  [def] Pool.P0135.next   axioms: propext
+      Nat → (Nat → Nat) → Nat → Pool.P0135.Pos
+  [inductive] Pool.P0135.Out   axioms: none
+      Type
+  [def] Pool.P0135.Pos.ctorElim   axioms: none
+      {motive : Pool.P0135.Pos → Sort u} →
+        (ctorIdx : Nat) → (t : Pool.P0135.Pos) → Eq ctorIdx t.ctorIdx → Pool.P0135.Pos.ctorElimType ctorIdx → motive t
+  [theorem] Pool.P0135.isBevEnd_cons   axioms: none
+      ∀ {x : Pool.P0135.RecB} {L : List Pool.P0135.RecB} {p j : Nat},
+        Pool.P0135.IsBevEnd L p j → Pool.P0135.IsBevEnd (List.cons x L) p j
+  [inductive] Pool.P0135.RecB   axioms: none
+      Type
+  [constructor] Pool.P0135.Pos.free   axioms: none
+      Nat → Pool.P0135.Pos
+  [def] Pool.P0135.instDecidableEqOut   axioms: none
+      DecidableEq Pool.P0135.Out
+  [theorem] Pool.P0135.sum_shortB_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {L : List Pool.P0135.RecB} {τ0 : Nat},
+            Pool.P0135.ChainB T τ0 L →
+              (∀ (x : Pool.P0135.RecB),
+                  List.instMembership.mem L x → Pool.P0135.RecOKB R T B t g (fun p j => Pool.P0135.IsBevEnd L p j) x) →
+                ∀ {j : Nat},
+                  instLTNat.lt j R →
+                    instLENat.le
+                      (List.map Pool.P0135.len
+                          (List.filter
+                            (fun x =>
+                              (Pool.P0135.counted x).and
+                                (((Pool.P0135.len x).decLt (B j)).decide (instLTNat.lt (Pool.P0135.len x) (B j))))
+                            L)).sum
+                      (instHMul.hMul (B j) (instHAdd.hAdd (Pool.P0135.nBadB T B t j) (List.countP (Pool.P0135.bevLe j) L)))
+  [constructor] Pool.P0135.Out.bev   axioms: none
+      Nat → Nat → Pool.P0135.Out
+  [theorem] Pool.P0135.RecOKB.lt   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out} {W : Nat → Nat → Prop}
+        {x : Pool.P0135.RecB}, Pool.P0135.RecOKB R T B t g W x → instLTNat.lt x.start x.stop
+  [theorem] Pool.P0135.chainB_sum_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {T : Nat} (L : List Pool.P0135.RecB) (τ : Nat),
+        Pool.P0135.ChainB T τ L →
+          ∀ (a b : Nat),
+            instLENat.le
+              (List.map Pool.P0135.len
+                  (List.filter (fun x => instDecidableAnd.decide (And (instLENat.le a x.start) (instLENat.le x.stop b)))
+                    L)).sum
+              (instHSub.hSub b (Nat.instMax.max a τ))
+  [theorem] Pool.P0135.RecOKB.cov   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out} {W : Nat → Nat → Prop}
+        {x : Pool.P0135.RecB}, Pool.P0135.RecOKB R T B t g W x → ∀ (e : Nat), Eq x.out (Pool.P0135.Out.cov e) → Eq e x.stop
+  [theorem] Pool.P0135.HypB.pos   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g → ∀ (r : Nat), instLTNat.lt 0 (B r)
+  [def] Pool.P0135.RecB.lvl   axioms: none
+      Pool.P0135.RecB → Nat
+  [theorem] Pool.P0135.theWalkB_spec   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          And (Pool.P0135.ChainB T 0 (Pool.P0135.theWalkB R T B t g))
+            (And
+              (∀ (x : Pool.P0135.RecB),
+                List.instMembership.mem (Pool.P0135.theWalkB R T B t g) x →
+                  Pool.P0135.RecOKB R T B t g (fun p j => Pool.P0135.IsBevEnd (Pool.P0135.theWalkB R T B t g) p j) x)
+              (And (Eq (List.map Pool.P0135.len (Pool.P0135.theWalkB R T B t g)).sum T)
+                (∀ (j : Nat),
+                  instLTNat.lt j R →
+                    instLENat.le
+                      (List.map Pool.P0135.len
+                          (List.filter
+                            (fun x =>
+                              (Pool.P0135.counted x).and
+                                (((Pool.P0135.len x).decLt (B j)).decide (instLTNat.lt (Pool.P0135.len x) (B j))))
+                            (Pool.P0135.theWalkB R T B t g))).sum
+                      (instHMul.hMul (B j)
+                        (instHAdd.hAdd (Pool.P0135.nBadB T B t j)
+                          (List.countP (Pool.P0135.bevLe j) (Pool.P0135.theWalkB R T B t g)))))))
+  [theorem] Pool.P0135.inv_fcov   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {u e : Nat},
+            Pool.P0135.InvB R T B t W (Pool.P0135.Pos.free u) →
+              instLTNat.lt u T → Eq (g u) (Pool.P0135.Out.cov e) → Pool.P0135.InvB R T B t W (Pool.P0135.next R B e)
+  [def] Pool.P0135.counted   axioms: none
+      Pool.P0135.RecB → Bool
+  [def] Pool.P0135.Out.bev.elim   axioms: none
+      {motive : Pool.P0135.Out → Sort u} →
+        (t : Pool.P0135.Out) → Eq t.ctorIdx 1 → ((e j : Nat) → motive (Pool.P0135.Out.bev e j)) → motive t
+  [theorem] Pool.P0135.RecOKB.bev   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out} {W : Nat → Nat → Prop}
+        {x : Pool.P0135.RecB},
+        Pool.P0135.RecOKB R T B t g W x → ∀ (e j : Nat), Eq x.out (Pool.P0135.Out.bev e j) → Eq e x.stop
+  [theorem] Pool.P0135.inv_gdescend   axioms: propext
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {τ r : Nat},
+            Pool.P0135.InvB R T B t W (Pool.P0135.Pos.grid τ r) →
+              Eq (t τ r) Pool.P0135.Out.bad →
+                instLTNat.lt (instHAdd.hAdd r 1) R → Pool.P0135.InvB R T B t W (Pool.P0135.Pos.grid τ (instHAdd.hAdd r 1))
+  [constructor] Pool.P0135.RecB.mk   axioms: none
+      Nat → Nat → Nat → Bool → Pool.P0135.Out → Pool.P0135.RecB
+  [theorem] Pool.P0135.HypB.fblt   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (u e j : Nat),
+            instLTNat.lt u T →
+              Eq (g u) (Pool.P0135.Out.bev e j) → And (instLTNat.lt u e) (And (instLENat.le e T) (instLTNat.lt j R))
+  [constructor] Pool.P0135.Out.cov   axioms: none
+      Nat → Pool.P0135.Out
+  [theorem] Pool.P0135.potB_next   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} (e : Nat),
+        instLENat.le (Pool.P0135.potB R T (Pool.P0135.next R B e))
+          (instHAdd.hAdd (instHMul.hMul (instHSub.hSub T e) (instHAdd.hAdd R 1)) R)
+  [def] Pool.P0135.len   axioms: none
+      Pool.P0135.RecB → Nat
+  [theorem] Pool.P0135.inv_gbev   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {τ r e j0 : Nat},
+            Pool.P0135.InvB R T B t W (Pool.P0135.Pos.grid τ r) →
+              instLTNat.lt τ T →
+                Eq (t τ r) (Pool.P0135.Out.bev e j0) →
+                  Pool.P0135.InvB R T B t (fun p j => Or (W p j) (And (Eq p e) (Eq j j0))) (Pool.P0135.next R B e)
+  [def] Pool.P0135.InvB   axioms: none
+      Nat → Nat → (Nat → Nat) → (Nat → Nat → Pool.P0135.Out) → (Nat → Nat → Prop) → Pool.P0135.Pos → Prop
+  [def] Pool.P0135.Out.bad.elim   axioms: none
+      {motive : Pool.P0135.Out → Sort u} → (t : Pool.P0135.Out) → Eq t.ctorIdx 2 → motive Pool.P0135.Out.bad → motive t
+  [constructor] Pool.P0135.Pos.grid   axioms: none
+      Nat → Nat → Pool.P0135.Pos
+  [theorem] Pool.P0135.inv_fbad   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {u : Nat},
+            Pool.P0135.InvB R T B t W (Pool.P0135.Pos.free u) →
+              instLTNat.lt u T → Pool.P0135.InvB R T B t W (Pool.P0135.next R B (instHAdd.hAdd u 1))
+  [theorem] Pool.P0135.RecOKB.le   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out} {W : Nat → Nat → Prop}
+        {x : Pool.P0135.RecB}, Pool.P0135.RecOKB R T B t g W x → instLENat.le x.stop T
+  [theorem] Pool.P0135.inv_fbev   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {u e j0 : Nat},
+            Pool.P0135.InvB R T B t W (Pool.P0135.Pos.free u) →
+              instLTNat.lt u T →
+                Eq (g u) (Pool.P0135.Out.bev e j0) →
+                  Pool.P0135.InvB R T B t (fun p j => Or (W p j) (And (Eq p e) (Eq j j0))) (Pool.P0135.next R B e)
+  [def] Pool.P0135.RecB.out   axioms: none
+      Pool.P0135.RecB → Pool.P0135.Out
+  [theorem] Pool.P0135.short_gcov   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {τ r e j : Nat},
+            Pool.P0135.InvB R T B t W (Pool.P0135.Pos.grid τ r) →
+              instLTNat.lt τ T →
+                Eq (t τ r) (Pool.P0135.Out.cov e) →
+                  instLTNat.lt j R →
+                    instLTNat.lt (instHSub.hSub e τ) (B j) →
+                      And (Pool.P0135.Wit t B W j τ) (instLENat.le e (instHAdd.hAdd (Pool.P0057.est B j τ) (B j)))
+  [def] Pool.P0135.theWalkB   axioms: propext
+      Nat → Nat → (Nat → Nat) → (Nat → Nat → Pool.P0135.Out) → (Nat → Pool.P0135.Out) → List Pool.P0135.RecB
+  [theorem] Pool.P0135.RecOKB.grid   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out} {W : Nat → Nat → Prop}
+        {x : Pool.P0135.RecB},
+        Pool.P0135.RecOKB R T B t g W x →
+          Eq x.free Bool.false →
+            And (instLTNat.lt x.lvl R) (And (Nat.instDvd.dvd (B x.lvl) x.start) (Eq (t x.start x.lvl) x.out))
+  [theorem] Pool.P0135.posStart_next   axioms: propext
+      ∀ {R : Nat} {B : Nat → Nat} (e : Nat), Eq (Pool.P0135.posStart (Pool.P0135.next R B e)) e
+  [def] Pool.P0135.potB   axioms: none
+      Nat → Nat → Pool.P0135.Pos → Nat
+  [theorem] Pool.P0135.RecOKB.short   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out} {W : Nat → Nat → Prop}
+        {x : Pool.P0135.RecB},
+        Pool.P0135.RecOKB R T B t g W x →
+          Eq (Pool.P0135.counted x) Bool.true →
+            ∀ (j : Nat),
+              instLTNat.lt j R →
+                instLTNat.lt (Pool.P0135.len x) (B j) →
+                  And (Pool.P0135.Wit t B W j x.start)
+                    (instLENat.le x.stop (instHAdd.hAdd (Pool.P0057.est B j x.start) (B j)))
+  [inductive] Pool.P0135.RecOKB   axioms: none
+      Nat →
+        Nat →
+          (Nat → Nat) → (Nat → Nat → Pool.P0135.Out) → (Nat → Pool.P0135.Out) → (Nat → Nat → Prop) → Pool.P0135.RecB → Prop
+  [def] Pool.P0135.Pos.grid.elim   axioms: none
+      {motive : Pool.P0135.Pos → Sort u} →
+        (t : Pool.P0135.Pos) → Eq t.ctorIdx 0 → ((u ℓ : Nat) → motive (Pool.P0135.Pos.grid u ℓ)) → motive t
+  [constructor] Pool.P0135.RecOKB.mk   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out} {W : Nat → Nat → Prop}
+        {x : Pool.P0135.RecB},
+        instLTNat.lt x.start x.stop →
+          instLENat.le x.stop T →
+            (Eq x.free Bool.false →
+                And (instLTNat.lt x.lvl R) (And (Nat.instDvd.dvd (B x.lvl) x.start) (Eq (t x.start x.lvl) x.out))) →
+              (Eq x.free Bool.true → Eq (g x.start) x.out) →
+                (∀ (e : Nat), Eq x.out (Pool.P0135.Out.cov e) → Eq e x.stop) →
+                  (∀ (e j : Nat), Eq x.out (Pool.P0135.Out.bev e j) → Eq e x.stop) →
+                    (Eq x.out Pool.P0135.Out.bad →
+                        And (Eq x.stop (instHAdd.hAdd x.start (ite (Eq x.free Bool.true) 1 (B x.lvl))))
+                          (Eq x.free Bool.false → Eq (instHAdd.hAdd x.lvl 1) R)) →
+                      (Eq (Pool.P0135.counted x) Bool.true →
+                          ∀ (j : Nat),
+                            instLTNat.lt j R →
+                              instLTNat.lt (Pool.P0135.len x) (B j) →
+                                And (Pool.P0135.Wit t B W j x.start)
+                                  (instLENat.le x.stop (instHAdd.hAdd (Pool.P0057.est B j x.start) (B j)))) →
+                        Pool.P0135.RecOKB R T B t g W x
+  [theorem] Pool.P0135.HypB.edvd   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (τ r e : Nat),
+            Nat.instDvd.dvd (B r) τ →
+              instLTNat.lt τ T → instLTNat.lt r R → Eq (t τ r) (Pool.P0135.Out.cov e) → Nat.instDvd.dvd (B r) e
+  [theorem] Pool.P0135.inv_next   axioms: propext, Quot.sound
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {e : Nat},
+            instLENat.le e T →
+              (∀ (j : Nat), instLTNat.lt j R → Not (Nat.instDvd.dvd (B j) e) → Pool.P0135.Wit t B W j e) →
+                Pool.P0135.InvB R T B t W (Pool.P0135.next R B e)
+  [constructor] Pool.P0135.Out.bad   axioms: none
+      Pool.P0135.Out
+  [theorem] Pool.P0135.HypB.falign   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (u e : Nat),
+            instLTNat.lt u T →
+              Eq (g u) (Pool.P0135.Out.cov e) →
+                ∀ (j m : Nat),
+                  instLTNat.lt j R → Nat.instDvd.dvd (B j) m → instLTNat.lt u m → instLTNat.lt m e → Nat.instDvd.dvd (B j) e
+  [def] Pool.P0135.instDecidableEqOut.decEq   axioms: none
+      (x x_1 : Pool.P0135.Out) → Decidable (Eq x x_1)
+  [theorem] Pool.P0135.Wit.transfer   axioms: propext, Quot.sound, Classical.choice
+      ∀ {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {W : Nat → Nat → Prop} {j : Nat},
+        instLTNat.lt 0 (B j) →
+          ∀ {a b : Nat},
+            instLENat.le a b →
+              (∀ (m : Nat), Nat.instDvd.dvd (B j) m → instLTNat.lt a m → instLENat.le m b → False) →
+                Pool.P0135.Wit t B W j a → Pool.P0135.Wit t B W j b
+  [inductive] Pool.P0135.Pos   axioms: none
+      Type
+  [theorem] Pool.P0135.HypB.base   axioms: propext
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g → Pool.P0057.Hyp R T B fun x x_1 => Option.none
+  [theorem] Pool.P0135.short_gfinest   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {τ r j : Nat},
+            Pool.P0135.InvB R T B t W (Pool.P0135.Pos.grid τ r) →
+              Not (instLTNat.lt (instHAdd.hAdd r 1) R) →
+                instLTNat.lt j R →
+                  instLTNat.lt (B r) (B j) →
+                    And (Pool.P0135.Wit t B W j τ)
+                      (instLENat.le (instHAdd.hAdd τ (B r)) (instHAdd.hAdd (Pool.P0057.est B j τ) (B j)))
+  [def] Pool.P0135.RecB.free   axioms: none
+      Pool.P0135.RecB → Bool
+  [theorem] Pool.P0135.est_eq_of_nob   axioms: propext, Quot.sound, Classical.choice
+      ∀ {B : Nat → Nat} {j : Nat},
+        instLTNat.lt 0 (B j) →
+          ∀ {a b : Nat},
+            instLENat.le a b →
+              (∀ (m : Nat), Nat.instDvd.dvd (B j) m → instLTNat.lt a m → instLENat.le m b → False) →
+                Eq (Pool.P0057.est B j b) (Pool.P0057.est B j a)
+  [theorem] Pool.P0135.walkB_spec   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (f : Nat) (pos : Pool.P0135.Pos) (W : Nat → Nat → Prop),
+            Pool.P0135.InvB R T B t W pos →
+              instLTNat.lt (Pool.P0135.potB R T pos) f →
+                And (Pool.P0135.ChainB T (Pool.P0135.posStart pos) (Pool.P0135.walkB R T B t g f pos))
+                  (∀ (x : Pool.P0135.RecB),
+                    List.instMembership.mem (Pool.P0135.walkB R T B t g f pos) x →
+                      Pool.P0135.RecOKB R T B t g
+                        (fun p j => Or (W p j) (Pool.P0135.IsBevEnd (Pool.P0135.walkB R T B t g f pos) p j)) x)
+  [theorem] Pool.P0135.RecOKB.mono   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out} {W W' : Nat → Nat → Prop},
+        (∀ (p j : Nat), W p j → W' p j) →
+          ∀ {x : Pool.P0135.RecB}, Pool.P0135.RecOKB R T B t g W x → Pool.P0135.RecOKB R T B t g W' x
+  [def] Pool.P0135.posStart   axioms: none
+      Pool.P0135.Pos → Nat
+  [theorem] Pool.P0135.inv_gcov   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {τ r e : Nat},
+            Pool.P0135.InvB R T B t W (Pool.P0135.Pos.grid τ r) →
+              instLTNat.lt τ T → Eq (t τ r) (Pool.P0135.Out.cov e) → Pool.P0135.InvB R T B t W (Pool.P0135.next R B e)
+  [theorem] Pool.P0135.HypB.bnc   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (τ r e j : Nat),
+            Nat.instDvd.dvd (B r) τ →
+              instLTNat.lt τ T →
+                instLTNat.lt r R →
+                  Eq (t τ r) (Pool.P0135.Out.bev e j) →
+                    ∀ (i m : Nat), instLTNat.lt i j → Nat.instDvd.dvd (B i) m → instLTNat.lt τ m → instLENat.le m e → False
+  [theorem] Pool.P0135.HypB.ub   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (τ r e : Nat),
+            Nat.instDvd.dvd (B r) τ →
+              instLTNat.lt τ T → instLTNat.lt r R → Eq (t τ r) (Pool.P0135.Out.cov e) → instLENat.le e T
+  [theorem] Pool.P0135.HypB.fbnc   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ (u e j : Nat),
+            instLTNat.lt u T →
+              Eq (g u) (Pool.P0135.Out.bev e j) →
+                ∀ (i m : Nat), instLTNat.lt i j → Nat.instDvd.dvd (B i) m → instLTNat.lt u m → instLENat.le m e → False
+  [theorem] Pool.P0135.RecOKB.bad   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out} {W : Nat → Nat → Prop}
+        {x : Pool.P0135.RecB},
+        Pool.P0135.RecOKB R T B t g W x →
+          Eq x.out Pool.P0135.Out.bad →
+            And (Eq x.stop (instHAdd.hAdd x.start (ite (Eq x.free Bool.true) 1 (B x.lvl))))
+              (Eq x.free Bool.false → Eq (instHAdd.hAdd x.lvl 1) R)
+  [theorem] Pool.P0135.short_fcov   axioms: propext, Quot.sound, Classical.choice
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          ∀ {W : Nat → Nat → Prop} {u e j : Nat},
+            Pool.P0135.InvB R T B t W (Pool.P0135.Pos.free u) →
+              instLTNat.lt u T →
+                Eq (g u) (Pool.P0135.Out.cov e) →
+                  instLTNat.lt j R →
+                    instLTNat.lt (instHSub.hSub e u) (B j) →
+                      And (Pool.P0135.Wit t B W j u) (instLENat.le e (instHAdd.hAdd (Pool.P0057.est B j u) (B j)))
+  [constructor] Pool.P0135.HypB.mk   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        (∀ (r : Nat), instLTNat.lt 0 (B r)) →
+          (∀ (r : Nat), instLTNat.lt (instHAdd.hAdd r 1) R → Nat.instDvd.dvd (B (instHAdd.hAdd r 1)) (B r)) →
+            instLTNat.lt 0 R →
+              Nat.instDvd.dvd (B 0) T →
+                (∀ (τ r e : Nat),
+                    Nat.instDvd.dvd (B r) τ →
+                      instLTNat.lt τ T →
+                        instLTNat.lt r R → Eq (t τ r) (Pool.P0135.Out.cov e) → instLENat.le (instHAdd.hAdd τ (B r)) e) →
+                  (∀ (τ r e : Nat),
+                      Nat.instDvd.dvd (B r) τ →
+                        instLTNat.lt τ T → instLTNat.lt r R → Eq (t τ r) (Pool.P0135.Out.cov e) → instLENat.le e T) →
+                    (∀ (τ r e : Nat),
+                        Nat.instDvd.dvd (B r) τ →
+                          instLTNat.lt τ T → instLTNat.lt r R → Eq (t τ r) (Pool.P0135.Out.cov e) → Nat.instDvd.dvd (B r) e) →
+                      (∀ (τ r e : Nat),
+                          Nat.instDvd.dvd (B r) τ →
+                            instLTNat.lt τ T →
+                              instLTNat.lt r R →
+                                Eq (t τ r) (Pool.P0135.Out.cov e) →
+                                  ∀ (j m : Nat),
+                                    instLTNat.lt j r →
+                                      Nat.instDvd.dvd (B j) m →
+                                        instLTNat.lt τ m → instLTNat.lt m e → Nat.instDvd.dvd (B j) e) →
+                        (∀ (τ r e j : Nat),
+                            Nat.instDvd.dvd (B r) τ →
+                              instLTNat.lt τ T →
+                                instLTNat.lt r R →
+                                  Eq (t τ r) (Pool.P0135.Out.bev e j) →
+                                    And (instLTNat.lt τ e) (And (instLENat.le e T) (instLENat.le j r))) →
+                          (∀ (τ r e j : Nat),
+                              Nat.instDvd.dvd (B r) τ →
+                                instLTNat.lt τ T →
+                                  instLTNat.lt r R →
+                                    Eq (t τ r) (Pool.P0135.Out.bev e j) →
+                                      ∀ (i m : Nat),
+                                        instLTNat.lt i j →
+                                          Nat.instDvd.dvd (B i) m → instLTNat.lt τ m → instLENat.le m e → False) →
+                            (∀ (u e : Nat),
+                                instLTNat.lt u T →
+                
+  [theorem] Pool.P0135.HypB.hR   axioms: none
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g → instLTNat.lt 0 R
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

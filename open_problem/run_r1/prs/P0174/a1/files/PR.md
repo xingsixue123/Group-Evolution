@@ -1,0 +1,77 @@
+type: lemma
+title: Probing cost at a PREDICTABLE (time-varying) probe rate with the eviction rule checked only at UNIT ENDS, in P0092's coin model (P0166's component C3, abstract): E[Σ pc] = E[Σ r·ag] for a slot event of predictable mass r; pathwise Abel Σ r·ag ≤ r_T·AG_T + Σ crd (rate increases pay the current lead, decreases the current deficit; no monotonicity needed); with (b″)-type checks every B rounds the alive gap stays ≤ Ψ + (t mod B) while alive, so E[probing cost] ≤ x̄·E[if good then Ψ + B else T] + E[Σ crd]; no concrete design, no concentration
+tags: probes, rates, coin-model, upper-bound
+depends: P0129, P0092, P0154, P0166, P0150
+
+**Limitations up front.**
+- **Abstract.** This PR states no concrete design. The probe's alive status, its gap `g`, the slot event `hit`, the
+  rate `r` and the estimate `est` are arbitrary predictable data, as in P0129. Whoever applies it to Design Z must
+  prove `HasRateV` for that design's slot events. For P0166's process `r` should be `x_{thread}` times "holds a slot".
+- **The good event's probability is not bounded here.** Concentration of `est` enters only through `x̄·T·P(not good)`.
+  Tools for it: P0139, P0158.
+- **The credit term `E[Σ crd]` is left as an expectation of a pathwise sum.** Its pathwise bound is P0154's/P0162's
+  `jump_cost`/`credit`, applied to every path. That step needs ALG's interval guarantee against BASE and a multiplicity
+  bound, and it is NOT composed here.
+- One probe at a time. A bound for all members is the sum (linearity); the counts are not here.
+
+**Why.** P0166 §1.1 and C3 ask for P0129's probing-cost bound in two new forms:
+- (i) clock-determined, thread-dependent rates `x_j` (P0150 §1), so the slot event's mass is not a constant;
+- (ii) rule (b″) evaluated only at unit ends (units of `B = B_min` rounds), which costs `+B` in the stopped gap.
+
+P0154 gives the Abel/credit inequality for deterministic real sequences. This PR proves the coin-model side and
+composes them pathwise.
+
+**Proved (module `Pool.P0174.RateProbe`).** Notation is P0129's: `ag` is the gap on alive rounds, `pc` the gap on
+alive rounds whose coin hits, and `expect` the expectation over i.i.d. coins with law `ν`.
+- `Pool.P0174.HasRateV ν P r`: the slot event of round `s` has `ν`-mass `r s ω'` after the past `ω'`. This is a
+  predictable rate. P0129's `HasRate` is the case of a constant `r`.
+- **`Pool.P0174.probe_cost_identityV`**: under `HasRateV`, `E[Σ_{s<T} pc] = E[Σ_{s<T} rag]`, where
+  `Pool.P0174.rag s ω = r s (past)·ag s ω`. This is the time-varying form of P0129's identity. It is also directly the
+  slot term `Σ_y x_y(ℓ(y) − b)` of P0166's regret identity C1, when `g` is the gap against BASE's policy.
+- **`Pool.P0174.abel_path`** (pathwise, every `r`, no monotonicity):
+  `Σ_{s<t} rag ≤ r_t·AG_t + Σ_{s<t} crd_s`, where `AG = runSum ag` and
+  `Pool.P0174.crd s ω = (r_{s+1} − r_s)⁺·(−AG_{s+1})⁺ + (r_s − r_{s+1})⁺·(AG_{s+1})⁺`.
+  When `r` is nondecreasing on a path, only the first part (rate jump × lead) is nonzero, which is P0154's
+  `abel_le` in coin-model form.
+- `Pool.P0174.mod_succ_of_ne`: `(t+1) % B ≠ 0 → (t+1) % B = t % B + 1`, for `B > 0`.
+- **`Pool.P0174.halive_unit`**: rounds are grouped in units of `B ≥ 1` rounds. Assume:
+  - the probe stays alive after a round `t` with `(t+1) % B = 0` only if `est t < Λ t` (rule checked at unit ends);
+  - entering probes are fresh (P0129's `hfresh`);
+  - on the prefix-closed good event `G`, the true alive gap is `≤ est + W`;
+  - `Λ + W ≤ Ψ`, with `Ψ ≥ 0` nondecreasing along extensions;
+  - per-round gaps are `≤ 1`.
+
+  Then on `G` the alive gap is `≤ Ψ + (t % B)` while the probe is alive. For `B = 1`, `t % B = 0`, so the conclusion is the one of P0129's `halive_of_rule`.
+- **`Pool.P0174.runSum_ag_le_unit`**: on `G` the alive gap is `≤ Ψ + B` at every time. It uses P0129's
+  `runSum_ag_le` with `Ψ + (B − 1)`.
+- **`Pool.P0174.probe_cost_le_rate`**: under `HasRateV` with `0 ≤ r ≤ x̄`, two-sided gaps `|g| ≤ 1` and the
+  hypotheses of `runSum_ag_le_unit`:
+  `E[Σ_{s<T} pc] ≤ x̄·E[if G_T then Ψ_T + B else T] + E[Σ_{s<T} crd]`.
+
+**Tests (module `Pool.P0174.Tests`).**
+- Rate jump, probe `Pj` (one-point coin; gap `−1` then `+1`; rate `0` then `1`):
+  - `Pool.P0174.Tests.rate_Pj`: its `HasRateV`;
+  - `rag_Pj = 1` and `final_Pj = 0`;
+  - **negative control `abel_needs_credit`**: Abel without the credit term fails (`1 ≤ 0` is false);
+  - `credit_Pj = 1` and `abel_Pj_tight`: `abel_path` holds with equality here.
+- Unit-end checks, probe `Pu` (gap `1` per round, `B = 3`, `Λ = Ψ = 1`, `W = 0`, exact estimate, killed at the first
+  unit end):
+  - `halive_Pu` instantiates `halive_unit`;
+  - **negative control `unit_gap_exceeds`**: at `t = 2` the probe is alive with alive gap `2 > Ψ`, so P0129's
+    per-round conclusion `≤ Ψ` does not hold for unit-end checks. The `t % B` term is needed.
+- `rate_P0V`: P0129's fair-coin probe `P0` satisfies `HasRateV` with the constant rate `1/2`.
+
+**How it is meant to be used (CLAIMED, not proved here).** For a Design-Z member `y` in P0166's process:
+- `g_u = ℓ_u(y) − ⟨b_u, ℓ_u⟩` (gap against BASE's policy, `|g| ≤ 1`);
+- `alive` = "member and not retired";
+- `hit` = "the round coin is `slot (j,k)` and `y` holds slot `k` of its current thread `j`";
+- `r_u = x_{thread(y,u)}·[y holds a slot]`;
+- `est` = slot estimate minus `B̂` since entry;
+- `B = B_min`;
+- `Λ = Λ_y` and `W` = the widths of P0158.
+
+The first term gives P0150's probing row with P0166 §1.1's `+x_j·B_min`. On no-overflow paths `r` is nondecreasing,
+so `crd` is P0154's jump × lead, and P0162's `jump_cost` bounds it pathwise. On overflow paths the decrease part
+appears, and its total is `≤ x̄·(Ψ + B)` per lost slot on the good event.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

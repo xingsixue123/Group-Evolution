@@ -1,0 +1,950 @@
+[
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.cumLoss_succ'",
+  "external_refs": 27,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq"
+  ],
+  "statement": "\u2200 {n : Nat} (\u2113 : Pool.P0001.LossSeq n) (i : Fin n) (t : Nat),\n  Eq (Pool.P0001.cumLoss \u2113 (instHAdd.hAdd t 1) i) (instHAdd.hAdd (Pool.P0001.cumLoss \u2113 t i) (\u2113 t i).toNat.cast)",
+  "stmt_deps": [
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "3602773753",
+  "value_hash": "758362654"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.withLoss",
+  "external_refs": 20,
+  "kind": "def",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 Pool.P0001.Machine n \u2192 Nat \u2192 Pool.P0001.Machine n",
+  "stmt_deps": [
+   "Pool.P0001.Machine.mk",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0114.bump",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "2831257576",
+  "value_hash": "1421107130"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.SubC_next",
+  "external_refs": 27,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.SubC"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0001.Machine n) (\u03b3 : Real) (h0 : Real.instLE.le 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (G : Type)\n  [inst : Fintype G] [DecidableEq G] (g0 : G) (h : Nat \u2192 G \u2192 Bool \u2192 G) (t : Nat) (p : Prod A.State G) (a : Fin n)\n  (b : Bool),\n  Eq ((Pool.P0114.SubC A \u03b3 h0 h1 G g0 h).next t p a b)\n    ((Pool.P0055.coin \u03b3 h0 h1).bind fun c =>\n      PMF.map (fun s' => { fst := s', snd := h t p.snd c })\n        (ite (Eq c Bool.true) (A.next 0 p.fst a b) (PMF.pure p.fst)))",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.SubC",
+   "Pool.P0055.coin"
+  ],
+  "type_hash": "1264052523",
+  "value_hash": "3827030340"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.stateDist_map_lump",
+  "external_refs": 28,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq"
+  ],
+  "statement": "\u2200 {n : Nat} (N M : Pool.P0001.Machine n) (\u03c0 : N.State \u2192 M.State),\n  Eq (PMF.map \u03c0 N.init) M.init \u2192\n    (\u2200 (t : Nat) (x : N.State), Eq (N.act t x) (M.act t (\u03c0 x))) \u2192\n      (\u2200 (t : Nat) (x : N.State) (a : Fin n) (b : Bool), Eq (PMF.map \u03c0 (N.next t x a b)) (M.next t (\u03c0 x) a b)) \u2192\n        \u2200 (\u2113 : Pool.P0001.LossSeq n) (t : Nat), Eq (PMF.map \u03c0 (N.stateDist \u2113 t)) (M.stateDist \u2113 t)",
+  "stmt_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "1113271541",
+  "value_hash": "3299302124"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.probGe_eq_probP",
+  "external_refs": 32,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0023.probGe"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (f : M.State \u2192 Real) (c : Real),\n  Eq (Pool.P0023.probGe M \u2113 t f c) (Pool.P0114.probP M \u2113 t fun s => Real.instLE.le c (f s))",
+  "stmt_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0023.probGe"
+  ],
+  "type_hash": "3850294059",
+  "value_hash": "2549778073"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.probP_nonneg",
+  "external_refs": 56,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (P : M.State \u2192 Prop),\n  Real.instLE.le 0 (Pool.P0114.probP M \u2113 t P)",
+  "stmt_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "253827766",
+  "value_hash": "3261649824"
+ },
+ {
+  "axioms": [],
+  "const": "Pool.P0114.gpath",
+  "external_refs": 11,
+  "kind": "def",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [],
+  "statement": "{G : Type} \u2192 G \u2192 (Nat \u2192 G \u2192 Bool \u2192 G) \u2192 (Nat \u2192 Bool) \u2192 Nat \u2192 G",
+  "stmt_deps": [],
+  "type_hash": "3031969437",
+  "value_hash": "578306582"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.SubC_kernel_toReal",
+  "external_refs": 149,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0055.step0",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0055.sum_toReal_pmf",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.SubC",
+   "Pool.P0055.coin_toReal",
+   "Pool.P0012.bind_toReal",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0114.map_pair_toReal",
+   "Pool.P0055.coin"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0001.Machine n) (\u03b3 : Real) (h0 : Real.instLE.le 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (G : Type)\n  [inst : Fintype G] [inst_1 : DecidableEq G] (g0 : G) (h : Nat \u2192 G \u2192 Bool \u2192 G) (\u2113 : Pool.P0001.LossSeq n) (t : Nat)\n  (p : Prod A.State G) (s' : A.State) (g' : G),\n  Eq\n    (PMF.instFunLike.coe\n        (((Pool.P0114.SubC A \u03b3 h0 h1 G g0 h).act t p).bind fun a =>\n          (Pool.P0114.SubC A \u03b3 h0 h1 G g0 h).next t p a (\u2113 t a))\n        { fst := s', snd := g' }).toReal\n    (instHAdd.hAdd\n      (instHMul.hMul (instHMul.hMul \u03b3 (PMF.instFunLike.coe (Pool.P0055.step0 A (\u2113 t) p.fst) s').toReal)\n        (ite (Eq g' (h t p.snd Bool.true)) 1 0))\n      (instHMul.hMul (instHMul.hMul (instHSub.hSub 1 \u03b3) (PMF.instFunLike.coe (PMF.pure p.fst) s').toReal)\n        (ite (Eq g' (h t p.snd Bool.false)) 1 0)))",
+  "stmt_deps": [
+   "Pool.P0055.step0",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.SubC"
+  ],
+  "type_hash": "2328536283",
+  "value_hash": "3654528391"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ],
+  "const": "Pool.P0114.bump",
+  "external_refs": 81,
+  "kind": "def",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [],
+  "statement": "(R : Nat) \u2192 Fin (instHAdd.hAdd R 1) \u2192 Bool \u2192 Fin (instHAdd.hAdd R 1)",
+  "stmt_deps": [],
+  "type_hash": "3675406610",
+  "value_hash": "3951352290"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.SubC_state",
+  "external_refs": 15,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.SubC"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0001.Machine n) (\u03b3 : Real) (h0 : Real.instLE.le 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (G : Type)\n  [inst : Fintype G] [DecidableEq G] (g0 : G) (h : Nat \u2192 G \u2192 Bool \u2192 G),\n  Eq (Pool.P0114.SubC A \u03b3 h0 h1 G g0 h).State (Prod A.State G)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.SubC"
+  ],
+  "type_hash": "1456724220",
+  "value_hash": "3010464542"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.stateDist_SubC_toReal",
+  "external_refs": 93,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0114.SubC_kernel_toReal",
+   "Pool.P0055.step0",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0055.wt",
+   "Pool.P0055.ext",
+   "Pool.P0114.SubC_collapse",
+   "Pool.P0001.Machine.next",
+   "Pool.P0055.sum_fin_succ_bool",
+   "Pool.P0114.gpath",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.SubC",
+   "Pool.P0055.runF",
+   "Pool.P0012.bind_toReal",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0114.map_pair_toReal"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0001.Machine n) (\u03b3 : Real) (h0 : Real.instLE.le 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (G : Type)\n  [inst : Fintype G] [inst_1 : DecidableEq G] (g0 : G) (h : Nat \u2192 G \u2192 Bool \u2192 G) (\u2113 : Pool.P0001.LossSeq n) (t : Nat)\n  (s : A.State) (g : G),\n  Eq (PMF.instFunLike.coe ((Pool.P0114.SubC A \u03b3 h0 h1 G g0 h).stateDist \u2113 t) { fst := s, snd := g }).toReal\n    (Finset.univ.sum fun F =>\n      instHMul.hMul\n        (instHMul.hMul (Pool.P0055.wt \u03b3 F) (PMF.instFunLike.coe (Pool.P0055.runF A \u2113 (Pool.P0055.ext F) t) s).toReal)\n        (ite (Eq g (Pool.P0114.gpath g0 h (Pool.P0055.ext F) t)) 1 0))",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0055.wt",
+   "Pool.P0055.ext",
+   "Pool.P0114.gpath",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.SubC",
+   "Pool.P0055.runF"
+  ],
+  "type_hash": "279679526",
+  "value_hash": "1940040498"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext"
+  ],
+  "const": "Pool.P0114.gpath_congr",
+  "external_refs": 66,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0114.gpath"
+  ],
+  "statement": "\u2200 {G : Type} (g0 : G) (h : Nat \u2192 G \u2192 Bool \u2192 G) {f f' : Nat \u2192 Bool} (t : Nat),\n  (\u2200 (k : Nat), instLTNat.lt k t \u2192 Eq (f k) (f' k)) \u2192 Eq (Pool.P0114.gpath g0 h f t) (Pool.P0114.gpath g0 h f' t)",
+  "stmt_deps": [
+   "Pool.P0114.gpath"
+  ],
+  "type_hash": "2706225064",
+  "value_hash": "410291848"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.SubC_init",
+  "external_refs": 18,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.SubC"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0001.Machine n) (\u03b3 : Real) (h0 : Real.instLE.le 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (G : Type)\n  [inst : Fintype G] [DecidableEq G] (g0 : G) (h : Nat \u2192 G \u2192 Bool \u2192 G),\n  Eq (Pool.P0114.SubC A \u03b3 h0 h1 G g0 h).init (PMF.map (fun s => { fst := s, snd := g0 }) A.init)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.SubC"
+  ],
+  "type_hash": "3636211266",
+  "value_hash": "697760313"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.withLoss_eq_augment",
+  "external_refs": 14,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0114.withLoss"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (R : Nat),\n  Eq (Pool.P0114.withLoss M R)\n    (Pool.P0023.augment M (Fin (instHAdd.hAdd R 1)) 0 (Pool.P0023.counterNext M R fun x x_1 x_2 b x_3 => b))",
+  "stmt_deps": [
+   "Pool.P0023.counterNext",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.withLoss",
+   "Pool.P0023.augment"
+  ],
+  "type_hash": "3493876852",
+  "value_hash": "3283218910"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.SubC",
+  "external_refs": 26,
+  "kind": "def",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192\n  Pool.P0001.Machine n \u2192\n    (\u03b3 : Real) \u2192\n      Real.instLE.le 0 \u03b3 \u2192\n        Real.instLE.le \u03b3 1 \u2192 (G : Type) \u2192 [Fintype G] \u2192 G \u2192 (Nat \u2192 G \u2192 Bool \u2192 G) \u2192 Pool.P0001.Machine n",
+  "stmt_deps": [
+   "Pool.P0001.Machine.mk",
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0055.coin"
+  ],
+  "type_hash": "1121917039",
+  "value_hash": "3744038246"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.withLoss_isHomogeneous",
+  "external_refs": 22,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0114.bump",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.IsHomogeneous",
+   "Pool.P0114.withLoss"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (R : Nat), M.IsHomogeneous \u2192 (Pool.P0114.withLoss M R).IsHomogeneous",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.IsHomogeneous",
+   "Pool.P0114.withLoss"
+  ],
+  "type_hash": "1343425170",
+  "value_hash": "1182753564"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.probP_def",
+  "external_refs": 44,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (P : M.State \u2192 Prop)\n  [inst : DecidablePred P],\n  Eq (Pool.P0114.probP M \u2113 t P)\n    (Finset.univ.sum fun s => instHMul.hMul (PMF.instFunLike.coe (M.stateDist \u2113 t) s).toReal (ite (P s) 1 0))",
+  "stmt_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "2000093637",
+  "value_hash": "3196855776"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.SubC_collapse",
+  "external_refs": 173,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0055.step0",
+   "Pool.P0001.Machine",
+   "Pool.P0055.wt",
+   "Pool.P0055.ext",
+   "Pool.P0114.gpath",
+   "Pool.P0001.Machine.State",
+   "Pool.P0055.ext_snoc_last",
+   "Pool.P0001.LossSeq",
+   "Pool.P0055.wt_snoc",
+   "Pool.P0055.ext_snoc_lt",
+   "Pool.P0055.runF",
+   "Pool.P0055.runF_congr",
+   "Pool.P0012.bind_toReal",
+   "Pool.P0114.gpath_congr",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0055.sum_mul_pure_toReal"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0001.Machine n) (\u03b3 : Real) (G : Type) [inst : Fintype G] [inst_1 : DecidableEq G] (g0 : G)\n  (h : Nat \u2192 G \u2192 Bool \u2192 G) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (F : Fin t \u2192 Bool) (s' : A.State) (g' : G),\n  Eq\n    (Finset.univ.sum fun s =>\n      Finset.univ.sum fun g =>\n        instHMul.hMul\n          (instHMul.hMul\n            (instHMul.hMul (Pool.P0055.wt \u03b3 F)\n              (PMF.instFunLike.coe (Pool.P0055.runF A \u2113 (Pool.P0055.ext F) t) s).toReal)\n            (ite (Eq g (Pool.P0114.gpath g0 h (Pool.P0055.ext F) t)) 1 0))\n          (instHAdd.hAdd\n            (instHMul.hMul (instHMul.hMul \u03b3 (PMF.instFunLike.coe (Pool.P0055.step0 A (\u2113 t) s) s').toReal)\n              (ite (Eq g' (h t g Bool.true)) 1 0))\n            (instHMul.hMul (instHMul.hMul (instHSub.hSub 1 \u03b3) (PMF.instFunLike.coe (PMF.pure s) s').toReal)\n              (ite (Eq g' (h t g Bool.false)) 1 0))))\n    (instHAdd.hAdd\n      (instHMul.hMul\n        (instHMul.hMul (Pool.P0055.wt \u03b3 (Fin.snoc F Bool.true))\n          (PMF.instFunLike.coe (Pool.P0055.runF A \u2113 (Pool.P0055.ext (Fin.snoc F Bool.true)) (instHAdd.hAdd t 1))\n              s').toReal)\n        (ite (Eq g' (Pool.P0114.gpath g0 h (Pool.P0055.ext (Fin.snoc F Bool.true)) (instHAdd.hAdd t 1))) 1 0))\n      (instHMul.hMul\n        (instHMul.hMul (Pool.P0055.wt \u03b3 (Fin.snoc F Bool.false))\n          (PMF.instFunLike.coe (Pool.P0055.runF A \u2113 (Pool.P0055.ext (Fin.snoc F Bool.false)) (instHAdd.hAdd t 1))\n              s').toReal)\n        (ite (Eq g' (Pool.P0114.gpath g0 h (Pool.P0055.ext (Fin.snoc F Bool.false)) (instHAdd.hAdd t 1))) 1 0)))",
+  "stmt_deps": [
+   "Pool.P0055.step0",
+   "Pool.P0001.Machine",
+   "Pool.P0055.wt",
+   "Pool.P0055.ext",
+   "Pool.P0114.gpath",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.LossSeq",
+   "Pool.P0055.runF",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "2501974360",
+  "value_hash": "2606866722"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.probP",
+  "external_refs": 20,
+  "kind": "def",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 (M : Pool.P0001.Machine n) \u2192 Pool.P0001.LossSeq n \u2192 Nat \u2192 (M.State \u2192 Prop) \u2192 Real",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "type_hash": "736133569",
+  "value_hash": "2659093854"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.WhpRegret",
+  "external_refs": 18,
+  "kind": "def",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [],
+  "statement": "{n : Nat} \u2192 Pool.P0001.Machine n \u2192 Nat \u2192 Nat \u2192 Fin n \u2192 Real \u2192 Real \u2192 Prop",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.withLoss",
+   "Pool.P0023.probGe"
+  ],
+  "type_hash": "757771711",
+  "value_hash": "692082048"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.probP_lump",
+  "external_refs": 27,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0023.sum_map_toReal",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (N M : Pool.P0001.Machine n) (\u03c0 : N.State \u2192 M.State) (\u2113 : Pool.P0001.LossSeq n) (t : Nat),\n  Eq (PMF.map \u03c0 (N.stateDist \u2113 t)) (M.stateDist \u2113 t) \u2192\n    \u2200 (P : M.State \u2192 Prop), Eq (Pool.P0114.probP M \u2113 t P) (Pool.P0114.probP N \u2113 t fun x => P (\u03c0 x))",
+  "stmt_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "345899275",
+  "value_hash": "1259910051"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.probP_mono",
+  "external_refs": 139,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0114.probP_le_add",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (P Q : M.State \u2192 Prop),\n  (\u2200 (s : M.State), Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192 P s \u2192 Q s) \u2192\n    Real.instLE.le (Pool.P0114.probP M \u2113 t P) (Pool.P0114.probP M \u2113 t Q)",
+  "stmt_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "2692575214",
+  "value_hash": "1201875646"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.SubC_act",
+  "external_refs": 19,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.SubC"
+  ],
+  "statement": "\u2200 {n : Nat} (A : Pool.P0001.Machine n) (\u03b3 : Real) (h0 : Real.instLE.le 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (G : Type)\n  [inst : Fintype G] [DecidableEq G] (g0 : G) (h : Nat \u2192 G \u2192 Bool \u2192 G) (t : Nat) (p : Prod A.State G),\n  Eq ((Pool.P0114.SubC A \u03b3 h0 h1 G g0 h).act t p) (A.act 0 p.fst)",
+  "stmt_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.SubC"
+  ],
+  "type_hash": "3937289852",
+  "value_hash": "1163419003"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.map_pair_toReal",
+  "external_refs": 79,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [],
+  "statement": "\u2200 (G : Type) [Fintype G] [inst : DecidableEq G] {\u03b1 : Type} [Fintype \u03b1] (\u03bc : PMF \u03b1) (g g' : G) (s' : \u03b1),\n  Eq (PMF.instFunLike.coe (PMF.map (fun s => { fst := s, snd := g }) \u03bc) { fst := s', snd := g' }).toReal\n    (instHMul.hMul (PMF.instFunLike.coe \u03bc s').toReal (ite (Eq g' g) 1 0))",
+  "stmt_deps": [],
+  "type_hash": "1533478630",
+  "value_hash": "2284283313"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.probGe_lump",
+  "external_refs": 29,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0023.sum_map_toReal",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0023.probGe"
+  ],
+  "statement": "\u2200 {n : Nat} (N M : Pool.P0001.Machine n) (\u03c0 : N.State \u2192 M.State) (\u2113 : Pool.P0001.LossSeq n) (t : Nat),\n  Eq (PMF.map \u03c0 (N.stateDist \u2113 t)) (M.stateDist \u2113 t) \u2192\n    \u2200 (f : M.State \u2192 Real) (c : Real), Eq (Pool.P0023.probGe M \u2113 t f c) (Pool.P0023.probGe N \u2113 t (fun x => f (\u03c0 x)) c)",
+  "stmt_deps": [
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0023.probGe"
+  ],
+  "type_hash": "852746683",
+  "value_hash": "350223735"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.probP_le_add",
+  "external_refs": 102,
+  "kind": "theorem",
+  "module": "Pool.P0114.Basic",
+  "proof_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0001.Machine.fintypeState"
+  ],
+  "statement": "\u2200 {n : Nat} (M : Pool.P0001.Machine n) (\u2113 : Pool.P0001.LossSeq n) (t : Nat) (P Q R : M.State \u2192 Prop),\n  (\u2200 (s : M.State), Ne (PMF.instFunLike.coe (M.stateDist \u2113 t) s) 0 \u2192 P s \u2192 Or (Q s) (R s)) \u2192\n    Real.instLE.le (Pool.P0114.probP M \u2113 t P) (instHAdd.hAdd (Pool.P0114.probP M \u2113 t Q) (Pool.P0114.probP M \u2113 t R))",
+  "stmt_deps": [
+   "Pool.P0114.probP",
+   "Pool.P0001.Machine",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "2002696127",
+  "value_hash": "1825394323"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.constArm",
+  "external_refs": 7,
+  "kind": "def",
+  "module": "Pool.P0114.Tests",
+  "proof_deps": [],
+  "statement": "(n : Nat) \u2192 Fin n \u2192 Pool.P0001.Machine n",
+  "stmt_deps": [
+   "Pool.P0001.Machine.mk",
+   "Pool.P0001.Machine"
+  ],
+  "type_hash": "909229879",
+  "value_hash": "2256739106"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.withLoss_stateDist_one",
+  "external_refs": 32,
+  "kind": "theorem",
+  "module": "Pool.P0114.Tests",
+  "proof_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0114.bump",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0114.withLoss",
+   "Pool.P0114.constArm",
+   "Pool.P0114.ell1"
+  ],
+  "statement": "Eq ((Pool.P0114.withLoss (Pool.P0114.constArm 2 1) 1).stateDist Pool.P0114.ell1 1)\n  (PMF.pure { fst := Unit.unit, snd := 1 })",
+  "stmt_deps": [
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0114.withLoss",
+   "Pool.P0114.constArm",
+   "Pool.P0114.ell1"
+  ],
+  "type_hash": "3362994476",
+  "value_hash": "1162877432"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.whp_constArm",
+  "external_refs": 222,
+  "kind": "theorem",
+  "module": "Pool.P0114.Tests",
+  "proof_deps": [
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0114.constArm_counter_le",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.withLoss",
+   "Pool.P0114.constArm",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0023.probGe"
+  ],
+  "statement": "\u2200 (n : Nat) (a : Fin n) (R H : Nat), Pool.P0114.WhpRegret (Pool.P0114.constArm n a) R H a (1 / 2) 0",
+  "stmt_deps": [
+   "Pool.P0114.WhpRegret",
+   "Pool.P0114.constArm"
+  ],
+  "type_hash": "1154511459",
+  "value_hash": "2177239128"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.withLoss_counts",
+  "external_refs": 33,
+  "kind": "theorem",
+  "module": "Pool.P0114.Tests",
+  "proof_deps": [
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0114.withLoss",
+   "Pool.P0114.constArm",
+   "Pool.P0114.ell1",
+   "Pool.P0114.withLoss_stateDist_one"
+  ],
+  "statement": "Eq\n  (PMF.instFunLike.coe ((Pool.P0114.withLoss (Pool.P0114.constArm 2 1) 1).stateDist Pool.P0114.ell1 1)\n    { fst := Unit.unit, snd := 1 })\n  1",
+  "stmt_deps": [
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0114.withLoss",
+   "Pool.P0114.constArm",
+   "Pool.P0114.ell1"
+  ],
+  "type_hash": "107298740",
+  "value_hash": "2894031503"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.constArm_isHomogeneous",
+  "external_refs": 9,
+  "kind": "theorem",
+  "module": "Pool.P0114.Tests",
+  "proof_deps": [
+   "Pool.P0001.Machine.act",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.constArm"
+  ],
+  "statement": "\u2200 (n : Nat) (a : Fin n), (Pool.P0114.constArm n a).IsHomogeneous",
+  "stmt_deps": [
+   "Pool.P0001.Machine.IsHomogeneous",
+   "Pool.P0114.constArm"
+  ],
+  "type_hash": "2865643604",
+  "value_hash": "1840682900"
+ },
+ {
+  "axioms": [
+   "propext"
+  ],
+  "const": "Pool.P0114.ell1",
+  "external_refs": 14,
+  "kind": "def",
+  "module": "Pool.P0114.Tests",
+  "proof_deps": [],
+  "statement": "Pool.P0001.LossSeq 2",
+  "stmt_deps": [
+   "Pool.P0001.LossSeq"
+  ],
+  "type_hash": "3543338448",
+  "value_hash": "748767711"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.constArm_counter_le",
+  "external_refs": 242,
+  "kind": "theorem",
+  "module": "Pool.P0114.Tests",
+  "proof_deps": [
+   "Pool.P0018.stateDist_support_of_invariant",
+   "Pool.P0001.Machine.act",
+   "Pool.P0114.bump",
+   "Pool.P0001.Machine.next",
+   "Pool.P0001.Machine.init",
+   "Pool.P0001.Machine.State",
+   "Pool.P0114.cumLoss_succ'",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.withLoss",
+   "Pool.P0114.constArm"
+  ],
+  "statement": "\u2200 {n : Nat} (a : Fin n) (R : Nat) (\u2113 : Pool.P0001.LossSeq n) (t : Nat)\n  (p : (Pool.P0114.withLoss (Pool.P0114.constArm n a) R).State),\n  Ne (PMF.instFunLike.coe ((Pool.P0114.withLoss (Pool.P0114.constArm n a) R).stateDist \u2113 t) p) 0 \u2192\n    Real.instLE.le p.snd.val.cast (Pool.P0001.cumLoss \u2113 t a)",
+  "stmt_deps": [
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.cumLoss",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.withLoss",
+   "Pool.P0114.constArm"
+  ],
+  "type_hash": "1317721452",
+  "value_hash": "496226794"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.not_whp_constArm",
+  "external_refs": 206,
+  "kind": "theorem",
+  "module": "Pool.P0114.Tests",
+  "proof_deps": [
+   "Pool.P0114.WhpRegret",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.cumLoss",
+   "Pool.P0114.withLoss",
+   "Pool.P0114.constArm",
+   "Pool.P0114.ell1",
+   "Pool.P0114.withLoss_stateDist_one",
+   "Pool.P0001.Machine.fintypeState",
+   "Pool.P0023.probGe"
+  ],
+  "statement": "Not (Pool.P0114.WhpRegret (Pool.P0114.constArm 2 1) 1 1 0 (1 / 2) (1 / 2))",
+  "stmt_deps": [
+   "Pool.P0114.WhpRegret",
+   "Pool.P0114.constArm"
+  ],
+  "type_hash": "3329845837",
+  "value_hash": "903061504"
+ },
+ {
+  "axioms": [
+   "Quot.sound",
+   "propext",
+   "Classical.choice"
+  ],
+  "const": "Pool.P0114.SubC_coin_ghost",
+  "external_refs": 138,
+  "kind": "theorem",
+  "module": "Pool.P0114.Tests",
+  "proof_deps": [
+   "Pool.P0114.stateDist_SubC_toReal",
+   "Pool.P0055.step0",
+   "Pool.P0055.wt",
+   "Pool.P0055.ext",
+   "Pool.P0055.sum_fin_succ_bool",
+   "Pool.P0114.gpath",
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.constArm",
+   "Pool.P0114.SubC",
+   "Pool.P0055.runF"
+  ],
+  "statement": "\u2200 {\u03b3 : Real} (h0 : Real.instLE.le 0 \u03b3) (h1 : Real.instLE.le \u03b3 1) (\u2113 : Pool.P0001.LossSeq 1),\n  Eq\n    (PMF.instFunLike.coe\n        ((Pool.P0114.SubC (Pool.P0114.constArm 1 0) \u03b3 h0 h1 Bool Bool.false fun x x_1 c => c).stateDist \u2113 1)\n        { fst := Unit.unit, snd := Bool.true }).toReal\n    \u03b3",
+  "stmt_deps": [
+   "Pool.P0001.Machine.State",
+   "Pool.P0001.Machine.stateDist",
+   "Pool.P0001.LossSeq",
+   "Pool.P0114.constArm",
+   "Pool.P0114.SubC"
+  ],
+  "type_hash": "874416634",
+  "value_hash": "4271188771"
+ }
+]

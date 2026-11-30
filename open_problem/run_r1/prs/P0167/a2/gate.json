@@ -1,0 +1,378 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 22071,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Recur.lean",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "2a71933e4f5d2f2ba097293bfcc8a25a451827a08d787e2c7796325cdfce7362",
+ "head": "bc928997019a9952e30f1e402c40541ad5c5a55a",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0150"
+  ],
+  "tags": [
+   "recursion",
+   "upper-bound",
+   "bookkeeping"
+  ],
+  "title": "P0150 \u00a74's bookkeeping recursion, kernel-checked (pure real arithmetic): if R_{k+1}(m) \u2264 C\u221a(nm/q) + K\u00b7R_k(qm) for every q \u2208 (0, q0] and R_k(m) \u2264 m, then R_k(m) \u2264 4C\u00b2K\u00b7\u221a(nm)\u00b7(m/n)^{\u03b5_k} with \u03b5_0 = 1/2, \u03b5_{k+1} = \u03b5_k/(2+2\u03b5_k) \u2264 2^{\u2212k\u22121} (constants do NOT compound), and at a depth k with log\u2082T \u2264 2^{k\u22121}, R_k(m) \u2264 2^{1/4}\u00b74C\u00b2K\u00b7\u221a(nm) for all m \u2264 T; no machine, no process",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.rate",
+   "external_refs": 28,
+   "kind": "def",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [],
+   "statement": "Real \u2192 Real \u2192 Real \u2192 Nat \u2192 Real \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0167.eps"
+   ],
+   "type_hash": "2736253910",
+   "value_hash": "3011708168"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.eps_pos",
+   "external_refs": 78,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.eps"
+   ],
+   "statement": "\u2200 (k : Nat), Real.instLT.lt 0 (Pool.P0167.eps k)",
+   "stmt_deps": [
+    "Pool.P0167.eps"
+   ],
+   "type_hash": "891977675",
+   "value_hash": "3134559351"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.sqrt_mul_half",
+   "external_refs": 117,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [],
+   "statement": "\u2200 {n m : Real},\n  Real.instLT.lt 0 n \u2192\n    Real.instLE.le 0 m \u2192 Eq (instHMul.hMul (instHMul.hMul n m).sqrt (instHPow.hPow (instHDiv.hDiv m n) (1 / 2))) m",
+   "stmt_deps": [],
+   "type_hash": "455733412",
+   "value_hash": "2632301546"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.recursion_bound",
+   "external_refs": 130,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.recursion_bound_at",
+    "Pool.P0167.rate",
+    "Pool.P0167.rate_pos",
+    "Pool.P0167.rate_le"
+   ],
+   "statement": "\u2200 {n C K q0 : Real},\n  Real.instLE.le 1 n \u2192\n    Real.instLE.le 1 C \u2192\n      Real.instLE.le 1 K \u2192\n        Real.instLE.le\n            (instHPow.hPow (Real.instInv.inv (instHMul.hMul (instHMul.hMul 4 C) (instHPow.hPow K 2))) (2 / 3)) q0 \u2192\n          \u2200 (R : Nat \u2192 Real \u2192 Real),\n            (\u2200 (k : Nat) (m : Real), Real.instLE.le 0 m \u2192 Real.instLE.le (R k m) m) \u2192\n              (\u2200 (k : Nat) (m q : Real),\n                  Real.instLE.le 0 m \u2192\n                    Real.instLT.lt 0 q \u2192\n                      Real.instLE.le q q0 \u2192\n                        Real.instLE.le (R (instHAdd.hAdd k 1) m)\n                          (instHAdd.hAdd (instHMul.hMul C (instHDiv.hDiv (instHMul.hMul n m) q).sqrt)\n                            (instHMul.hMul K (R k (instHMul.hMul q m))))) \u2192\n                \u2200 (k : Nat) (m : Real),\n                  Real.instLE.le 0 m \u2192\n                    Real.instLE.le (R k m)\n                      (instHMul.hMul\n                        (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K) (instHMul.hMul n m).sqrt)\n                        (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0167.eps k)))",
+   "stmt_deps": [
+    "Pool.P0167.eps"
+   ],
+   "type_hash": "1169332074",
+   "value_hash": "3930463935"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.recursion_sqrt_at",
+   "external_refs": 169,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.pow_eps_le",
+    "Pool.P0167.recursion_bound_at",
+    "Pool.P0167.rate",
+    "Pool.P0167.eps"
+   ],
+   "statement": "\u2200 {n C K T : Real},\n  Real.instLE.le 1 n \u2192\n    Real.instLE.le 1 C \u2192\n      Real.instLE.le 1 K \u2192\n        \u2200 (R : Nat \u2192 Real \u2192 Real),\n          (\u2200 (k : Nat) (m : Real), Real.instLE.le 0 m \u2192 Real.instLE.le (R k m) m) \u2192\n            (\u2200 (k : Nat) (m : Real),\n                Real.instLT.lt n m \u2192\n                  Real.instLE.le (R (instHAdd.hAdd k 1) m)\n                    (instHAdd.hAdd\n                      (instHMul.hMul C (instHDiv.hDiv (instHMul.hMul n m) (Pool.P0167.rate n C K k m)).sqrt)\n                      (instHMul.hMul K (R k (instHMul.hMul (Pool.P0167.rate n C K k m) m))))) \u2192\n              \u2200 {k : Nat},\n                instLENat.le 1 k \u2192\n                  Real.instLE.le (Real.logb 2 T) (instHPow.hPow 2 (instHSub.hSub k 1)) \u2192\n                    \u2200 {m : Real},\n                      Real.instLE.le 0 m \u2192\n                        Real.instLE.le m T \u2192\n                          Real.instLE.le (R k m)\n                            (instHMul.hMul\n                              (instHMul.hMul (instHPow.hPow 2 (1 / 4))\n                                (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K))\n                              (instHMul.hMul n m).sqrt)",
+   "stmt_deps": [
+    "Pool.P0167.rate"
+   ],
+   "type_hash": "1865634484",
+   "value_hash": "4198033756"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.rate_le",
+   "external_refs": 283,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.rate",
+    "Pool.P0167.eps_pos",
+    "Pool.P0167.eps",
+    "Pool.P0167.eps_le_half"
+   ],
+   "statement": "\u2200 {n C K q0 : Real},\n  Real.instLE.le 1 n \u2192\n    Real.instLE.le 1 C \u2192\n      Real.instLE.le 1 K \u2192\n        Real.instLE.le\n            (instHPow.hPow (Real.instInv.inv (instHMul.hMul (instHMul.hMul 4 C) (instHPow.hPow K 2))) (2 / 3)) q0 \u2192\n          \u2200 (k : Nat) {m : Real}, Real.instLT.lt n m \u2192 Real.instLE.le (Pool.P0167.rate n C K k m) q0",
+   "stmt_deps": [
+    "Pool.P0167.rate"
+   ],
+   "type_hash": "3843010055",
+   "value_hash": "1008404596"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.eps",
+   "external_refs": 27,
+   "kind": "def",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2570800247",
+   "value_hash": "3678214895"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.eps_le_half",
+   "external_refs": 210,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.eps_pos",
+    "Pool.P0167.eps"
+   ],
+   "statement": "\u2200 (k : Nat), Real.instLE.le (Pool.P0167.eps k) (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0167.eps"
+   ],
+   "type_hash": "3513320401",
+   "value_hash": "2422463293"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.rate_pos",
+   "external_refs": 155,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.rate",
+    "Pool.P0167.eps"
+   ],
+   "statement": "\u2200 {n C K : Real},\n  Real.instLE.le 1 n \u2192\n    Real.instLE.le 1 C \u2192\n      Real.instLE.le 1 K \u2192 \u2200 (k : Nat) {m : Real}, Real.instLT.lt n m \u2192 Real.instLT.lt 0 (Pool.P0167.rate n C K k m)",
+   "stmt_deps": [
+    "Pool.P0167.rate"
+   ],
+   "type_hash": "1886600481",
+   "value_hash": "1828759597"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.pow_eps_le",
+   "external_refs": 342,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.eps_pos",
+    "Pool.P0167.eps",
+    "Pool.P0167.eps_le_pow"
+   ],
+   "statement": "\u2200 {n m T : Real} {k : Nat},\n  Real.instLE.le 1 n \u2192\n    Real.instLE.le 0 m \u2192\n      Real.instLE.le m T \u2192\n        instLENat.le 1 k \u2192\n          Real.instLE.le (Real.logb 2 T) (instHPow.hPow 2 (instHSub.hSub k 1)) \u2192\n            Real.instLE.le (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0167.eps k)) (instHPow.hPow 2 (1 / 4))",
+   "stmt_deps": [
+    "Pool.P0167.eps"
+   ],
+   "type_hash": "1994613871",
+   "value_hash": "420100015"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.rpow_half_le",
+   "external_refs": 26,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [],
+   "statement": "\u2200 {x \u03b5 : Real},\n  Real.instLE.le 0 x \u2192\n    Real.instLE.le x 1 \u2192\n      Real.instLT.lt 0 \u03b5 \u2192 Real.instLE.le \u03b5 (1 / 2) \u2192 Real.instLE.le (instHPow.hPow x (1 / 2)) (instHPow.hPow x \u03b5)",
+   "stmt_deps": [],
+   "type_hash": "1557281042",
+   "value_hash": "1372300120"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.recursion_sqrt",
+   "external_refs": 171,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.pow_eps_le",
+    "Pool.P0167.eps",
+    "Pool.P0167.recursion_bound"
+   ],
+   "statement": "\u2200 {n C K q0 T : Real},\n  Real.instLE.le 1 n \u2192\n    Real.instLE.le 1 C \u2192\n      Real.instLE.le 1 K \u2192\n        Real.instLE.le\n            (instHPow.hPow (Real.instInv.inv (instHMul.hMul (instHMul.hMul 4 C) (instHPow.hPow K 2))) (2 / 3)) q0 \u2192\n          \u2200 (R : Nat \u2192 Real \u2192 Real),\n            (\u2200 (k : Nat) (m : Real), Real.instLE.le 0 m \u2192 Real.instLE.le (R k m) m) \u2192\n              (\u2200 (k : Nat) (m q : Real),\n                  Real.instLE.le 0 m \u2192\n                    Real.instLT.lt 0 q \u2192\n                      Real.instLE.le q q0 \u2192\n                        Real.instLE.le (R (instHAdd.hAdd k 1) m)\n                          (instHAdd.hAdd (instHMul.hMul C (instHDiv.hDiv (instHMul.hMul n m) q).sqrt)\n                            (instHMul.hMul K (R k (instHMul.hMul q m))))) \u2192\n                \u2200 {k : Nat},\n                  instLENat.le 1 k \u2192\n                    Real.instLE.le (Real.logb 2 T) (instHPow.hPow 2 (instHSub.hSub k 1)) \u2192\n                      \u2200 {m : Real},\n                        Real.instLE.le 0 m \u2192\n                          Real.instLE.le m T \u2192\n                            Real.instLE.le (R k m)\n                              (instHMul.hMul\n                                (instHMul.hMul (instHPow.hPow 2 (1 / 4))\n                                  (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K))\n                                (instHMul.hMul n m).sqrt)",
+   "stmt_deps": [],
+   "type_hash": "679803780",
+   "value_hash": "285124320"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.recursion_bound_at",
+   "external_refs": 431,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.rate",
+    "Pool.P0167.eps_pos",
+    "Pool.P0167.triv_le",
+    "Pool.P0167.eps",
+    "Pool.P0167.eps_le_half",
+    "Pool.P0167.sqrt_mul_half"
+   ],
+   "statement": "\u2200 {n C K : Real},\n  Real.instLE.le 1 n \u2192\n    Real.instLE.le 1 C \u2192\n      Real.instLE.le 1 K \u2192\n        \u2200 (R : Nat \u2192 Real \u2192 Real),\n          (\u2200 (k : Nat) (m : Real), Real.instLE.le 0 m \u2192 Real.instLE.le (R k m) m) \u2192\n            (\u2200 (k : Nat) (m : Real),\n                Real.instLT.lt n m \u2192\n                  Real.instLE.le (R (instHAdd.hAdd k 1) m)\n                    (instHAdd.hAdd\n                      (instHMul.hMul C (instHDiv.hDiv (instHMul.hMul n m) (Pool.P0167.rate n C K k m)).sqrt)\n                      (instHMul.hMul K (R k (instHMul.hMul (Pool.P0167.rate n C K k m) m))))) \u2192\n              \u2200 (k : Nat) (m : Real),\n                Real.instLE.le 0 m \u2192\n                  Real.instLE.le (R k m)\n                    (instHMul.hMul\n                      (instHMul.hMul (instHMul.hMul (instHMul.hMul 4 (instHPow.hPow C 2)) K) (instHMul.hMul n m).sqrt)\n                      (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0167.eps k)))",
+   "stmt_deps": [
+    "Pool.P0167.rate",
+    "Pool.P0167.eps"
+   ],
+   "type_hash": "1294718655",
+   "value_hash": "3222251639"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.eps_le_pow",
+   "external_refs": 279,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.eps_pos",
+    "Pool.P0167.eps"
+   ],
+   "statement": "\u2200 (k : Nat), Real.instLE.le (Pool.P0167.eps k) (instHPow.hPow (1 / 2) (instHAdd.hAdd k 1))",
+   "stmt_deps": [
+    "Pool.P0167.eps"
+   ],
+   "type_hash": "1296220820",
+   "value_hash": "3461089554"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.triv_le",
+   "external_refs": 226,
+   "kind": "theorem",
+   "module": "Pool.P0167.Recur",
+   "proof_deps": [
+    "Pool.P0167.sqrt_mul_half",
+    "Pool.P0167.rpow_half_le"
+   ],
+   "statement": "\u2200 {n m \u03b5 A : Real},\n  Real.instLT.lt 0 n \u2192\n    Real.instLE.le 0 m \u2192\n      Real.instLE.le m n \u2192\n        Real.instLT.lt 0 \u03b5 \u2192\n          Real.instLE.le \u03b5 (1 / 2) \u2192\n            Real.instLE.le 1 A \u2192\n              Real.instLE.le m\n                (instHMul.hMul (instHMul.hMul A (instHMul.hMul n m).sqrt) (instHPow.hPow (instHDiv.hDiv m n) \u03b5))",
+   "stmt_deps": [],
+   "type_hash": "1671691397",
+   "value_hash": "2495324550"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0167.Rt",
+   "external_refs": 28,
+   "kind": "def",
+   "module": "Pool.P0167.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Real \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0167.rate"
+   ],
+   "type_hash": "869665623",
+   "value_hash": "1052443793"
+  }
+ ],
+ "lines": 382,
+ "modules": [
+  "Pool.P0167.Recur",
+  "Pool.P0167.Tests"
+ ],
+ "pr": "P0167",
+ "replay": {
+  "Pool.P0167.Recur": {
+   "constants": 36,
+   "ok": true,
+   "replay": "Pool.P0167.Recur"
+  },
+  "Pool.P0167.Tests": {
+   "constants": 4,
+   "ok": true,
+   "replay": "Pool.P0167.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793780400.4542646,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 47.8,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0167-revision-aa388e/ws"
+}

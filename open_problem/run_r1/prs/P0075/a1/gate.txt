@@ -1,0 +1,101 @@
+=== Gate report for P0075 (pool HEAD 6e2bd3684a; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: ChainHedge.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (6; statements printed without notations; axioms walked):
+  [theorem] Pool.P0075.chainOK_le   axioms: none
+      ∀ {κ : Type u_1} [LinearOrder κ] (E : κ → Nat) (t : Nat) (l : List κ) (x : Nat),
+        Pool.P0030.ChainOK E t l x → instLENat.le x t
+  [theorem] Pool.P0075.chain_hedge_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {κ : Type u_1} [LinearOrder κ] {σ : Type u_2} [inst : Fintype σ] {q : σ → Real} {η : Real} {aw : Nat → σ → Bool}
+        {c : Nat → σ → Real},
+        (∀ (i : σ), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            (∀ (u : Nat) (i : σ), Real.instLE.le 0 (c u i)) →
+              ∀ (T L t : Nat),
+                instLENat.le t (instHPow.hPow 2 L) →
+                  instLENat.le t T →
+                    ∀ (E : κ → Nat) (ℓ : Nat → κ → Real) (spec : κ → Prod Nat Nat → σ) (Pres : κ → Prop),
+                      (∀ (f : κ),
+                          Pres f →
+                            ∀ (p : Prod Nat Nat),
+                              Pool.P0054.Dy p →
+                                instLENat.le (E f) p.fst →
+                                  instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) t →
+                                    ∀ (u : Nat),
+                                      instLTNat.lt u T →
+                                        Iff (Eq (aw u (spec f p)) Bool.true)
+                                          (And (instLENat.le p.fst u)
+                                            (instLTNat.lt u (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))) →
+                        (∀ (f : κ),
+                            Pres f →
+                              ∀ (p : Prod Nat Nat),
+                                Pool.P0054.Dy p →
+                                  instLENat.le (E f) p.fst →
+                                    instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) t →
+                                      ∀ (u : Nat),
+                                        instLENat.le p.fst u →
+                                          instLTNat.lt u (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) →
+                                            Eq (c u (spec f p)) (ℓ u f)) →
+                          ∀ {Λ : Real},
+                            Real.instLE.le 0 Λ →
+                              (∀ (f : κ),
+                                  Pres f →
+                                    ∀ (p : Prod Nat Nat),
+                                      Real.instLE.le (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q (spec f p))))
+                                        Λ) →
+                                ∀ (ch : List κ) (a : Nat),
+                                  Pool.P0030.ChainOK E t ch a →
+                                    (∀ (f : κ), List.instMembership.mem ch f → Pres f) →
+                                      Real.instLE.le ((Fin
+  [theorem] Pool.P0075.covered_hedge_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {κ : Type u_1} [LinearOrder κ] {σ : Type u_2} [inst : Fintype σ] {q : σ → Real} {η : Real} {aw : Nat → σ → Bool}
+        {c : Nat → σ → Real},
+        (∀ (i : σ), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            (∀ (u : Nat) (i : σ), Real.instLE.le 0 (c u i)) →
+              ∀ (T L t : Nat),
+                instLENat.le t (instHPow.hPow 2 L) →
+                  instLENat.le t T →
+                    ∀ (E : κ → Nat) (ℓ : Nat → κ → Real) (spec : κ → Prod Nat Nat → σ) (Pres : κ → Prop),
+                      (∀ (f : κ),
+                          Pres f →
+                            ∀ (p : Prod Nat Nat),
+                              Pool.P0054.Dy p →
+                                instLENat.le (E f) p.fst →
+                                  instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) t →
+                                    ∀ (u : Nat),
+                                      instLTNat.lt u T →
+                                        Iff (Eq (aw u (spec f p)) Bool.true)
+                                          (And (instLENat.le p.fst u)
+                                            (instLTNat.lt u (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))) →
+                        (∀ (f : κ),
+                            Pres f →
+                              ∀ (p : Prod Nat Nat),
+                                Pool.P0054.Dy p →
+                                  instLENat.le (E f) p.fst →
+                                    instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) t →
+                                      ∀ (u : Nat),
+                                        instLENat.le p.fst u →
+                                          instLTNat.lt u (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) →
+                                            Eq (c u (spec f p)) (ℓ u f)) →
+                          ∀ {Λ : Real},
+                            Real.instLE.le 0 Λ →
+                              (∀ (f : κ),
+                                  Pres f →
+                                    ∀ (p : Prod Nat Nat),
+                                      Real.instLE.le (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q (spec f p))))
+                                        Λ) →
+                                ∀ {θ : Real} {F : Finset κ} {j : κ} {m : Nat},
+                                  (∀ (f : κ), SetLike.instMembership.mem F f → Pres f) →
+                                    Pool.P0030.Covered E (Pool.P0061.cumL ℓ) t θ F j m →
+             
+  [def] Pool.P0075.Tests.specx   axioms: propext
+      Fin 2 → Prod Nat Nat → Fin 3
+  [def] Pool.P0075.Tests.awx   axioms: propext
+      Nat → Fin 3 → Bool
+  [theorem] Pool.P0075.Tests.pieces_x   axioms: propext, Classical.choice, Quot.sound
+      ∀ (p : Prod Nat Nat),
+        instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) 2 →
+          Pool.P0054.Dy p → Or (Eq p { fst := 0, snd := 0 }) (Or (Eq p { fst := 1, snd := 0 }) (Eq p { fst := 0, snd := 1 }))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

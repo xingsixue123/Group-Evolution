@@ -1,0 +1,370 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 24271,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Tests.lean",
+  "VarHyp.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "ac11512142818e54f4e81b0fea4d9c0070ddf02f365613c6a9f26686eae0ce11",
+ "head": "c46e2d9834b9ffc46388f2fdeeb2741e1bd83416",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0089",
+   "P0086",
+   "P0131"
+  ],
+  "tags": [
+   "hedge",
+   "sleeping-experts",
+   "walk",
+   "upper-bound"
+  ],
+  "title": "Variance form of the dyadic sleeping-Hedge learner hypothesis for nonnegative, unbounded losses (P0131 \u00a72's missing step): P0089's learner is within (2L+1)(log|Spec|+2\u03b4T)/\u03b7 + (\u03b7/2)\u00b7\u03a3_I palgVar of every present copy on every interval, and P0086's run bound with a per-round budget V in place of \u03b2\u00b7len; deterministic, no bound on E[palgVar] here",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.Tests.hedge_interval_hyp_of_var",
+   "external_refs": 259,
+   "kind": "theorem",
+   "module": "Pool.P0138.Tests",
+   "proof_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0089.palgVar",
+    "Pool.P0089.specLoss",
+    "Pool.P0138.Tests.palgVar_le",
+    "Pool.P0089.palgLoss",
+    "Pool.P0089.specAw",
+    "Pool.P0138.hedge_interval_hyp_var"
+   ],
+   "statement": "\u2200 {\u03b9\u2080 : Type u_1} [inst : Fintype \u03b9\u2080] {L : Nat} (present : Nat \u2192 \u03b9\u2080 \u2192 Prop) (cu : Nat \u2192 \u03b9\u2080 \u2192 Real),\n  (\u2200 (t : Nat) (f : \u03b9\u2080), Real.instLE.le 0 (cu t f)) \u2192\n    (\u2200 (t : Nat) (f : \u03b9\u2080), Real.instLE.le (cu t f) 1) \u2192\n      \u2200 {\u03b7 : Real},\n        Real.instLT.lt 0 \u03b7 \u2192\n          \u2200 {\u03b4 : Real},\n            Real.instLE.le 0 \u03b4 \u2192\n              \u2200 (\u03c1 : Nat \u2192 Real),\n                (\u2200 (t : Nat), Real.instLE.le (abs (\u03c1 t)) \u03b4) \u2192\n                  \u2200 (T : Nat),\n                    instLENat.le T (instHPow.hPow 2 L) \u2192\n                      \u2200 [Nonempty (Pool.P0089.Spec \u03b9\u2080 L)] (f : \u03b9\u2080) (s s' : Nat),\n                        instLENat.le s s' \u2192\n                          (\u2200 (u : Nat), instLENat.le s u \u2192 instLTNat.lt u s' \u2192 present u f) \u2192\n                            have A := fun u =>\n                              ite (instLTNat.lt u T)\n                                (Pool.P0089.palgLoss (fun x => 1) \u03b7 (Pool.P0089.specAw present) (Pool.P0089.specLoss cu)\n                                  \u03c1 u)\n                                0;\n                            Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                              (instHAdd.hAdd\n                                (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f)\n                                  (instHDiv.hDiv\n                                    (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1)\n                                      (instHAdd.hAdd (Real.log (Fintype.card (Pool.P0089.Spec \u03b9\u2080 L)).cast)\n                                        (instHMul.hMul (instHMul.hMul 2 \u03b4) T.cast)))\n                                    \u03b7))\n                                (instHMul.hMul (instHDiv.hDiv \u03b7 2) (instHSub.hSub s' s).cast))",
+   "stmt_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0089.specLoss",
+    "Pool.P0089.palgLoss",
+    "Pool.P0089.specAw"
+   ],
+   "type_hash": "1846202118",
+   "value_hash": "3168001571"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.Tests.palgVar_le",
+   "external_refs": 119,
+   "kind": "theorem",
+   "module": "Pool.P0138.Tests",
+   "proof_deps": [
+    "Pool.P0089.palgVar",
+    "Pool.P0089.pw",
+    "Pool.P0089.pprob",
+    "Pool.P0089.sum_pprob",
+    "Pool.P0019.awakeMass",
+    "Pool.P0089.pprob_nonneg"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {\u03c1 : Nat \u2192 Real} {M : Real},\n      (\u2200 (t : Nat) (i : \u03b9), Real.instLE.le 0 (c t i)) \u2192\n        (\u2200 (t : Nat) (i : \u03b9), Real.instLE.le (c t i) M) \u2192\n          \u2200 (t : Nat), Real.instLE.le (Pool.P0089.palgVar q \u03b7 aw c \u03c1 t) (instHPow.hPow M 2)",
+   "stmt_deps": [
+    "Pool.P0089.palgVar"
+   ],
+   "type_hash": "1134186445",
+   "value_hash": "1230474361"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.Tests.run_bound_closed_hedge_instance",
+   "external_refs": 195,
+   "kind": "theorem",
+   "module": "Pool.P0138.Tests",
+   "proof_deps": [
+    "Pool.P0065.Tests.Thc",
+    "Pool.P0065.startPools",
+    "Pool.P0089.Spec",
+    "Pool.P0065.Tests.btHyp_example",
+    "Pool.P0089.palgVar",
+    "Pool.P0086.evW",
+    "Pool.P0065.Tests.cst",
+    "Pool.P0089.specLoss",
+    "Pool.P0061.cumL",
+    "Pool.P0057.nBad",
+    "Pool.P0065.Tests.Bx",
+    "Pool.P0138.run_bound_closed_hedge",
+    "Pool.P0089.palgLoss",
+    "Pool.P0065.Tests.cst_E",
+    "Pool.P0089.specAw",
+    "Pool.P0065.Tests.cst_thr",
+    "Pool.P0065.Tests.Ec",
+    "Pool.P0065.tpools",
+    "Pool.P0138.Tests.palgLoss_le"
+   ],
+   "statement": "\u2200 (\u03c9s : Fin 4 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin 1 \u2192 Fin 4 \u2192 Bool),\n  have present := fun u f =>\n    Exists fun r =>\n      Exists fun \u2113 =>\n        SetLike.instMembership.mem\n          (Pool.P0065.startPools Pool.P0065.Tests.Ec Pool.P0065.Tests.Thc 2 2 Pool.P0065.Tests.Bx \u03c9s u\n            (Pool.P0065.tpools Pool.P0065.Tests.Ec Pool.P0065.Tests.Thc (Pool.P0061.cumL fun x x_1 => 3) 0 1 1 2 2\n              Pool.P0065.Tests.Bx (fun x x_1 => 0) \u03c9s \u03c6 u)\n            r \u2113)\n          f;\n  have A := fun u =>\n    ite (instLTNat.lt u 2)\n      (Pool.P0089.palgLoss (fun x => 1) 1 (Pool.P0089.specAw present) (Pool.P0089.specLoss fun x x_1 => 3) (fun x => 0)\n        u)\n      0;\n  have Vr := fun u =>\n    ite (instLTNat.lt u 2)\n      (Pool.P0089.palgVar (fun x => 1) 1 (Pool.P0089.specAw present) (Pool.P0089.specLoss fun x x_1 => 3) (fun x => 0)\n        u)\n      0;\n  have \u03b1 :=\n    instHDiv.hDiv\n      (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 (Nat.cast 1)) 1)\n        (instHAdd.hAdd (Real.log (Fintype.card (Pool.P0089.Spec (Fin 4) 1)).cast)\n          (instHMul.hMul (instHMul.hMul 2 0) (Nat.cast 2))))\n      1;\n  have H :=\n    Pool.P0057.nBad 2 Pool.P0065.Tests.Bx\n      (Pool.P0086.evW Pool.P0065.Tests.Ec Pool.P0065.Tests.Thc (Pool.P0061.cumL fun x x_1 => 3) 0 1 1 2 2\n        Pool.P0065.Tests.Bx (fun x x_1 => 0) 2 Pool.P0065.Tests.cst \u03c9s \u03c6);\n  Real.instLE.le ((Finset.range 2).sum fun u => instHSub.hSub (A u) 3)\n    (instHAdd.hAdd\n      (instHAdd.hAdd\n        (instHMul.hMul (instHAdd.hAdd 0 (instHMul.hMul (Nat.cast 1) \u03b1))\n          (instHAdd.hAdd (instHDiv.hDiv 2 (Pool.P0065.Tests.Bx 0).cast)\n            ((Finset.range (instHSub.hSub 2 1)).sum fun j =>\n              instHDiv.hDiv (instHMul.hMul (Pool.P0065.Tests.Bx j).cast (H j).cast)\n                (Pool.P0065.Tests.Bx (instHAdd.hAdd j 1)).cast)))\n        (instHMul.hMul (1 / 2) ((Finset.range 2).sum fun u => Vr u)))\n      (instHMul.hMul 0 (instHMul.hMul (Pool.P0065.Tests.Bx (instHSub.hSub 2 1)) (H (instHSub.hSub 2 1))).cast))",
+   "stmt_deps": [
+    "Pool.P0065.Tests.Thc",
+    "Pool.P0065.startPools",
+    "Pool.P0089.Spec",
+    "Pool.P0089.palgVar",
+    "Pool.P0086.evW",
+    "Pool.P0065.Tests.cst",
+    "Pool.P0089.specLoss",
+    "Pool.P0061.cumL",
+    "Pool.P0057.nBad",
+    "Pool.P0065.Tests.Bx",
+    "Pool.P0089.palgLoss",
+    "Pool.P0089.specAw",
+    "Pool.P0065.Tests.Ec",
+    "Pool.P0065.tpools"
+   ],
+   "type_hash": "1015196802",
+   "value_hash": "1563291505"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.Tests.palgLoss_le",
+   "external_refs": 89,
+   "kind": "theorem",
+   "module": "Pool.P0138.Tests",
+   "proof_deps": [
+    "Pool.P0089.pw",
+    "Pool.P0089.pprob",
+    "Pool.P0089.sum_pprob",
+    "Pool.P0019.awakeMass",
+    "Pool.P0089.pprob_nonneg",
+    "Pool.P0089.palgLoss"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 {\u03b7 : Real} {aw : Nat \u2192 \u03b9 \u2192 Bool} {c : Nat \u2192 \u03b9 \u2192 Real} {\u03c1 : Nat \u2192 Real} {M : Real},\n      Real.instLE.le 0 M \u2192\n        (\u2200 (t : Nat) (i : \u03b9), Real.instLE.le (c t i) M) \u2192\n          \u2200 (t : Nat), Real.instLE.le (Pool.P0089.palgLoss q \u03b7 aw c \u03c1 t) M",
+   "stmt_deps": [
+    "Pool.P0089.palgLoss"
+   ],
+   "type_hash": "1090674506",
+   "value_hash": "2485360308"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.Tests.instance_not_bounded",
+   "external_refs": 38,
+   "kind": "theorem",
+   "module": "Pool.P0138.Tests",
+   "proof_deps": [],
+   "statement": "Not (\u2200 (t : Nat) (f : Fin 4), Real.instLE.le ((fun x x_1 => 3) t f) 1)",
+   "stmt_deps": [],
+   "type_hash": "3132642260",
+   "value_hash": "692708974"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.run_bound_closed_hedge",
+   "external_refs": 149,
+   "kind": "theorem",
+   "module": "Pool.P0138.VarHyp",
+   "proof_deps": [
+    "Pool.P0065.startPools",
+    "Pool.P0138.run_bound_closed_var",
+    "Pool.P0089.Spec",
+    "Pool.P0089.palgVar",
+    "Pool.P0065.BtHyp",
+    "Pool.P0086.evW",
+    "Pool.P0089.specLoss",
+    "Pool.P0061.cumL",
+    "Pool.P0057.nBad",
+    "Pool.P0089.palgLoss",
+    "Pool.P0089.specAw",
+    "Pool.P0138.hedge_interval_hyp_var",
+    "Pool.P0138.palgVar_nonneg",
+    "Pool.P0065.tpools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_2} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat} [Nonempty \u03b9],\n  Pool.P0065.BtHyp D Bt \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        \u2200 {T L : Nat},\n          instLENat.le T (instHPow.hPow 2 L) \u2192\n            Nat.instDvd.dvd (Bt 0) T \u2192\n              \u2200 (cu : Nat \u2192 \u03b9 \u2192 Real),\n                (\u2200 (t : Nat) (f : \u03b9), Real.instLE.le 0 (cu t f)) \u2192\n                  \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9),\n                    (\u2200 (j a : Nat),\n                        instLENat.le j (instHSub.hSub D 1) \u2192\n                          Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (E (cstar j a)) a) \u2192\n                      (\u2200 (j a : Nat),\n                          instLENat.le j (instHSub.hSub D 1) \u2192\n                            Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (thr0 (cstar j a)) j) \u2192\n                        \u2200 (g : Nat \u2192 Real),\n                          (\u2200 (j a u : Nat),\n                              instLENat.le j (instHSub.hSub D 1) \u2192\n                                Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (cu u (cstar j a)) (g u)) \u2192\n                            \u2200 (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) {\u03b7 : Real},\n                              Real.instLT.lt 0 \u03b7 \u2192\n                                \u2200 {\u03b4 : Real},\n                                  Real.instLE.le 0 \u03b4 \u2192\n                                    \u2200 (\u03c1 : Nat \u2192 Real),\n                                      (\u2200 (t : Nat), Real.instLE.le (abs (\u03c1 t)) \u03b4) \u2192\n                                        Real.instLE.le 0 \u03b8 \u2192\n                                          instLENat.le 1 R \u2192\n                                            \u2200 (Bep : Real),\n                                              Real.instLE.le 0 Bep \u2192\n                                                have present := fun u f =>\n                                                  Exists fun r =>\n                                                    Exists fun \u2113 =>\n                                                      SetLike.instMembership.mem\n                                                        (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s u\n                                                          (Pool.P0065.tpools E thr0 (Pool.P0061.cumL cu) \u03b8 R K D Lv Bt\n                                                            lev \u03c9s \u03c6 u)\n                                                          r \u2113)\n                                                        f;\n                                                have A := fun u =>\n                                                  ite (instLTNat.lt u T)\n                                                    (Pool.P0089.palgLoss (fun x => 1) \u03b7 (Pool.P0089.specAw present)\n                                                      (Pool.P0089.specLoss cu) \u03c1 u)\n                                                    0;\n                                                have Vr := fun u =>\n                                                  ite (instLTNat.lt u T)\n                                                    (Pool.P0089.palgVar (fun x => 1) \u03b7 (Pool.P0089.specAw present)\n                                                      (Pool.P0089.specLoss cu) \u03c1 u)\n                                                    0;\n                                                have \u03b1 :=\n                                                  instHDiv.hDiv\n                                                    (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1)\n                                                      (instHAdd.hAdd\n                                                        (Real.log (Fintype.card (Pool.P0089.Spec \u03b9 L)).cast)\n                                                        (instHMul.hMul (instHMul.hMul 2 \u03b4) T.cast)))\n                                                    \u03b7;\n                                                have H :=\n                                       ",
+   "stmt_deps": [
+    "Pool.P0065.startPools",
+    "Pool.P0089.Spec",
+    "Pool.P0089.palgVar",
+    "Pool.P0065.BtHyp",
+    "Pool.P0086.evW",
+    "Pool.P0089.specLoss",
+    "Pool.P0061.cumL",
+    "Pool.P0057.nBad",
+    "Pool.P0089.palgLoss",
+    "Pool.P0089.specAw",
+    "Pool.P0065.tpools"
+   ],
+   "type_hash": "4174907343",
+   "value_hash": "1521203424"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.palgVar_nonneg",
+   "external_refs": 46,
+   "kind": "theorem",
+   "module": "Pool.P0138.VarHyp",
+   "proof_deps": [
+    "Pool.P0089.palgVar",
+    "Pool.P0089.pprob",
+    "Pool.P0089.pprob_nonneg"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_2} [inst : Fintype \u03b9] {q : \u03b9 \u2192 Real},\n  (\u2200 (i : \u03b9), Real.instLT.lt 0 (q i)) \u2192\n    \u2200 (\u03b7 : Real) (aw : Nat \u2192 \u03b9 \u2192 Bool) (c : Nat \u2192 \u03b9 \u2192 Real) (\u03c1 : Nat \u2192 Real) (t : Nat),\n      Real.instLE.le 0 (Pool.P0089.palgVar q \u03b7 aw c \u03c1 t)",
+   "stmt_deps": [
+    "Pool.P0089.palgVar"
+   ],
+   "type_hash": "1573686863",
+   "value_hash": "1313354167"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.run_bound_var",
+   "external_refs": 158,
+   "kind": "theorem",
+   "module": "Pool.P0138.VarHyp",
+   "proof_deps": [
+    "Pool.P0065.startPools",
+    "Pool.P0057.Rec",
+    "Pool.P0086.run_bound",
+    "Pool.P0065.BtHyp",
+    "Pool.P0057.len",
+    "Pool.P0086.evW",
+    "Pool.P0057.theWalk",
+    "Pool.P0061.cumL",
+    "Pool.P0057.Rec.cov",
+    "Pool.P0065.tpools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_2} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat},\n  Pool.P0065.BtHyp D Bt \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        \u2200 {T : Nat},\n          Nat.instDvd.dvd (Bt 0) T \u2192\n            \u2200 (cu : Nat \u2192 \u03b9 \u2192 Real) (cstar : Nat \u2192 Nat \u2192 \u03b9),\n              (\u2200 (j a : Nat),\n                  instLENat.le j (instHSub.hSub D 1) \u2192\n                    Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (E (cstar j a)) a) \u2192\n                (\u2200 (j a : Nat),\n                    instLENat.le j (instHSub.hSub D 1) \u2192\n                      Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (thr0 (cstar j a)) j) \u2192\n                  \u2200 (g : Nat \u2192 Real),\n                    (\u2200 (j a u : Nat),\n                        instLENat.le j (instHSub.hSub D 1) \u2192\n                          Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (cu u (cstar j a)) (g u)) \u2192\n                      \u2200 (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (A V : Nat \u2192 Real) (\u03b1 Bep : Real),\n                        Real.instLE.le 0 \u03b1 \u2192\n                          Real.instLE.le 0 \u03b8 \u2192\n                            instLENat.le 1 R \u2192\n                              (\u2200 (u : Nat), Real.instLE.le 0 (V u)) \u2192\n                                (\u2200 (f : \u03b9) (s s' : Nat),\n                                    instLENat.le s s' \u2192\n                                      (\u2200 (u : Nat),\n                                          instLENat.le s u \u2192\n                                            instLTNat.lt u s' \u2192\n                                              Exists fun r =>\n                                                Exists fun \u2113 =>\n                                                  SetLike.instMembership.mem\n                                                    (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s u\n                                                      (Pool.P0065.tpools E thr0 (Pool.P0061.cumL cu) \u03b8 R K D Lv Bt lev\n                                                        \u03c9s \u03c6 u)\n                                                      r \u2113)\n                                                    f) \u2192\n                                        Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                                          (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f) \u03b1)\n                                            ((Finset.Ico s s').sum fun u => V u))) \u2192\n                                  (\u2200 (u : Nat), Real.instLE.le (instHSub.hSub (A u) (g u)) Bep) \u2192\n                                    have W :=\n                                      Pool.P0057.theWalk D T Bt\n                                        (Pool.P0086.evW E thr0 (Pool.P0061.cumL cu) \u03b8 R K D Lv Bt lev T cstar \u03c9s \u03c6);\n                                    Real.instLE.le ((Finset.range T).sum fun u => instHSub.hSub (A u) (g u))\n                                      (instHAdd.hAdd\n                                        (instHAdd.hAdd\n                                          (instHMul.hMul (instHAdd.hAdd \u03b8 (instHMul.hMul R.cast \u03b1)) W.length.cast)\n                                          ((Finset.range T).sum fun u => V u))\n                                        (instHMul.hMul Bep\n                                          (List.map Pool.P0057.len (List.filter (fun x => x.cov.not) W)).sum.cast))",
+   "stmt_deps": [
+    "Pool.P0065.startPools",
+    "Pool.P0057.Rec",
+    "Pool.P0065.BtHyp",
+    "Pool.P0057.len",
+    "Pool.P0086.evW",
+    "Pool.P0057.theWalk",
+    "Pool.P0061.cumL",
+    "Pool.P0057.Rec.cov",
+    "Pool.P0065.tpools"
+   ],
+   "type_hash": "3867373286",
+   "value_hash": "2382803183"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.run_bound_closed_var",
+   "external_refs": 199,
+   "kind": "theorem",
+   "module": "Pool.P0138.VarHyp",
+   "proof_deps": [
+    "Pool.P0065.startPools",
+    "Pool.P0065.BtHyp",
+    "Pool.P0086.evW",
+    "Pool.P0061.cumL",
+    "Pool.P0057.nBad",
+    "Pool.P0086.run_bound_closed",
+    "Pool.P0065.tpools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_2} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {\u03b8 : Real} {R K D Lv : Nat}\n  {Bt : Nat \u2192 Nat} {lev : Nat \u2192 Nat \u2192 Nat},\n  Pool.P0065.BtHyp D Bt \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        \u2200 {T : Nat},\n          Nat.instDvd.dvd (Bt 0) T \u2192\n            \u2200 (cu : Nat \u2192 \u03b9 \u2192 Real) (cstar : Nat \u2192 Nat \u2192 \u03b9),\n              (\u2200 (j a : Nat),\n                  instLENat.le j (instHSub.hSub D 1) \u2192\n                    Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (E (cstar j a)) a) \u2192\n                (\u2200 (j a : Nat),\n                    instLENat.le j (instHSub.hSub D 1) \u2192\n                      Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (thr0 (cstar j a)) j) \u2192\n                  \u2200 (g : Nat \u2192 Real),\n                    (\u2200 (j a u : Nat),\n                        instLENat.le j (instHSub.hSub D 1) \u2192\n                          Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a T \u2192 Eq (cu u (cstar j a)) (g u)) \u2192\n                      \u2200 (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (A V : Nat \u2192 Real) (\u03b1 Bep : Real),\n                        Real.instLE.le 0 \u03b1 \u2192\n                          Real.instLE.le 0 \u03b8 \u2192\n                            instLENat.le 1 R \u2192\n                              Real.instLE.le 0 Bep \u2192\n                                (\u2200 (u : Nat), Real.instLE.le 0 (V u)) \u2192\n                                  (\u2200 (f : \u03b9) (s s' : Nat),\n                                      instLENat.le s s' \u2192\n                                        (\u2200 (u : Nat),\n                                            instLENat.le s u \u2192\n                                              instLTNat.lt u s' \u2192\n                                                Exists fun r =>\n                                                  Exists fun \u2113 =>\n                                                    SetLike.instMembership.mem\n                                                      (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s u\n                                                        (Pool.P0065.tpools E thr0 (Pool.P0061.cumL cu) \u03b8 R K D Lv Bt lev\n                                                          \u03c9s \u03c6 u)\n                                                        r \u2113)\n                                                      f) \u2192\n                                          Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                                            (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f) \u03b1)\n                                              ((Finset.Ico s s').sum fun u => V u))) \u2192\n                                    (\u2200 (u : Nat), Real.instLE.le (instHSub.hSub (A u) (g u)) Bep) \u2192\n                                      have H :=\n                                        Pool.P0057.nBad T Bt\n                                          (Pool.P0086.evW E thr0 (Pool.P0061.cumL cu) \u03b8 R K D Lv Bt lev T cstar \u03c9s \u03c6);\n                                      Real.instLE.le ((Finset.range T).sum fun u => instHSub.hSub (A u) (g u))\n                                        (instHAdd.hAdd\n                                          (instHAdd.hAdd\n                                            (instHMul.hMul (instHAdd.hAdd \u03b8 (instHMul.hMul R.cast \u03b1))\n                                              (instHAdd.hAdd (instHDiv.hDiv T.cast (Bt 0).cast)\n                                                ((Finset.range (instHSub.hSub D 1)).sum fun j =>\n                                                  instHDiv.hDiv (instHMul.hMul (Bt j).cast (H j).cast)\n                                                    (Bt (instHAdd.hAdd j 1)).cast)))\n                                            ((Finset.range T).sum fun u => V u))\n                                          (instHMul.hMul Bep\n                                            (instHMul.hMul (Bt (instHSub.hSub D 1)) (H (instHSub.hSub D 1))).cast))",
+   "stmt_deps": [
+    "Pool.P0065.startPools",
+    "Pool.P0065.BtHyp",
+    "Pool.P0086.evW",
+    "Pool.P0061.cumL",
+    "Pool.P0057.nBad",
+    "Pool.P0065.tpools"
+   ],
+   "type_hash": "1198257580",
+   "value_hash": "425273332"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0138.hedge_interval_hyp_var",
+   "external_refs": 395,
+   "kind": "theorem",
+   "module": "Pool.P0138.VarHyp",
+   "proof_deps": [
+    "Pool.P0054.dec_dy",
+    "Pool.P0054.Dy",
+    "Pool.P0089.pert_regret_interval_le",
+    "Pool.P0089.Spec",
+    "Pool.P0089.palgVar",
+    "Pool.P0089.specLoss",
+    "Pool.P0089.palgLoss",
+    "Pool.P0089.specAw",
+    "Pool.P0138.palgVar_nonneg",
+    "Pool.P0054.dec"
+   ],
+   "statement": "\u2200 {\u03b9\u2080 : Type u_1} [inst : Fintype \u03b9\u2080] {L : Nat} (present : Nat \u2192 \u03b9\u2080 \u2192 Prop) (cu : Nat \u2192 \u03b9\u2080 \u2192 Real),\n  (\u2200 (t : Nat) (f : \u03b9\u2080), Real.instLE.le 0 (cu t f)) \u2192\n    \u2200 {\u03b7 : Real},\n      Real.instLT.lt 0 \u03b7 \u2192\n        \u2200 {\u03b4 : Real},\n          Real.instLE.le 0 \u03b4 \u2192\n            \u2200 (\u03c1 : Nat \u2192 Real),\n              (\u2200 (t : Nat), Real.instLE.le (abs (\u03c1 t)) \u03b4) \u2192\n                \u2200 (T : Nat),\n                  instLENat.le T (instHPow.hPow 2 L) \u2192\n                    \u2200 [Nonempty (Pool.P0089.Spec \u03b9\u2080 L)] (f : \u03b9\u2080) (s s' : Nat),\n                      instLENat.le s s' \u2192\n                        (\u2200 (u : Nat), instLENat.le s u \u2192 instLTNat.lt u s' \u2192 present u f) \u2192\n                          have A := fun u =>\n                            ite (instLTNat.lt u T)\n                              (Pool.P0089.palgLoss (fun x => 1) \u03b7 (Pool.P0089.specAw present) (Pool.P0089.specLoss cu) \u03c1\n                                u)\n                              0;\n                          have V := fun u =>\n                            ite (instLTNat.lt u T)\n                              (Pool.P0089.palgVar (fun x => 1) \u03b7 (Pool.P0089.specAw present) (Pool.P0089.specLoss cu) \u03c1\n                                u)\n                              0;\n                          Real.instLE.le ((Finset.Ico s s').sum fun u => A u)\n                            (instHAdd.hAdd\n                              (instHAdd.hAdd ((Finset.Ico s s').sum fun u => cu u f)\n                                (instHDiv.hDiv\n                                  (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1)\n                                    (instHAdd.hAdd (Real.log (Fintype.card (Pool.P0089.Spec \u03b9\u2080 L)).cast)\n                                      (instHMul.hMul (instHMul.hMul 2 \u03b4) T.cast)))\n                                  \u03b7))\n                              (instHMul.hMul (instHDiv.hDiv \u03b7 2) ((Finset.Ico s s').sum fun u => V u)))",
+   "stmt_deps": [
+    "Pool.P0089.Spec",
+    "Pool.P0089.palgVar",
+    "Pool.P0089.specLoss",
+    "Pool.P0089.palgLoss",
+    "Pool.P0089.specAw"
+   ],
+   "type_hash": "474479223",
+   "value_hash": "3479294548"
+  }
+ ],
+ "lines": 360,
+ "modules": [
+  "Pool.P0138.Tests",
+  "Pool.P0138.VarHyp"
+ ],
+ "pr": "P0138",
+ "replay": {
+  "Pool.P0138.Tests": {
+   "constants": 6,
+   "ok": true,
+   "replay": "Pool.P0138.Tests"
+  },
+  "Pool.P0138.VarHyp": {
+   "constants": 13,
+   "ok": true,
+   "replay": "Pool.P0138.VarHyp"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793776325.056451,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 34.5,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0138-submit-47b0e0/ws"
+}

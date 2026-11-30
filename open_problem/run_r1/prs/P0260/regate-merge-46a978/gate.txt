@@ -1,0 +1,261 @@
+=== Gate report for P0260 (pool HEAD 21db79e211; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Tests.lean, Walk.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (26; statements printed without notations; axioms walked):
+  [def] Pool.P0260.Tests.cst   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Fin 2
+  [def] Pool.P0260.Tests.updR   axioms: propext, Quot.sound, Classical.choice
+      Nat → (Nat → Nat → Finset (Fin 2)) → (Fin 2 → Nat → Real) → Finset (Fin 2) → Prod (Fin 2 → Real) (Finset (Fin 2))
+  [theorem] Pool.P0260.Tests.hE2   axioms: propext, Quot.sound, Classical.choice
+      ∀ (j a : Nat),
+        instLTNat.lt j 1 →
+          Nat.instDvd.dvd (Pool.P0260.Tests.Bt2 j) a →
+            instLTNat.lt a 4 → Eq (Pool.P0260.Tests.E2 (Pool.P0260.Tests.cst j a)) a
+  [theorem] Pool.P0260.Tests.on_grid   axioms: propext, Quot.sound, Classical.choice
+      Eq
+        (Pool.P0135.walkB 1 4 Pool.P0260.Tests.B2 (fun u x => ite (Eq u 0) (Pool.P0135.Out.bev 2 0) Pool.P0135.Out.bad)
+          (fun x => Pool.P0135.Out.bad) 4 (Pool.P0135.Pos.grid 0 0))
+        (List.cons { start := 0, stop := 2, lvl := 0, free := Bool.false, out := Pool.P0135.Out.bev 2 0 }
+          (List.cons { start := 2, stop := 4, lvl := 0, free := Bool.false, out := Pool.P0135.Out.bad } List.nil))
+  [theorem] Pool.P0260.Tests.hret_sampled   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ : Nat → Nat → Nat → Fin 1 → Fin 2 → Bool) (j a e : Nat),
+        Not
+          (Pool.P0186.RetAt Pool.P0260.Tests.E2 Pool.P0260.Tests.thr2 0 1 1 2 2 Pool.P0260.Tests.Bt2 (fun x x_1 => 0)
+            Pool.P0260.Tests.upd0 Finset.instEmptyCollection.emptyCollection (fun x => Pool.P0260.Tests.upd0)
+            (fun x => Finset.instEmptyCollection.emptyCollection) 4 (fun x => Bool.true) φ (Pool.P0260.Tests.cst j a) e)
+  [theorem] Pool.P0260.Tests.incrR   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ : Nat → Nat → Nat → Fin 1 → Fin 2 → Bool) (ωs : Fin 2 → Bool) (u : Nat) (x : Fin 2),
+        Eq
+          (Pool.P0105.incrOf
+            (Pool.P0156.gChat Pool.P0260.Tests.E2 Pool.P0260.Tests.thr2 0 1 1 2 2 Pool.P0260.Tests.Bt2 (fun x x_1 => 0)
+              Pool.P0260.Tests.updR Finset.instEmptyCollection.emptyCollection ωs φ)
+            u x)
+          (ite
+            (SetLike.instMembership.mem
+              (Pool.P0156.gRun Pool.P0260.Tests.E2 Pool.P0260.Tests.thr2 0 1 1 2 2 Pool.P0260.Tests.Bt2 (fun x x_1 => 0)
+                  Pool.P0260.Tests.updR Finset.instEmptyCollection.emptyCollection ωs φ u).aux
+              x)
+            1 0)
+  [def] Pool.P0260.Tests.thr2   axioms: none
+      Fin 2 → Nat
+  [theorem] Pool.P0260.Tests.auxR   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ : Nat → Nat → Nat → Fin 1 → Fin 2 → Bool) (ωs : Fin 2 → Bool) (a : Nat),
+        Eq
+          (Pool.P0156.gRun Pool.P0260.Tests.E2 Pool.P0260.Tests.thr2 0 1 1 2 2 Pool.P0260.Tests.Bt2 (fun x x_1 => 0)
+              Pool.P0260.Tests.updR Finset.instEmptyCollection.emptyCollection ωs φ a).aux
+          (ite (instLENat.le a 1) Finset.instEmptyCollection.emptyCollection (Finset.instSingleton.singleton 0))
+  [theorem] Pool.P0260.Tests.hthr2   axioms: propext, Quot.sound, Classical.choice
+      ∀ (j a : Nat),
+        instLTNat.lt j 1 →
+          Nat.instDvd.dvd (Pool.P0260.Tests.Bt2 j) a →
+            instLTNat.lt a 4 → Eq (Pool.P0260.Tests.thr2 (Pool.P0260.Tests.cst j a)) j
+  [theorem] Pool.P0260.Tests.retires_on_grid   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ : Nat → Nat → Nat → Fin 1 → Fin 2 → Bool),
+        Pool.P0186.RetAt Pool.P0260.Tests.E2 Pool.P0260.Tests.thr2 0 1 1 2 2 Pool.P0260.Tests.Bt2 (fun x x_1 => 0)
+          Pool.P0260.Tests.updR Finset.instEmptyCollection.emptyCollection (fun x => Pool.P0260.Tests.updR)
+          (fun x => Finset.instEmptyCollection.emptyCollection) 4 (fun x => Bool.true) φ (Pool.P0260.Tests.cst 0 0) 2
+  [theorem] Pool.P0260.Tests.hretR   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ : Nat → Nat → Nat → Fin 1 → Fin 2 → Bool) (j a : Nat),
+        instLTNat.lt j 1 →
+          Nat.instDvd.dvd (Pool.P0260.Tests.Bt2 j) a →
+            instLTNat.lt a 4 →
+              ∀ (e : Nat),
+                Pool.P0186.RetAt Pool.P0260.Tests.E2 Pool.P0260.Tests.thr2 0 1 1 2 2 Pool.P0260.Tests.Bt2 (fun x x_1 => 0)
+                    Pool.P0260.Tests.updR Finset.instEmptyCollection.emptyCollection (fun x => Pool.P0260.Tests.updR)
+                    (fun x => Finset.instEmptyCollection.emptyCollection) 4 (fun x => Bool.true) φ (Pool.P0260.Tests.cst j a)
+                    e →
+                  Nat.instDvd.dvd (Pool.P0260.Tests.Bt2 (instHSub.hSub 1 1)) e
+  [theorem] Pool.P0260.Tests.no_finest_copy   axioms: propext, Quot.sound, Classical.choice
+      Not
+        (∀ (j a : Nat),
+          instLTNat.lt j 2 →
+            Nat.instDvd.dvd (Pool.P0260.Tests.Bt2 j) a →
+              instLTNat.lt a 4 → Eq (Pool.P0260.Tests.thr2 (Pool.P0260.Tests.cst j a)) j)
+  [def] Pool.P0260.Tests.B2   axioms: none
+      Nat → Nat
+  [theorem] Pool.P0260.Tests.aux_zero   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ : Nat → Nat → Nat → Fin 1 → Fin 2 → Bool) (ωs : Fin 2 → Bool) (a : Nat),
+        Eq
+          (Pool.P0156.gRun Pool.P0260.Tests.E2 Pool.P0260.Tests.thr2 0 1 1 2 2 Pool.P0260.Tests.Bt2 (fun x x_1 => 0)
+              Pool.P0260.Tests.upd0 Finset.instEmptyCollection.emptyCollection ωs φ a).aux
+          Finset.instEmptyCollection.emptyCollection
+  [def] Pool.P0260.Tests.Bt2   axioms: none
+      Nat → Nat
+  [def] Pool.P0260.Tests.E2   axioms: none
+      Fin 2 → Nat
+  [theorem] Pool.P0260.Tests.hB2   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0065.BtHyp 2 Pool.P0260.Tests.Bt2
+  [theorem] Pool.P0260.Tests.incrR_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ : Nat → Nat → Nat → Fin 1 → Fin 2 → Bool) (ωs : Fin 2 → Bool) (u : Nat) (x : Fin 2),
+        Real.instLE.le 0
+          (Pool.P0105.incrOf
+            (Pool.P0156.gChat Pool.P0260.Tests.E2 Pool.P0260.Tests.thr2 0 1 1 2 2 Pool.P0260.Tests.Bt2 (fun x x_1 => 0)
+              Pool.P0260.Tests.updR Finset.instEmptyCollection.emptyCollection ωs φ)
+            u x)
+  [def] Pool.P0260.Tests.upd0   axioms: propext, Quot.sound, Classical.choice
+      Nat → (Nat → Nat → Finset (Fin 2)) → (Fin 2 → Nat → Real) → Finset (Fin 2) → Prod (Fin 2 → Real) (Finset (Fin 2))
+  [theorem] Pool.P0260.Tests.off_grid_free   axioms: propext, Quot.sound, Classical.choice
+      Eq
+        (Pool.P0135.walkB 1 2 Pool.P0260.Tests.B2 (fun u x => ite (Eq u 0) (Pool.P0135.Out.bev 1 0) Pool.P0135.Out.bad)
+          (fun x => Pool.P0135.Out.bad) 3 (Pool.P0135.Pos.grid 0 0))
+        (List.cons { start := 0, stop := 1, lvl := 0, free := Bool.false, out := Pool.P0135.Out.bev 1 0 }
+          (List.cons { start := 1, stop := 2, lvl := 1, free := Bool.true, out := Pool.P0135.Out.bad } List.nil))
+  [theorem] Pool.P0260.Tests.hyp_upto   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ : Nat → Nat → Nat → Fin 1 → Fin 2 → Bool) (ωs : Fin 2 → Bool),
+        Pool.P0135.HypB 1 4 Pool.P0260.Tests.Bt2
+          (fun τ r =>
+            Pool.P0186.outMix Pool.P0260.Tests.E2 Pool.P0260.Tests.thr2 0 1 1 2 2 Pool.P0260.Tests.Bt2 (fun x x_1 => 0)
+              Pool.P0260.Tests.upd0 Finset.instEmptyCollection.emptyCollection (fun x => Pool.P0260.Tests.upd0)
+              (fun x => Finset.instEmptyCollection.emptyCollection) (instHSub.hSub 2 1) 4 ωs φ (Pool.P0260.Tests.cst r τ))
+          fun x => Pool.P0135.Out.bad
+  [theorem] Pool.P0260.run_bound_mix_tr_upto   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat}
+        {upd : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι)} {aux0 : Finset ι}
+        {U : ι → Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι)} {A0 : ι → Finset ι}
+        {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {T : Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              Nat.instDvd.dvd (Bt 0) T →
+                ∀ {Rw : Nat},
+                  instLTNat.lt 0 Rw →
+                    instLENat.le Rw D →
+                      ∀ (cstar : Nat → Nat → ι),
+                        (∀ (j a : Nat),
+                            instLTNat.lt j Rw → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                          (∀ (j a : Nat),
+                              instLTNat.lt j Rw → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                            (∀ (j a : Nat),
+                                instLTNat.lt j Rw →
+                                  Nat.instDvd.dvd (Bt j) a →
+                                    instLTNat.lt a T →
+                                      Eq (ωs (cstar j a)) Bool.false →
+                                        Pool.P0186.Coup E thr0 θ R K D Lv Bt lev upd aux0 U A0 ωs φ (cstar j a)) →
+                              ∀ (ℓ cI : Nat → ι → Real) (g : Nat → Real),
+                                (∀ (j a u : Nat),
+                                    instLTNat.lt j Rw →
+                                      Nat.instDvd.dvd (Bt j) a →
+                                        instLTNat.lt a T → instLTNat.lt u T → Eq (ℓ u (cstar j a)) (g u)) →
+                                  ∀ (A Atrue V cB drawn bpol Bhat : Nat → Real) {α Γ Bep : Real} (Ψ W WD WB : Nat → Real)
+                                    (Λ : Nat → Nat → Real),
+                                    Real.instLE.le 0 α →
+                                      Real.instLE.le 0 Γ →
+                                        Real.instLE.le 0 (Ψ 0) →
+                                          Monotone Ψ →
+                                            (∀ (n : Nat), Real.instLE.le 0 (W n)) →
+                                              Monotone W →
+                                                R
+  [theorem] Pool.P0260.run_bound_mix_len_upto   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat}
+        {upd : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι)} {aux0 : Finset ι}
+        {U : ι → Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι)} {A0 : ι → Finset ι}
+        {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {T : Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              Nat.instDvd.dvd (Bt 0) T →
+                ∀ {Rw : Nat},
+                  instLTNat.lt 0 Rw →
+                    instLENat.le Rw D →
+                      ∀ (cstar : Nat → Nat → ι),
+                        (∀ (j a : Nat),
+                            instLTNat.lt j Rw → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                          (∀ (j a : Nat),
+                              instLTNat.lt j Rw → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                            (∀ (j a : Nat),
+                                instLTNat.lt j Rw →
+                                  Nat.instDvd.dvd (Bt j) a →
+                                    instLTNat.lt a T →
+                                      Eq (ωs (cstar j a)) Bool.false →
+                                        Pool.P0186.Coup E thr0 θ R K D Lv Bt lev upd aux0 U A0 ωs φ (cstar j a)) →
+                              ∀ (ℓ cI : Nat → ι → Real) (g : Nat → Real),
+                                (∀ (j a u : Nat),
+                                    instLTNat.lt j Rw →
+                                      Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (ℓ u (cstar j a)) (g u)) →
+                                  ∀ (A Atrue V cB drawn bpol Bhat : Nat → Real) {α Γ Bep : Real} (Ψ W WD WB : Nat → Real)
+                                    (Λ : Nat → Nat → Real),
+                                    Real.instLE.le 0 α →
+                                      Real.instLE.le 0 Γ →
+                                        (∀ (n : Nat), Real.instLE.le 0 (W n)) →
+                                          Monotone W →
+                                            Real.instLE.le 0 θ →
+                                              instLENat.le 1 R →
+                                                Pool.P0186.ActHyp E thr0 θ R K D Lv Bt lev upd aux0 ωs φ ℓ
+  [theorem] Pool.P0260.run_bound_mix_upto   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat}
+        {upd : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι)} {aux0 : Finset ι}
+        {U : ι → Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι)} {A0 : ι → Finset ι}
+        {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool} {T : Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              Nat.instDvd.dvd (Bt 0) T →
+                ∀ {Rw : Nat},
+                  instLTNat.lt 0 Rw →
+                    instLENat.le Rw D →
+                      ∀ (cstar : Nat → Nat → ι),
+                        (∀ (j a : Nat),
+                            instLTNat.lt j Rw → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                          (∀ (j a : Nat),
+                              instLTNat.lt j Rw → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                            (∀ (j a : Nat),
+                                instLTNat.lt j Rw →
+                                  Nat.instDvd.dvd (Bt j) a →
+                                    instLTNat.lt a T →
+                                      Eq (ωs (cstar j a)) Bool.false →
+                                        Pool.P0186.Coup E thr0 θ R K D Lv Bt lev upd aux0 U A0 ωs φ (cstar j a)) →
+                              ∀ (ℓ cI : Nat → ι → Real) (g : Nat → Real),
+                                (∀ (j a u : Nat),
+                                    instLTNat.lt j Rw →
+                                      Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (ℓ u (cstar j a)) (g u)) →
+                                  ∀ (A Atrue V cB drawn bpol Bhat : Nat → Real) {α Γ Ψ Bep : Real} (W WD WB : Nat → Real)
+                                    (Λ : Nat → Nat → Real),
+                                    Real.instLE.le 0 α →
+                                      Real.instLE.le 0 Γ →
+                                        (∀ (n : Nat), Real.instLE.le 0 (W n)) →
+                                          Monotone W →
+                                            Real.instLE.le 0 θ →
+                                              instLENat.le 1 R →
+                                                Pool.P0186.ActHyp E thr0 θ R K D Lv Bt lev upd aux0 ωs φ ℓ
+  [theorem] Pool.P0260.walkB_grid_free_ends   axioms: propext, Quot.sound
+      ∀ {R T : Nat} {B : Nat → Nat} {t : Nat → Nat → Pool.P0135.Out} {g : Nat → Pool.P0135.Out},
+        Pool.P0135.HypB R T B t g →
+          (∀ (u ℓ e j : Nat),
+              instLTNat.lt ℓ R →
+                Nat.instDvd.dvd (B ℓ) u →
+                  instLTNat.lt u T → Eq (t u ℓ) (Pool.P0135.Out.bev e j) → Nat.instDvd.dvd (B (instHSub.hSub R 1)) e) →
+            ∀ (fuel u ℓ : Nat),
+              instLTNat.lt ℓ R →
+                Nat.instDvd.dvd (B ℓ) u →
+                  ∀ (x : Pool.P0135.RecB),
+                    List.instMembership.mem (Pool.P0135.walkB R T B t g fuel (Pool.P0135.Pos.grid u ℓ)) x →
+                      Eq x.free Bool.false
+  [theorem] Pool.P0260.hypB_outMix_upto   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] {E thr0 : ι → Nat} {θ : Real} {R K D Lv : Nat}
+        {Bt : Nat → Nat} {lev : Nat → Nat → Nat}
+        {upd : Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι)} {aux0 : Finset ι}
+        {T : Nat} {ωs : ι → Bool} {φ : Nat → Nat → Nat → Fin K → ι → Bool},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              Nat.instDvd.dvd (Bt 0) T →
+                ∀ {Rw : Nat},
+                  instLTNat.lt 0 Rw →
+                    instLENat.le Rw D →
+                      ∀ (cstar : Nat → Nat → ι)
+                        (U : ι → Nat → (Nat → Nat → Finset ι) → (ι → Nat → Real) → Finset ι → Prod (ι → Real) (Finset ι))
+                        (A : ι → Finset ι),
+                        (∀ (j a : Nat),
+                            instLTNat.lt j Rw → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (E (cstar j a)) a) →
+                          (∀ (j a : Nat),
+                              instLTNat.lt j Rw → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a T → Eq (thr0 (cstar j a)) j) →
+                            Pool.P0135.HypB Rw T Bt
+                              (fun τ r =>
+                                Pool.P0186.outMix E thr0 θ R K D Lv Bt lev upd aux0 U A (instHSub.hSub D 1) T ωs φ
+                                  (cstar r τ))
+                              fun x => Pool.P0135.Out.bad
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

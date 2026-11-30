@@ -1,0 +1,89 @@
+=== Gate report for P0050 (pool HEAD 00c0efa566; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: CoinAlg.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (26; statements printed without notations; axioms walked):
+  [theorem] Pool.P0050.expLoss_eq_coins   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0050.CoinAlg n) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq (A.toMachine.expLoss ℓ t)
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (A.W ω) (ℓ t (A.act t (A.runFin ℓ t (Fin.init ω)) (ω (Fin.last t)).fst)).toNat.cast)
+  [def] Pool.P0050.CoinAlg.μ   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (self : Pool.P0050.CoinAlg n) → PMF self.Y
+  [theorem] Pool.P0050.sum_split   axioms: propext, Quot.sound, Classical.choice
+      ∀ {X : Type} [inst : Fintype X] {t : Nat} (f : (Fin (instHAdd.hAdd t 1) → X) → Real),
+        Eq (Finset.univ.sum fun ω => f ω) (Finset.univ.sum fun x => Finset.univ.sum fun ω' => f (Fin.snoc ω' x))
+  [def] Pool.P0050.CoinAlg.S   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → Pool.P0050.CoinAlg n → Type
+  [def] Pool.P0050.CoinAlg.s0   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (self : Pool.P0050.CoinAlg n) → self.S
+  [def] Pool.P0050.CoinAlg.fS   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (self : Pool.P0050.CoinAlg n) → Fintype self.S
+  [def] Pool.P0050.CoinAlg.upd   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (self : Pool.P0050.CoinAlg n) → Nat → self.S → self.Y → Bool → self.Z → self.S
+  [def] Pool.P0050.CoinAlg.fZ   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (self : Pool.P0050.CoinAlg n) → Fintype self.Z
+  [inductive] Pool.P0050.CoinAlg   axioms: propext, Quot.sound, Classical.choice
+      Nat → Type 1
+  [def] Pool.P0050.CoinAlg.ν   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (self : Pool.P0050.CoinAlg n) → PMF self.Z
+  [def] Pool.P0050.CoinAlg.Y   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → Pool.P0050.CoinAlg n → Type
+  [def] Pool.P0050.CoinAlg.run   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (A : Pool.P0050.CoinAlg n) → Pool.P0001.LossSeq n → (Nat → Prod A.Y A.Z) → Nat → A.S
+  [def] Pool.P0050.CoinAlg.W   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (A : Pool.P0050.CoinAlg n) → {t : Nat} → (Fin t → Prod A.Y A.Z) → Real
+  [def] Pool.P0050.CoinAlg.toMachine   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → Pool.P0050.CoinAlg n → Pool.P0001.Machine n
+  [constructor] Pool.P0050.CoinAlg.mk   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        (S : Type) →
+          [fS : Fintype S] →
+            (Y : Type) →
+              [fY : Fintype Y] →
+                (Z : Type) →
+                  [fZ : Fintype Z] →
+                    PMF Y → PMF Z → S → (Nat → S → Y → Fin n) → (Nat → S → Y → Bool → Z → S) → Pool.P0050.CoinAlg n
+  [theorem] Pool.P0050.W_snoc   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0050.CoinAlg n) {t : Nat} (ω : Fin t → Prod A.Y A.Z) (x : Prod A.Y A.Z),
+        Eq (A.W (Fin.snoc ω x))
+          (instHMul.hMul (A.W ω)
+            (instHMul.hMul (PMF.instFunLike.coe A.μ x.fst).toReal (PMF.instFunLike.coe A.ν x.snd).toReal))
+  [def] Pool.P0050.CoinAlg.runFin   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (A : Pool.P0050.CoinAlg n) → Pool.P0001.LossSeq n → (t : Nat) → (Fin t → Prod A.Y A.Z) → A.S
+  [theorem] Pool.P0050.sum_W   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0050.CoinAlg n) (t : Nat), Eq (Finset.univ.sum fun ω => A.W ω) 1
+  [theorem] Pool.P0050.sum_W_last   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0050.CoinAlg n) {t : Nat} (G : (Fin t → Prod A.Y A.Z) → A.Y → A.Z → Real),
+        Eq (Finset.univ.sum fun ω => instHMul.hMul (A.W ω) (G (Fin.init ω) (ω (Fin.last t)).fst (ω (Fin.last t)).snd))
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (A.W ω)
+              (Finset.univ.sum fun z =>
+                instHMul.hMul (PMF.instFunLike.coe A.ν z).toReal (G (Fin.init ω) (ω (Fin.last t)).fst z)))
+  [theorem] Pool.P0050.expect_eq_coins   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0050.CoinAlg n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (f : Prod A.S A.Y → Real),
+        Eq (Pool.P0012.expect A.toMachine ℓ t f)
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (A.W ω) (f { fst := A.runFin ℓ t (Fin.init ω), snd := (ω (Fin.last t)).fst }))
+  [def] Pool.P0050.CoinAlg.act   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (self : Pool.P0050.CoinAlg n) → Nat → self.S → self.Y → Fin n
+  [theorem] Pool.P0050.pmf_sum_toReal   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α : Type} [inst : Fintype α] (q : PMF α), Eq (Finset.univ.sum fun a => (PMF.instFunLike.coe q a).toReal) 1
+  [theorem] Pool.P0050.sum_map_toReal   axioms: propext, Quot.sound, Classical.choice
+      ∀ {α β : Type} [inst : Fintype α] [inst_1 : Fintype β] (q : PMF α) (φ : α → β) (F : β → Real),
+        Eq (Finset.univ.sum fun b => instHMul.hMul (PMF.instFunLike.coe (PMF.map φ q) b).toReal (F b))
+          (Finset.univ.sum fun a => instHMul.hMul (PMF.instFunLike.coe q a).toReal (F (φ a)))
+  [def] Pool.P0050.CoinAlg.fY   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (self : Pool.P0050.CoinAlg n) → Fintype self.Y
+  [theorem] Pool.P0050.stepExp_toMachine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0050.CoinAlg n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (p : Prod A.S A.Y)
+        (f : Prod A.S A.Y → Real),
+        Eq (Pool.P0012.stepExp A.toMachine ℓ t p f)
+          (Finset.univ.sum fun z =>
+            instHMul.hMul (PMF.instFunLike.coe A.ν z).toReal
+              (Finset.univ.sum fun y' =>
+                instHMul.hMul (PMF.instFunLike.coe A.μ y').toReal
+                  (f { fst := A.upd t p.fst p.snd (ℓ t (A.act t p.fst p.snd)) z, snd := y' })))
+  [def] Pool.P0050.CoinAlg.Z   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → Pool.P0050.CoinAlg n → Type
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

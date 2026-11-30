@@ -1,0 +1,142 @@
+=== Gate report for P0001 (pool HEAD 78316def86; gate version a4b47974b0d9f0dd) ===
+type: definition; files: Model.lean, PR.md, Targets.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (60; statements printed without notations; axioms walked):
+  [theorem] Pool.P0001.regret_withClock   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat) (ℓ : Pool.P0001.LossSeq n),
+        Eq (Pool.P0001.regret (M.withClock T) ℓ T) (Pool.P0001.regret M ℓ T)
+  [def] Pool.P0001.Machine.init   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → (self : Pool.P0001.Machine n) → PMF self.State
+  [def] Pool.P0001.cumLoss   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.LossSeq n → Nat → Fin n → Real
+  [theorem] Pool.P0001.Machine.expLoss_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat), Real.instLE.le 0 (M.expLoss ℓ t)
+  [theorem] Pool.P0001.Machine.expLoss_le_one   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat), Real.instLE.le (M.expLoss ℓ t) 1
+  [constructor] Pool.P0001.Machine.mk   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} →
+        (State : Type) →
+          [fintypeState : Fintype State] →
+            PMF State → (Nat → State → PMF (Fin n)) → (Nat → State → Fin n → Bool → PMF State) → Pool.P0001.Machine n
+  [def] Pool.P0001.Machine.IsHomogeneous   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.Machine n → Prop
+  [def] Pool.P0001.Machine.stateDist   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → (M : Pool.P0001.Machine n) → Pool.P0001.LossSeq n → Nat → PMF M.State
+  [theorem] Pool.P0001.Machine.memBits_withClock   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat),
+        Eq (M.withClock T).memBits (instHAdd.hAdd M.memBits (Real.logb 2 (instHAdd.hAdd T.cast 1)))
+  [def] Pool.P0001.Machine.fintypeState   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → (self : Pool.P0001.Machine n) → Fintype self.State
+  [def] Pool.P0001.Machine.expLoss   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.Machine n → Pool.P0001.LossSeq n → Nat → Real
+  [def] Pool.P0001.Machine.armDist   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.Machine n → Pool.P0001.LossSeq n → Nat → PMF (Fin n)
+  [theorem] Pool.P0001.Machine.withClock_isHomogeneous   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat), (M.withClock T).IsHomogeneous
+  [inductive] Pool.P0001.Machine   axioms: propext, Classical.choice, Quot.sound
+      Nat → Type 1
+  [def] Pool.P0001.Machine.State   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.Machine n → Type
+  [def] Pool.P0001.LossSeq   axioms: none
+      Nat → Type
+  [theorem] Pool.P0001.Machine.withClock_armDist   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        instLENat.le t T → Eq ((M.withClock T).armDist ℓ t) (M.armDist ℓ t)
+  [theorem] Pool.P0001.cumLoss_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (ℓ : Pool.P0001.LossSeq n) (T : Nat) (i : Fin n), Real.instLE.le 0 (Pool.P0001.cumLoss ℓ T i)
+  [theorem] Pool.P0001.Machine.withClock_stateDist   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (ht : instLENat.le t T),
+        Eq ((M.withClock T).stateDist ℓ t) (PMF.map (fun s => { fst := s, snd := ⟨t, ⋯⟩ }) (M.stateDist ℓ t))
+  [def] Pool.P0001.Machine.memBits   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.Machine n → Real
+  [theorem] Pool.P0001.bestLoss_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (ℓ : Pool.P0001.LossSeq n) (T : Nat), Real.instLE.le 0 (Pool.P0001.bestLoss ℓ T)
+  [def] Pool.P0001.Machine.clockSucc   axioms: propext, Quot.sound
+      {T : Nat} → Fin (instHAdd.hAdd T 1) → Fin (instHAdd.hAdd T 1)
+  [theorem] Pool.P0001.bestLoss_le_cumLoss   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (ℓ : Pool.P0001.LossSeq n) (T : Nat) (i : Fin n),
+        Real.instLE.le (Pool.P0001.bestLoss ℓ T) (Pool.P0001.cumLoss ℓ T i)
+  [theorem] Pool.P0001.exists_bestLoss_eq   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} [NeZero n] (ℓ : Pool.P0001.LossSeq n) (T : Nat),
+        Exists fun i => Eq (Pool.P0001.bestLoss ℓ T) (Pool.P0001.cumLoss ℓ T i)
+  [def] Pool.P0001.Machine.act   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → (self : Pool.P0001.Machine n) → Nat → self.State → PMF (Fin n)
+  [def] Pool.P0001.regret   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.Machine n → Pool.P0001.LossSeq n → Nat → Real
+  [theorem] Pool.P0001.Machine.card_withClock   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat),
+        Eq (Fintype.card (M.withClock T).State) (instHMul.hMul (Fintype.card M.State) (instHAdd.hAdd T 1))
+  [theorem] Pool.P0001.regret_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (T : Nat),
+        Real.instLE.le (Pool.P0001.regret M ℓ T) T.cast
+  [def] Pool.P0001.bestLoss   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.LossSeq n → Nat → Real
+  [def] Pool.P0001.Machine.next   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → (self : Pool.P0001.Machine n) → Nat → self.State → Fin n → Bool → PMF self.State
+  [theorem] Pool.P0001.Machine.withClock_expLoss   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        instLENat.le t T → Eq ((M.withClock T).expLoss ℓ t) (M.expLoss ℓ t)
+  [def] Pool.P0001.Machine.withClock   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Pool.P0001.Machine n → Nat → Pool.P0001.Machine n
+  [def] Pool.P0001.MinimaxPolylogAchievable   axioms: propext, Classical.choice, Quot.sound
+      Prop
+  [theorem] Pool.P0001.one_le_floor_rpow   axioms: propext, Classical.choice, Quot.sound
+      ∀ {α : Real}, Real.instLT.lt 0 α → ∀ {T : Nat}, instLENat.le 1 T → instLENat.le 1 (Nat.floor (instHPow.hPow T.cast α))
+  [theorem] Pool.P0001.not_minimaxPolylogAchievable_of_polylogPenaltyAt   axioms: propext, Classical.choice, Quot.sound
+      ∀ {α : Real}, Pool.P0001.PolylogPenaltyAt α → Not Pool.P0001.MinimaxPolylogAchievable
+  [def] Pool.P0001.PolylogPenaltyAt   axioms: propext, Classical.choice, Quot.sound
+      Real → Prop
+  [theorem] Pool.P0001.floor_rpow_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {α : Real}, Real.instLE.le α 1 → ∀ {T : Nat}, instLENat.le 1 T → instLENat.le (Nat.floor (instHPow.hPow T.cast α)) T
+  [def] Pool.P0001.MemoryBound   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0001.Family → Real → Nat → Prop
+  [def] Pool.P0001.RegretBound   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0001.Family → (Nat → Nat → Real) → Prop
+  [def] Pool.P0001.Family   axioms: propext, Classical.choice, Quot.sound
+      Type 1
+  [def] Pool.P0001.uniformMachine   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0001.Machine 2
+  [def] Pool.P0001.constFamily   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0001.Family
+  [theorem] Pool.P0001.cumLoss_ℓbad0_one   axioms: propext, Classical.choice, Quot.sound
+      ∀ (T : Nat), Eq (Pool.P0001.cumLoss Pool.P0001.ℓbad0 T 1) 0
+  [theorem] Pool.P0001.bestLoss_ℓbad0   axioms: propext, Classical.choice, Quot.sound
+      ∀ (T : Nat), Eq (Pool.P0001.bestLoss Pool.P0001.ℓbad0 T) 0
+  [theorem] Pool.P0001.expLoss_pure   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (a : Fin n),
+        Eq (M.armDist ℓ t) (PMF.pure a) → Eq (M.expLoss ℓ t) (ℓ t a).toNat.cast
+  [theorem] Pool.P0001.uniformMachine_expLoss   axioms: propext, Classical.choice, Quot.sound
+      ∀ (t : Nat), Eq (Pool.P0001.uniformMachine.expLoss Pool.P0001.ℓbad0 t) (1 / 2)
+  [theorem] Pool.P0001.constMachine_armDist   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (a : Fin n) (ℓ : Pool.P0001.LossSeq n) (t : Nat), Eq ((Pool.P0001.constMachine a).armDist ℓ t) (PMF.pure a)
+  [theorem] Pool.P0001.switchMachine_expLoss   axioms: propext, Classical.choice, Quot.sound
+      ∀ (t : Nat), Eq (Pool.P0001.switchMachine.expLoss Pool.P0001.ℓbad0 t) (ite (Eq t 0) 1 0)
+  [theorem] Pool.P0001.not_polylogPenaltyAt_neg_one   axioms: propext, Classical.choice, Quot.sound
+      Not (Pool.P0001.PolylogPenaltyAt (-1))
+  [theorem] Pool.P0001.constMachine_regret   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (a : Fin n) (ℓ : Pool.P0001.LossSeq n) (T : Nat),
+        Eq (Pool.P0001.regret (Pool.P0001.constMachine a) ℓ T)
+          (instHSub.hSub (Pool.P0001.cumLoss ℓ T a) (Pool.P0001.bestLoss ℓ T))
+  [theorem] Pool.P0001.switchMachine_memBits   axioms: propext, Classical.choice, Quot.sound
+      Eq Pool.P0001.switchMachine.memBits 1
+  [def] Pool.P0001.constMachine   axioms: propext, Classical.choice, Quot.sound
+      {n : Nat} → Fin n → Pool.P0001.Machine n
+  [def] Pool.P0001.ℓbad0   axioms: propext
+      Pool.P0001.LossSeq 2
+  [theorem] Pool.P0001.switchMachine_stateDist   axioms: propext, Classical.choice, Quot.sound
+      ∀ (t : Nat), Eq (Pool.P0001.switchMachine.stateDist Pool.P0001.ℓbad0 t) (PMF.pure (ite (Eq t 0) 0 1))
+  [theorem] Pool.P0001.constMachine_expLoss   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (a : Fin n) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq ((Pool.P0001.constMachine a).expLoss ℓ t) (ℓ t a).toNat.cast
+  [def] Pool.P0001.switchMachine   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0001.Machine 2
+  [def] Pool.P0001.lazySwitch   axioms: propext, Classical.choice, Quot.sound
+      Pool.P0001.Machine 2
+  [theorem] Pool.P0001.constMachine_memBits   axioms: propext, Classical.choice, Quot.sound
+      ∀ {n : Nat} (a : Fin n), Eq (Pool.P0001.constMachine a).memBits 0
+  [theorem] Pool.P0001.cumLoss_ℓbad0_zero   axioms: propext, Classical.choice, Quot.sound
+      ∀ (T : Nat), Eq (Pool.P0001.cumLoss Pool.P0001.ℓbad0 T 0) T.cast
+  [def] Pool.P0001.coin   axioms: propext, Classical.choice, Quot.sound
+      PMF (Fin 2)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,109 @@
+=== Gate report for P0051 (pool HEAD 44e5e52e4b; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: CoinProc.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (34; statements printed without notations; axioms walked):
+  [inductive] Pool.P0051.CoinProc   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Type 1
+  [def] Pool.P0051.CoinProc.nextF   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} →
+        (self : Pool.P0051.CoinProc n K) → Nat → self.State → Pool.P0015.QAct n K → Pool.P0015.QObs K → self.RN → self.State
+  [def] Pool.P0051.CoinProc.fintypeRA   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0051.CoinProc n K) → Fintype self.RA
+  [def] Pool.P0051.CoinProc.fintypeRN   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0051.CoinProc n K) → Fintype self.RN
+  [def] Pool.P0051.CoinProc.restrict   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} →
+        (P : Pool.P0051.CoinProc n K) → {T t : Nat} → instLENat.le t T → (Fin T → Prod P.RA P.RN) → Fin t → Prod P.RA P.RN
+  [theorem] Pool.P0051.CoinProc.pairLaw_apply   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (P : Pool.P0051.CoinProc n K) (t : Nat) (r : Prod P.RA P.RN),
+        Eq (PMF.instFunLike.coe (P.pairLaw t) r).toReal
+          (instHMul.hMul (PMF.instFunLike.coe (P.μA t) r.fst).toReal (PMF.instFunLike.coe (P.μN t) r.snd).toReal)
+  [def] Pool.P0051.bernWt   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} → [Fintype ι] → (ι → Real) → (ι → Bool) → Real
+  [def] Pool.P0051.CoinProc.RN   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → Pool.P0051.CoinProc n K → Type
+  [theorem] Pool.P0051.CoinProc.coinLaw_apply   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (P : Pool.P0051.CoinProc n K) (t : Nat) (ω : Fin t → Prod P.RA P.RN),
+        Eq (PMF.instFunLike.coe (P.coinLaw t) ω).toReal
+          (Finset.univ.prod fun i => (PMF.instFunLike.coe (P.pairLaw i.val) (ω i)).toReal)
+  [theorem] Pool.P0051.CoinProc.sum_expLoss_eq_E_pathLoss   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (P : Pool.P0051.CoinProc n K) (ℓ : Pool.P0001.LossSeq n) (T : Nat),
+        Eq ((Finset.range T).sum fun t => P.toQMachine.expLoss ℓ t) (Pool.P0015.E (P.coinLaw T) (P.pathLoss ℓ T))
+  [theorem] Pool.P0051.CoinProc.stateDist_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (P : Pool.P0051.CoinProc n K) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq (P.toQMachine.stateDist ℓ t) (PMF.map (P.runF ℓ t) (P.coinLaw t))
+  [def] Pool.P0051.CoinProc.RA   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → Pool.P0051.CoinProc n K → Type
+  [def] Pool.P0051.CoinProc.toQMachine   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → Pool.P0051.CoinProc n K → Pool.P0015.QMachine n K
+  [theorem] Pool.P0051.CoinProc.expLoss_eq_E   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (P : Pool.P0051.CoinProc n K) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq (P.toQMachine.expLoss ℓ t) (Pool.P0015.E (P.coinLaw (instHAdd.hAdd t 1)) (P.lossAt ℓ t))
+  [def] Pool.P0051.CoinProc.coinLaw   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (P : Pool.P0051.CoinProc n K) → (t : Nat) → PMF (Fin t → Prod P.RA P.RN)
+  [def] Pool.P0051.bernVec   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type} →
+        [Fintype ι] →
+          [DecidableEq ι] →
+            (p : ι → Real) → (∀ (i : ι), And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) → PMF (ι → Bool)
+  [theorem] Pool.P0051.sum_bernWt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] (p : ι → Real),
+        Eq (Finset.univ.sum fun ω => Pool.P0051.bernWt p ω) 1
+  [constructor] Pool.P0051.CoinProc.mk   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} →
+        (State : Type) →
+          [fintypeState : Fintype State] →
+            (RA : Type) →
+              [fintypeRA : Fintype RA] →
+                (RN : Type) →
+                  [fintypeRN : Fintype RN] →
+                    State →
+                      (Nat → PMF RA) →
+                        (Nat → PMF RN) →
+                          (Nat → State → RA → Pool.P0015.QAct n K) →
+                            (Nat → State → Pool.P0015.QAct n K → Pool.P0015.QObs K → RN → State) → Pool.P0051.CoinProc n K
+  [def] Pool.P0051.CoinProc.μN   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0051.CoinProc n K) → Nat → PMF self.RN
+  [def] Pool.P0051.CoinProc.actF   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0051.CoinProc n K) → Nat → self.State → self.RA → Pool.P0015.QAct n K
+  [theorem] Pool.P0051.bernWt_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [DecidableEq ι] {p : ι → Real},
+        (∀ (i : ι), And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) →
+          ∀ (ω : ι → Bool), Real.instLE.le 0 (Pool.P0051.bernWt p ω)
+  [def] Pool.P0051.CoinProc.State   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → Pool.P0051.CoinProc n K → Type
+  [theorem] Pool.P0051.bernVec_apply   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {p : ι → Real}
+        (hp : ∀ (i : ι), And (Real.instLE.le 0 (p i)) (Real.instLE.le (p i) 1)) (ω : ι → Bool),
+        Eq (PMF.instFunLike.coe (Pool.P0051.bernVec p hp) ω).toReal (Pool.P0051.bernWt p ω)
+  [theorem] Pool.P0051.CoinProc.E_coinLaw_restrict   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (P : Pool.P0051.CoinProc n K) {t : Nat} (g : (Fin t → Prod P.RA P.RN) → Real) (T : Nat)
+        (h : instLENat.le t T), Eq (Pool.P0015.E (P.coinLaw T) fun ω => g (P.restrict h ω)) (Pool.P0015.E (P.coinLaw t) g)
+  [theorem] Pool.P0051.CoinProc.regret_eq_E   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (P : Pool.P0051.CoinProc n K) (ℓ : Pool.P0001.LossSeq n) (T : Nat),
+        Eq (P.toQMachine.regret ℓ T)
+          (Pool.P0015.E (P.coinLaw T) fun ω => instHSub.hSub (P.pathLoss ℓ T ω) (Pool.P0001.bestLoss ℓ T))
+  [def] Pool.P0051.CoinProc.μA   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0051.CoinProc n K) → Nat → PMF self.RA
+  [def] Pool.P0051.CoinProc.pairLaw   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (P : Pool.P0051.CoinProc n K) → Nat → PMF (Prod P.RA P.RN)
+  [def] Pool.P0051.CoinProc.init   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0051.CoinProc n K) → self.State
+  [theorem] Pool.P0051.CoinProc.playBlind_toQMachine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (P : Pool.P0051.CoinProc n 1),
+        (∀ (t : Nat) (s : P.State) (a : Pool.P0015.QAct n 1) (y y' : Bool) (o : Fin 1 → Bool) (r : P.RN),
+            Eq (P.nextF t s a { fst := y, snd := o } r) (P.nextF t s a { fst := y', snd := o } r)) →
+          Pool.P0027.PlayBlind P.toQMachine
+  [theorem] Pool.P0051.CoinProc.memBits_toQMachine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K : Nat} (P : Pool.P0051.CoinProc n K), Eq P.toQMachine.memBits (Real.logb 2 (Fintype.card P.State).cast)
+  [def] Pool.P0051.CoinProc.runF   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (P : Pool.P0051.CoinProc n K) → Pool.P0001.LossSeq n → (t : Nat) → (Fin t → Prod P.RA P.RN) → P.State
+  [def] Pool.P0051.CoinProc.pathLoss   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (P : Pool.P0051.CoinProc n K) → Pool.P0001.LossSeq n → (T : Nat) → (Fin T → Prod P.RA P.RN) → Real
+  [def] Pool.P0051.CoinProc.fintypeState   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} → (self : Pool.P0051.CoinProc n K) → Fintype self.State
+  [def] Pool.P0051.CoinProc.lossAt   axioms: propext, Quot.sound, Classical.choice
+      {n K : Nat} →
+        (P : Pool.P0051.CoinProc n K) → Pool.P0001.LossSeq n → (t : Nat) → (Fin (instHAdd.hAdd t 1) → Prod P.RA P.RN) → Real
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

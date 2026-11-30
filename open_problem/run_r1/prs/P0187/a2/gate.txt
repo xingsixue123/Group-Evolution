@@ -1,0 +1,127 @@
+=== Gate report for P0187 (pool HEAD 0cdb7daca9; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Identity.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (18; statements printed without notations; axioms walked):
+  [def] Pool.P0187.lossD   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              (P : Pool.P0181.Par n ι) →
+                Pool.P0001.LossSeq n →
+                  (ι → Bool) →
+                    (Nat → Nat → Nat → Fin P.K → ι → Bool) →
+                      Pool.P0181.RC P → (s : Nat) → (Fin (instHAdd.hAdd s 1) → Pool.P0181.RC P) → Real
+  [theorem] Pool.P0187.avg_lossD   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (hS : instLTNat.lt 0 P.S) (hN : instLTNat.lt 0 P.N)
+        (rc0 : Pool.P0181.RC P) {t : Nat} (ω' : Fin t → Pool.P0181.RC P),
+        Eq
+          (Finset.univ.sum fun z =>
+            instHMul.hMul (PMF.instFunLike.coe (Pool.P0187.nu P hS hN) z).toReal
+              (Pool.P0187.lossD P ℓ ωs φ rc0 t (Fin.snoc ω' z)))
+          (Pool.P0181.condLoss P ℓ ωs φ (Pool.P0187.ext P rc0 ω') t)
+  [def] Pool.P0187.ext   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              (P : Pool.P0181.Par n ι) → Pool.P0181.RC P → {t : Nat} → (Fin t → Pool.P0181.RC P) → Nat → Pool.P0181.RC P
+  [theorem] Pool.P0187.expected_regret_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (hS : instLTNat.lt 0 P.S) (hN : instLTNat.lt 0 P.N)
+        (rc0 : Pool.P0181.RC P) (T : Nat) (i : Fin n),
+        Eq
+          (instHSub.hSub
+            (Pool.P0129.expect (Pool.P0187.nu P hS hN) T fun ω =>
+              (Finset.range T).sum fun u => (ℓ u (Pool.P0181.play P ℓ (Pool.P0187.ext P rc0 ω) ωs φ u)).toNat.cast)
+            ((Finset.range T).sum fun u => (ℓ u i).toNat.cast))
+          ((Finset.range T).sum fun t =>
+            Pool.P0129.expect (Pool.P0187.nu P hS hN) t fun ω' =>
+              instHAdd.hAdd
+                (instHAdd.hAdd
+                  (instHMul.hMul (instHDiv.hDiv (Pool.P0187.nExp P).cast P.S.cast)
+                    (instHSub.hSub (Pool.P0181.aPol P ℓ ωs φ (Pool.P0187.ext P rc0 ω') t) (ℓ t i).toNat.cast))
+                  (instHMul.hMul (instHDiv.hDiv (Pool.P0187.nSB P).cast P.S.cast)
+                    (instHSub.hSub (Pool.P0181.bPol P ℓ (Pool.P0187.ext P rc0 ω') t) (ℓ t i).toNat.cast)))
+                (instHMul.hMul (instHDiv.hDiv 1 P.S.cast)
+                  (Finset.univ.sum fun y => Pool.P0187.probeVal P ℓ ωs φ (Pool.P0187.ext P rc0 ω') t y)))
+  [theorem] Pool.P0187.nu_toReal   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (hS : instLTNat.lt 0 P.S)
+        (hN : instLTNat.lt 0 P.N) (rc : Pool.P0181.RC P),
+        Eq (PMF.instFunLike.coe (Pool.P0187.nu P hS hN) rc).toReal (Pool.P0181.wR P rc)
+  [theorem] Pool.P0187.posVal_split   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (ω : Nat → Pool.P0181.RC P) (u : Nat) (y : Fin P.S),
+        Eq (Pool.P0181.posVal P ℓ ωs φ ω u y)
+          (instHAdd.hAdd (ite (Eq (Pool.P0181.isExp P y) Bool.true) (Pool.P0181.aPol P ℓ ωs φ ω u) (Pool.P0181.bPol P ℓ ω u))
+            (Pool.P0187.probeVal P ℓ ωs φ ω u y))
+  [theorem] Pool.P0187.expected_loss_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (hS : instLTNat.lt 0 P.S) (hN : instLTNat.lt 0 P.N)
+        (rc0 : Pool.P0181.RC P) (T : Nat),
+        Eq
+          (Pool.P0129.expect (Pool.P0187.nu P hS hN) T fun ω =>
+            (Finset.range T).sum fun u => (ℓ u (Pool.P0181.play P ℓ (Pool.P0187.ext P rc0 ω) ωs φ u)).toNat.cast)
+          ((Finset.range T).sum fun t =>
+            Pool.P0129.expect (Pool.P0187.nu P hS hN) t fun ω' =>
+              instHMul.hMul (instHDiv.hDiv 1 P.S.cast)
+                (Finset.univ.sum fun y => Pool.P0181.posVal P ℓ ωs φ (Pool.P0187.ext P rc0 ω') t y))
+  [theorem] Pool.P0187.wR_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (rc : Pool.P0181.RC P),
+        Real.instLE.le 0 (Pool.P0181.wR P rc)
+  [def] Pool.P0187.probeVal   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              (P : Pool.P0181.Par n ι) →
+                Pool.P0001.LossSeq n →
+                  (ι → Bool) → (Nat → Nat → Nat → Fin P.K → ι → Bool) → (Nat → Pool.P0181.RC P) → Nat → Fin P.S → Real
+  [theorem] Pool.P0187.runSum_lossD   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (rc0 : Pool.P0181.RC P) (t : Nat)
+        (ω : Fin t → Pool.P0181.RC P),
+        Eq (Pool.P0092.runSum (Pool.P0187.lossD P ℓ ωs φ rc0) t ω)
+          ((Finset.range t).sum fun u => (ℓ u (Pool.P0181.play P ℓ (Pool.P0187.ext P rc0 ω) ωs φ u)).toNat.cast)
+  [theorem] Pool.P0187.sum_wR   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι),
+        instLTNat.lt 0 P.S → instLTNat.lt 0 P.N → Eq (Finset.univ.sum fun rc => Pool.P0181.wR P rc) 1
+  [theorem] Pool.P0187.posVal_decomp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool),
+        instLTNat.lt 0 P.S →
+          ∀ (ω : Nat → Pool.P0181.RC P) (u : Nat) (g : Real),
+            Eq
+              (instHSub.hSub
+                (instHMul.hMul (instHDiv.hDiv 1 P.S.cast) (Finset.univ.sum fun y => Pool.P0181.posVal P ℓ ωs φ ω u y)) g)
+              (instHAdd.hAdd
+                (instHAdd.hAdd
+                  (instHMul.hMul (instHDiv.hDiv (Pool.P0187.nExp P).cast P.S.cast)
+                    (instHSub.hSub (Pool.P0181.aPol P ℓ ωs φ ω u) g))
+                  (instHMul.hMul (instHDiv.hDiv (Pool.P0187.nSB P).cast P.S.cast)
+                    (instHSub.hSub (Pool.P0181.bPol P ℓ ω u) g)))
+                (instHMul.hMul (instHDiv.hDiv 1 P.S.cast) (Finset.univ.sum fun y => Pool.P0187.probeVal P ℓ ωs φ ω u y)))
+  [theorem] Pool.P0187.nExp_add_nSB   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι),
+        Eq (instHAdd.hAdd (Pool.P0187.nExp P).cast (Pool.P0187.nSB P).cast) P.S.cast
+  [def] Pool.P0187.nSB   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → {ι : Type} → [inst : LinearOrder ι] → [inst_1 : Fintype ι] → Pool.P0181.Par n ι → Nat
+  [theorem] Pool.P0187.ext_snoc_agree   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (rc0 : Pool.P0181.RC P)
+        {t : Nat} (ω : Fin t → Pool.P0181.RC P) (z : Pool.P0181.RC P),
+        Pool.P0181.Agree P (Pool.P0187.ext P rc0 (Fin.snoc ω z)) (Function.update (Pool.P0187.ext P rc0 ω) t z)
+          (instHAdd.hAdd t 1)
+  [theorem] Pool.P0187.ext_init_agree   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (rc0 : Pool.P0181.RC P)
+        {t : Nat} (ω : Fin (instHAdd.hAdd t 1) → Pool.P0181.RC P),
+        Pool.P0181.Agree P (Pool.P0187.ext P rc0 (Fin.init ω)) (Pool.P0187.ext P rc0 ω) t
+  [def] Pool.P0187.nExp   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → {ι : Type} → [inst : LinearOrder ι] → [inst_1 : Fintype ι] → Pool.P0181.Par n ι → Nat
+  [def] Pool.P0187.nu   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] → (P : Pool.P0181.Par n ι) → instLTNat.lt 0 P.S → instLTNat.lt 0 P.N → PMF (Pool.P0181.RC P)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

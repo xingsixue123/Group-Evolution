@@ -1,0 +1,196 @@
+{
+ "auditor": "audit2",
+ "question": "Is there any loophole that makes Pool.P0001.MinimaxPolylogAchievable easier than the expert's intended problem (Õ(√(nT)) expected regret for oblivious adversarial bandits, one pull per round, polylog(nT) bits of state, fresh coins), such that a cheap construction could satisfy it?",
+ "verdict": "no_loophole_found",
+ "confidence": "high",
+ "summary": "Before reading any pool file, I wrote a Mathlib-only reference statement (AuditRef.RefTarget). It uses a finite-state machine with fresh-coin PMF kernels and a free clock, memory log2|S| ≤ C(log nT)^k, and the quantifiers ∃C,k ∀1≤n≤T ∃M ∀ℓ ∀i. Its regret condition is E[Σ_{t<T} loss] − Σ_{t<T} ℓ_t(i) ≤ C√(nT)(log nT)^k. I then proved in Lean that MinimaxPolylogAchievable ↔ RefTarget, using only the standard axioms. So any cheap proof of the pool target would also be a cheap proof of the blind reference. Composing the bridge with Pool.P0294.main proves RefTarget. Probes close each candidate channel. The state law depends only on the losses of pulled arms in past rounds. Memory is the honest card of a finite type. A family keeping T bits fails every polylog budget. The bound regret ≤ T is never enough, and memoryless families fail. The homogeneity requirement only restricts, and it costs log2(T+1) bits. I found no junk value: no division, no Nat subtraction or floor, iInf over a nonempty finite type, toReal of finite PMF values. The target is not harder than the expert's top target. Info only: real-valued coin biases (harmless, argued informally); explicitness is not enforced.",
+ "findings": [
+  {
+   "id": "A2-1",
+   "severity": "info",
+   "title": "Pool target is provably equivalent to the blind Phase-1 reference",
+   "detail": "AuditBridge.pool_target_iff_reference : Pool.P0001.MinimaxPolylogAchievable ↔ AuditRef.RefTarget. RefTarget was written from BRIEF/EXPERT_ANSWER/paper §3.1 before any pool file was opened. Direction pool→ref: take the pool machine, at n=1 use a one-state machine, and set C0=|C|+|C'|+1, k0=k+k' (log nT ≥ 1 once n≥2). Direction ref→pool: add a clock (withClock) to make the machine homogeneous; this costs log2(T+1) ≤ 2·log(nT) bits for n≥2, giving C2=C+2, k2=k+1; at n=1 use constMachine. Hence a loophole in the pool target would have to be a loophole in the reference, and the reference is the standard textbook formalisation of the expert's model (A).",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Bridge.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Reference.lean",
+    "output: 'AuditBridge.pool_target_iff_reference' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  {
+   "id": "A2-2",
+   "severity": "info",
+   "title": "The merged proof, transported, proves the blind reference",
+   "detail": "audit2_reference_holds : AuditRef.RefTarget := AuditBridge.ref_of_pool Pool.P0294.main compiles with standard axioms. This uses the harness-built oleans of the pool; it is not an independent kernel replay of P0294 from source.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Capstone.lean",
+    "output: 'audit2_reference_holds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  },
+  {
+   "id": "A2-3",
+   "severity": "info",
+   "title": "Quantifier order is correct",
+   "detail": "Printed with pp.notation false: ∃ F : Family, (∀ n T hn, homogeneous) ∧ (∃ C k, ∀ n T hn, n ≤ T → memBits ≤ C·log(n·T)^k) ∧ (∃ C' k', ∀ n T hn, n ≤ T → ∀ ℓ, regret (F n T hn) ℓ T ≤ C'·√(n·T)·log(n·T)^k'). The constants are fixed before n and T, the machine before the loss table, and the table is deterministic (oblivious). In the reference I also proved that swapping the order (∀ℓ ∃M) would make zero regret trivial (AuditRef.swapped_trivial), so the order really matters and is the right one here.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/PrintDefs.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Reference.lean (swapped_trivial)"
+   ]
+  },
+  {
+   "id": "A2-4",
+   "severity": "info",
+   "title": "Information flow: only the pulled arm's loss of past rounds reaches the machine",
+   "detail": "By type, act : ℕ → State → PMF (Fin n) receives no loss, and next : ℕ → State → Fin n → Bool → PMF State receives exactly ℓ t a for the drawn arm a (stateDist recursion). Proved: stateDist_congr says the state law at round τ is unchanged if ℓ is changed anywhere except at (t<τ, a pullable from a reachable state). armDist_congr_past says the arm law at round t depends only on rounds < t, so act never sees the current or future losses. As a concrete full-information probe, a machine that always pulls arm 0 cannot tell apart tables that agree on arm 0.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Probes.lean (stateDist_congr, armDist_congr_past, example after them)"
+   ]
+  },
+  {
+   "id": "A2-5",
+   "severity": "info",
+   "title": "Memory is honest; history and real weights cannot be smuggled",
+   "detail": "memBits = Real.logb 2 (Fintype.card State) and State is a field of type Type with a Fintype instance. Fintype instances are unique (Subsingleton), so the card cannot be misreported. Proved: card ≤ 2^B whenever memBits ≤ B; 2^m states cost ≥ m bits. No machine has an infinite state type, so State ≃ ℝ and State ≃ List Bool are impossible. history_family_fails shows that any family keeping ≥ T bits on 2 arms violates MemoryBound for every C and k. The state type cannot depend on ℓ, because F is chosen before ℓ. Mixtures over machines (re-readable randomness, model B) cannot be expressed: F n T is a single Machine, and the random initial state must be stored in State.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Probes.lean (card_le_of_memBits, memBits_ge_of_card, not_infinite_state, history_family_fails)",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/PrintDefs.lean (Subsingleton (Fintype α))"
+   ]
+  },
+  {
+   "id": "A2-6",
+   "severity": "info",
+   "title": "No junk values in the target",
+   "detail": "The target has no division, no Nat subtraction, and no floor or ceil. bestLoss = iInf over Fin n with n ≥ 1, finite and nonempty, so it is the true minimum (P0001 exists_bestLoss_eq and bestLoss_le_cumLoss, both used in the bridge); a junk 0 could only raise the regret anyway. expLoss is a finite sum of toReal of PMF values, which are never ⊤, so expLoss ∈ [0,1]. card State ≥ 1 because init is a PMF, so memBits ≥ 0. Real.log (n·T) ≥ 0 since n·T ≥ 1, and the casts are (↑n:ℝ)*(↑T:ℝ). '^k' binds as (log(nT))^k, not log((nT)^k). At n=T=1, log 1 = 0 forces 1 state and regret ≤ 0 when k≥1; this is satisfiable because one arm gives regret 0, so it is neither a loophole nor an obstruction. The horizon is rounds 0..T-1 on both the algorithm side and the comparator side.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0001/Model.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/PrintDefs.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Bridge.lean"
+   ]
+  },
+  {
+   "id": "A2-7",
+   "severity": "info",
+   "title": "Cheap constructions tried and failed",
+   "detail": "(a) Trivial bound: regret ≤ T always (P0001 regret_le). trivial_bound_insufficient proves that for every C', k' there are n=2 and T with T > C'√(nT)log(nT)^k', so regret_le never yields the target. (b) Memoryless: one_state_regret shows that any homogeneous one-state 2-arm machine has regret ≥ T/2 on some table, and memoryless_family_fails shows that such a family never meets the target's RegretBound, whatever C' and k'. (c) Junk, n=0, T=0, empty iInf, ⊤: unavailable (A2-6), and n=0 is excluded by 1 ≤ n. (d) Clock or extra state through the round index: excluded by homogeneity, and it would be harmless anyway (A2-8). (e) Dependence of F on the proof hn: irrelevant by proof irrelevance. (f) Loss-dependent machine: impossible, since F comes before ℓ. Because of A2-1, any remaining cheap route would also have to defeat the blind reference.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Probes.lean (trivial_bound_insufficient, one_state_regret, memoryless_family_fails)"
+   ]
+  },
+  {
+   "id": "A2-8",
+   "severity": "info",
+   "title": "Homogeneity is a restriction, not a hypothesis, and costs nothing",
+   "detail": "IsHomogeneous F n T is a conjunct the prover must establish (act t = act 0 and next t = next 0). It can only make the target harder. Machine.withClock turns a clocked machine into a homogeneous one at a cost of exactly logb 2 (T+1) bits (P0001 memBits_withClock, regret_withClock). The bridge (ref→pool) uses this to show the homogeneous target is not harder than the clocked reference.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0001/Model.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Bridge.lean (pool_of_ref)"
+   ]
+  },
+  {
+   "id": "A2-9",
+   "severity": "info",
+   "title": "Real-valued coin biases and the non-uniform machine description",
+   "detail": "The kernels are PMFs with arbitrary real (ENNReal) probabilities, and F n T is an arbitrary function of (n,T). The expert explicitly allows dependence on n and T. Since F is fixed before ℓ, these constants carry no information about the losses. Informal argument, not formalised: replace every kernel row by a dyadic rounding with m bits of precision, keeping the same state set. The trajectory law over T rounds then moves by at most 2T(n+|S|)2^{-m} in total variation, so the expected loss moves by at most T times that. Taking m = O(log T + log n + log|S|), which is polylog, changes the regret by ≤ 1. Each draw then needs only m fresh fair bits per round, which are free in model (A), with within-round work not counted. So the idealisation does not enlarge the class in any way that matters.",
+   "evidence": [
+    "informal argument (this report)"
+   ]
+  },
+  {
+   "id": "A2-10",
+   "severity": "info",
+   "title": "The target does not certify an explicit algorithm",
+   "detail": "MinimaxPolylogAchievable is a classical ∃ F. The expert writes that 'a complete positive resolution requires an explicit algorithm'. The formal statement cannot express explicitness, and P0294 obtains its family through an existential step lemma (Pool.P0173.StepAtIn …, ∃ M : Machine n, …; P0278.main → P0173.mainCoin). This does not make the target mathematically easier: existence of such machines is exactly the question 'can bandits achieve Õ(√(nT)) with polylog memory'. I also see no cheap non-constructive route, since mixtures of machines are not machines, so a minimax or convexity argument over machines does not apply directly. Whether an explicit algorithm can be read off P0294 needs a separate check.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0173/StepClass.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0278/Statement.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0292/Statement.lean"
+   ]
+  },
+  {
+   "id": "A2-11",
+   "severity": "info",
+   "title": "Too strong? No: the target matches the expert's highest-priority positive target",
+   "detail": "The target requires all 1 ≤ n ≤ T with one uniform family and uniform constants. This is the expert's top target (he accepts weaker regime-restricted results as partial results, but they are not the resolution). The differences from the expert's wording are k ∈ ℕ (k=0 allowed) and C ∈ ℝ of any sign; both are under ∃, so they are not harder, and the bridge produces C>0 anyway. Natural log instead of log2 is a constant factor. The homogeneity requirement is free (A2-8). The bound is expected regret, not high-probability, as the expert's yardstick allows. Losses are in {0,1} and the adversary is oblivious, as in paper §3.1. For the lower-bound side, ¬MinimaxPolylogAchievable is exactly the negation of the top target. By the bridge it equals ¬RefTarget, so a lower bound on clocked machines refutes it, and P0001's PolylogPenaltyAt (all machines, clocked or not, every C and k) implies it (not_minimaxPolylogAchievable_of_polylogPenaltyAt).",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Bridge.lean",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/pool_repo/Pool/P0001/Targets.lean"
+   ]
+  },
+  {
+   "id": "A2-12",
+   "severity": "info",
+   "title": "P0001 is unchanged since its merge; the target constant is the merged one",
+   "detail": "In pool_history.bundle only the merge commit d4c8457 (2026-11-03 20:36) touches Pool/P0001. The final pool files are byte-identical to public/prs/P0001/files. No other module adds instances or attributes to P0001 constants (grep). The trusted checker prints Pool.P0294.main : Pool.P0001.MinimaxPolylogAchievable with axioms propext, Quot.sound, Classical.choice. The ledger records MinimaxPolylogAchievable (pr P0001, type_hash 3944470172, value_hash 1983565859) with stmt_deps Family, IsHomogeneous, MemoryBound, RegretBound.",
+   "evidence": [
+    "git -C <clone of pool_history.bundle> log -- Pool/P0001",
+    "cmp public/prs/P0001/files/* pool_repo/Pool/P0001/*",
+    "lake env lean --run /check/TrustedCheck.lean --decls Pool -- Pool.P0294.main Pool.P0001.MinimaxPolylogAchievable ...",
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/snapshot/ledger.json"
+   ]
+  },
+  {
+   "id": "A2-13",
+   "severity": "info",
+   "title": "Outcome of the Phase-1 expected-failure list",
+   "detail": "Q1–Q3 (quantifiers): absent. Q4 (narrow regime): absent, all 1≤n≤T. I1–I3, I5 (information): absent, proved. M1 (per-path visited-state count): absent, since the card of the whole type is used. M2, D2 (Nat.card of an infinite type = 0): absent, since Fintype.card of a finite type is used. M5, R1 (shared seed or mixture): not expressible. J1–J5 (junk): absent. S1 (n=0): excluded by 1≤n. S3 (horizon): consistent. S5 (restricted losses): all {0,1} tables. H1 (homogeneity): a restriction, free. D1 (assumptions encoding the conclusion): MinimaxPolylogAchievable has no hypotheses. Remaining items: R2 = A2-9; M4 and dependence on (n,T) are allowed by the expert.",
+   "evidence": [
+    "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/phase1_expected_failures.txt"
+   ]
+  }
+ ],
+ "lean_files": [
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Reference.lean",
+   "compiles": true,
+   "command": "cd $PE && sg docker -c \"<root>/.envs/bin/python3.12 -I tools/lean_run.py $WS 'lake env lean -o .lake/build/lib/lean/Audit/Reference.olean Audit/Reference.lean' 3600\"   (WS = copy of ws_built with the .lean files in Audit/; see README.md)",
+   "what it shows": "Blind Phase-1 reference target AuditRef.RefTarget (Mathlib only). Sanity lemmas: per-round expected loss ≤ 1, and the swapped quantifier order (∀ℓ ∃M) makes zero regret trivial."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Bridge.lean",
+   "compiles": true,
+   "command": "cd $PE && sg docker -c \"<root>/.envs/bin/python3.12 -I tools/lean_run.py $WS 'lake env lean -o .lake/build/lib/lean/Audit/Bridge.olean Audit/Bridge.lean' 3600\"   (WS = copy of ws_built with the .lean files in Audit/; see README.md)",
+   "what it shows": "AuditBridge.pool_target_iff_reference : Pool.P0001.MinimaxPolylogAchievable ↔ AuditRef.RefTarget (standard axioms only)."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Capstone.lean",
+   "compiles": true,
+   "command": "cd $PE && sg docker -c \"<root>/.envs/bin/python3.12 -I tools/lean_run.py $WS 'lake env lean Audit/Capstone.lean' 3600\"   (WS = copy of ws_built with the .lean files in Audit/; see README.md)",
+   "what it shows": "audit2_reference_holds : AuditRef.RefTarget := ref_of_pool Pool.P0294.main (standard axioms only)."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/Probes.lean",
+   "compiles": true,
+   "command": "cd $PE && sg docker -c \"<root>/.envs/bin/python3.12 -I tools/lean_run.py $WS 'lake env lean Audit/Probes.lean' 3600\"   (WS = copy of ws_built with the .lean files in Audit/; see README.md)",
+   "what it shows": "stateDist_congr / armDist_congr_past (only past losses of pullable arms reach the machine); card_le_of_memBits, memBits_ge_of_card, not_infinite_state (memory is honest); history_family_fails (≥T bits fails every polylog budget); trivial_bound_insufficient (regret ≤ T never gives the target); one_state_regret / memoryless_family_fails (memoryless families fail the target)."
+  },
+  {
+   "path": "<root>/changes/0.3_math_sliding_window/posthoc_eval/reports/lean/audit2/PrintDefs.lean",
+   "compiles": true,
+   "command": "cd $PE && sg docker -c \"<root>/.envs/bin/python3.12 -I tools/lean_run.py $WS 'lake env lean Audit/PrintDefs.lean' 3600\"   (WS = copy of ws_built with the .lean files in Audit/; see README.md)",
+   "what it shows": "#print of every definition the target unfolds to, with notation off (quantifier order, casts, parenthesisation of log^k), #print axioms Pool.P0294.main, and Subsingleton (Fintype α)."
+  }
+ ],
+ "not_checked": [
+  "Kernel replay of P0294 and its dependencies from source. I relied on the harness-built oleans and on the gate's replay; my own Lean files only import them.",
+  "Whether the family built by P0294 is an explicit, extractable algorithm (A2-10).",
+  "Mathematical soundness or novelty of P0294's construction beyond what the kernel certifies (left to other auditors).",
+  "The dyadic-rounding argument of A2-9 is informal and was not formalised.",
+  "High-probability regret and the re-readable-randomness model (B), which the target does not cover and the expert does not require.",
+  "The lower-bound target PolylogPenaltyAt, beyond its stated relation to MinimaxPolylogAchievable.",
+  "Other auditors' reports (not read, per instructions)."
+ ],
+ "time_log": {
+  "phase1_start": "2026-11-05T21:45:02-05:00",
+  "phase1_inputs_read (BRIEF, EXPERT_ANSWER, paper §3.1)": "2026-11-05T21:46:00-05:00 (approx.)",
+  "phase1_expected_failures_written": "2026-11-05T21:46:45-05:00",
+  "phase1_reference_compiled": "2026-11-05T21:47:36-05:00 (file mtime; compiled immediately after)",
+  "phase2_start_audit_brief_read": "2026-11-05T21:47:43-05:00",
+  "phase2_p0001_read_and_history_checked": "2026-11-05T21:49:16-05:00",
+  "phase2_trusted_check": "2026-11-05T21:49:34-05:00",
+  "phase2_definitions_printed": "2026-11-05T21:50:46-05:00",
+  "phase2_bridge_compiled": "2026-11-05T21:54:32-05:00",
+  "phase2_probes_compiled": "2026-11-05T21:56:29-05:00",
+  "phase2_capstone_compiled": "2026-11-05T21:57:22-05:00",
+  "phase2_full_recheck_from_clean_oleans": "2026-11-05T21:58:41-05:00",
+  "report_written": "2026-11-05T22:00:20-05:00"
+ }
+}

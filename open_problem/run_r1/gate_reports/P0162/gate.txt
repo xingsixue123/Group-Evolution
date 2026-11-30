@@ -1,0 +1,139 @@
+=== Gate report for P0162 (pool HEAD 8e48a0aa80; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: CreditSqrt.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (6; statements printed without notations; axioms walked):
+  [theorem] Pool.P0162.isum_add_const   axioms: propext, Quot.sound, Classical.choice
+      ∀ (v : Nat → Real) (κ : Real) (a b : Nat),
+        instLENat.le a b →
+          Eq (Pool.P0154.isum (fun u => instHAdd.hAdd (v u) κ) a b)
+            (instHAdd.hAdd (Pool.P0154.isum v a b) (instHMul.hMul κ (instHSub.hSub b.cast a.cast)))
+  [theorem] Pool.P0162.jump_cost_threads   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (s e : ι → Nat) {κ : Type u_2} (Θ : Finset κ) (Wj : κ → Finset ι) (f v : Nat → Real) (ρ₀ S c : Real)
+        (xj : κ → Real) (T : Nat),
+        instLENat.le 1 T →
+          (∀ (u : Nat), Real.instLE.le 0 (v u)) →
+            Real.instLE.le 0 ρ₀ →
+              Real.instLE.le 0 c →
+                Real.instLE.le 0 S →
+                  (∀ (a b : Nat),
+                      instLENat.le a b →
+                        instLENat.le b T →
+                          Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b))
+                            (instHAdd.hAdd (instHAdd.hAdd ρ₀ (Pool.P0154.isum v a b))
+                              (instHMul.hMul c (instHSub.hSub b.cast a.cast).sqrt))) →
+                    (∀ (j : κ),
+                        SetLike.instMembership.mem Θ j →
+                          ∀ (i : ι), SetLike.instMembership.mem (Wj j) i → instLENat.le (e i) T) →
+                      (∀ (j : κ),
+                          SetLike.instMembership.mem Θ j →
+                            ∀ (u : Nat), Real.instLE.le (Pool.P0154.mult (Wj j) s e u).cast S) →
+                        (∀ (j : κ), SetLike.instMembership.mem Θ j → Real.instLE.le 0 (xj j)) →
+                          ∀ (Δ lead r : ι → Real),
+                            (∀ (j : κ),
+                                SetLike.instMembership.mem Θ j →
+                                  ∀ (i : ι),
+                                    SetLike.instMembership.mem (Wj j) i →
+                                      And (Real.instLE.le 0 (Δ i)) (Real.instLE.le (Δ i) (xj j))) →
+                              (∀ (j : κ),
+                                  SetLike.instMembership.mem Θ j →
+                                    ∀ (i : ι),
+                                      SetLike.instMembership.mem (Wj j) i →
+                                        Real.instLE.le (lead i) (instHAdd.hAdd (Pool.P0154.isum f (s i) (e i)) (r i))) →
+                                Real.instLE.le
+                                  (Θ.sum fun j => (Wj j).sum fun i => instHMul.hMul (Δ i) (Real.instMax.max 0 (lead i)))
+                                  (instHAdd.hAdd
+                                    (instHMul.hMul (instHMul.hMul S (Θ.sum fun j => xj j)) (Pool.P0154.isum f 0 T))
+                                    (Θ.sum fun j =>
+                                      instHMul.hMul (xj j)
+                                        (instHAdd.hAdd
+                                          (instHAdd.hAdd
+                               
+  [theorem] Pool.P0162.sqrt_le_amgm   axioms: propext, Quot.sound, Classical.choice
+      ∀ (c lam : Real),
+        Real.instLE.le 0 c →
+          Real.instLT.lt 0 lam →
+            ∀ (ℓ : Real),
+              Real.instLE.le 0 ℓ →
+                Real.instLE.le (instHMul.hMul c ℓ.sqrt)
+                  (instHAdd.hAdd (instHMul.hMul c lam) (instHMul.hMul (instHDiv.hDiv c (instHMul.hMul 4 lam)) ℓ))
+  [theorem] Pool.P0162.windows_sqrt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (W : Finset ι) (s e : ι → Nat) (f v : Nat → Real) (ρ₀ S c : Real) (T : Nat),
+        instLENat.le 1 T →
+          (∀ (u : Nat), Real.instLE.le 0 (v u)) →
+            Real.instLE.le 0 ρ₀ →
+              Real.instLE.le 0 c →
+                Real.instLE.le 0 S →
+                  (∀ (a b : Nat),
+                      instLENat.le a b →
+                        instLENat.le b T →
+                          Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b))
+                            (instHAdd.hAdd (instHAdd.hAdd ρ₀ (Pool.P0154.isum v a b))
+                              (instHMul.hMul c (instHSub.hSub b.cast a.cast).sqrt))) →
+                    (∀ (i : ι), SetLike.instMembership.mem W i → instLENat.le (e i) T) →
+                      (∀ (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) →
+                        Real.instLE.le (W.sum fun i => Pool.P0154.isum f (s i) (e i))
+                          (instHAdd.hAdd
+                            (instHAdd.hAdd
+                              (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))
+                                (instHMul.hMul (instHMul.hMul S ρ₀) (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))
+                              (instHMul.hMul S (Pool.P0154.isum v 0 T)))
+                            (instHMul.hMul (instHMul.hMul S c)
+                              (instHMul.hMul T.cast.sqrt (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1).sqrt)))
+  [theorem] Pool.P0162.jump_cost_sqrt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (W : Finset ι) (s e : ι → Nat) (f v : Nat → Real) (ρ₀ S c xbar : Real) (T : Nat),
+        instLENat.le 1 T →
+          (∀ (u : Nat), Real.instLE.le 0 (v u)) →
+            Real.instLE.le 0 ρ₀ →
+              Real.instLE.le 0 c →
+                Real.instLE.le 0 S →
+                  (∀ (a b : Nat),
+                      instLENat.le a b →
+                        instLENat.le b T →
+                          Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b))
+                            (instHAdd.hAdd (instHAdd.hAdd ρ₀ (Pool.P0154.isum v a b))
+                              (instHMul.hMul c (instHSub.hSub b.cast a.cast).sqrt))) →
+                    (∀ (i : ι), SetLike.instMembership.mem W i → instLENat.le (e i) T) →
+                      (∀ (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) →
+                        Real.instLE.le 0 xbar →
+                          ∀ (Δ lead r : ι → Real),
+                            (∀ (i : ι),
+                                SetLike.instMembership.mem W i → And (Real.instLE.le 0 (Δ i)) (Real.instLE.le (Δ i) xbar)) →
+                              (∀ (i : ι),
+                                  SetLike.instMembership.mem W i →
+                                    Real.instLE.le (lead i) (instHAdd.hAdd (Pool.P0154.isum f (s i) (e i)) (r i))) →
+                                Real.instLE.le (W.sum fun i => instHMul.hMul (Δ i) (Real.instMax.max 0 (lead i)))
+                                  (instHMul.hMul xbar
+                                    (instHAdd.hAdd
+                                      (instHAdd.hAdd
+                                        (instHAdd.hAdd
+                                          (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))
+                                            (instHMul.hMul (instHMul.hMul S ρ₀)
+                                              (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))
+                                          (instHMul.hMul S (Pool.P0154.isum v 0 T)))
+                                        (instHMul.hMul (instHMul.hMul S c)
+                                          (instHMul.hMul T.cast.sqrt (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1).sqrt)))
+                                      (W.sum fun i => Real.instMax.max 0 (r i))))
+  [theorem] Pool.P0162.windows_sqrt_lam   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} (W : Finset ι) (s e : ι → Nat) (f v : Nat → Real) (ρ₀ S c lam : Real) (T : Nat),
+        (∀ (u : Nat), Real.instLE.le 0 (v u)) →
+          Real.instLE.le 0 ρ₀ →
+            Real.instLE.le 0 c →
+              Real.instLT.lt 0 lam →
+                (∀ (a b : Nat),
+                    instLENat.le a b →
+                      instLENat.le b T →
+                        Real.instLE.le (Real.instNeg.neg (Pool.P0154.isum f a b))
+                          (instHAdd.hAdd (instHAdd.hAdd ρ₀ (Pool.P0154.isum v a b))
+                            (instHMul.hMul c (instHSub.hSub b.cast a.cast).sqrt))) →
+                  (∀ (i : ι), SetLike.instMembership.mem W i → instLENat.le (e i) T) →
+                    (∀ (u : Nat), Real.instLE.le (Pool.P0154.mult W s e u).cast S) →
+                      Real.instLE.le (W.sum fun i => Pool.P0154.isum f (s i) (e i))
+                        (instHAdd.hAdd
+                          (instHAdd.hAdd (instHMul.hMul S (Pool.P0154.isum f 0 T))
+                            (instHMul.hMul (instHMul.hMul S (instHAdd.hAdd ρ₀ (instHMul.hMul c lam)))
+                              (instHAdd.hAdd (instHMul.hMul 2 W.card.cast) 1)))
+                          (instHMul.hMul S
+                            (instHAdd.hAdd (Pool.P0154.isum v 0 T)
+                              (instHMul.hMul (instHDiv.hDiv c (instHMul.hMul 4 lam)) T.cast))))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

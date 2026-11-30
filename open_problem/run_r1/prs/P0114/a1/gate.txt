@@ -1,0 +1,171 @@
+=== Gate report for P0114 (pool HEAD 64724ab034; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Basic.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (35; statements printed without notations; axioms walked):
+  [theorem] Pool.P0114.cumLoss_succ'   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (ℓ : Pool.P0001.LossSeq n) (i : Fin n) (t : Nat),
+        Eq (Pool.P0001.cumLoss ℓ (instHAdd.hAdd t 1) i) (instHAdd.hAdd (Pool.P0001.cumLoss ℓ t i) (ℓ t i).toNat.cast)
+  [def] Pool.P0114.withLoss   axioms: Quot.sound, propext, Classical.choice
+      {n : Nat} → Pool.P0001.Machine n → Nat → Pool.P0001.Machine n
+  [theorem] Pool.P0114.SubC_next   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0001.Machine n) (γ : Real) (h0 : Real.instLE.le 0 γ) (h1 : Real.instLE.le γ 1) (G : Type)
+        [inst : Fintype G] [DecidableEq G] (g0 : G) (h : Nat → G → Bool → G) (t : Nat) (p : Prod A.State G) (a : Fin n)
+        (b : Bool),
+        Eq ((Pool.P0114.SubC A γ h0 h1 G g0 h).next t p a b)
+          ((Pool.P0055.coin γ h0 h1).bind fun c =>
+            PMF.map (fun s' => { fst := s', snd := h t p.snd c })
+              (ite (Eq c Bool.true) (A.next 0 p.fst a b) (PMF.pure p.fst)))
+  [theorem] Pool.P0114.stateDist_map_lump   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (N M : Pool.P0001.Machine n) (π : N.State → M.State),
+        Eq (PMF.map π N.init) M.init →
+          (∀ (t : Nat) (x : N.State), Eq (N.act t x) (M.act t (π x))) →
+            (∀ (t : Nat) (x : N.State) (a : Fin n) (b : Bool), Eq (PMF.map π (N.next t x a b)) (M.next t (π x) a b)) →
+              ∀ (ℓ : Pool.P0001.LossSeq n) (t : Nat), Eq (PMF.map π (N.stateDist ℓ t)) (M.stateDist ℓ t)
+  [theorem] Pool.P0114.probGe_eq_probP   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (f : M.State → Real) (c : Real),
+        Eq (Pool.P0023.probGe M ℓ t f c) (Pool.P0114.probP M ℓ t fun s => Real.instLE.le c (f s))
+  [theorem] Pool.P0114.probP_nonneg   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (P : M.State → Prop),
+        Real.instLE.le 0 (Pool.P0114.probP M ℓ t P)
+  [def] Pool.P0114.gpath   axioms: none
+      {G : Type} → G → (Nat → G → Bool → G) → (Nat → Bool) → Nat → G
+  [theorem] Pool.P0114.SubC_kernel_toReal   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0001.Machine n) (γ : Real) (h0 : Real.instLE.le 0 γ) (h1 : Real.instLE.le γ 1) (G : Type)
+        [inst : Fintype G] [inst_1 : DecidableEq G] (g0 : G) (h : Nat → G → Bool → G) (ℓ : Pool.P0001.LossSeq n) (t : Nat)
+        (p : Prod A.State G) (s' : A.State) (g' : G),
+        Eq
+          (PMF.instFunLike.coe
+              (((Pool.P0114.SubC A γ h0 h1 G g0 h).act t p).bind fun a =>
+                (Pool.P0114.SubC A γ h0 h1 G g0 h).next t p a (ℓ t a))
+              { fst := s', snd := g' }).toReal
+          (instHAdd.hAdd
+            (instHMul.hMul (instHMul.hMul γ (PMF.instFunLike.coe (Pool.P0055.step0 A (ℓ t) p.fst) s').toReal)
+              (ite (Eq g' (h t p.snd Bool.true)) 1 0))
+            (instHMul.hMul (instHMul.hMul (instHSub.hSub 1 γ) (PMF.instFunLike.coe (PMF.pure p.fst) s').toReal)
+              (ite (Eq g' (h t p.snd Bool.false)) 1 0)))
+  [def] Pool.P0114.bump   axioms: Quot.sound, propext
+      (R : Nat) → Fin (instHAdd.hAdd R 1) → Bool → Fin (instHAdd.hAdd R 1)
+  [theorem] Pool.P0114.SubC_state   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0001.Machine n) (γ : Real) (h0 : Real.instLE.le 0 γ) (h1 : Real.instLE.le γ 1) (G : Type)
+        [inst : Fintype G] [DecidableEq G] (g0 : G) (h : Nat → G → Bool → G),
+        Eq (Pool.P0114.SubC A γ h0 h1 G g0 h).State (Prod A.State G)
+  [theorem] Pool.P0114.stateDist_SubC_toReal   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0001.Machine n) (γ : Real) (h0 : Real.instLE.le 0 γ) (h1 : Real.instLE.le γ 1) (G : Type)
+        [inst : Fintype G] [inst_1 : DecidableEq G] (g0 : G) (h : Nat → G → Bool → G) (ℓ : Pool.P0001.LossSeq n) (t : Nat)
+        (s : A.State) (g : G),
+        Eq (PMF.instFunLike.coe ((Pool.P0114.SubC A γ h0 h1 G g0 h).stateDist ℓ t) { fst := s, snd := g }).toReal
+          (Finset.univ.sum fun F =>
+            instHMul.hMul
+              (instHMul.hMul (Pool.P0055.wt γ F) (PMF.instFunLike.coe (Pool.P0055.runF A ℓ (Pool.P0055.ext F) t) s).toReal)
+              (ite (Eq g (Pool.P0114.gpath g0 h (Pool.P0055.ext F) t)) 1 0))
+  [theorem] Pool.P0114.gpath_congr   axioms: Quot.sound, propext
+      ∀ {G : Type} (g0 : G) (h : Nat → G → Bool → G) {f f' : Nat → Bool} (t : Nat),
+        (∀ (k : Nat), instLTNat.lt k t → Eq (f k) (f' k)) → Eq (Pool.P0114.gpath g0 h f t) (Pool.P0114.gpath g0 h f' t)
+  [theorem] Pool.P0114.SubC_init   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0001.Machine n) (γ : Real) (h0 : Real.instLE.le 0 γ) (h1 : Real.instLE.le γ 1) (G : Type)
+        [inst : Fintype G] [DecidableEq G] (g0 : G) (h : Nat → G → Bool → G),
+        Eq (Pool.P0114.SubC A γ h0 h1 G g0 h).init (PMF.map (fun s => { fst := s, snd := g0 }) A.init)
+  [theorem] Pool.P0114.withLoss_eq_augment   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (R : Nat),
+        Eq (Pool.P0114.withLoss M R)
+          (Pool.P0023.augment M (Fin (instHAdd.hAdd R 1)) 0 (Pool.P0023.counterNext M R fun x x_1 x_2 b x_3 => b))
+  [def] Pool.P0114.SubC   axioms: Quot.sound, propext, Classical.choice
+      {n : Nat} →
+        Pool.P0001.Machine n →
+          (γ : Real) →
+            Real.instLE.le 0 γ →
+              Real.instLE.le γ 1 → (G : Type) → [Fintype G] → G → (Nat → G → Bool → G) → Pool.P0001.Machine n
+  [theorem] Pool.P0114.withLoss_isHomogeneous   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (R : Nat), M.IsHomogeneous → (Pool.P0114.withLoss M R).IsHomogeneous
+  [theorem] Pool.P0114.probP_def   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (P : M.State → Prop)
+        [inst : DecidablePred P],
+        Eq (Pool.P0114.probP M ℓ t P)
+          (Finset.univ.sum fun s => instHMul.hMul (PMF.instFunLike.coe (M.stateDist ℓ t) s).toReal (ite (P s) 1 0))
+  [theorem] Pool.P0114.SubC_collapse   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0001.Machine n) (γ : Real) (G : Type) [inst : Fintype G] [inst_1 : DecidableEq G] (g0 : G)
+        (h : Nat → G → Bool → G) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (F : Fin t → Bool) (s' : A.State) (g' : G),
+        Eq
+          (Finset.univ.sum fun s =>
+            Finset.univ.sum fun g =>
+              instHMul.hMul
+                (instHMul.hMul
+                  (instHMul.hMul (Pool.P0055.wt γ F)
+                    (PMF.instFunLike.coe (Pool.P0055.runF A ℓ (Pool.P0055.ext F) t) s).toReal)
+                  (ite (Eq g (Pool.P0114.gpath g0 h (Pool.P0055.ext F) t)) 1 0))
+                (instHAdd.hAdd
+                  (instHMul.hMul (instHMul.hMul γ (PMF.instFunLike.coe (Pool.P0055.step0 A (ℓ t) s) s').toReal)
+                    (ite (Eq g' (h t g Bool.true)) 1 0))
+                  (instHMul.hMul (instHMul.hMul (instHSub.hSub 1 γ) (PMF.instFunLike.coe (PMF.pure s) s').toReal)
+                    (ite (Eq g' (h t g Bool.false)) 1 0))))
+          (instHAdd.hAdd
+            (instHMul.hMul
+              (instHMul.hMul (Pool.P0055.wt γ (Fin.snoc F Bool.true))
+                (PMF.instFunLike.coe (Pool.P0055.runF A ℓ (Pool.P0055.ext (Fin.snoc F Bool.true)) (instHAdd.hAdd t 1))
+                    s').toReal)
+              (ite (Eq g' (Pool.P0114.gpath g0 h (Pool.P0055.ext (Fin.snoc F Bool.true)) (instHAdd.hAdd t 1))) 1 0))
+            (instHMul.hMul
+              (instHMul.hMul (Pool.P0055.wt γ (Fin.snoc F Bool.false))
+                (PMF.instFunLike.coe (Pool.P0055.runF A ℓ (Pool.P0055.ext (Fin.snoc F Bool.false)) (instHAdd.hAdd t 1))
+                    s').toReal)
+              (ite (Eq g' (Pool.P0114.gpath g0 h (Pool.P0055.ext (Fin.snoc F Bool.false)) (instHAdd.hAdd t 1))) 1 0)))
+  [def] Pool.P0114.probP   axioms: Quot.sound, propext, Classical.choice
+      {n : Nat} → (M : Pool.P0001.Machine n) → Pool.P0001.LossSeq n → Nat → (M.State → Prop) → Real
+  [def] Pool.P0114.WhpRegret   axioms: Quot.sound, propext, Classical.choice
+      {n : Nat} → Pool.P0001.Machine n → Nat → Nat → Fin n → Real → Real → Prop
+  [theorem] Pool.P0114.probP_lump   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (N M : Pool.P0001.Machine n) (π : N.State → M.State) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq (PMF.map π (N.stateDist ℓ t)) (M.stateDist ℓ t) →
+          ∀ (P : M.State → Prop), Eq (Pool.P0114.probP M ℓ t P) (Pool.P0114.probP N ℓ t fun x => P (π x))
+  [theorem] Pool.P0114.probP_mono   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (P Q : M.State → Prop),
+        (∀ (s : M.State), Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 → P s → Q s) →
+          Real.instLE.le (Pool.P0114.probP M ℓ t P) (Pool.P0114.probP M ℓ t Q)
+  [theorem] Pool.P0114.SubC_act   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (A : Pool.P0001.Machine n) (γ : Real) (h0 : Real.instLE.le 0 γ) (h1 : Real.instLE.le γ 1) (G : Type)
+        [inst : Fintype G] [DecidableEq G] (g0 : G) (h : Nat → G → Bool → G) (t : Nat) (p : Prod A.State G),
+        Eq ((Pool.P0114.SubC A γ h0 h1 G g0 h).act t p) (A.act 0 p.fst)
+  [theorem] Pool.P0114.map_pair_toReal   axioms: Quot.sound, propext, Classical.choice
+      ∀ (G : Type) [Fintype G] [inst : DecidableEq G] {α : Type} [Fintype α] (μ : PMF α) (g g' : G) (s' : α),
+        Eq (PMF.instFunLike.coe (PMF.map (fun s => { fst := s, snd := g }) μ) { fst := s', snd := g' }).toReal
+          (instHMul.hMul (PMF.instFunLike.coe μ s').toReal (ite (Eq g' g) 1 0))
+  [theorem] Pool.P0114.probGe_lump   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (N M : Pool.P0001.Machine n) (π : N.State → M.State) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        Eq (PMF.map π (N.stateDist ℓ t)) (M.stateDist ℓ t) →
+          ∀ (f : M.State → Real) (c : Real), Eq (Pool.P0023.probGe M ℓ t f c) (Pool.P0023.probGe N ℓ t (fun x => f (π x)) c)
+  [theorem] Pool.P0114.probP_le_add   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (P Q R : M.State → Prop),
+        (∀ (s : M.State), Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0 → P s → Or (Q s) (R s)) →
+          Real.instLE.le (Pool.P0114.probP M ℓ t P) (instHAdd.hAdd (Pool.P0114.probP M ℓ t Q) (Pool.P0114.probP M ℓ t R))
+  [def] Pool.P0114.constArm   axioms: Quot.sound, propext, Classical.choice
+      (n : Nat) → Fin n → Pool.P0001.Machine n
+  [theorem] Pool.P0114.withLoss_stateDist_one   axioms: Quot.sound, propext, Classical.choice
+      Eq ((Pool.P0114.withLoss (Pool.P0114.constArm 2 1) 1).stateDist Pool.P0114.ell1 1)
+        (PMF.pure { fst := Unit.unit, snd := 1 })
+  [theorem] Pool.P0114.whp_constArm   axioms: Quot.sound, propext, Classical.choice
+      ∀ (n : Nat) (a : Fin n) (R H : Nat), Pool.P0114.WhpRegret (Pool.P0114.constArm n a) R H a (1 / 2) 0
+  [theorem] Pool.P0114.withLoss_counts   axioms: Quot.sound, propext, Classical.choice
+      Eq
+        (PMF.instFunLike.coe ((Pool.P0114.withLoss (Pool.P0114.constArm 2 1) 1).stateDist Pool.P0114.ell1 1)
+          { fst := Unit.unit, snd := 1 })
+        1
+  [theorem] Pool.P0114.constArm_isHomogeneous   axioms: Quot.sound, propext, Classical.choice
+      ∀ (n : Nat) (a : Fin n), (Pool.P0114.constArm n a).IsHomogeneous
+  [def] Pool.P0114.ell1   axioms: propext
+      Pool.P0001.LossSeq 2
+  [theorem] Pool.P0114.constArm_counter_le   axioms: Quot.sound, propext, Classical.choice
+      ∀ {n : Nat} (a : Fin n) (R : Nat) (ℓ : Pool.P0001.LossSeq n) (t : Nat)
+        (p : (Pool.P0114.withLoss (Pool.P0114.constArm n a) R).State),
+        Ne (PMF.instFunLike.coe ((Pool.P0114.withLoss (Pool.P0114.constArm n a) R).stateDist ℓ t) p) 0 →
+          Real.instLE.le p.snd.val.cast (Pool.P0001.cumLoss ℓ t a)
+  [theorem] Pool.P0114.not_whp_constArm   axioms: Quot.sound, propext, Classical.choice
+      Not (Pool.P0114.WhpRegret (Pool.P0114.constArm 2 1) 1 1 0 (1 / 2) (1 / 2))
+  [theorem] Pool.P0114.SubC_coin_ghost   axioms: Quot.sound, propext, Classical.choice
+      ∀ {γ : Real} (h0 : Real.instLE.le 0 γ) (h1 : Real.instLE.le γ 1) (ℓ : Pool.P0001.LossSeq 1),
+        Eq
+          (PMF.instFunLike.coe
+              ((Pool.P0114.SubC (Pool.P0114.constArm 1 0) γ h0 h1 Bool Bool.false fun x x_1 c => c).stateDist ℓ 1)
+              { fst := Unit.unit, snd := Bool.true }).toReal
+          γ
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

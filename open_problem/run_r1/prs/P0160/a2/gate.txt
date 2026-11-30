@@ -1,0 +1,146 @@
+=== Gate report for P0160 (pool HEAD 8e48a0aa80; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, RetCert.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (16; statements printed without notations; axioms walked):
+  [theorem] Pool.P0160.chain_piece_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {κ : Type u_1} [LinearOrder κ] (E : κ → Nat) (t a₀ : Nat) (d : Nat → κ → Real) (A V : Nat → Real) (β : Real)
+        (Pres : κ → Prop),
+        (∀ (f : κ),
+            Pres f →
+              ∀ (s s' : Nat),
+                instLENat.le a₀ s →
+                  instLENat.le (E f) s →
+                    instLENat.le s s' →
+                      instLENat.le s' t →
+                        Real.instLE.le ((Finset.Ico s s').sum fun u => A u)
+                          (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => d u f) β)
+                            ((Finset.Ico s s').sum fun u => V u))) →
+          ∀ (ch : List κ) (a : Nat),
+            instLENat.le a₀ a →
+              Pool.P0030.ChainOK E t ch a →
+                (∀ (f : κ), List.instMembership.mem ch f → Pres f) →
+                  Real.instLE.le ((Finset.Ico a t).sum fun u => A u)
+                    (instHAdd.hAdd
+                      (instHAdd.hAdd (Pool.P0030.pieceSum E (Pool.P0061.cumL d) t ch a) (instHMul.hMul ch.length.cast β))
+                      ((Finset.Ico a t).sum fun u => V u))
+  [theorem] Pool.P0160.piece_of_retire   axioms: propext, Quot.sound, Classical.choice
+      ∀ {κ : Type u_1} [LinearOrder κ] {f : κ} (r s s' : Nat),
+        instLENat.le s s' →
+          ∀ (ℓ c d : Nat → κ → Real) (A V cB drawn : Nat → Real) {α Γ W : Real},
+            Real.instLE.le 0 α →
+              Real.instLE.le 0 Γ →
+                Real.instLE.le 0 W →
+                  Real.instLE.le ((Finset.Ico s (instMinNat.min s' (Nat.instMax.max s r))).sum fun u => A u)
+                      (instHAdd.hAdd
+                        (instHAdd.hAdd ((Finset.Ico s (instMinNat.min s' (Nat.instMax.max s r))).sum fun u => c u f) α)
+                        ((Finset.Ico s (instMinNat.min s' (Nat.instMax.max s r))).sum fun u => V u)) →
+                    Real.instLE.le ((Finset.Ico s (instMinNat.min s' (Nat.instMax.max s r))).sum fun u => c u f)
+                        (instHAdd.hAdd ((Finset.Ico s (instMinNat.min s' (Nat.instMax.max s r))).sum fun u => ℓ u f) Γ) →
+                      Real.instLE.le ((Finset.Ico s (instMinNat.min s' (Nat.instMax.max s r))).sum fun u => ℓ u f)
+                          (instHAdd.hAdd ((Finset.Ico s (instMinNat.min s' (Nat.instMax.max s r))).sum fun u => d u f) W) →
+                        Real.instLE.le ((Finset.Ico (instMinNat.min s' (Nat.instMax.max s r)) s').sum fun u => A u)
+                            (instHAdd.hAdd
+                              (instHAdd.hAdd ((Finset.Ico (instMinNat.min s' (Nat.instMax.max s r)) s').sum fun u => cB u) α)
+                              ((Finset.Ico (instMinNat.min s' (Nat.instMax.max s r)) s').sum fun u => V u)) →
+                          Real.instLE.le ((Finset.Ico (instMinNat.min s' (Nat.instMax.max s r)) s').sum fun u => cB u)
+                              (instHAdd.hAdd ((Finset.Ico (instMinNat.min s' (Nat.instMax.max s r)) s').sum fun u => drawn u)
+                                Γ) →
+                            (∀ (u : Nat), Real.instLE.le (drawn u) 1) →
+                              (∀ (u : Nat), instLENat.le r u → instLTNat.lt u s' → Eq (d u f) 1) →
+                                Real.instLE.le ((Finset.Ico s s').sum fun u => A u)
+                                  (instHAdd.hAdd
+                                    (instHAdd.hAdd ((Finset.Ico s s').sum fun u => d u f)
+                                      (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 α) (instHMul.hMul 2 Γ)) W))
+                                    ((Finset.Ico s s').sum fun u => V u))
+  [theorem] Pool.P0160.cover_cert_ret   axioms: propext, Quot.sound, Classical.choice
+      ∀ {κ : Type u_1} [LinearOrder κ] (E : κ → Nat) (t : Nat) (ℓ d : Nat → κ → Real) (A Atrue V : Nat → Real) {F : Finset κ}
+        {j : κ} {m : Nat} {β W Ψ θ : Real},
+        Real.instLE.le 0 β →
+          ∀ (Pres : κ → Prop),
+            (∀ (f : κ),
+                Pres f →
+                  ∀ (s s' : Nat),
+                    instLENat.le (E j) s →
+                      instLENat.le (E f) s →
+                        instLENat.le s s' →
+                          instLENat.le s' t →
+                            Real.instLE.le ((Finset.Ico s s').sum fun u => A u)
+                              (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico s s').sum fun u => d u f) β)
+                                ((Finset.Ico s s').sum fun u => V u))) →
+              (∀ (f : κ), SetLike.instMembership.mem F f → Pres f) →
+                Pool.P0030.Covered E (Pool.P0061.cumL d) t θ F j m →
+                  Real.instLE.le ((Finset.Ico (E j) t).sum fun u => d u j)
+                      (instHAdd.hAdd ((Finset.Ico (E j) t).sum fun u => ℓ u j) W) →
+                    Real.instLE.le ((Finset.Ico (E j) t).sum fun u => Atrue u)
+                        (instHAdd.hAdd ((Finset.Ico (E j) t).sum fun u => A u) Ψ) →
+                      Real.instLE.le ((Finset.Ico (E j) t).sum fun u => instHSub.hSub (Atrue u) (ℓ u j))
+                        (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd θ (instHMul.hMul m.cast β)) W) Ψ)
+                          ((Finset.Ico (E j) t).sum fun u => V u))
+  [theorem] Pool.P0160.Tests.cov_R   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0030.Covered Pool.P0160.Tests.E0 (Pool.P0061.cumL Pool.P0160.Tests.dR) 4 0 (Finset.instSingleton.singleton 1) 0 1
+  [theorem] Pool.P0160.Tests.cover_cert_ret_retiring   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le
+        ((Finset.Ico (Pool.P0160.Tests.E0 0) 4).sum fun u => instHSub.hSub (Pool.P0160.Tests.AR u) (Pool.P0160.Tests.dR u 0))
+        (instHAdd.hAdd
+          (instHAdd.hAdd
+            (instHAdd.hAdd
+              (instHAdd.hAdd 0
+                (instHMul.hMul (Nat.cast 1) (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 0) (instHMul.hMul 2 0)) 0)))
+              0)
+            0)
+          ((Finset.Ico (Pool.P0160.Tests.E0 0) 4).sum fun u => (fun x => 0) u))
+  [def] Pool.P0160.Tests.dR   axioms: propext, Quot.sound, Classical.choice
+      Nat → Fin 2 → Real
+  [def] Pool.P0160.Tests.ℓg   axioms: propext, Quot.sound, Classical.choice
+      Nat → Fin 2 → Real
+  [theorem] Pool.P0160.Tests.fake_needed   axioms: propext, Quot.sound, Classical.choice
+      And
+        (Real.instLE.le ((Finset.Ico 0 2).sum fun u => (fun x => 1) u)
+          (instHAdd.hAdd (instHAdd.hAdd ((Finset.Ico 0 2).sum fun u => (fun x => 1) u) 0)
+            ((Finset.Ico 0 2).sum fun u => (fun x => 0) u)))
+        (And
+          (Real.instLE.le ((Finset.Ico 0 2).sum fun u => (fun x => 1) u)
+            (instHAdd.hAdd ((Finset.Ico 0 2).sum fun u => (fun x => 1) u) 0))
+          (And (∀ (u : Nat), Real.instLE.le ((fun x => 1) u) 1)
+            (And (Not (∀ (u : Nat), instLENat.le 0 u → instLTNat.lt u 2 → Eq ((fun x x_1 => 0) u 0) 1))
+              (Not
+                (Real.instLE.le ((Finset.Ico 0 2).sum fun u => (fun x => 1) u)
+                  (instHAdd.hAdd
+                    (instHAdd.hAdd ((Finset.Ico 0 2).sum fun u => (fun x x_1 => 0) u 0)
+                      (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 0) (instHMul.hMul 2 0)) 0))
+                    ((Finset.Ico 0 2).sum fun u => (fun x => 0) u)))))))
+  [def] Pool.P0160.Tests.AR   axioms: propext, Quot.sound, Classical.choice
+      Nat → Real
+  [theorem] Pool.P0160.Tests.cover_cert_ret_instance   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le
+        ((Finset.Ico (Pool.P0160.Tests.E0 0) 2).sum fun u => instHSub.hSub ((fun x => 0) u) (Pool.P0160.Tests.ℓg u 0))
+        (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 0 (instHMul.hMul (Nat.cast 1) 0)) 0) 0)
+          ((Finset.Ico (Pool.P0160.Tests.E0 0) 2).sum fun u => (fun x => 0) u))
+  [theorem] Pool.P0160.Tests.retired_piece   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le ((Finset.Ico 0 2).sum fun u => (fun x => 1) u)
+        (instHAdd.hAdd
+          (instHAdd.hAdd ((Finset.Ico 0 2).sum fun u => (fun x x_1 => 1) u 0)
+            (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 0) (instHMul.hMul 2 0)) 0))
+          ((Finset.Ico 0 2).sum fun u => (fun x => 0) u))
+  [def] Pool.P0160.Tests.E0   axioms: none
+      Fin 2 → Nat
+  [theorem] Pool.P0160.Tests.AR_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ (u : Nat), Eq (Pool.P0160.Tests.AR u) (Pool.P0160.Tests.dR u 1)
+  [theorem] Pool.P0160.Tests.cov_g   axioms: propext, Quot.sound, Classical.choice
+      Pool.P0030.Covered Pool.P0160.Tests.E0 (Pool.P0061.cumL Pool.P0160.Tests.ℓg) 2 0 (Finset.instSingleton.singleton 1) 0 1
+  [theorem] Pool.P0160.Tests.piece_R   axioms: propext, Quot.sound, Classical.choice
+      ∀ (s s' : Nat),
+        instLENat.le s s' →
+          Real.instLE.le ((Finset.Ico s s').sum fun u => Pool.P0160.Tests.AR u)
+            (instHAdd.hAdd
+              (instHAdd.hAdd ((Finset.Ico s s').sum fun u => Pool.P0160.Tests.dR u 1)
+                (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 0) (instHMul.hMul 2 0)) 0))
+              ((Finset.Ico s s').sum fun u => (fun x => 0) u))
+  [theorem] Pool.P0160.Tests.piece_R_mixed   axioms: propext, Quot.sound, Classical.choice
+      Real.instLE.le ((Finset.Ico 1 3).sum fun u => Pool.P0160.Tests.AR u)
+        (instHAdd.hAdd
+          (instHAdd.hAdd ((Finset.Ico 1 3).sum fun u => Pool.P0160.Tests.dR u 1)
+            (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 0) (instHMul.hMul 2 0)) 0))
+          ((Finset.Ico 1 3).sum fun u => (fun x => 0) u))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""pr: pull requests to the shared pool (see /materials/GROUP_PROTOCOL.md).
+
+  pr new <slug>          allocate a PR id; creates /workspace/Pool/<id>/ with a PR.md template
+  pr submit <id>         submit (or resubmit after a gate failure); returns at once, results arrive as messages
+  pr status [<id>]       your PRs and their state (or one PR)
+  pr list                the pool (merged, by status) and the rejected archive
+  pr show <id>           the public review thread of a decided PR
+  pr withdraw <id>       withdraw your PR (also stops its challenge at once and frees its test threads)
+  pr adopt <id>          start a rescue PR from a rejected PR (copies its files into a new PR directory)
+  pr wait <request-id>   keep waiting for an earlier request
+"""
+import sys
+sys.path.insert(0, "/opt/tools")
+from _broker import request, show, wait  # noqa: E402
+
+def main(a):
+    if not a or a[0] in ("-h", "--help"):
+        print(__doc__); return 0
+    cmd, rest = a[0], a[1:]
+    if cmd == "wait" and len(rest) == 1:
+        return show(wait(rest[0], 3600))
+    if cmd == "new" and len(rest) == 1:
+        return show(request("pr_new", slug=rest[0]))
+    if cmd in ("submit", "withdraw", "adopt", "show") and len(rest) == 1:
+        return show(request(f"pr_{cmd}", pr=rest[0].upper()))
+    if cmd == "status" and len(rest) <= 1:
+        return show(request("pr_status", pr=(rest[0].upper() if rest else "")))
+    if cmd == "list" and not rest:
+        return show(request("pr_list"))
+    print(__doc__); return 1
+
+sys.exit(main(sys.argv[1:]))

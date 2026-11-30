@@ -1,0 +1,305 @@
+[1] kind theorem, module Pool.P0294.Statement, levelParams []
+[1] raw type: Pool.P0001.MinimaxPolylogAchievable
+[1] type == .const Pool.P0001.MinimaxPolylogAchievable [] : true
+[1] module of Pool.P0001.MinimaxPolylogAchievable: Pool.P0001.Targets
+theorem Pool.P0294.main : Pool.P0001.MinimaxPolylogAchievable :=
+@Pool.P0292.main
+  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+    (@OfNat.ofNat.{0} Real (nat_lit 100000000000000000)
+      (@instOfNatAtLeastTwo.{0} Real (nat_lit 100000000000000000) Real.instNatCast
+        (@Nat.instAtLeastTwoHAddOfNat
+          (@OfNat.ofNat.{0} Nat (nat_lit 99999999999999999) (instOfNatNat (nat_lit 99999999999999999)))
+          (@Nat.instNeZeroSucc
+            (@OfNat.ofNat.{0} Nat (nat_lit 99999999999999998) (instOfNatNat (nat_lit 99999999999999998)))))))
+    (@HPow.hPow.{0, 0, 0} Real Nat Real
+      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+      (@OfNat.ofNat.{0} Real (nat_lit 5)
+        (@instOfNatAtLeastTwo.{0} Real (nat_lit 5) Real.instNatCast
+          (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+            (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))))))
+      (@OfNat.ofNat.{0} Nat (nat_lit 30) (instOfNatNat (nat_lit 30)))))
+  (@OfNat.ofNat.{0} Nat (nat_lit 30) (instOfNatNat (nat_lit 30))) Pool.P0294.goodBound
+def Pool.P0001.MinimaxPolylogAchievable : Prop :=
+@Exists.{2} Pool.P0001.Family fun (F : Pool.P0001.Family) =>
+  And
+    (∀ (n T : Nat) (hn : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n),
+      @Pool.P0001.Machine.IsHomogeneous n (F n T hn))
+    (And (@Exists.{1} Real fun (C : Real) => @Exists.{1} Nat fun (k : Nat) => Pool.P0001.MemoryBound F C k)
+      (@Exists.{1} Real fun (C' : Real) =>
+        @Exists.{1} Nat fun (k' : Nat) =>
+          Pool.P0001.RegretBound F fun (n T : Nat) =>
+            @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C'
+                (Real.sqrt
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@Nat.cast.{0} Real Real.instNatCast n) (@Nat.cast.{0} Real Real.instNatCast T))))
+              (@HPow.hPow.{0, 0, 0} Real Nat Real
+                (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                (Real.log
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@Nat.cast.{0} Real Real.instNatCast n) (@Nat.cast.{0} Real Real.instNatCast T)))
+                k')))
+@[reducible] def Pool.P0001.Family : Type 1 :=
+(n T : Nat) →
+  @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n → Pool.P0001.Machine n
+def Pool.P0001.MemoryBound : (F : Pool.P0001.Family) → (C : Real) → (k : Nat) → Prop :=
+fun (F : Pool.P0001.Family) (C : Real) (k : Nat) =>
+  ∀ (n T : Nat) (hn : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n),
+    @LE.le.{0} Nat instLENat n T →
+      @LE.le.{0} Real Real.instLE (@Pool.P0001.Machine.memBits n (F n T hn))
+        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+          (@HPow.hPow.{0, 0, 0} Real Nat Real
+            (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+            (Real.log
+              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                (@Nat.cast.{0} Real Real.instNatCast n) (@Nat.cast.{0} Real Real.instNatCast T)))
+            k))
+def Pool.P0001.RegretBound : (F : Pool.P0001.Family) → (R : Nat → Nat → Real) → Prop :=
+fun (F : Pool.P0001.Family) (R : Nat → Nat → Real) =>
+  ∀ (n T : Nat) (hn : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n),
+    @LE.le.{0} Nat instLENat n T →
+      ∀ (ℓ : Pool.P0001.LossSeq n), @LE.le.{0} Real Real.instLE (@Pool.P0001.regret n (F n T hn) ℓ T) (R n T)
+def Pool.P0001.regret : {n : Nat} → (M : Pool.P0001.Machine n) → (ℓ : Pool.P0001.LossSeq n) → (T : Nat) → Real :=
+fun {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (T : Nat) =>
+  @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+    (@Finset.sum.{0, 0} Nat Real Real.instAddCommMonoid (Finset.range T) fun (t : Nat) =>
+      @Pool.P0001.Machine.expLoss n M ℓ t)
+    (@Pool.P0001.bestLoss n ℓ T)
+def Pool.P0001.bestLoss : {n : Nat} → (ℓ : Pool.P0001.LossSeq n) → (T : Nat) → Real :=
+fun {n : Nat} (ℓ : Pool.P0001.LossSeq n) (T : Nat) =>
+  @iInf.{0, 1} Real (Fin n) Real.instInfSet fun (i : Fin n) => @Pool.P0001.cumLoss n ℓ T i
+def Pool.P0001.cumLoss : {n : Nat} → (ℓ : Pool.P0001.LossSeq n) → (T : Nat) → (i : Fin n) → Real :=
+fun {n : Nat} (ℓ : Pool.P0001.LossSeq n) (T : Nat) (i : Fin n) =>
+  @Finset.sum.{0, 0} Nat Real Real.instAddCommMonoid (Finset.range T) fun (t : Nat) =>
+    @Nat.cast.{0} Real Real.instNatCast (Bool.toNat (ℓ t i))
+@[reducible] def Pool.P0001.LossSeq : (n : Nat) → Type :=
+fun (n : Nat) => Nat → Fin n → Bool
+structure Pool.P0001.Machine (n : Nat) : Type 1
+number of parameters: 1
+fields:
+  Pool.P0001.Machine.State : Type
+  Pool.P0001.Machine.fintypeState : Fintype.{0} (@Pool.P0001.Machine.State n self)
+  Pool.P0001.Machine.init : PMF.{0} (@Pool.P0001.Machine.State n self)
+  Pool.P0001.Machine.act : Nat → @Pool.P0001.Machine.State n self → PMF.{0} (Fin n)
+  Pool.P0001.Machine.next : Nat →
+      @Pool.P0001.Machine.State n self → Fin n → Bool → PMF.{0} (@Pool.P0001.Machine.State n self)
+constructor:
+  Pool.P0001.Machine.mk {n : Nat} (State : Type) [fintypeState : Fintype.{0} State] (init : PMF.{0} State)
+    (act : Nat → State → PMF.{0} (Fin n)) (next : Nat → State → Fin n → Bool → PMF.{0} State) : Pool.P0001.Machine n
+@[reducible] def Pool.P0001.Machine.fintypeState : {n : Nat} →
+  (self : Pool.P0001.Machine n) → Fintype.{0} (@Pool.P0001.Machine.State n self) :=
+fun (n : Nat) (self : Pool.P0001.Machine n) => self.2
+def Pool.P0001.Machine.memBits : {n : Nat} → (M : Pool.P0001.Machine n) → Real :=
+fun {n : Nat} (M : Pool.P0001.Machine n) =>
+  Real.logb
+    (@OfNat.ofNat.{0} Real (nat_lit 2)
+      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast Pool.P0001.Machine.memBits._proof_1))
+    (@Nat.cast.{0} Real Real.instNatCast
+      (@Fintype.card.{0} (@Pool.P0001.Machine.State n M) (@Pool.P0001.Machine.fintypeState n M)))
+def Pool.P0001.Machine.IsHomogeneous : {n : Nat} → (M : Pool.P0001.Machine n) → Prop :=
+fun {n : Nat} (M : Pool.P0001.Machine n) =>
+  And
+    (∀ (t : Nat) (s : @Pool.P0001.Machine.State n M),
+      @Eq.{1} (PMF.{0} (Fin n)) (@Pool.P0001.Machine.act n M t s)
+        (@Pool.P0001.Machine.act n M (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s))
+    (∀ (t : Nat) (s : @Pool.P0001.Machine.State n M) (a : Fin n) (b : Bool),
+      @Eq.{1} (PMF.{0} (@Pool.P0001.Machine.State n M)) (@Pool.P0001.Machine.next n M t s a b)
+        (@Pool.P0001.Machine.next n M (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s a b))
+def Pool.P0001.Machine.expLoss : {n : Nat} →
+  (M : Pool.P0001.Machine n) → (ℓ : Pool.P0001.LossSeq n) → (t : Nat) → Real :=
+fun {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) =>
+  @Finset.sum.{0, 0} (Fin n) Real Real.instAddCommMonoid (@Finset.univ.{0} (Fin n) (Fin.fintype n)) fun (a : Fin n) =>
+    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+      (ENNReal.toReal
+        (@DFunLike.coe.{1, 1, 1} (PMF.{0} (Fin n)) (Fin n) (fun (x : Fin n) => ENNReal) (@PMF.instFunLike.{0} (Fin n))
+          (@Pool.P0001.Machine.armDist n M ℓ t) a))
+      (@Nat.cast.{0} Real Real.instNatCast (Bool.toNat (ℓ t a)))
+def Pool.P0001.Machine.armDist : {n : Nat} →
+  (M : Pool.P0001.Machine n) → (ℓ : Pool.P0001.LossSeq n) → (t : Nat) → PMF.{0} (Fin n) :=
+fun {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) =>
+  @PMF.bind.{0, 0} (@Pool.P0001.Machine.State n M) (Fin n) (@Pool.P0001.Machine.stateDist n M ℓ t)
+    (@Pool.P0001.Machine.act n M t)
+def Pool.P0001.Machine.stateDist : {n : Nat} →
+  (M : Pool.P0001.Machine n) → (ℓ : Pool.P0001.LossSeq n) → Nat → PMF.{0} (@Pool.P0001.Machine.State n M) :=
+fun {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (x : Nat) =>
+  @Nat.brecOn.{1} (fun (x : Nat) => PMF.{0} (@Pool.P0001.Machine.State n M)) x (@Pool.P0001.Machine.stateDist._f n M ℓ)
+[3] statement closure of Pool.P0294.main: 1966 constants
+[3] by module bucket: [(Batteries, 5),
+ (Init, 599),
+ (Mathlib, 1338),
+ (Pool.P0001.Model, 19),
+ (Pool.P0001.Targets, 4),
+ (Pool.P0294.Statement, 1)]
+[3] constants from Pool modules (24): [Pool.P0294.main [theorem] @ Pool.P0294.Statement,
+ Pool.P0001.MinimaxPolylogAchievable [def] @ Pool.P0001.Targets,
+ Pool.P0001.Family [def] @ Pool.P0001.Targets,
+ Pool.P0001.Machine [inductive] @ Pool.P0001.Model,
+ Pool.P0001.Machine.mk [constructor] @ Pool.P0001.Model,
+ Pool.P0001.RegretBound [def] @ Pool.P0001.Targets,
+ Pool.P0001.regret [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.expLoss [def] @ Pool.P0001.Model,
+ Pool.P0001.LossSeq [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.armDist [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.State [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.stateDist [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.stateDist._f [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.act [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.init [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.stateDist.match_1 [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.next [def] @ Pool.P0001.Model,
+ Pool.P0001.bestLoss [def] @ Pool.P0001.Model,
+ Pool.P0001.cumLoss [def] @ Pool.P0001.Model,
+ Pool.P0001.MemoryBound [def] @ Pool.P0001.Targets,
+ Pool.P0001.Machine.memBits [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.fintypeState [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.memBits._proof_1 [theorem] @ Pool.P0001.Model,
+ Pool.P0001.Machine.IsHomogeneous [def] @ Pool.P0001.Model]
+[3] Pool constants outside Pool.P0001.Model / Pool.P0001.Targets (besides main itself): []
+[3] missing constants: []
+[3] axioms in the statement closure: [Classical.choice]
+[3] opaque constants in the statement closure: [Real.wrapped._@.Mathlib.Basic.Real.Basic.3158186288._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ Real.wrapped._@.Mathlib.Basic.Real.Basic.2179732010._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ Real.wrapped._@.Mathlib.Basic.Real.Basic.3335671075._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ Real.wrapped._@.Mathlib.Basic.Real.Basic.2153608522._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ Real.wrapped._@.Mathlib.Basic.Real.Basic.1745762101._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ Real.wrapped._@.Mathlib.Basic.Real.Basic.4282658333._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ Real.wrapped._@.Mathlib.Basic.Real.Basic.6358291._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ wrapped._@.Mathlib.Topology.Defs.Filter.49692738._hygCtx._hyg.2 @ Mathlib.Topology.Defs.Filter,
+ wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.25 @ Mathlib.Topology.Algebra.InfiniteSum.Defs,
+ wrapped._@.Mathlib.Algebra.BigOperators.Finprod.2417567597._hygCtx._hyg.8 @ Mathlib.Algebra.BigOperators.Finprod,
+ Real.wrapped._@.Mathlib.Basic.Real.Basic.326038627._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ Real.wrapped._@.Mathlib.Basic.Real.Basic.1259013419._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ Real.wrapped._@.Mathlib.Basic.Real.Basic.339334276._hygCtx._hyg.2 @ Mathlib.Basic.Real.Basic,
+ Complex.wrapped._@.Mathlib.Analysis.Complex.Exponential.867311647._hygCtx._hyg.2 @ Mathlib.Analysis.Complex.Exponential]
+[3] unsafe/partial constants in the statement closure: []
+[4] P0001 definitions left after unfolding (should be none): []
+[4] Pool constants in the unfolded statement: [Pool.P0001.Machine.act,
+ Pool.P0001.Machine.stateDist,
+ Pool.P0001.Machine.memBits._proof_1,
+ Pool.P0001.Machine.next,
+ Pool.P0001.Machine.State,
+ Pool.P0001.Machine.fintypeState,
+ Pool.P0001.Machine]
+[4] unfolded statement (default notation):
+∃ F,
+  (∀ (n T : ℕ) (hn : 1 ≤ n),
+      (∀ (t : ℕ) (s : (F n T hn).State), (F n T hn).act t s = (F n T hn).act 0 s) ∧
+        ∀ (t : ℕ) (s : (F n T hn).State) (a : Fin n) (b : Bool), (F n T hn).next t s a b = (F n T hn).next 0 s a b) ∧
+    (∃ C k,
+        ∀ (n T : ℕ) (hn : 1 ≤ n), n ≤ T → Real.logb 2 ↑(Fintype.card (F n T hn).State) ≤ C * Real.log (↑n * ↑T) ^ k) ∧
+      ∃ C' k',
+        ∀ (n T : ℕ) (hn : 1 ≤ n),
+          n ≤ T →
+            ∀ (ℓ : ℕ → Fin n → Bool),
+              ∑ t ∈ Finset.range T,
+                    ∑ a, ((((F n T hn).stateDist ℓ t).bind ((F n T hn).act t)) a).toReal * ↑(ℓ t a).toNat -
+                  ⨅ i, ∑ t ∈ Finset.range T, ↑(ℓ t i).toNat ≤
+                C' * √(↑n * ↑T) * Real.log (↑n * ↑T) ^ k'
+[4] unfolded statement (pp.all):
+@Exists.{2}
+  ((n T : Nat) →
+    @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n → Pool.P0001.Machine n)
+  fun
+    (F :
+      (n T : Nat) →
+        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n →
+          Pool.P0001.Machine n) =>
+  And
+    (∀ (n T : Nat) (hn : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n),
+      And
+        (∀ (t : Nat) (s : @Pool.P0001.Machine.State n (F n T hn)),
+          @Eq.{1} (PMF.{0} (Fin n)) (@Pool.P0001.Machine.act n (F n T hn) t s)
+            (@Pool.P0001.Machine.act n (F n T hn) (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s))
+        (∀ (t : Nat) (s : @Pool.P0001.Machine.State n (F n T hn)) (a : Fin n) (b : Bool),
+          @Eq.{1} (PMF.{0} (@Pool.P0001.Machine.State n (F n T hn))) (@Pool.P0001.Machine.next n (F n T hn) t s a b)
+            (@Pool.P0001.Machine.next n (F n T hn) (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0))) s a
+              b)))
+    (And
+      (@Exists.{1} Real fun (C : Real) =>
+        @Exists.{1} Nat fun (k : Nat) =>
+          ∀ (n T : Nat) (hn : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n),
+            @LE.le.{0} Nat instLENat n T →
+              @LE.le.{0} Real Real.instLE
+                (Real.logb
+                  (@OfNat.ofNat.{0} Real (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast Pool.P0001.Machine.memBits._proof_1))
+                  (@Nat.cast.{0} Real Real.instNatCast
+                    (@Fintype.card.{0} (@Pool.P0001.Machine.State n (F n T hn))
+                      (@Pool.P0001.Machine.fintypeState n (F n T hn)))))
+                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C
+                  (@HPow.hPow.{0, 0, 0} Real Nat Real
+                    (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                    (Real.log
+                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                        (@Nat.cast.{0} Real Real.instNatCast n) (@Nat.cast.{0} Real Real.instNatCast T)))
+                    k)))
+      (@Exists.{1} Real fun (C' : Real) =>
+        @Exists.{1} Nat fun (k' : Nat) =>
+          ∀ (n T : Nat) (hn : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n),
+            @LE.le.{0} Nat instLENat n T →
+              ∀ (ℓ : Nat → Fin n → Bool),
+                @LE.le.{0} Real Real.instLE
+                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)
+                    (@Finset.sum.{0, 0} Nat Real Real.instAddCommMonoid (Finset.range T) fun (t : Nat) =>
+                      @Finset.sum.{0, 0} (Fin n) Real Real.instAddCommMonoid (@Finset.univ.{0} (Fin n) (Fin.fintype n))
+                        fun (a : Fin n) =>
+                        @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (ENNReal.toReal
+                            (@DFunLike.coe.{1, 1, 1} (PMF.{0} (Fin n)) (Fin n) (fun (x : Fin n) => ENNReal)
+                              (@PMF.instFunLike.{0} (Fin n))
+                              (@PMF.bind.{0, 0} (@Pool.P0001.Machine.State n (F n T hn)) (Fin n)
+                                (@Pool.P0001.Machine.stateDist n (F n T hn) ℓ t)
+                                (@Pool.P0001.Machine.act n (F n T hn) t))
+                              a))
+                          (@Nat.cast.{0} Real Real.instNatCast (Bool.toNat (ℓ t a))))
+                    (@iInf.{0, 1} Real (Fin n) Real.instInfSet fun (i : Fin n) =>
+                      @Finset.sum.{0, 0} Nat Real Real.instAddCommMonoid (Finset.range T) fun (t : Nat) =>
+                        @Nat.cast.{0} Real Real.instNatCast (Bool.toNat (ℓ t i))))
+                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                    (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) C'
+                      (Real.sqrt
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@Nat.cast.{0} Real Real.instNatCast n) (@Nat.cast.{0} Real Real.instNatCast T))))
+                    (@HPow.hPow.{0, 0, 0} Real Nat Real
+                      (@instHPow.{0, 0} Real Nat (@NPow.toPow.{0} Real (@Monoid.toNPow.{0} Real Real.instMonoid)))
+                      (Real.log
+                        (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)
+                          (@Nat.cast.{0} Real Real.instNatCast n) (@Nat.cast.{0} Real Real.instNatCast T)))
+                      k'))))
+[5] Pool modules in the environment: 495; constants declared in them: 13905
+[5] kinds: [(constructor, 54), (def, 2997), (inductive, 48), (recursor, 48), (theorem, 10758)]
+[5] user-level (non-internal) axioms / opaque / quot / unsafe / partial constants in Pool modules: []
+[5] compiler-internal unsafe / partial auxiliaries (counts): [(Lean.DefinitionSafety.partial def (internal, last component _unsafe_rec),
+  35),
+ (Lean.DefinitionSafety.unsafe def (internal, last component _impl), 3)]
+[5] non-internal constants of Pool modules outside the Pool namespace: [Equiv.piSplitAt.eq_1 @ Pool.P0046.Coins,
+ Equiv.piEquivPiSubtypeProd.eq_1 @ Pool.P0046.Coins,
+ Equiv.piSplitAt.eq_1 @ Pool.P0134.Tools]
+[5] Pool constants whose last component is a watched name: [Pool.P0001.cumLoss [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.IsHomogeneous [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.stateDist [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.expLoss [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.armDist [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine [inductive] @ Pool.P0001.Model,
+ Pool.P0001.LossSeq [def] @ Pool.P0001.Model,
+ Pool.P0001.Machine.memBits [def] @ Pool.P0001.Model,
+ Pool.P0001.regret [def] @ Pool.P0001.Model,
+ Pool.P0001.bestLoss [def] @ Pool.P0001.Model,
+ Pool.P0001.MinimaxPolylogAchievable [def] @ Pool.P0001.Targets,
+ Pool.P0001.MemoryBound [def] @ Pool.P0001.Targets,
+ Pool.P0001.RegretBound [def] @ Pool.P0001.Targets,
+ Pool.P0001.Family [def] @ Pool.P0001.Targets,
+ Pool.P0015.QMachine.expLoss [def] @ Pool.P0015.Block,
+ Pool.P0015.QMachine.armDist [def] @ Pool.P0015.Block,
+ Pool.P0015.QMachine.memBits [def] @ Pool.P0015.Block,
+ Pool.P0015.QMachine.regret [def] @ Pool.P0015.Block,
+ Pool.P0015.QMachine.stateDist [def] @ Pool.P0015.Block,
+ Pool.P0030.main [theorem] @ Pool.P0030.MergeCore,
+ Pool.P0161.main [theorem] @ Pool.P0161.Statement,
+ Pool.P0278.main [theorem] @ Pool.P0278.Statement,
+ Pool.P0292.main [theorem] @ Pool.P0292.Statement,
+ Pool.P0294.main [theorem] @ Pool.P0294.Statement]
+[6] roots (constants of Pool modules): 13905; constants reached: 55092
+[6] axioms reachable from the whole pool: [propext, Quot.sound, Classical.choice]
+[6] referenced but missing: []
+'Pool.P0294.main' depends on axioms: [propext, Classical.choice, Quot.sound]

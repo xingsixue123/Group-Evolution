@@ -1,0 +1,491 @@
+=== Gate report for P0185 (pool HEAD 1a6890dc4f; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: DZCount.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (26; statements printed without notations; axioms walked):
+  [theorem] Pool.P0185.Vblk_forced_card_le   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) {c : ι} {ωs : ι → Bool},
+        Eq (ωs c) Bool.false →
+          ∀ (φ : Nat → Nat → Nat → Fin K → ι → Bool) (y : Nat → Fin B → Pool.P0176.RT D sl) (u j : Nat),
+            instLENat.le
+              (Pool.P0176.blockMem Lv
+                  (Pool.P0065.startPools E thr0 D Lv Bt (Pool.P0065.forceS ωs c) u
+                    (Pool.P0176.dzRun Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev (Pool.P0176.lastLay sl c) y
+                        (Pool.P0065.forceS ωs c) (Pool.P0065.forceF K φ c) u).pools)
+                  j).card
+              (instHAdd.hAdd
+                (Pool.P0176.blockMem Lv
+                    (Pool.P0065.startPools E thr0 D Lv Bt ωs u
+                      (Pool.P0176.dzRun Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev (Pool.P0176.sortLay sl) y ωs φ u).pools)
+                    j).card
+                1)
+  [theorem] Pool.P0185.forced_lawD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (w0 : Real) {NE Lt : Nat} (S : Nat) (c : ι) (hc : instLTNat.lt (E c) NE)
+        (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool),
+        Eq
+          (Finset.univ.sum fun yy =>
+            instHMul.hMul (Pool.P0070.wR (Pool.P0176.wU sl B xr w0) yy)
+              (ite
+                (And
+                  (Pool.P0176.NoOverflowD Lv sl E thr0 Bt (Pool.P0065.forceS (Pool.P0082.ωsC E NE D Lt K ω) c) NE
+                    (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev
+                      (Pool.P0065.forceS (Pool.P0082.ωsC E NE D Lt K ω) c) (Pool.P0065.forceF K (Pool.P0082.φC NE D Lt K ω) c)
+                      (Pool.P0176.lastLay sl c) NE (Pool.P0176.extZ sl B yy)))
+                  (Pool.P0185.SurvD D Lv NE S c
+                    (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev
+                      (Pool.P0065.forceS (Pool.P0082.ωsC E NE D Lt K ω) c) (Pool.P0065.forceF K (Pool.P0082.φC NE D Lt K ω) c)
+                      (Pool.P0176.lastLay sl c) NE (Pool.P0176.extZ sl B yy))))
+                1 0))
+          (Pool.P0185.fSurvD E thr0 θ R K D Lv Bt lev sl B Bm xr ℓr rh w0 S c
+            (Pool.P0048.force (Pool.P0082.oppSet E thr0 D Bt lev NE Lt K c hc) Pool.P0082.oppVal ω))
+  [theorem] Pool.P0185.bad_leD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (T S : Nat) (cstar : Nat → Nat → ι) {ωs : ι → Bool}
+        {φ : Nat → Nat → Nat → Fin K → ι → Bool} (y : Nat → Fin B → Pool.P0176.RT D sl) {j a : Nat},
+        instLTNat.lt a T →
+          Eq (ωs (cstar j a)) Bool.false →
+            Eq
+                (Pool.P0065.evict E thr0
+                  (Pool.P0156.gChat E thr0 θ R K D Lv Bt lev
+                    (Pool.P0176.dzUpd D Lv sl B Bm xr ℓr rh (Pool.P0176.lastLay sl (cstar j a)) y)
+                    Finset.instEmptyCollection.emptyCollection (Pool.P0065.forceS ωs (cstar j a))
+                    (Pool.P0065.forceF K φ (cstar j a)))
+                  θ R K D Lv Bt lev T cstar ωs φ j a)
+                Option.none →
+              Real.instLE.le 1
+                (instHAdd.hAdd
+                  (ite
+                    (And
+                      (Pool.P0176.NoOverflowD Lv sl E thr0 Bt (Pool.P0065.forceS ωs (cstar j a)) T
+                        (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev (Pool.P0065.forceS ωs (cstar j a))
+                          (Pool.P0065.forceF K φ (cstar j a)) (Pool.P0176.lastLay sl (cstar j a)) T y))
+                      (Pool.P0185.SurvD D Lv T S (cstar j a)
+                        (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev (Pool.P0065.forceS ωs (cstar j a))
+                          (Pool.P0065.forceF K φ (cstar j a)) (Pool.P0176.lastLay sl (cstar j a)) T y)))
+                    1 0)
+                  (ite (Pool.P0185.GoodAD E thr0 θ R K D Lv Bt lev sl B Bm xr ℓr rh T S ωs φ y) 0 1))
+  [theorem] Pool.P0185.count_bad_DZ_closed   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (w0 : Real) {NE Lt : Nat},
+        Real.instLE.le 0 w0 →
+          (∀ (j : Fin D), Real.instLE.le 0 (xr j)) →
+            Eq (Finset.univ.sum fun r => Pool.P0176.wRT sl xr w0 r) 1 →
+              Pool.P0065.BtHyp D Bt →
+                ∀ {Ld : Nat},
+                  instLENat.le (instHAdd.hAdd Ld 2) Lv →
+                    instLENat.le Ld Lt →
+                      ∀ (cstar : Nat → Nat → ι),
+                        (∀ (j a : Nat),
+                            instLENat.le j (instHSub.hSub D 1) →
+                              Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a) →
+                          (∀ (j a : Nat),
+                              instLENat.le j (instHSub.hSub D 1) →
+                                Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (thr0 (cstar j a)) j) →
+                            ∀ {ps q : Real},
+                              Real.instLT.lt 0 ps →
+                                Real.instLE.le ps 1 →
+                                  Real.instLE.le 0 q →
+                                    Real.instLT.lt q 1 →
+                                      Monotone E →
+                                        ∀ {xmin : Real},
+                                          Real.instLT.lt 0 xmin →
+                                            (∀ (j : Fin D), Real.instLE.le xmin (xr j)) →
+                                              (∀ (u : Nat) (x : ι), Real.instLE.le 0 (ℓr u x)) →
+                                                (∀ (u : Nat) (x : ι), Real.instLE.le (ℓr u x) 1) →
+                                                  Real.instLE.le 0 Bm →
+                                                    Real.instLE.le Bm (instHDiv.hDiv B.cast xmin) →
+                                                      instLENat.le 1 R →
+                                                        Real.instLE.le (instHMul.hMul (instHDiv.hDiv B.cast xmin) NE.cast)
+                                                            (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub R 1)) θ) →
+                                                          ∀ (M0 : Real) (kk : Nat),
+                                                            Real.instLE.le (instHMul.hMul 16 R.cast) M0 →
+                          
+  [def] Pool.P0185.SopG   axioms: Quot.sound, propext, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] →
+          (E : ι → Nat) →
+            (ι → Nat) →
+              (K D : Nat) →
+                (Bt : Nat → Nat) →
+                  (Nat → Nat → Nat) →
+                    {NE Lt : Nat} →
+                      (cstar : Nat → Nat → ι) →
+                        (∀ (j a : Nat),
+                            instLENat.le j (instHSub.hSub D 1) →
+                              Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a) →
+                          instLTNat.lt 0 D → Prod (Fin D) (Fin NE) → Finset (Prod (Pool.P0082.SlotC NE D Lt K) ι)
+  [theorem] Pool.P0185.goodAD_of_goodRunT   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) {NE Lt : Nat},
+        Pool.P0065.BtHyp D Bt →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ (ω2 : Pool.P0073.SlotT NE D Lt K → ι → Bool) (y : Nat → Fin B → Pool.P0176.RT D sl) (s0 : Nat) (M0 ρ : Real)
+                (S' : Nat),
+                Real.instLE.le 0 ρ →
+                  Pool.P0073.GoodRunT E thr0
+                      (Pool.P0156.gChat E thr0 θ R K D Lv Bt lev
+                        (Pool.P0176.dzUpd D Lv sl B Bm xr ℓr rh (Pool.P0176.sortLay sl) y)
+                        Finset.instEmptyCollection.emptyCollection (Pool.P0073.ωsOfT E K D ω2) (Pool.P0073.φOfT K D ω2))
+                      θ R K D Lv Bt lev (Pool.P0073.ωsOfT E K D ω2) (Pool.P0073.φOfT K D ω2) NE s0 M0 ρ →
+                    Real.instLE.le M0 S'.cast →
+                      Real.instLE.le
+                          (instHMul.hMul ρ
+                            (instHAdd.hAdd S'.cast
+                              (instHAdd.hAdd s0.cast (instHMul.hMul (instHMul.hMul D.cast Lv.cast) S'.cast))))
+                          S'.cast →
+                        (∀ (j : Fin D),
+                            Real.instLE.le
+                              (instHAdd.hAdd
+                                (instHAdd.hAdd
+                                  (instHMul.hMul D.cast
+                                    (instHAdd.hAdd
+                                      (instHAdd.hAdd s0.cast (instHMul.hMul (instHMul.hMul D.cast Lv.cast) S'.cast))
+                                      (instHMul.hMul (instHSub.hSub Lv 1).cast S'.cast)))
+                                  (instHMul.hMul D.cast s0.cast))
+                                1)
+                              (sl j).cast) →
+                          Pool.P0185.GoodAD E thr0 θ R K D Lv Bt lev sl B Bm xr ℓr rh NE
+                            (instHAdd.hAdd (instHAdd.hAdd s0 (instHMul.hMul (instHMul.hMul D Lv) S')) 1)
+                            (Pool.P0073.ωsOfT E K D ω2) (Pool.P0073.φOfT K D ω2) y
+  [theorem] Pool.P0185.fSurv_gridD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (w0 : Real) {NE Lt : Nat} (cstar : Nat → Nat → ι) (S : Nat)
+        (ja : Prod (Fin D) (Fin NE)) (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool),
+        Eq
+          (ite (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)
+            (Pool.P0185.fSurvD E thr0 θ R K D Lv Bt lev sl B Bm xr ℓr rh w0 S (cstar ja.fst.val ja.snd.val) ω) 0)
+          (Finset.univ.sum fun yy =>
+            instHMul.hMul (Pool.P0070.wR (Pool.P0176.wU sl B xr w0) yy)
+              (ite
+                (And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)
+                  (And
+                    (Pool.P0176.NoOverflowD Lv sl E thr0 Bt (Pool.P0082.ωsC E NE D Lt K ω) NE
+                      (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev (Pool.P0082.ωsC E NE D Lt K ω)
+                        (Pool.P0082.φC NE D Lt K ω) (Pool.P0176.sortLay sl) NE (Pool.P0176.extZ sl B yy)))
+                    (Pool.P0185.SurvD D Lv NE S (cstar ja.fst.val ja.snd.val)
+                      (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev (Pool.P0082.ωsC E NE D Lt K ω)
+                        (Pool.P0082.φC NE D Lt K ω) (Pool.P0176.sortLay sl) NE (Pool.P0176.extZ sl B yy)))))
+                1 0))
+  [theorem] Pool.P0185.count_bad_DZ   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (w0 : Real) {NE Lt : Nat},
+        Real.instLE.le 0 w0 →
+          (∀ (j : Fin D), Real.instLE.le 0 (xr j)) →
+            Eq (Finset.univ.sum fun zc => Pool.P0176.wU sl B xr w0 zc) 1 →
+              Pool.P0065.BtHyp D Bt →
+                instLTNat.lt 0 Lv →
+                  (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+                    ∀ (cstar : Nat → Nat → ι)
+                      (hE :
+                        ∀ (j a : Nat),
+                          instLENat.le j (instHSub.hSub D 1) →
+                            Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a),
+                      (∀ (j a : Nat),
+                          instLENat.le j (instHSub.hSub D 1) →
+                            Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (thr0 (cstar j a)) j) →
+                        ∀ (p : Prod (Pool.P0082.SlotC NE D Lt K) ι → Real),
+                          (∀ (x : Prod (Pool.P0082.SlotC NE D Lt K) ι), Real.instLE.le 0 (p x)) →
+                            (∀ (x : Prod (Pool.P0082.SlotC NE D Lt K) ι), Real.instLE.le (p x) 1) →
+                              ∀ (π : Real),
+                                Real.instLT.lt 0 π →
+                                  Real.instLE.le π 1 →
+                                    (∀ (j : Fin D) (a : Fin NE) (h : Nat.instDvd.dvd (Bt j.val) a.val),
+                                        Real.instLE.le π
+                                          (Pool.P0048.piS p (Pool.P0082.oppSet E thr0 D Bt lev NE Lt K (cstar j.val a.val) ⋯)
+                                            Pool.P0082.oppVal)) →
+                                      ∀ (S : Nat),
+                                        Real.instLE.le
+                                          (Finset.univ.sum fun ω =>
+                                            instHMul.hMul (Pool.P0048.wtv p ω)
+                                              (Finset.univ.sum fun yy =>
+                                                instHMul.hMul (Pool.P0070.wR (Pool.P0176.wU sl B xr w0) yy)
+                                                  (Finset.filter
+                                                        (fun ja =>
+                                                         
+  [theorem] Pool.P0185.cap_fSurvD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (w0 : Real) {NE Lt : Nat},
+        Real.instLE.le 0 w0 →
+          (∀ (j : Fin D), Real.instLE.le 0 (xr j)) →
+            Eq (Finset.univ.sum fun zc => Pool.P0176.wU sl B xr w0 zc) 1 →
+              instLTNat.lt 0 D →
+                instLTNat.lt 0 Lv →
+                  (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+                    ∀ (cstar : Nat → Nat → ι),
+                      (∀ (j a : Nat),
+                          instLENat.le j (instHSub.hSub D 1) →
+                            Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a) →
+                        (∀ (j a : Nat),
+                            instLENat.le j (instHSub.hSub D 1) →
+                              Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (thr0 (cstar j a)) j) →
+                          ∀ (S : Nat) (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool),
+                            Real.instLE.le
+                              (Finset.univ.sum fun ja =>
+                                ite (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)
+                                  (Pool.P0185.fSurvD E thr0 θ R K D Lv Bt lev sl B Bm xr ℓr rh w0 S
+                                    (cstar ja.fst.val ja.snd.val) ω)
+                                  0)
+                              (instHMul.hMul (instHMul.hMul D.cast Lv.cast) S.cast)
+  [theorem] Pool.P0185.card_bad_leD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) {NE Lt : Nat} (cstar : Nat → Nat → ι),
+        (∀ (j a : Nat),
+            instLENat.le j (instHSub.hSub D 1) → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a) →
+          instLTNat.lt 0 D →
+            ∀ (S : Nat) (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool) (yy : Nat → Fin B → Pool.P0176.RT D sl),
+              Real.instLE.le
+                (Finset.filter
+                      (fun ja =>
+                        And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)
+                          (And (Eq (Pool.P0082.ωsC E NE D Lt K ω (cstar ja.fst.val ja.snd.val)) Bool.false)
+                            (Eq
+                              (Pool.P0065.evict E thr0
+                                (Pool.P0156.gChat E thr0 θ R K D Lv Bt lev
+                                  (Pool.P0176.dzUpd D Lv sl B Bm xr ℓr rh
+                                    (Pool.P0176.lastLay sl (cstar ja.fst.val ja.snd.val)) yy)
+                                  Finset.instEmptyCollection.emptyCollection
+                                  (Pool.P0065.forceS (Pool.P0082.ωsC E NE D Lt K ω) (cstar ja.fst.val ja.snd.val))
+                                  (Pool.P0065.forceF K (Pool.P0082.φC NE D Lt K ω) (cstar ja.fst.val ja.snd.val)))
+                                θ R K D Lv Bt lev NE cstar (Pool.P0082.ωsC E NE D Lt K ω) (Pool.P0082.φC NE D Lt K ω)
+                                ja.fst.val ja.snd.val)
+                              Option.none)))
+                      Finset.univ).card.cast
+                (instHAdd.hAdd
+                  (Finset.univ.sum fun ja =>
+                    ite
+                      (And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)
+                        (And
+                          (Pool.P0176.NoOverflowD Lv sl E thr0 Bt
+                            (Pool.P0065.forceS (Pool.P0082.ωsC E NE D Lt K ω) (cstar ja.fst.val ja.snd.val)) NE
+                            (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev
+                              (Pool.P0065.forceS (Pool.P0082.ωsC E NE D Lt K ω) (cstar ja.fst.val ja.snd.val))
+                              (Pool.P0065.forceF K (Pool.P0082.φC NE D Lt K ω) (cstar ja.fst.val ja.snd.val))
+                              (Po
+  [theorem] Pool.P0185.wR_nonneg_U   axioms: Quot.sound, propext, Classical.choice
+      ∀ (D : Nat) (sl : Fin D → Nat) (B : Nat) (xr : Fin D → Real) (w0 : Real),
+        Real.instLE.le 0 w0 →
+          (∀ (j : Fin D), Real.instLE.le 0 (xr j)) →
+            ∀ {T : Nat} (yy : Fin T → Fin B → Pool.P0176.RT D sl),
+              Real.instLE.le 0 (Pool.P0070.wR (Pool.P0176.wU sl B xr w0) yy)
+  [theorem] Pool.P0185.cap_fGD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (w0 : Real) {NE Lt : Nat},
+        Real.instLE.le 0 w0 →
+          (∀ (j : Fin D), Real.instLE.le 0 (xr j)) →
+            Eq (Finset.univ.sum fun zc => Pool.P0176.wU sl B xr w0 zc) 1 →
+              instLTNat.lt 0 D →
+                instLTNat.lt 0 Lv →
+                  (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+                    ∀ (cstar : Nat → Nat → ι),
+                      (∀ (j a : Nat),
+                          instLENat.le j (instHSub.hSub D 1) →
+                            Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a) →
+                        (∀ (j a : Nat),
+                            instLENat.le j (instHSub.hSub D 1) →
+                              Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (thr0 (cstar j a)) j) →
+                          ∀ (S : Nat) (Sop : Prod (Fin D) (Fin NE) → Finset (Prod (Pool.P0082.SlotC NE D Lt K) ι))
+                            (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool),
+                            Real.instLE.le
+                              (Finset.univ.sum fun ja =>
+                                ite (Pool.P0048.EvS (Sop ja) Pool.P0082.oppVal ω)
+                                  (Pool.P0185.fGD E thr0 θ R K D Lv Bt lev sl B Bm xr ℓr rh w0 cstar S ja ω) 0)
+                              (instHMul.hMul (instHMul.hMul D.cast Lv.cast) S.cast)
+  [theorem] Pool.P0185.hper_fGD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (w0 : Real) {NE Lt : Nat} (cstar : Nat → Nat → ι)
+        (hE :
+          ∀ (j a : Nat),
+            instLENat.le j (instHSub.hSub D 1) → Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a)
+        (hD : instLTNat.lt 0 D) (S : Nat) (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool) (ja : Prod (Fin D) (Fin NE)),
+        Eq
+          (Finset.univ.sum fun yy =>
+            instHMul.hMul (Pool.P0070.wR (Pool.P0176.wU sl B xr w0) yy)
+              (ite
+                (And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)
+                  (And
+                    (Pool.P0176.NoOverflowD Lv sl E thr0 Bt
+                      (Pool.P0065.forceS (Pool.P0082.ωsC E NE D Lt K ω) (cstar ja.fst.val ja.snd.val)) NE
+                      (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev
+                        (Pool.P0065.forceS (Pool.P0082.ωsC E NE D Lt K ω) (cstar ja.fst.val ja.snd.val))
+                        (Pool.P0065.forceF K (Pool.P0082.φC NE D Lt K ω) (cstar ja.fst.val ja.snd.val))
+                        (Pool.P0176.lastLay sl (cstar ja.fst.val ja.snd.val)) NE (Pool.P0176.extZ sl B yy)))
+                    (Pool.P0185.SurvD D Lv NE S (cstar ja.fst.val ja.snd.val)
+                      (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev
+                        (Pool.P0065.forceS (Pool.P0082.ωsC E NE D Lt K ω) (cstar ja.fst.val ja.snd.val))
+                        (Pool.P0065.forceF K (Pool.P0082.φC NE D Lt K ω) (cstar ja.fst.val ja.snd.val))
+                        (Pool.P0176.lastLay sl (cstar ja.fst.val ja.snd.val)) NE (Pool.P0176.extZ sl B yy)))))
+                1 0))
+          (Pool.P0185.fGD E thr0 θ R K D Lv Bt lev sl B Bm xr ℓr rh w0 cstar S ja
+            (Pool.P0048.force (Pool.P0119.SopG E thr0 K D Bt lev cstar hE hD ja) Pool.P0082.oppVal ω))
+  [def] Pool.P0185.fSurvD   axioms: Quot.sound, propext, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K D : Nat) →
+                      Nat →
+                        (Nat → Nat) →
+                          (Nat → Nat → Nat) →
+                            (Fin D → Nat) →
+                              Nat →
+                                Real →
+                                  (Fin D → Real) →
+                                    (Nat → ι → Real) →
+                                      (Nat → ι → (Nat → Real) → Bool) →
+                                        Real → {NE Lt : Nat} → Nat → ι → (Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool) → Real
+  [theorem] Pool.P0185.sum_wU   axioms: Quot.sound, propext, Classical.choice
+      ∀ {D : Nat} (sl : Fin D → Nat) (B : Nat) (xr : Fin D → Real) (w0 : Real),
+        Eq (Finset.univ.sum fun zc => Pool.P0176.wU sl B xr w0 zc)
+          (instHPow.hPow (Finset.univ.sum fun r => Pool.P0176.wRT sl xr w0 r) B)
+  [def] Pool.P0185.fGD   axioms: Quot.sound, propext, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K D : Nat) →
+                      Nat →
+                        (Nat → Nat) →
+                          (Nat → Nat → Nat) →
+                            (Fin D → Nat) →
+                              Nat →
+                                Real →
+                                  (Fin D → Real) →
+                                    (Nat → ι → Real) →
+                                      (Nat → ι → (Nat → Real) → Bool) →
+                                        Real →
+                                          {NE Lt : Nat} →
+                                            (Nat → Nat → ι) →
+                                              Nat →
+                                                Prod (Fin D) (Fin NE) → (Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool) → Real
+  [def] Pool.P0185.SurvD   axioms: Quot.sound, propext, Classical.choice
+      {ι : Type} → Nat → Nat → Nat → Nat → ι → (Nat → Pool.P0156.GSt ι (Finset ι)) → Prop
+  [theorem] Pool.P0185.sum_wU_one   axioms: Quot.sound, propext, Classical.choice
+      ∀ {D : Nat} (sl : Fin D → Nat) (B : Nat) (xr : Fin D → Real) (w0 : Real),
+        Eq (Finset.univ.sum fun r => Pool.P0176.wRT sl xr w0 r) 1 →
+          Eq (Finset.univ.sum fun zc => Pool.P0176.wU sl B xr w0 zc) 1
+  [def] Pool.P0185.GoodAD   axioms: Quot.sound, propext, Classical.choice
+      {ι : Type} →
+        [LinearOrder ι] →
+          [Fintype ι] →
+            (ι → Nat) →
+              (ι → Nat) →
+                Real →
+                  Nat →
+                    (K D : Nat) →
+                      Nat →
+                        (Nat → Nat) →
+                          (Nat → Nat → Nat) →
+                            (sl : Fin D → Nat) →
+                              (B : Nat) →
+                                Real →
+                                  (Fin D → Real) →
+                                    (Nat → ι → Real) →
+                                      (Nat → ι → (Nat → Real) → Bool) →
+                                        Nat →
+                                          Nat →
+                                            (ι → Bool) →
+                                              (Nat → Nat → Nat → Fin K → ι → Bool) → (Nat → Fin B → Pool.P0176.RT D sl) → Prop
+  [theorem] Pool.P0185.card_surv_leD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) {NE : Nat},
+        instLTNat.lt 0 D →
+          instLTNat.lt 0 Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+              ∀ (cstar : Nat → Nat → ι),
+                (∀ (j a : Nat),
+                    instLENat.le j (instHSub.hSub D 1) →
+                      Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (E (cstar j a)) a) →
+                  (∀ (j a : Nat),
+                      instLENat.le j (instHSub.hSub D 1) →
+                        Nat.instDvd.dvd (Bt j) a → instLTNat.lt a NE → Eq (thr0 (cstar j a)) j) →
+                    ∀ (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin K → ι → Bool) (y : Nat → Fin B → Pool.P0176.RT D sl)
+                      (S : Nat),
+                      Real.instLE.le
+                        (Finset.filter
+                              (fun ja =>
+                                And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)
+                                  (Pool.P0185.SurvD D Lv NE S (cstar ja.fst.val ja.snd.val)
+                                    (Pool.P0176.trajD Lv sl B Bm xr ℓr rh E thr0 θ R K Bt lev ωs φ (Pool.P0176.sortLay sl) NE
+                                      y)))
+                              Finset.univ).card.cast
+                        (instHMul.hMul (instHMul.hMul D.cast Lv.cast) S.cast)
+  [theorem] Pool.P0185.fSurv_nonnegD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (w0 : Real) {NE Lt : Nat},
+        Real.instLE.le 0 w0 →
+          (∀ (j : Fin D), Real.instLE.le 0 (xr j)) →
+            ∀ (S : Nat) (c : ι) (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool),
+              Real.instLE.le 0 (Pool.P0185.fSurvD E thr0 θ R K D Lv Bt lev sl B Bm xr ℓr rh w0 S c ω)
+  [theorem] Pool.P0185.fG_nonnegD   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) (w0 : Real) {NE Lt : Nat},
+        Real.instLE.le 0 w0 →
+          (∀ (j : Fin D), Real.instLE.le 0 (xr j)) →
+            ∀ (cstar : Nat → Nat → ι) (S : Nat) (ja : Prod (Fin D) (Fin NE)) (ω : Prod (Pool.P0082.SlotC NE D Lt K) ι → Bool),
+              Real.instLE.le 0 (Pool.P0185.fGD E thr0 θ R K D Lv Bt lev sl B Bm xr ℓr rh w0 cstar S ja ω)
+  [theorem] Pool.P0185.blockMem_sub_members   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] (D Lv : Nat) (sp : Nat → Nat → Finset ι) (j : Fin D),
+        Finset.instPartialOrder.le (Pool.P0176.blockMem Lv sp j.val) (Pool.P0095.members D Lv sp)
+  [theorem] Pool.P0185.prob_notGoodAD_le   axioms: Quot.sound, propext, Classical.choice
+      ∀ {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E thr0 : ι → Nat) (θ : Real) (R K D Lv : Nat) (Bt : Nat → Nat)
+        (lev : Nat → Nat → Nat) (sl : Fin D → Nat) (B : Nat) (Bm : Real) (xr : Fin D → Real) (ℓr : Nat → ι → Real)
+        (rh : Nat → ι → (Nat → Real) → Bool) {NE Lt : Nat} {ps q : Real},
+        And (Real.instLE.le 0 ps) (Real.instLE.le ps 1) →
+          Real.instLE.le 0 q →
+            Real.instLE.le q 1 →
+              Monotone E →
+                Pool.P0065.BtHyp D Bt →
+                  instLTNat.lt 0 Lv →
+                    (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) →
+                      ∀ {xmin : Real},
+                        Real.instLT.lt 0 xmin →
+                          (∀ (j : Fin D), Real.instLE.le xmin (xr j)) →
+                            (∀ (u : Nat) (x : ι), Real.instLE.le 0 (ℓr u x)) →
+                              (∀ (u : Nat) (x : ι), Real.instLE.le (ℓr u x) 1) →
+                                Real.instLE.le 0 Bm →
+                                  Real.instLE.le Bm (instHDiv.hDiv B.cast xmin) →
+                                    instLENat.le 1 R →
+                                      Real.instLE.le (instHMul.hMul (instHDiv.hDiv B.cast xmin) NE.cast)
+                                          (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub R 1)) θ) →
+                                        ∀ (M0 : Real) (kk : Nat),
+                                          Real.instLE.le (instHMul.hMul 16 R.cast) M0 →
+                                            Real.instLE.le (instHMul.hMul (instHMul.hMul 4 R.cast) kk.cast) M0 →
+                                              Real.instLE.le (instHMul.hMul q (instHSub.hSub (Real.exp 1) 1))
+                                                  (instHDiv.hDiv 1 (instHMul.hMul 32 R.cast)) →
+                                                (∀ (a : Nat),
+                                                    instLTNat.lt a NE →
+                                                      ∀ (r : Nat), instLTNat.lt r D → instLENat.le (lev r a) Lt) →
+                                                  ∀ (s0 : Nat) (δs : Real),
+                                                    (∀ (a r : Nat),
+                                                        instLTNat.lt a NE →
+                                                          instLTNat.lt r D →
+                                                            Real.instLE.le
+                                                              ((Finset.
+  [theorem] Pool.P0185.Tests2.wRT_sum_53   axioms: Quot.sound, propext, Classical.choice
+      Eq (Finset.univ.sum fun r => Pool.P0176.wRT (fun x => 53) (fun x => 1 / 106) (1 / 2) r) 1
+  [theorem] Pool.P0185.Tests.wRT_sum_half   axioms: Quot.sound, propext, Classical.choice
+      Eq (Finset.univ.sum fun r => Pool.P0176.wRT (fun x => 1) (fun x => 1 / 2) (1 / 2) r) 1
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

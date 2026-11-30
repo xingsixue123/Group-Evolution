@@ -1,0 +1,163 @@
+=== Gate report for P0054 (pool HEAD b68445e6e3; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Dyadic.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (27; statements printed without notations; axioms walked):
+  [theorem] Pool.P0054.regret_interval_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            (∀ (t : Nat) (i : ι), Real.instLE.le 0 (c t i)) →
+              ∀ (T L u v : Nat),
+                instLENat.le u v →
+                  instLENat.le v (instHPow.hPow 2 L) →
+                    instLENat.le v T →
+                      ∀ (spec : Prod Nat Nat → ι) (g : Nat → Real),
+                        (∀ (p : Prod Nat Nat),
+                            List.instMembership.mem (Pool.P0054.dec L u v) p →
+                              ∀ (t : Nat),
+                                instLTNat.lt t T →
+                                  Iff (Eq (aw t (spec p)) Bool.true)
+                                    (And (instLENat.le p.fst t)
+                                      (instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))) →
+                          (∀ (p : Prod Nat Nat),
+                              List.instMembership.mem (Pool.P0054.dec L u v) p →
+                                ∀ (t : Nat),
+                                  instLENat.le p.fst t →
+                                    instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) → Eq (c t (spec p)) (g t)) →
+                            ∀ {Λ : Real},
+                              Real.instLE.le 0 Λ →
+                                (∀ (p : Prod Nat Nat),
+                                    List.instMembership.mem (Pool.P0054.dec L u v) p →
+                                      Real.instLE.le (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q (spec p))))
+                                        Λ) →
+                                  Real.instLE.le
+                                    ((Finset.Ico u v).sum fun t => instHSub.hSub (Pool.P0054.algLoss q η aw c t) (g t))
+                                    (instHAdd.hAdd
+                                      (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1) Λ) η)
+                                      (instHMul.hMul (instHDiv.hDiv η 2)
+                                        ((Finset.Ico u v).sum fun t => Pool.P0054.algVar q η aw c t)))
+  [theorem] Pool.P0054.regret_chain_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} {aw : Nat → ι → Bool} {c : Nat → ι → Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            (∀ (t : Nat) (i : ι), Real.instLE.le 0 (c t i)) →
+              ∀ (T L m : Nat) (b : Nat → Nat),
+                (∀ (k : Nat), instLTNat.lt k m → instLENat.le (b k) (b (instHAdd.hAdd k 1))) →
+                  instLENat.le (b m) (instHPow.hPow 2 L) →
+                    instLENat.le (b m) T →
+                      ∀ (spec : Nat → Prod Nat Nat → ι) (g : Nat → Real),
+                        (∀ (k : Nat),
+                            instLTNat.lt k m →
+                              ∀ (p : Prod Nat Nat),
+                                List.instMembership.mem (Pool.P0054.dec L (b k) (b (instHAdd.hAdd k 1))) p →
+                                  ∀ (t : Nat),
+                                    instLTNat.lt t T →
+                                      Iff (Eq (aw t (spec k p)) Bool.true)
+                                        (And (instLENat.le p.fst t)
+                                          (instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))) →
+                          (∀ (k : Nat),
+                              instLTNat.lt k m →
+                                ∀ (p : Prod Nat Nat),
+                                  List.instMembership.mem (Pool.P0054.dec L (b k) (b (instHAdd.hAdd k 1))) p →
+                                    ∀ (t : Nat),
+                                      instLENat.le p.fst t →
+                                        instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) →
+                                          Eq (c t (spec k p)) (g t)) →
+                            ∀ {Λ : Real},
+                              Real.instLE.le 0 Λ →
+                                (∀ (k : Nat),
+                                    instLTNat.lt k m →
+                                      ∀ (p : Prod Nat Nat),
+                                        List.instMembership.mem (Pool.P0054.dec L (b k) (b (instHAdd.hAdd k 1))) p →
+                                          Real.instLE.le
+                                            (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q (spec k p)))) Λ) →
+                                  Real.instLE.le
+                                    ((Finset.Ico (b 0) (b m)).sum fun t =>
+                                      instHSub.hSub (Pool.P0054.algLoss q η aw c t) (g t))
+                                  
+  [theorem] Pool.P0054.sum_Ico_shift   axioms: propext, Quot.sound, Classical.choice
+      ∀ (f : Nat → Real) (a b m : Nat),
+        Eq ((Finset.Ico (instHAdd.hAdd a m) (instHAdd.hAdd b m)).sum fun t => f t)
+          ((Finset.Ico a b).sum fun t => f (instHAdd.hAdd t m))
+  [theorem] Pool.P0054.dec_dy   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L u v : Nat),
+        instLENat.le v (instHPow.hPow 2 L) →
+          ∀ (p : Prod Nat Nat),
+            List.instMembership.mem (Pool.P0054.dec L u v) p →
+              And (Pool.P0054.Dy p)
+                (And (instLENat.le u p.fst) (instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) v))
+  [theorem] Pool.P0054.dec_len   axioms: propext, Quot.sound
+      ∀ (L u v : Nat), instLENat.le (Pool.P0054.dec L u v).length (instHAdd.hAdd (instHMul.hMul 2 L) 1)
+  [def] Pool.P0054.suf   axioms: propext
+      Nat → Nat → List (Prod Nat Nat)
+  [theorem] Pool.P0054.pre_len   axioms: propext, Quot.sound
+      ∀ (l v : Nat), instLENat.le (Pool.P0054.pre l v).length (instHAdd.hAdd l 1)
+  [def] Pool.P0054.algLoss   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → Real → (Nat → ι → Bool) → (Nat → ι → Real) → Nat → Real
+  [theorem] Pool.P0054.sum_map_sh   axioms: propext, Quot.sound, Classical.choice
+      ∀ (f : Nat → Real) (m : Nat) (L : List (Prod Nat Nat)),
+        Eq (List.map (Pool.P0054.ps f) (List.map (Pool.P0054.sh m) L)).sum
+          (List.map (Pool.P0054.ps fun t => f (instHAdd.hAdd t m)) L).sum
+  [theorem] Pool.P0054.sum_range_ite_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ (T a b : Nat),
+        instLENat.le b T →
+          ∀ (P : Nat → Prop) [inst : DecidablePred P],
+            (∀ (t : Nat), instLTNat.lt t T → Iff (P t) (And (instLENat.le a t) (instLTNat.lt t b))) →
+              ∀ (F : Nat → Real), Eq ((Finset.range T).sum fun t => ite (P t) (F t) 0) ((Finset.Ico a b).sum fun t => F t)
+  [def] Pool.P0054.pre   axioms: propext
+      Nat → Nat → List (Prod Nat Nat)
+  [theorem] Pool.P0054.suf_sum   axioms: propext, Quot.sound, Classical.choice
+      ∀ (l u : Nat),
+        instLENat.le u (instHPow.hPow 2 l) →
+          ∀ (f : Nat → Real),
+            Eq ((Finset.Ico u (instHPow.hPow 2 l)).sum fun t => f t) (List.map (Pool.P0054.ps f) (Pool.P0054.suf l u)).sum
+  [theorem] Pool.P0054.pre_dy   axioms: propext, Quot.sound, Classical.choice
+      ∀ (l v : Nat) (p : Prod Nat Nat),
+        List.instMembership.mem (Pool.P0054.pre l v) p →
+          And (Pool.P0054.Dy p) (And (instLENat.le p.snd l) (instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) v))
+  [def] Pool.P0054.ps   axioms: propext, Quot.sound, Classical.choice
+      (Nat → Real) → Prod Nat Nat → Real
+  [theorem] Pool.P0054.suf_len   axioms: propext, Quot.sound
+      ∀ (l u : Nat), instLENat.le (Pool.P0054.suf l u).length (instHAdd.hAdd l 1)
+  [theorem] Pool.P0054.dec_sum   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L u v : Nat),
+        instLENat.le u v →
+          instLENat.le v (instHPow.hPow 2 L) →
+            ∀ (f : Nat → Real), Eq ((Finset.Ico u v).sum fun t => f t) (List.map (Pool.P0054.ps f) (Pool.P0054.dec L u v)).sum
+  [def] Pool.P0054.algVar   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → Real → (Nat → ι → Bool) → (Nat → ι → Real) → Nat → Real
+  [theorem] Pool.P0054.dy_sh   axioms: propext
+      ∀ {m : Nat} {p : Prod Nat Nat},
+        Pool.P0054.Dy p → Nat.instDvd.dvd (instHPow.hPow 2 p.snd) m → Pool.P0054.Dy (Pool.P0054.sh m p)
+  [def] Pool.P0054.sh   axioms: none
+      Nat → Prod Nat Nat → Prod Nat Nat
+  [theorem] Pool.P0054.pre_sum   axioms: propext, Quot.sound, Classical.choice
+      ∀ (l v : Nat),
+        instLENat.le v (instHPow.hPow 2 l) →
+          ∀ (f : Nat → Real), Eq ((Finset.Ico 0 v).sum fun t => f t) (List.map (Pool.P0054.ps f) (Pool.P0054.pre l v)).sum
+  [theorem] Pool.P0054.suf_dy   axioms: propext, Quot.sound, Classical.choice
+      ∀ (l u : Nat) (p : Prod Nat Nat),
+        List.instMembership.mem (Pool.P0054.suf l u) p →
+          And (Pool.P0054.Dy p)
+            (And (instLENat.le p.snd l)
+              (And (instLENat.le u p.fst) (instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) (instHPow.hPow 2 l))))
+  [theorem] Pool.P0054.ps_sh   axioms: propext, Quot.sound, Classical.choice
+      ∀ (f : Nat → Real) (m : Nat) (p : Prod Nat Nat),
+        Eq (Pool.P0054.ps f (Pool.P0054.sh m p)) (Pool.P0054.ps (fun t => f (instHAdd.hAdd t m)) p)
+  [def] Pool.P0054.Dy   axioms: propext
+      Prod Nat Nat → Prop
+  [def] Pool.P0054.dec   axioms: propext
+      Nat → Nat → Nat → List (Prod Nat Nat)
+  [def] Pool.P0054.Tests.awx   axioms: none
+      Nat → Fin 2 → Bool
+  [theorem] Pool.P0054.Tests.haw_x   axioms: propext, Quot.sound, Classical.choice
+      ∀ (p : Prod Nat Nat),
+        List.instMembership.mem (Pool.P0054.dec 1 0 2) p →
+          ∀ (t : Nat),
+            instLTNat.lt t 2 →
+              Iff (Eq (Pool.P0054.Tests.awx t (Pool.P0054.Tests.specx p)) Bool.true)
+                (And (instLENat.le p.fst t) (instLTNat.lt t (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))
+  [def] Pool.P0054.Tests.specx   axioms: propext
+      Prod Nat Nat → Fin 2
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

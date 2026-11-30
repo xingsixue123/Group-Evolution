@@ -1,0 +1,250 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 12612,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "PR.md",
+  "Tests.lean",
+  "VarT.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "0c4c82c936f287ce941d7c94278d5639a238374dc67d30c50ccd9cdd93bf5766",
+ "head": "bc928997019a9952e30f1e402c40541ad5c5a55a",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0065",
+   "P0150",
+   "P0166"
+  ],
+  "tags": [
+   "rates",
+   "concentration",
+   "threads",
+   "upper-bound"
+  ],
+  "title": "Occupancy of a thread by a migrating copy (P0065's curT): after its entry a copy is in thread i \u2265 1 for at most Bt(i\u22121) units of any window, so for rates following the current thread the variance proxy \u03a3_u 1/x(curT u) is \u2264 |I|\u00b7M + thr0\u00b7\u03c1\u00b7T/n on every window I after entry (P0150 \u00a71.1's bound, used by P0166's clock-determined margins); deterministic",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [],
+   "const": "Pool.P0171.Tests.Bx",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0171.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "2546708756",
+   "value_hash": "2247058171"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0171.Tests.before_entry",
+   "external_refs": 89,
+   "kind": "theorem",
+   "module": "Pool.P0171.Tests",
+   "proof_deps": [
+    "Pool.P0171.Tests.Bx",
+    "Pool.P0065.curT",
+    "Pool.P0065.curT_of_le"
+   ],
+   "statement": "Eq\n  (Finset.filter (fun x => Eq (Pool.P0065.curT (fun x => 10) (fun x => 1) 2 Pool.P0171.Tests.Bx 0 x) 1)\n      (Finset.Ico 0 10)).card\n  10",
+   "stmt_deps": [
+    "Pool.P0171.Tests.Bx",
+    "Pool.P0065.curT"
+   ],
+   "type_hash": "2240462967",
+   "value_hash": "869511813"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0171.Tests.tight",
+   "external_refs": 119,
+   "kind": "theorem",
+   "module": "Pool.P0171.Tests",
+   "proof_deps": [
+    "Pool.P0171.Tests.Bx",
+    "Pool.P0171.Tests.canon2",
+    "Pool.P0171.Tests.canon1",
+    "Pool.P0065.curT",
+    "Pool.P0065.canonT",
+    "Pool.P0065.curT_succ"
+   ],
+   "statement": "Eq\n  (Finset.filter (fun x => Eq (Pool.P0065.curT (fun x => 0) (fun x => 1) 2 Pool.P0171.Tests.Bx 0 x) 1)\n      (Finset.Ico 0 4)).card\n  (Pool.P0171.Tests.Bx 0)",
+   "stmt_deps": [
+    "Pool.P0171.Tests.Bx",
+    "Pool.P0065.curT"
+   ],
+   "type_hash": "1708654168",
+   "value_hash": "3777814191"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0171.Tests.canon2",
+   "external_refs": 87,
+   "kind": "theorem",
+   "module": "Pool.P0171.Tests",
+   "proof_deps": [
+    "Pool.P0171.Tests.Bx",
+    "Pool.P0065.canonT"
+   ],
+   "statement": "Eq (Pool.P0065.canonT 2 Pool.P0171.Tests.Bx 2) 0",
+   "stmt_deps": [
+    "Pool.P0171.Tests.Bx",
+    "Pool.P0065.canonT"
+   ],
+   "type_hash": "4256149790",
+   "value_hash": "2654143973"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0171.Tests.canon1",
+   "external_refs": 114,
+   "kind": "theorem",
+   "module": "Pool.P0171.Tests",
+   "proof_deps": [
+    "Pool.P0171.Tests.Bx",
+    "Pool.P0065.canonT"
+   ],
+   "statement": "Eq (Pool.P0065.canonT 2 Pool.P0171.Tests.Bx 1) 1",
+   "stmt_deps": [
+    "Pool.P0171.Tests.Bx",
+    "Pool.P0065.canonT"
+   ],
+   "type_hash": "3187754921",
+   "value_hash": "295275460"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0171.sum_inv_rate_le",
+   "external_refs": 307,
+   "kind": "theorem",
+   "module": "Pool.P0171.VarT",
+   "proof_deps": [
+    "Pool.P0171.sum_w_curT_le",
+    "Pool.P0065.curT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} (c : \u03b9) (x : Nat \u2192 Real)\n  (M \u03c1 n T : Real),\n  Real.instLT.lt 0 n \u2192\n    Real.instLE.le 0 T \u2192\n      Real.instLE.le 0 M \u2192\n        (\u2200 (i : Nat), instLTNat.lt 0 (Bt i)) \u2192\n          (\u2200 (i : Nat), instLENat.le 1 i \u2192 Real.instLE.le (Bt (instHSub.hSub i 1)).cast (instHMul.hMul \u03c1 (Bt i).cast)) \u2192\n            Real.instLE.le (instHDiv.hDiv 1 (x 0)) M \u2192\n              (\u2200 (i : Nat),\n                  instLENat.le 1 i \u2192\n                    Real.instLE.le (instHDiv.hDiv 1 (x i))\n                      (Real.instMax.max M (instHDiv.hDiv T (instHMul.hMul n (Bt i).cast)))) \u2192\n                \u2200 (a b : Nat),\n                  instLENat.le (E c) a \u2192\n                    Real.instLE.le ((Finset.Ico a b).sum fun u => instHDiv.hDiv 1 (x (Pool.P0065.curT E thr0 D Bt c u)))\n                      (instHAdd.hAdd (instHMul.hMul (instHSub.hSub b a).cast M)\n                        (instHMul.hMul (thr0 c).cast (instHDiv.hDiv (instHMul.hMul \u03c1 T) n)))",
+   "stmt_deps": [
+    "Pool.P0065.curT"
+   ],
+   "type_hash": "1418344766",
+   "value_hash": "3334786247"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0171.card_curT_eq_le",
+   "external_refs": 148,
+   "kind": "theorem",
+   "module": "Pool.P0171.VarT",
+   "proof_deps": [
+    "Pool.P0065.curT",
+    "Pool.P0171.sub_lt_of_curT_eq"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} (c : \u03b9) {i : Nat},\n  instLENat.le 1 i \u2192\n    instLTNat.lt 0 (Bt (instHSub.hSub i 1)) \u2192\n      \u2200 (a b : Nat),\n        instLENat.le (E c) a \u2192\n          instLENat.le (Finset.filter (fun x => Eq (Pool.P0065.curT E thr0 D Bt c x) i) (Finset.Ico a b)).card\n            (Bt (instHSub.hSub i 1))",
+   "stmt_deps": [
+    "Pool.P0065.curT"
+   ],
+   "type_hash": "2556063742",
+   "value_hash": "2192739710"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0171.sum_w_curT_le",
+   "external_refs": 194,
+   "kind": "theorem",
+   "module": "Pool.P0171.VarT",
+   "proof_deps": [
+    "Pool.P0171.card_curT_eq_le",
+    "Pool.P0065.curT",
+    "Pool.P0065.curT_le_thr0"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} (c : \u03b9) (w : Nat \u2192 Real)\n  (M : Real),\n  Real.instLE.le (w 0) M \u2192\n    (\u2200 (i : Nat), instLTNat.lt 0 (Bt i)) \u2192\n      \u2200 (a b : Nat),\n        instLENat.le (E c) a \u2192\n          Real.instLE.le ((Finset.Ico a b).sum fun x => w (Pool.P0065.curT E thr0 D Bt c x))\n            (instHAdd.hAdd (instHMul.hMul (instHSub.hSub b a).cast M)\n              ((Finset.Ico 1 (instHAdd.hAdd (thr0 c) 1)).sum fun i =>\n                instHMul.hMul (Bt (instHSub.hSub i 1)).cast (Real.instMax.max (instHSub.hSub (w i) M) 0)))",
+   "stmt_deps": [
+    "Pool.P0065.curT"
+   ],
+   "type_hash": "1117806696",
+   "value_hash": "1831167173"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0171.sub_lt_of_curT_eq",
+   "external_refs": 129,
+   "kind": "theorem",
+   "module": "Pool.P0171.VarT",
+   "proof_deps": [
+    "Pool.P0065.canonT_le_of_dvd",
+    "Pool.P0065.curT",
+    "Pool.P0065.canonT",
+    "Pool.P0065.curT_le_canonT"
+   ],
+   "statement": "\u2200 {\u03b9 : Type u_1} [LinearOrder \u03b9] [Fintype \u03b9] {E thr0 : \u03b9 \u2192 Nat} {D : Nat} {Bt : Nat \u2192 Nat} (c : \u03b9) {i x y : Nat},\n  instLENat.le 1 i \u2192\n    instLTNat.lt 0 (Bt (instHSub.hSub i 1)) \u2192\n      instLENat.le (E c) x \u2192\n        instLENat.le x y \u2192\n          Eq (Pool.P0065.curT E thr0 D Bt c x) i \u2192\n            Eq (Pool.P0065.curT E thr0 D Bt c y) i \u2192 instLTNat.lt (instHSub.hSub y x) (Bt (instHSub.hSub i 1))",
+   "stmt_deps": [
+    "Pool.P0065.curT"
+   ],
+   "type_hash": "3438370897",
+   "value_hash": "2777425213"
+  }
+ ],
+ "lines": 186,
+ "modules": [
+  "Pool.P0171.Tests",
+  "Pool.P0171.VarT"
+ ],
+ "pr": "P0171",
+ "replay": {
+  "Pool.P0171.Tests": {
+   "constants": 13,
+   "ok": true,
+   "replay": "Pool.P0171.Tests"
+  },
+  "Pool.P0171.VarT": {
+   "constants": 18,
+   "ok": true,
+   "replay": "Pool.P0171.VarT"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793780439.4382248,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 41.3,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0171-submit-9bbd17/ws"
+}

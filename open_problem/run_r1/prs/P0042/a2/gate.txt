@@ -1,0 +1,275 @@
+=== Gate report for P0042 (pool HEAD 60fe118b64; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: CoinPMF.lean, MergeLemma.lean, MergeProb.lean, MultiRound.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (40; statements printed without notations; axioms walked):
+  [theorem] Pool.P0042.sum_coinPMFK_ind   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (hp0 : Real.instLE.le 0 p)
+        (hp1 : Real.instLE.le p 1) (K : Nat) (A : (Fin K → X → Bool) → Prop),
+        Eq
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (PMF.instFunLike.coe (Pool.P0042.coinPMFK hp0 hp1 K) ω).toReal (Pool.P0042.indK A ω))
+          (Pool.P0042.probK p K A)
+  [def] Pool.P0042.coinPMFK   axioms: propext, Classical.choice, Quot.sound
+      {X : Type u_1} →
+        [Fintype X] →
+          [DecidableEq X] → {p : Real} → Real.instLE.le 0 p → Real.instLE.le p 1 → (K : Nat) → PMF (Fin K → X → Bool)
+  [theorem] Pool.P0042.coinPMF_toReal   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (hp0 : Real.instLE.le 0 p)
+        (hp1 : Real.instLE.le p 1) (ω : X → Bool),
+        Eq (PMF.instFunLike.coe (Pool.P0042.coinPMF hp0 hp1) ω).toReal (Pool.P0034.wt p ω)
+  [theorem] Pool.P0042.sum_coinPMF_ind   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (hp0 : Real.instLE.le 0 p)
+        (hp1 : Real.instLE.le p 1) (A : (X → Bool) → Prop),
+        Eq
+          (Finset.univ.sum fun ω =>
+            instHMul.hMul (PMF.instFunLike.coe (Pool.P0042.coinPMF hp0 hp1) ω).toReal (Pool.P0034.ind A ω))
+          (Pool.P0034.prob p A)
+  [theorem] Pool.P0042.coinPMFK_toReal   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (hp0 : Real.instLE.le 0 p)
+        (hp1 : Real.instLE.le p 1) (K : Nat) (ω : Fin K → X → Bool),
+        Eq (PMF.instFunLike.coe (Pool.P0042.coinPMFK hp0 hp1 K) ω).toReal (Pool.P0042.wtK p K ω)
+  [theorem] Pool.P0042.map_coinPMFK_event   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} {Y : Type u_2} [inst_2 : Fintype Y]
+        (hp0 : Real.instLE.le 0 p) (hp1 : Real.instLE.le p 1) (K : Nat) (f : (Fin K → X → Bool) → Y) (B : Y → Prop)
+        [inst_3 : DecidablePred B],
+        Eq
+          (Finset.univ.sum fun y =>
+            instHMul.hMul (PMF.instFunLike.coe (PMF.map f (Pool.P0042.coinPMFK hp0 hp1 K)) y).toReal (ite (B y) 1 0))
+          (Pool.P0042.probK p K fun ω => B (f ω))
+  [def] Pool.P0042.coinPMF   axioms: propext, Classical.choice, Quot.sound
+      {X : Type u_1} → [Fintype X] → [DecidableEq X] → {p : Real} → Real.instLE.le 0 p → Real.instLE.le p 1 → PMF (X → Bool)
+  [theorem] Pool.P0042.merge_lemma   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real)
+        {p : Real},
+        Real.instLE.le 0 p →
+          Real.instLE.le p 1 →
+            Monotone E →
+              ∀ (Q : Finset ι),
+                (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+                  ∀ (Tmax : Real),
+                    (∀ (i : ι),
+                        SetLike.instMembership.mem Q i →
+                          ∀ (a b : Nat),
+                            instLENat.le a b →
+                              instLENat.le b t →
+                                And (Real.instLE.le 0 (Pool.P0030.Lint C i a b))
+                                  (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) →
+                      ∀ (L k : Nat),
+                        instLENat.le 1 L →
+                          Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub L 1)) θ) →
+                            ∀ (M0 : Real),
+                              Real.instLE.le (instHMul.hMul 16 L.cast) M0 →
+                                Real.instLE.le (instHMul.hMul (instHMul.hMul 4 L.cast) k.cast) M0 →
+                                  Real.instLE.le (instHMul.hMul p (instHSub.hSub (Real.exp 1) 1))
+                                      (instHDiv.hDiv 1 (instHMul.hMul 32 L.cast)) →
+                                    ∀ (K : Nat),
+                                      Real.instLE.le
+                                        (Pool.P0042.probK p K fun ω =>
+                                          Real.instLT.lt
+                                            (Real.instMax.max M0
+                                              (instHMul.hMul
+                                                (instHPow.hPow (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul 4 L.cast))) K)
+                                                Q.card.cast))
+                                            (Pool.P0042.iter (Pool.P0042.mstep E C t θ L) Q K ω).card.cast)
+                                        (instHMul.hMul K.cast (Pool.P0042.delta (Fintype.card ι) p L k M0))
+  [def] Pool.P0042.delta   axioms: propext, Classical.choice, Quot.sound
+      Nat → Real → Nat → Nat → Real → Real
+  [theorem] Pool.P0042.prob_bad_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real)
+        {p : Real},
+        Real.instLE.le 0 p →
+          Real.instLE.le p 1 →
+            Monotone E →
+              ∀ (Q' : Finset ι),
+                (∀ (i : ι), SetLike.instMembership.mem Q' i → instLENat.le (E i) t) →
+                  ∀ (Tmax : Real),
+                    (∀ (i : ι),
+                        SetLike.instMembership.mem Q' i →
+                          ∀ (a b : Nat),
+                            instLENat.le a b →
+                              instLENat.le b t →
+                                And (Real.instLE.le 0 (Pool.P0030.Lint C i a b))
+                                  (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) →
+                      ∀ (L k : Nat),
+                        instLENat.le 1 L →
+                          Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub L 1)) θ) →
+                            ∀ (M0 : Real),
+                              Real.instLE.le (instHMul.hMul 16 L.cast) M0 →
+                                Real.instLE.le (instHMul.hMul (instHMul.hMul 4 L.cast) k.cast) M0 →
+                                  Real.instLE.le (instHMul.hMul p (instHSub.hSub (Real.exp 1) 1))
+                                      (instHDiv.hDiv 1 (instHMul.hMul 32 L.cast)) →
+                                    Real.instLE.le
+                                      (Pool.P0034.prob p fun y =>
+                                        And (Real.instLE.le M0 Q'.card.cast)
+                                          (Real.instLT.lt
+                                            (instHMul.hMul (instHSub.hSub 1 (instHDiv.hDiv 1 (instHMul.hMul 4 L.cast)))
+                                              Q'.card.cast)
+                                            (Pool.P0042.mstep E C t θ L Q' y).card.cast))
+                                      (Pool.P0042.delta (Fintype.card ι) p L k M0)
+  [theorem] Pool.P0042.mstep_sub   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real) (L : Nat)
+        (Q' : Finset ι) (y : ι → Bool), Finset.instPartialOrder.le (Pool.P0042.mstep E C t θ L Q' y) Q'
+  [theorem] Pool.P0042.delta_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {N : Nat} {p : Real}, Real.instLE.le p 1 → ∀ {L k : Nat} {M0 : Real}, Real.instLE.le 0 (Pool.P0042.delta N p L k M0)
+  [theorem] Pool.P0042.card_iter_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] (step : Finset ι → (ι → Bool) → Finset ι),
+        (∀ (Q' : Finset ι) (y : ι → Bool), Finset.instPartialOrder.le (step Q' y) Q') →
+          ∀ (Q : Finset ι) (M0 ε : Real),
+            Real.instLE.le 0 M0 →
+              Real.instLE.le 0 ε →
+                Real.instLE.le ε 1 →
+                  ∀ (K : Nat) (ω : Fin K → ι → Bool),
+                    Not
+                        (Pool.P0042.anyBad step Q
+                          (fun Q' y =>
+                            And (Real.instLE.le M0 Q'.card.cast)
+                              (Real.instLT.lt (instHMul.hMul (instHSub.hSub 1 ε) Q'.card.cast) (step Q' y).card.cast))
+                          K ω) →
+                      Real.instLE.le (Pool.P0042.iter step Q K ω).card.cast
+                        (Real.instMax.max M0 (instHMul.hMul (instHPow.hPow (instHSub.hSub 1 ε) K) Q.card.cast))
+  [def] Pool.P0042.mstep   axioms: propext, Classical.choice, Quot.sound
+      {ι : Type u_1} → [LinearOrder ι] → (ι → Nat) → (ι → Nat → Real) → Nat → Real → Nat → Finset ι → (ι → Bool) → Finset ι
+  [theorem] Pool.P0042.le_card_topK   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] (U : Finset ι) (k : Nat),
+        instLENat.le k U.card → instLENat.le k (Pool.P0042.topK U k).card
+  [theorem] Pool.P0042.prob_not_G2   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real)
+        (Q : Finset ι) (k : Nat) {p : Real},
+        Real.instLE.le 0 p →
+          Real.instLE.le p 1 →
+            ∀ (rstar : Nat),
+              Real.instLE.le (Pool.P0034.prob p fun ω => Not (Pool.P0030.G2 E C t θ Q k (Pool.P0034.Fof Q ω) rstar))
+                (instHMul.hMul ((Finset.range rstar).sum fun m => instHPow.hPow (Fintype.card ι).cast m)
+                  (instHPow.hPow (instHSub.hSub 1 p) k))
+  [theorem] Pool.P0042.D_eq   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real)
+        (Q : Finset ι) (ps : List ι) (i : ι),
+        Eq (Pool.P0030.D E C t θ Q ps i) (Pool.P0042.D' E C θ Q (Pool.P0030.tau E t ps) ps.length i)
+  [def] Pool.P0042.D'   axioms: propext, Classical.choice, Quot.sound
+      {ι : Type u_1} → [LinearOrder ι] → (ι → Nat) → (ι → Nat → Real) → Real → Finset ι → Nat → Nat → ι → Finset ι
+  [theorem] Pool.P0042.prob_not_G1   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real)
+        (Q : Finset ι) (k : Nat) {p : Real},
+        Real.instLE.le 0 p →
+          Real.instLE.le p 1 →
+            ∀ (rstar : Nat),
+              Real.instLE.le (Pool.P0034.prob p fun ω => Not (Pool.P0030.G1 E C t θ Q k (Pool.P0034.Fof Q ω) rstar))
+                (instHMul.hMul
+                  (instHMul.hMul (instHMul.hMul (Finset.instInsert.insert t (Finset.image E Q)).card rstar) Q.card).cast
+                  (instHPow.hPow (instHSub.hSub 1 p) k))
+  [theorem] Pool.P0042.prob_filterRound_bad   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [inst : LinearOrder ι] [inst_1 : Fintype ι] (E : ι → Nat) (C : ι → Nat → Real) (t : Nat) (θ : Real)
+        (Q : Finset ι) (k : Nat) {p : Real},
+        Real.instLE.le 0 p →
+          Real.instLE.le p 1 →
+            Monotone E →
+              (∀ (i : ι), SetLike.instMembership.mem Q i → instLENat.le (E i) t) →
+                ∀ (Tmax : Real),
+                  (∀ (i : ι),
+                      SetLike.instMembership.mem Q i →
+                        ∀ (a b : Nat),
+                          instLENat.le a b →
+                            instLENat.le b t →
+                              And (Real.instLE.le 0 (Pool.P0030.Lint C i a b))
+                                (Real.instLE.le (Pool.P0030.Lint C i a b) Tmax)) →
+                    ∀ (rstar a : Nat),
+                      instLENat.le 1 rstar →
+                        Real.instLE.le Tmax (instHMul.hMul (instHPow.hPow 2 (instHSub.hSub rstar 1)) θ) →
+                          instLENat.le
+                              (instHAdd.hAdd (instHAdd.hAdd a k)
+                                (instHMul.hMul (instHSub.hSub rstar 1) (instHAdd.hAdd a (instHMul.hMul 2 k))))
+                              Q.card →
+                            ∀ (c : Nat) {κ : Real},
+                              Real.instLE.le 0 κ →
+                                Real.instLE.le
+                                  (Pool.P0034.prob p fun ω =>
+                                    instLTNat.lt (instHAdd.hAdd Q.card (instHMul.hMul 2 c))
+                                      (instHAdd.hAdd (Pool.P0030.filterRound E C t θ Q (Pool.P0034.Fof Q ω) rstar).card a))
+                                  (instHAdd.hAdd
+                                    (instHAdd.hAdd
+                                      (instHMul.hMul
+                                        (instHMul.hMul
+                                            (instHMul.hMul (Finset.instInsert.insert t (Finset.image E Q)).card rstar)
+                                            Q.card).cast
+                                        (instHPow.hPow (instHSub.hSub 1 p) k))
+                                      (instHMul.hMul ((Finset.range rstar).sum fun m => instHPow.hPow (Fintype.card ι).cast m)
+                                        (instHPow.hPow (instHSub.hSub 1 p) k)))
+                                    (Real.exp
+                                      (instHSub.hSub
+                                        (instHMul.hMul (instHMul.hMul p Q.card.cast) (instHSub.hSub (Real.exp κ) 1))
+ 
+  [theorem] Pool.P0042.tau_mem   axioms: propext, Classical.choice, Quot.sound
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] (E : ι → Nat) (t : Nat) (Q : Finset ι) (ps : List ι),
+        (∀ (p : ι), List.instMembership.mem ps p → SetLike.instMembership.mem Q p) →
+          SetLike.instMembership.mem (Finset.instInsert.insert t (Finset.image E Q)) (Pool.P0030.tau E t ps)
+  [def] Pool.P0042.topK   axioms: propext, Quot.sound
+      {ι : Type u_1} → [LinearOrder ι] → Finset ι → Nat → Finset ι
+  [theorem] Pool.P0042.probK_or_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real},
+        Real.instLE.le 0 p →
+          Real.instLE.le p 1 →
+            ∀ {K : Nat} (A B : (Fin K → X → Bool) → Prop),
+              Real.instLE.le (Pool.P0042.probK p K fun ω => Or (A ω) (B ω))
+                (instHAdd.hAdd (Pool.P0042.probK p K A) (Pool.P0042.probK p K B))
+  [theorem] Pool.P0042.indK_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [Fintype X] [DecidableEq X] {K : Nat} (A : (Fin K → X → Bool) → Prop) (ω : Fin K → X → Bool),
+        Real.instLE.le 0 (Pool.P0042.indK A ω)
+  [def] Pool.P0042.iter   axioms: propext, Quot.sound
+      {X : Type u_1} → (Finset X → (X → Bool) → Finset X) → Finset X → (K : Nat) → (Fin K → X → Bool) → Finset X
+  [theorem] Pool.P0042.wtK_snoc   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] {p : Real} {K : Nat} (ω' : Fin K → X → Bool) (y : X → Bool),
+        Eq (Pool.P0042.wtK p (instHAdd.hAdd K 1) (Fin.snoc ω' y)) (instHMul.hMul (Pool.P0042.wtK p K ω') (Pool.P0034.wt p y))
+  [theorem] Pool.P0042.sum_split   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {K : Nat}
+        (f : (Fin (instHAdd.hAdd K 1) → X → Bool) → Real),
+        Eq (Finset.univ.sum fun ω => f ω) (Finset.univ.sum fun y => Finset.univ.sum fun ω' => f (Fin.snoc ω' y))
+  [theorem] Pool.P0042.indK_neg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [Fintype X] [DecidableEq X] {K : Nat} {A : (Fin K → X → Bool) → Prop} {ω : Fin K → X → Bool},
+        Not (A ω) → Eq (Pool.P0042.indK A ω) 0
+  [theorem] Pool.P0042.indK_pos   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [Fintype X] [DecidableEq X] {K : Nat} {A : (Fin K → X → Bool) → Prop} {ω : Fin K → X → Bool},
+        A ω → Eq (Pool.P0042.indK A ω) 1
+  [def] Pool.P0042.wtK   axioms: propext, Classical.choice, Quot.sound
+      {X : Type u_1} → [Fintype X] → Real → (K : Nat) → (Fin K → X → Bool) → Real
+  [def] Pool.P0042.indK   axioms: propext, Classical.choice, Quot.sound
+      {X : Type u_1} → {K : Nat} → ((Fin K → X → Bool) → Prop) → (Fin K → X → Bool) → Real
+  [def] Pool.P0042.anyBad   axioms: propext, Quot.sound
+      {X : Type u_1} →
+        (Finset X → (X → Bool) → Finset X) → Finset X → (Finset X → (X → Bool) → Prop) → (K : Nat) → (Fin K → X → Bool) → Prop
+  [theorem] Pool.P0042.probK_anyBad_le   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (step : Finset X → (X → Bool) → Finset X)
+        (Q : Finset X),
+        Real.instLE.le 0 p →
+          Real.instLE.le p 1 →
+            ∀ (bad : Finset X → (X → Bool) → Prop) (δ : Real),
+              (∀ (Q' : Finset X), Real.instLE.le (Pool.P0034.prob p (bad Q')) δ) →
+                ∀ (K : Nat), Real.instLE.le (Pool.P0042.probK p K (Pool.P0042.anyBad step Q bad K)) (instHMul.hMul K.cast δ)
+  [def] Pool.P0042.probK   axioms: propext, Classical.choice, Quot.sound
+      {X : Type u_1} → [Fintype X] → [DecidableEq X] → Real → (K : Nat) → ((Fin K → X → Bool) → Prop) → Real
+  [theorem] Pool.P0042.iter_sub   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [Fintype X] [DecidableEq X] (step : Finset X → (X → Bool) → Finset X) (Q : Finset X),
+        (∀ (Q' : Finset X) (y : X → Bool), Finset.instPartialOrder.le (step Q' y) Q') →
+          ∀ (K : Nat) (ω : Fin K → X → Bool), Finset.instPartialOrder.le (Pool.P0042.iter step Q K ω) Q
+  [theorem] Pool.P0042.probK_init   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} {K : Nat} (A : (Fin K → X → Bool) → Prop),
+        Eq (Pool.P0042.probK p (instHAdd.hAdd K 1) fun ω => A (Fin.init ω)) (Pool.P0042.probK p K A)
+  [theorem] Pool.P0042.anyBad_sub   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [Fintype X] [DecidableEq X] (step : Finset X → (X → Bool) → Finset X) (Q : Finset X),
+        (∀ (Q' : Finset X) (y : X → Bool), Finset.instPartialOrder.le (step Q' y) Q') →
+          ∀ (bad : Finset X → (X → Bool) → Prop) (K : Nat) (ω : Fin K → X → Bool),
+            Pool.P0042.anyBad step Q bad K ω →
+              Pool.P0042.anyBad step Q (fun Q' y => And (Finset.instPartialOrder.le Q' Q) (bad Q' y)) K ω
+  [theorem] Pool.P0042.wtK_nonneg   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [DecidableEq X] {p : Real},
+        Real.instLE.le 0 p → Real.instLE.le p 1 → ∀ (K : Nat) (ω : Fin K → X → Bool), Real.instLE.le 0 (Pool.P0042.wtK p K ω)
+  [theorem] Pool.P0042.sum_wtK   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real} (K : Nat),
+        Eq (Finset.univ.sum fun ω => Pool.P0042.wtK p K ω) 1
+  [theorem] Pool.P0042.probK_mono   axioms: propext, Classical.choice, Quot.sound
+      ∀ {X : Type u_1} [inst : Fintype X] [inst_1 : DecidableEq X] {p : Real},
+        Real.instLE.le 0 p →
+          Real.instLE.le p 1 →
+            ∀ {K : Nat} {A B : (Fin K → X → Bool) → Prop},
+              (∀ (ω : Fin K → X → Bool), A ω → B ω) → Real.instLE.le (Pool.P0042.probK p K A) (Pool.P0042.probK p K B)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,74 @@
+=== Gate report for P0198 (pool HEAD 955b486ac4; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Interval.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (7; statements printed without notations; axioms walked):
+  [theorem] Pool.P0198.pool_pools_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0181.RC P) (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool) (u : Nat),
+        Eq (Pool.P0181.pool P ℓ ω ωs φ u).pools
+          (Pool.P0065.tpools P.E P.thr0
+            (Pool.P0156.gChat P.E P.thr0 P.θ P.R P.K P.D P.Lv P.Bt P.lev
+              (Pool.P0156.zUpd P.D P.Lv P.S (Pool.P0181.Lz P ℓ) P.occ (fun v => (ω v).fst) (Pool.P0181.rhZ P ℓ ω))
+              Finset.instEmptyCollection.emptyCollection ωs φ)
+            P.θ P.R P.K P.D P.Lv P.Bt P.lev ωs φ u)
+  [theorem] Pool.P0198.mem_members_iff   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0181.RC P) (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool),
+        instLTNat.lt 0 P.D →
+          instLTNat.lt 0 P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv) →
+              ∀ (u : Nat) (x : ι),
+                Iff (SetLike.instMembership.mem (Pool.P0095.members P.D P.Lv (Pool.P0181.sp P ℓ ω ωs φ u)) x)
+                  (Exists fun r => Exists fun ℓ' => SetLike.instMembership.mem (Pool.P0181.sp P ℓ ω ωs φ u r ℓ') x)
+  [theorem] Pool.P0198.not_mem_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0181.RC P) (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool),
+        instLTNat.lt 0 P.D →
+          instLTNat.lt 0 P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv) →
+              ∀ {u : Nat} {x : ι},
+                instLENat.le (P.E x) u →
+                  Not (SetLike.instMembership.mem (Pool.P0095.members P.D P.Lv (Pool.P0181.sp P ℓ ω ωs φ u)) x) →
+                    Not
+                      (SetLike.instMembership.mem (Pool.P0095.members P.D P.Lv (Pool.P0181.sp P ℓ ω ωs φ (instHAdd.hAdd u 1)))
+                        x)
+  [theorem] Pool.P0198.active_interval   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0181.RC P) (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool),
+        instLTNat.lt 0 P.D →
+          instLTNat.lt 0 P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv) →
+              ∀ (T : Nat) (x : ι),
+                (Exists fun t => And (instLTNat.lt t T) (SetLike.instMembership.mem (Pool.P0181.active P ℓ ω ωs φ t) x)) →
+                  Exists fun b =>
+                    And (instLENat.le (P.E x) b)
+                      (And (instLENat.le b T)
+                        (∀ (t : Nat),
+                          instLTNat.lt t T →
+                            Iff (SetLike.instMembership.mem (Pool.P0181.active P ℓ ω ωs φ t) x)
+                              (And (instLENat.le (P.E x) t) (instLTNat.lt t b))))
+  [theorem] Pool.P0198.E_le_of_active   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0181.RC P) (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool),
+        instLTNat.lt 0 P.D →
+          instLTNat.lt 0 P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv) →
+              ∀ {u : Nat} {x : ι}, SetLike.instMembership.mem (Pool.P0181.active P ℓ ω ωs φ u) x → instLENat.le (P.E x) u
+  [theorem] Pool.P0198.sp_ok   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0181.RC P) (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool),
+        instLTNat.lt 0 P.D →
+          instLTNat.lt 0 P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv) →
+              ∀ (u : Nat), Pool.P0065.StartOK P.E P.thr0 P.D P.Lv P.Bt u (Pool.P0181.sp P ℓ ω ωs φ u)
+  [theorem] Pool.P0198.active_of_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0181.Par n ι) (ℓ : Pool.P0001.LossSeq n)
+        (ω : Nat → Pool.P0181.RC P) (ωs : ι → Bool) (φ : Nat → Nat → Nat → Fin P.K → ι → Bool),
+        instLTNat.lt 0 P.D →
+          instLTNat.lt 0 P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (P.lev r a) 1) P.Lv) →
+              ∀ {x : ι} {t t2 : Nat},
+                SetLike.instMembership.mem (Pool.P0181.active P ℓ ω ωs φ t2) x →
+                  instLENat.le (P.E x) t → instLENat.le t t2 → SetLike.instMembership.mem (Pool.P0181.active P ℓ ω ωs φ t) x
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

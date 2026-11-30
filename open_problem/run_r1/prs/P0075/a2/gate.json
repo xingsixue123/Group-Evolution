@@ -1,0 +1,322 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 16138,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "ChainHedge.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "29420963faadff6041bd15e66feb5a1abc7c8551b369c82be3e2672f014fb8e5",
+ "head": "5717fe34ff5ed08434a0b8b6233dee1e25149df9",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0030",
+   "P0054",
+   "P0061"
+  ],
+  "tags": [
+   "upper-bound",
+   "pool",
+   "sleeping-experts",
+   "certificate"
+  ],
+  "title": "Covering chains vs. sleeping-experts Hedge with dyadic specialists: a covered comparator costs \u2264 \u03b8 + m(2L+1)\u039b/\u03b7 + (\u03b7/2)\u03a3 variance on its interval (bridge P0030/P0061 chains \u2194 P0054); this is the form of the per-good-interval cost \u03b2 needed by the walks (P0056), connection not formalized",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [],
+   "const": "Pool.P0075.chainOK_le",
+   "external_refs": 17,
+   "kind": "theorem",
+   "module": "Pool.P0075.ChainHedge",
+   "proof_deps": [
+    "Pool.P0030.ChainOK"
+   ],
+   "statement": "\u2200 {\u03ba : Type u_1} [LinearOrder \u03ba] (E : \u03ba \u2192 Nat) (t : Nat) (l : List \u03ba) (x : Nat),\n  Pool.P0030.ChainOK E t l x \u2192 instLENat.le x t",
+   "stmt_deps": [
+    "Pool.P0030.ChainOK"
+   ],
+   "type_hash": "689829011",
+   "value_hash": "1755440417"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0075.chain_hedge_le",
+   "external_refs": 233,
+   "kind": "theorem",
+   "module": "Pool.P0075.ChainHedge",
+   "proof_deps": [
+    "Pool.P0054.dec_dy",
+    "Pool.P0061.Lint_cumL",
+    "Pool.P0054.Dy",
+    "Pool.P0030.ChainOK",
+    "Pool.P0054.algVar",
+    "Pool.P0030.Lint",
+    "Pool.P0061.cumL",
+    "Pool.P0075.chainOK_le",
+    "Pool.P0054.algLoss",
+    "Pool.P0030.pieceSum",
+    "Pool.P0054.regret_interval_le",
+    "Pool.P0054.dec"
+   ],
+   "statement": "\u2200 {\u03ba : Type u_1} [LinearOrder \u03ba] {\u03c3 : Type u_2} [inst : Fintype \u03c3] {q : \u03c3 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03c3 \u2192 Bool}\n  {c : Nat \u2192 \u03c3 \u2192 Real},\n  (\u2200 (i : \u03c3), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      (\u2200 (u : Nat) (i : \u03c3), Real.instLE.le 0 (c u i)) \u2192\n        \u2200 (T L t : Nat),\n          instLENat.le t (instHPow.hPow 2 L) \u2192\n            instLENat.le t T \u2192\n              \u2200 (E : \u03ba \u2192 Nat) (\u2113 : Nat \u2192 \u03ba \u2192 Real) (spec : \u03ba \u2192 Prod Nat Nat \u2192 \u03c3) (Pres : \u03ba \u2192 Prop),\n                (\u2200 (f : \u03ba),\n                    Pres f \u2192\n                      \u2200 (p : Prod Nat Nat),\n                        Pool.P0054.Dy p \u2192\n                          instLENat.le (E f) p.fst \u2192\n                            instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) t \u2192\n                              \u2200 (u : Nat),\n                                instLTNat.lt u T \u2192\n                                  Iff (Eq (aw u (spec f p)) Bool.true)\n                                    (And (instLENat.le p.fst u)\n                                      (instLTNat.lt u (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))) \u2192\n                  (\u2200 (f : \u03ba),\n                      Pres f \u2192\n                        \u2200 (p : Prod Nat Nat),\n                          Pool.P0054.Dy p \u2192\n                            instLENat.le (E f) p.fst \u2192\n                              instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) t \u2192\n                                \u2200 (u : Nat),\n                                  instLENat.le p.fst u \u2192\n                                    instLTNat.lt u (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) \u2192\n                                      Eq (c u (spec f p)) (\u2113 u f)) \u2192\n                    \u2200 {\u039b : Real},\n                      Real.instLE.le 0 \u039b \u2192\n                        (\u2200 (f : \u03ba),\n                            Pres f \u2192\n                              \u2200 (p : Prod Nat Nat),\n                                Real.instLE.le (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q (spec f p))))\n                                  \u039b) \u2192\n                          \u2200 (ch : List \u03ba) (a : Nat),\n                            Pool.P0030.ChainOK E t ch a \u2192\n                              (\u2200 (f : \u03ba), List.instMembership.mem ch f \u2192 Pres f) \u2192\n                                Real.instLE.le ((Finset.Ico a t).sum fun u => Pool.P0054.algLoss q \u03b7 aw c u)\n                                  (instHAdd.hAdd\n                                    (instHAdd.hAdd (Pool.P0030.pieceSum E (Pool.P0061.cumL \u2113) t ch a)\n                                      (instHMul.hMul ch.length.cast\n                                        (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1) \u039b) \u03b7)))\n                                    (instHMul.hMul (instHDiv.hDiv \u03b7 2)\n                                      ((Finset.Ico a t).sum fun u => Pool.P0054.algVar q \u03b7 aw c u)))",
+   "stmt_deps": [
+    "Pool.P0054.Dy",
+    "Pool.P0030.ChainOK",
+    "Pool.P0054.algVar",
+    "Pool.P0061.cumL",
+    "Pool.P0054.algLoss",
+    "Pool.P0030.pieceSum"
+   ],
+   "type_hash": "4173838410",
+   "value_hash": "2189817851"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0075.covered_hedge_le",
+   "external_refs": 239,
+   "kind": "theorem",
+   "module": "Pool.P0075.ChainHedge",
+   "proof_deps": [
+    "Pool.P0061.Lint_cumL",
+    "Pool.P0054.Dy",
+    "Pool.P0030.Covered",
+    "Pool.P0030.ChainOK",
+    "Pool.P0054.algVar",
+    "Pool.P0030.Lint",
+    "Pool.P0061.cumL",
+    "Pool.P0075.chain_hedge_le",
+    "Pool.P0075.chainOK_le",
+    "Pool.P0054.algLoss",
+    "Pool.P0030.pieceSum"
+   ],
+   "statement": "\u2200 {\u03ba : Type u_1} [LinearOrder \u03ba] {\u03c3 : Type u_2} [inst : Fintype \u03c3] {q : \u03c3 \u2192 Real} {\u03b7 : Real} {aw : Nat \u2192 \u03c3 \u2192 Bool}\n  {c : Nat \u2192 \u03c3 \u2192 Real},\n  (\u2200 (i : \u03c3), Real.instLT.lt 0 (q i)) \u2192\n    Real.instLT.lt 0 \u03b7 \u2192\n      (\u2200 (u : Nat) (i : \u03c3), Real.instLE.le 0 (c u i)) \u2192\n        \u2200 (T L t : Nat),\n          instLENat.le t (instHPow.hPow 2 L) \u2192\n            instLENat.le t T \u2192\n              \u2200 (E : \u03ba \u2192 Nat) (\u2113 : Nat \u2192 \u03ba \u2192 Real) (spec : \u03ba \u2192 Prod Nat Nat \u2192 \u03c3) (Pres : \u03ba \u2192 Prop),\n                (\u2200 (f : \u03ba),\n                    Pres f \u2192\n                      \u2200 (p : Prod Nat Nat),\n                        Pool.P0054.Dy p \u2192\n                          instLENat.le (E f) p.fst \u2192\n                            instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) t \u2192\n                              \u2200 (u : Nat),\n                                instLTNat.lt u T \u2192\n                                  Iff (Eq (aw u (spec f p)) Bool.true)\n                                    (And (instLENat.le p.fst u)\n                                      (instLTNat.lt u (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd))))) \u2192\n                  (\u2200 (f : \u03ba),\n                      Pres f \u2192\n                        \u2200 (p : Prod Nat Nat),\n                          Pool.P0054.Dy p \u2192\n                            instLENat.le (E f) p.fst \u2192\n                              instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) t \u2192\n                                \u2200 (u : Nat),\n                                  instLENat.le p.fst u \u2192\n                                    instLTNat.lt u (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) \u2192\n                                      Eq (c u (spec f p)) (\u2113 u f)) \u2192\n                    \u2200 {\u039b : Real},\n                      Real.instLE.le 0 \u039b \u2192\n                        (\u2200 (f : \u03ba),\n                            Pres f \u2192\n                              \u2200 (p : Prod Nat Nat),\n                                Real.instLE.le (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q (spec f p))))\n                                  \u039b) \u2192\n                          \u2200 {\u03b8 : Real} {F : Finset \u03ba} {j : \u03ba} {m : Nat},\n                            (\u2200 (f : \u03ba), SetLike.instMembership.mem F f \u2192 Pres f) \u2192\n                              Pool.P0030.Covered E (Pool.P0061.cumL \u2113) t \u03b8 F j m \u2192\n                                Real.instLE.le\n                                  ((Finset.Ico (E j) t).sum fun u =>\n                                    instHSub.hSub (Pool.P0054.algLoss q \u03b7 aw c u) (\u2113 u j))\n                                  (instHAdd.hAdd\n                                    (instHAdd.hAdd \u03b8\n                                      (instHMul.hMul m.cast\n                                        (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 L.cast) 1) \u039b) \u03b7)))\n                                    (instHMul.hMul (instHDiv.hDiv \u03b7 2)\n                                      ((Finset.Ico (E j) t).sum fun u => Pool.P0054.algVar q \u03b7 aw c u)))",
+   "stmt_deps": [
+    "Pool.P0054.Dy",
+    "Pool.P0030.Covered",
+    "Pool.P0054.algVar",
+    "Pool.P0061.cumL",
+    "Pool.P0054.algLoss"
+   ],
+   "type_hash": "308709110",
+   "value_hash": "3707397881"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0075.Tests2.E4",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [],
+   "statement": "Fin 2 \u2192 Nat",
+   "stmt_deps": [],
+   "type_hash": "3068523736",
+   "value_hash": "2334542643"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0075.Tests2.c4",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Fin 4 \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "2778942913",
+   "value_hash": "1218806131"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0075.Tests2.chain2",
+   "external_refs": 317,
+   "kind": "theorem",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [
+    "Pool.P0054.Dy",
+    "Pool.P0075.Tests2.aw4",
+    "Pool.P0075.Tests2.E4",
+    "Pool.P0030.ChainOK",
+    "Pool.P0075.Tests2.c4",
+    "Pool.P0075.chain_hedge_le",
+    "Pool.P0075.Tests2.pieces2",
+    "Pool.P0075.Tests2.spec4",
+    "Pool.P0075.Tests2.\u21134"
+   ],
+   "statement": "Real.instLE.le\n  ((Finset.Ico 0 2).sum fun u => Pool.P0054.algLoss (fun x => 1) 1 Pool.P0075.Tests2.aw4 Pool.P0075.Tests2.c4 u)\n  (instHAdd.hAdd\n    (instHAdd.hAdd\n      (Pool.P0030.pieceSum Pool.P0075.Tests2.E4 (Pool.P0061.cumL Pool.P0075.Tests2.\u21134) 2\n        (List.cons 0 (List.cons 1 List.nil)) 0)\n      (instHMul.hMul (List.cons 0 (List.cons 1 List.nil)).length.cast\n        (instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 (Nat.cast 1)) 1) (Real.log 4)) 1)))\n    (instHMul.hMul (1 / 2)\n      ((Finset.Ico 0 2).sum fun u => Pool.P0054.algVar (fun x => 1) 1 Pool.P0075.Tests2.aw4 Pool.P0075.Tests2.c4 u)))",
+   "stmt_deps": [
+    "Pool.P0075.Tests2.aw4",
+    "Pool.P0075.Tests2.E4",
+    "Pool.P0054.algVar",
+    "Pool.P0075.Tests2.c4",
+    "Pool.P0061.cumL",
+    "Pool.P0054.algLoss",
+    "Pool.P0030.pieceSum",
+    "Pool.P0075.Tests2.\u21134"
+   ],
+   "type_hash": "1679357514",
+   "value_hash": "728140637"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0075.Tests.specx",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [],
+   "statement": "Fin 2 \u2192 Prod Nat Nat \u2192 Fin 3",
+   "stmt_deps": [],
+   "type_hash": "3513235566",
+   "value_hash": "137461599"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0075.Tests2.spec4",
+   "external_refs": 18,
+   "kind": "def",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [],
+   "statement": "Fin 2 \u2192 Prod Nat Nat \u2192 Fin 4",
+   "stmt_deps": [],
+   "type_hash": "2846806392",
+   "value_hash": "2378169937"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0075.Tests2.aw4",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Fin 4 \u2192 Bool",
+   "stmt_deps": [],
+   "type_hash": "659244187",
+   "value_hash": "2247873724"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0075.Tests2.pieces2",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [
+    "Pool.P0054.Dy",
+    "Pool.P0075.Tests.pieces_x"
+   ],
+   "statement": "\u2200 (p : Prod Nat Nat),\n  instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) 2 \u2192\n    Pool.P0054.Dy p \u2192 Or (Eq p { fst := 0, snd := 0 }) (Or (Eq p { fst := 1, snd := 0 }) (Eq p { fst := 0, snd := 1 }))",
+   "stmt_deps": [
+    "Pool.P0054.Dy"
+   ],
+   "type_hash": "946326515",
+   "value_hash": "1006176245"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0075.Tests.awx",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Fin 3 \u2192 Bool",
+   "stmt_deps": [],
+   "type_hash": "2397199386",
+   "value_hash": "760402539"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0075.Tests2.\u21134",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Fin 2 \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1977591346",
+   "value_hash": "2063864720"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "const": "Pool.P0075.Tests.pieces_x",
+   "external_refs": 179,
+   "kind": "theorem",
+   "module": "Pool.P0075.Tests",
+   "proof_deps": [
+    "Pool.P0054.Dy"
+   ],
+   "statement": "\u2200 (p : Prod Nat Nat),\n  instLENat.le (instHAdd.hAdd p.fst (instHPow.hPow 2 p.snd)) 2 \u2192\n    Pool.P0054.Dy p \u2192 Or (Eq p { fst := 0, snd := 0 }) (Or (Eq p { fst := 1, snd := 0 }) (Eq p { fst := 0, snd := 1 }))",
+   "stmt_deps": [
+    "Pool.P0054.Dy"
+   ],
+   "type_hash": "946326515",
+   "value_hash": "461641941"
+  }
+ ],
+ "lines": 230,
+ "modules": [
+  "Pool.P0075.ChainHedge",
+  "Pool.P0075.Tests"
+ ],
+ "pr": "P0075",
+ "replay": {
+  "Pool.P0075.ChainHedge": {
+   "constants": 5,
+   "ok": true,
+   "replay": "Pool.P0075.ChainHedge"
+  },
+  "Pool.P0075.Tests": {
+   "constants": 20,
+   "ok": true,
+   "replay": "Pool.P0075.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793764389.0020406,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 35.0,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0075-revision-48443b/ws"
+}

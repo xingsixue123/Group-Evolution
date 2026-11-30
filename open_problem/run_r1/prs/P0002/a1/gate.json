@@ -1,0 +1,1604 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 22813,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "Model.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "cc3b3c1d56d33b6f967d94cabb44fc5d8e7eb758fcae0a312880aefb6df9b08d",
+ "head": "78316def86fab927ee9ce28464b1b20a90faf755",
+ "header": {
+  "challenges": [],
+  "depends": [],
+  "tags": [
+   "model",
+   "definitions",
+   "regret",
+   "memory"
+  ],
+  "title": "Model of memory-bounded adversarial bandits: fresh-coin state machines, expected regret, polylog-memory targets",
+  "type": "definition"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.init",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 {S : Type u_1} \u2192 {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 S",
+   "stmt_deps": [
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "2576071533",
+   "value_hash": "3630557059"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.noConfusion",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{P : Sort u} \u2192\n  {n : Nat} \u2192\n    {S : Type u_1} \u2192\n      {R : Type u_2} \u2192\n        {inst : Fintype R} \u2192\n          {t : Pool.P0002.Machine n S R} \u2192\n            {n' : Nat} \u2192\n              {S' : Type u_1} \u2192\n                {R' : Type u_2} \u2192\n                  {inst' : Fintype R'} \u2192\n                    {t' : Pool.P0002.Machine n' S' R'} \u2192\n                      Eq n n' \u2192\n                        Eq S S' \u2192 Eq R R' \u2192 HEq inst inst' \u2192 HEq t t' \u2192 Pool.P0002.Machine.noConfusionType P t t'",
+   "stmt_deps": [
+    "Pool.P0002.Machine.casesOn",
+    "Pool.P0002.Machine.noConfusionType",
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "2028014194",
+   "value_hash": "379645043"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.mk.noConfusion",
+   "external_refs": 21,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {S : Type u_1} \u2192\n    {R : Type u_2} \u2192\n      {inst : Fintype R} \u2192\n        {P : Sort u} \u2192\n          {init : S} \u2192\n            {coin : R \u2192 Real} \u2192\n              {coin_nonneg : \u2200 (r : R), Real.instLE.le 0 (coin r)} \u2192\n                {coin_sum : Eq (Finset.univ.sum fun r => coin r) 1} \u2192\n                  {act : S \u2192 R \u2192 Fin n} \u2192\n                    {next : S \u2192 R \u2192 Bool \u2192 S} \u2192\n                      {init' : S} \u2192\n                        {coin' : R \u2192 Real} \u2192\n                          {coin_nonneg' : \u2200 (r : R), Real.instLE.le 0 (coin' r)} \u2192\n                            {coin_sum' : Eq (Finset.univ.sum fun r => coin' r) 1} \u2192\n                              {act' : S \u2192 R \u2192 Fin n} \u2192\n                                {next' : S \u2192 R \u2192 Bool \u2192 S} \u2192\n                                  Eq\n                                      { init := init, coin := coin, coin_nonneg := coin_nonneg, coin_sum := coin_sum,\n                                        act := act, next := next }\n                                      { init := init', coin := coin', coin_nonneg := coin_nonneg',\n                                        coin_sum := coin_sum', act := act', next := next' } \u2192\n                                    (HEq init init' \u2192 HEq coin coin' \u2192 HEq act act' \u2192 HEq next next' \u2192 P) \u2192 P",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk",
+    "Pool.P0002.Machine.noConfusion"
+   ],
+   "type_hash": "2149794495",
+   "value_hash": "2590691570"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.coin_sum",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.Machine"
+   ],
+   "statement": "\u2200 {n : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (self : Pool.P0002.Machine n S R),\n  Eq (Finset.univ.sum fun r => self.coin r) 1",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.coin"
+   ],
+   "type_hash": "3003567818",
+   "value_hash": "985904274"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0002.LossSeq",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Nat \u2192 Type",
+   "stmt_deps": [],
+   "type_hash": "2179427294",
+   "value_hash": "2406359500"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.lossVal_nonneg",
+   "external_refs": 30,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.lossVal"
+   ],
+   "statement": "\u2200 (b : Bool), Real.instLE.le 0 (Pool.P0002.lossVal b)",
+   "stmt_deps": [
+    "Pool.P0002.lossVal"
+   ],
+   "type_hash": "3222014316",
+   "value_hash": "2727620318"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.regretVs",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n T : Nat} \u2192\n  {S : Type u_1} \u2192\n    {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 Pool.P0002.LossSeq n T \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.armLoss"
+   ],
+   "type_hash": "3802073407",
+   "value_hash": "4076272421"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.next",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 {S : Type u_1} \u2192 {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 S \u2192 R \u2192 Bool \u2192 S",
+   "stmt_deps": [
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "1190954202",
+   "value_hash": "224134148"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.sum_coinProb",
+   "external_refs": 41,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.coin_sum",
+    "Pool.P0002.Machine.coin",
+    "Pool.P0002.Machine.coinProb"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R),\n  Eq (Finset.univ.sum fun \u03c9 => M.coinProb \u03c9) 1",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.coinProb"
+   ],
+   "type_hash": "3291685474",
+   "value_hash": "4107228685"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.noConfusionType",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "Sort u \u2192\n  {n : Nat} \u2192\n    {S : Type u_1} \u2192\n      {R : Type u_2} \u2192\n        [inst : Fintype R] \u2192\n          Pool.P0002.Machine n S R \u2192\n            {n' : Nat} \u2192 {S' : Type u_1} \u2192 {R' : Type u_2} \u2192 [inst' : Fintype R'] \u2192 Pool.P0002.Machine n' S' R' \u2192 Sort u",
+   "stmt_deps": [
+    "Pool.P0002.Machine.casesOn",
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "3502142243",
+   "value_hash": "838778367"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.coinProb",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n T : Nat} \u2192 {S : Type u_1} \u2192 {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 (Fin T \u2192 R) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.coin"
+   ],
+   "type_hash": "3129628464",
+   "value_hash": "3159296639"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.regret_le_iff",
+   "external_refs": 18,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.Machine.regretVs_le_regret",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regretVs",
+    "Pool.P0002.Machine.regret"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R) [NeZero n]\n  (\u2113 : Pool.P0002.LossSeq n T) (B : Real),\n  Iff (Real.instLE.le (M.regret \u2113) B) (\u2200 (i : Fin n), Real.instLE.le (M.regretVs \u2113 i) B)",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regretVs",
+    "Pool.P0002.Machine.regret"
+   ],
+   "type_hash": "3067758871",
+   "value_hash": "2000756694"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.rec",
+   "external_refs": 16,
+   "kind": "recursor",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {S : Type u_1} \u2192\n    {R : Type u_2} \u2192\n      [inst : Fintype R] \u2192\n        {motive : Pool.P0002.Machine n S R \u2192 Sort u} \u2192\n          ((init : S) \u2192\n              (coin : R \u2192 Real) \u2192\n                (coin_nonneg : \u2200 (r : R), Real.instLE.le 0 (coin r)) \u2192\n                  (coin_sum : Eq (Finset.univ.sum fun r => coin r) 1) \u2192\n                    (act : S \u2192 R \u2192 Fin n) \u2192\n                      (next : S \u2192 R \u2192 Bool \u2192 S) \u2192\n                        motive\n                          { init := init, coin := coin, coin_nonneg := coin_nonneg, coin_sum := coin_sum, act := act,\n                            next := next }) \u2192\n            (t : Pool.P0002.Machine n S R) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk"
+   ],
+   "type_hash": "1352406910",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.lossVal_le_one",
+   "external_refs": 31,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.lossVal"
+   ],
+   "statement": "\u2200 (b : Bool), Real.instLE.le (Pool.P0002.lossVal b) 1",
+   "stmt_deps": [
+    "Pool.P0002.lossVal"
+   ],
+   "type_hash": "2251481979",
+   "value_hash": "2150233175"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.act",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 {S : Type u_1} \u2192 {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 S \u2192 R \u2192 Fin n",
+   "stmt_deps": [
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "2524582579",
+   "value_hash": "414921411"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.lossVal",
+   "external_refs": 11,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "Bool \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "1240398678",
+   "value_hash": "1615545406"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine",
+   "external_refs": 16,
+   "kind": "inductive",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "Nat \u2192 Type u_1 \u2192 (R : Type u_2) \u2192 [Fintype R] \u2192 Type (max u_1 u_2)",
+   "stmt_deps": [
+    "Pool.P0002.Machine.mk"
+   ],
+   "type_hash": "3550351955",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.mk",
+   "external_refs": 16,
+   "kind": "constructor",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {S : Type u_1} \u2192\n    {R : Type u_2} \u2192\n      [inst : Fintype R] \u2192\n        S \u2192\n          (coin : R \u2192 Real) \u2192\n            (\u2200 (r : R), Real.instLE.le 0 (coin r)) \u2192\n              Eq (Finset.univ.sum fun r => coin r) 1 \u2192 (S \u2192 R \u2192 Fin n) \u2192 (S \u2192 R \u2192 Bool \u2192 S) \u2192 Pool.P0002.Machine n S R",
+   "stmt_deps": [
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "3000947761",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.AchievableWithPolylogMemory",
+   "external_refs": 25,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "(Nat \u2192 Nat \u2192 Real) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0002.PolylogMem",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regret"
+   ],
+   "type_hash": "2183018440",
+   "value_hash": "2895671957"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.stateAt",
+   "external_refs": 18,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n T : Nat} \u2192\n  {S : Type u_1} \u2192\n    {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 Pool.P0002.LossSeq n T \u2192 (Fin T \u2192 R) \u2192 Nat \u2192 S",
+   "stmt_deps": [
+    "Pool.P0002.Machine.act",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.init",
+    "Pool.P0002.Machine.next"
+   ],
+   "type_hash": "3106499448",
+   "value_hash": "4215782532"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.casesOn",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {S : Type u_1} \u2192\n    {R : Type u_2} \u2192\n      [inst : Fintype R] \u2192\n        {motive : Pool.P0002.Machine n S R \u2192 Sort u} \u2192\n          (t : Pool.P0002.Machine n S R) \u2192\n            ((init : S) \u2192\n                (coin : R \u2192 Real) \u2192\n                  (coin_nonneg : \u2200 (r : R), Real.instLE.le 0 (coin r)) \u2192\n                    (coin_sum : Eq (Finset.univ.sum fun r => coin r) 1) \u2192\n                      (act : S \u2192 R \u2192 Fin n) \u2192\n                        (next : S \u2192 R \u2192 Bool \u2192 S) \u2192\n                          motive\n                            { init := init, coin := coin, coin_nonneg := coin_nonneg, coin_sum := coin_sum, act := act,\n                              next := next }) \u2192\n              motive t",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk",
+    "Pool.P0002.Machine.rec"
+   ],
+   "type_hash": "1331473162",
+   "value_hash": "1357782212"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.expLoss_nonneg",
+   "external_refs": 31,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.pathLoss_nonneg",
+    "Pool.P0002.Machine.coinProb_nonneg",
+    "Pool.P0002.Machine.coinProb",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R)\n  (\u2113 : Pool.P0002.LossSeq n T), Real.instLE.le 0 (M.expLoss \u2113)",
+   "stmt_deps": [
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "1894758635",
+   "value_hash": "2466410206"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.armLoss",
+   "external_refs": 7,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n T : Nat} \u2192 Pool.P0002.LossSeq n T \u2192 Fin n \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.LossSeq"
+   ],
+   "type_hash": "3733098573",
+   "value_hash": "25760800"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.regretVs_le_regret",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regretVs"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R)\n  (\u2113 : Pool.P0002.LossSeq n T) (i : Fin n), Real.instLE.le (M.regretVs \u2113 i) (M.regret \u2113)",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regretVs",
+    "Pool.P0002.Machine.regret"
+   ],
+   "type_hash": "4120867770",
+   "value_hash": "3958679564"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.mk.injEq",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk",
+    "Pool.P0002.Machine.mk.inj"
+   ],
+   "statement": "\u2200 {n : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (init : S) (coin : R \u2192 Real)\n  (coin_nonneg : \u2200 (r : R), Real.instLE.le 0 (coin r)) (coin_sum : Eq (Finset.univ.sum fun r => coin r) 1)\n  (act : S \u2192 R \u2192 Fin n) (next : S \u2192 R \u2192 Bool \u2192 S) (init_1 : S) (coin_1 : R \u2192 Real)\n  (coin_nonneg_1 : \u2200 (r : R), Real.instLE.le 0 (coin_1 r)) (coin_sum_1 : Eq (Finset.univ.sum fun r => coin_1 r) 1)\n  (act_1 : S \u2192 R \u2192 Fin n) (next_1 : S \u2192 R \u2192 Bool \u2192 S),\n  Eq\n    (Eq { init := init, coin := coin, coin_nonneg := coin_nonneg, coin_sum := coin_sum, act := act, next := next }\n      { init := init_1, coin := coin_1, coin_nonneg := coin_nonneg_1, coin_sum := coin_sum_1, act := act_1,\n        next := next_1 })\n    (And (Eq init init_1) (And (Eq coin coin_1) (And (Eq act act_1) (Eq next next_1))))",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk"
+   ],
+   "type_hash": "3171087750",
+   "value_hash": "293304897"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.pathLoss_nonneg",
+   "external_refs": 20,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.Machine.armAt",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.lossVal_nonneg"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R)\n  (\u2113 : Pool.P0002.LossSeq n T) (\u03c9 : Fin T \u2192 R), Real.instLE.le 0 (M.pathLoss \u2113 \u03c9)",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "type_hash": "2187700756",
+   "value_hash": "1710216659"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.mk.sizeOf_spec",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "\u2200 {n : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] [inst_1 : SizeOf S] [inst_2 : SizeOf R] (init : S)\n  (coin : R \u2192 Real) (coin_nonneg : \u2200 (r : R), Real.instLE.le 0 (coin r))\n  (coin_sum : Eq (Finset.univ.sum fun r => coin r) 1) (act : S \u2192 R \u2192 Fin n) (next : S \u2192 R \u2192 Bool \u2192 S),\n  Eq\n    ((Pool.P0002.Machine._sizeOf_inst n S R).sizeOf\n      { init := init, coin := coin, coin_nonneg := coin_nonneg, coin_sum := coin_sum, act := act, next := next })\n    (instHAdd.hAdd (instHAdd.hAdd 1 (inst_1.sizeOf init))\n      ((instSizeOfDefault (Eq (Finset.univ.sum fun r => coin r) 1)).sizeOf coin_sum))",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk",
+    "Pool.P0002.Machine.rec"
+   ],
+   "type_hash": "3852944452",
+   "value_hash": "2162932949"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.ctorIdx",
+   "external_refs": 2,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 {S : Type u_1} \u2192 {R : Type u_2} \u2192 {inst : Fintype R} \u2192 Pool.P0002.Machine n S R \u2192 Nat",
+   "stmt_deps": [
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "830106635",
+   "value_hash": "2586149055"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.coinProb_nonneg",
+   "external_refs": 23,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.coin",
+    "Pool.P0002.Machine.coin_nonneg"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R) (\u03c9 : Fin T \u2192 R),\n  Real.instLE.le 0 (M.coinProb \u03c9)",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.coinProb"
+   ],
+   "type_hash": "3658704229",
+   "value_hash": "1228300701"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.coin",
+   "external_refs": 3,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 {S : Type u_1} \u2192 {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 R \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "3488423337",
+   "value_hash": "2308794030"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.pathLoss_le",
+   "external_refs": 55,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.Machine.armAt",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.lossVal_le_one",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R)\n  (\u2113 : Pool.P0002.LossSeq n T) (\u03c9 : Fin T \u2192 R), Real.instLE.le (M.pathLoss \u2113 \u03c9) T.cast",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "type_hash": "2536206341",
+   "value_hash": "2115399140"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.mk.inj",
+   "external_refs": 20,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk",
+    "Pool.P0002.Machine.mk.noConfusion"
+   ],
+   "statement": "\u2200 {n : Nat} {S : Type u_1} {R : Type u_2} {inst : Fintype R} {init : S} {coin : R \u2192 Real}\n  {coin_nonneg : \u2200 (r : R), Real.instLE.le 0 (coin r)} {coin_sum : Eq (Finset.univ.sum fun r => coin r) 1}\n  {act : S \u2192 R \u2192 Fin n} {next : S \u2192 R \u2192 Bool \u2192 S} {init_1 : S} {coin_1 : R \u2192 Real}\n  {coin_nonneg_1 : \u2200 (r : R), Real.instLE.le 0 (coin_1 r)} {coin_sum_1 : Eq (Finset.univ.sum fun r => coin_1 r) 1}\n  {act_1 : S \u2192 R \u2192 Fin n} {next_1 : S \u2192 R \u2192 Bool \u2192 S},\n  Eq { init := init, coin := coin, coin_nonneg := coin_nonneg, coin_sum := coin_sum, act := act, next := next }\n      { init := init_1, coin := coin_1, coin_nonneg := coin_nonneg_1, coin_sum := coin_sum_1, act := act_1,\n        next := next_1 } \u2192\n    And (Eq init init_1) (And (Eq coin coin_1) (And (Eq act act_1) (Eq next next_1)))",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk"
+   ],
+   "type_hash": "3587007615",
+   "value_hash": "2156576299"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.PolylogMemoryPenalty",
+   "external_refs": 10,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "(Nat \u2192 Nat) \u2192 (Nat \u2192 Real) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0002.PolylogMem",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regret"
+   ],
+   "type_hash": "3136955302",
+   "value_hash": "917784464"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.recOn",
+   "external_refs": 16,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192\n  {S : Type u_1} \u2192\n    {R : Type u_2} \u2192\n      [inst : Fintype R] \u2192\n        {motive : Pool.P0002.Machine n S R \u2192 Sort u} \u2192\n          (t : Pool.P0002.Machine n S R) \u2192\n            ((init : S) \u2192\n                (coin : R \u2192 Real) \u2192\n                  (coin_nonneg : \u2200 (r : R), Real.instLE.le 0 (coin r)) \u2192\n                    (coin_sum : Eq (Finset.univ.sum fun r => coin r) 1) \u2192\n                      (act : S \u2192 R \u2192 Fin n) \u2192\n                        (next : S \u2192 R \u2192 Bool \u2192 S) \u2192\n                          motive\n                            { init := init, coin := coin, coin_nonneg := coin_nonneg, coin_sum := coin_sum, act := act,\n                              next := next }) \u2192\n              motive t",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk",
+    "Pool.P0002.Machine.rec"
+   ],
+   "type_hash": "1331473162",
+   "value_hash": "2652812860"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.coin_nonneg",
+   "external_refs": 8,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.Machine"
+   ],
+   "statement": "\u2200 {n : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (self : Pool.P0002.Machine n S R) (r : R),\n  Real.instLE.le 0 (self.coin r)",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.coin"
+   ],
+   "type_hash": "1074442621",
+   "value_hash": "4058781553"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.expLoss",
+   "external_refs": 13,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n T : Nat} \u2192\n  {S : Type u_1} \u2192 {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 Pool.P0002.LossSeq n T \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.coinProb",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "type_hash": "3554899356",
+   "value_hash": "1538642817"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.PolylogMem",
+   "external_refs": 27,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "Real \u2192 Nat \u2192 Nat \u2192 Nat \u2192 (S : Type u_1) \u2192 [Fintype S] \u2192 Prop",
+   "stmt_deps": [],
+   "type_hash": "3076215844",
+   "value_hash": "3349551555"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.regret",
+   "external_refs": 6,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n T : Nat} \u2192\n  {S : Type u_1} \u2192 {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 Pool.P0002.LossSeq n T \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regretVs"
+   ],
+   "type_hash": "3554899356",
+   "value_hash": "3345425259"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.pathLoss",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n T : Nat} \u2192\n  {S : Type u_1} \u2192\n    {R : Type u_2} \u2192 [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 Pool.P0002.LossSeq n T \u2192 (Fin T \u2192 R) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.Machine.armAt",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "1804780109",
+   "value_hash": "1758753398"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.armAt",
+   "external_refs": 4,
+   "kind": "def",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [],
+   "statement": "{n T : Nat} \u2192\n  {S : Type u_1} \u2192\n    {R : Type u_2} \u2192\n      [inst : Fintype R] \u2192 Pool.P0002.Machine n S R \u2192 Pool.P0002.LossSeq n T \u2192 (Fin T \u2192 R) \u2192 Fin T \u2192 Fin n",
+   "stmt_deps": [
+    "Pool.P0002.Machine.act",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.stateAt"
+   ],
+   "type_hash": "3959089335",
+   "value_hash": "3656100783"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.expLoss_le",
+   "external_refs": 57,
+   "kind": "theorem",
+   "module": "Pool.P0002.Model",
+   "proof_deps": [
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.sum_coinProb",
+    "Pool.P0002.Machine.pathLoss_le",
+    "Pool.P0002.Machine.coinProb_nonneg",
+    "Pool.P0002.Machine.coinProb",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R)\n  (\u2113 : Pool.P0002.LossSeq n T), Real.instLE.le (M.expLoss \u2113) T.cast",
+   "stmt_deps": [
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine"
+   ],
+   "type_hash": "2712713054",
+   "value_hash": "755234887"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.expLoss_fairCoin",
+   "external_refs": 215,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.Machine.mk.congr_simp",
+    "Pool.P0002.\u2113one",
+    "Pool.P0002.Machine.act",
+    "Pool.P0002.Machine.armAt",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.init",
+    "Pool.P0002.Machine.mk",
+    "Pool.P0002.Machine.coin",
+    "Pool.P0002.Machine.stateAt",
+    "Pool.P0002.Machine.coinProb",
+    "Pool.P0002.fairCoin",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "statement": "Eq (Pool.P0002.fairCoin.expLoss Pool.P0002.\u2113one) (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.\u2113one",
+    "Pool.P0002.fairCoin"
+   ],
+   "type_hash": "1705027440",
+   "value_hash": "2647818353"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.polylogMem_fin2",
+   "external_refs": 68,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.PolylogMem",
+    "Pool.P0002.one_lt_log_four"
+   ],
+   "statement": "Pool.P0002.PolylogMem 1 1 2 2 (Fin 2)",
+   "stmt_deps": [
+    "Pool.P0002.PolylogMem"
+   ],
+   "type_hash": "3786561185",
+   "value_hash": "2741583419"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.expLoss_const0_on_\u2113sw",
+   "external_refs": 57,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.constMachine",
+    "Pool.P0002.\u2113sw",
+    "Pool.P0002.armLoss",
+    "Pool.P0002.expLoss_constMachine"
+   ],
+   "statement": "Eq ((Pool.P0002.constMachine 0).expLoss Pool.P0002.\u2113sw) 1",
+   "stmt_deps": [
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.constMachine",
+    "Pool.P0002.\u2113sw"
+   ],
+   "type_hash": "1514461962",
+   "value_hash": "978045289"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.constMachine",
+   "external_refs": 48,
+   "kind": "def",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "{n : Nat} \u2192 Fin n \u2192 Pool.P0002.Machine n Unit Unit",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk"
+   ],
+   "type_hash": "873862525",
+   "value_hash": "3212544003"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.regret_const1",
+   "external_refs": 86,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.armLoss_\u211301_1",
+    "Pool.P0002.Machine.regretVs_le_regret",
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.constMachine",
+    "Pool.P0002.Machine.regret_le_iff",
+    "Pool.P0002.\u211301",
+    "Pool.P0002.Machine.regretVs",
+    "Pool.P0002.armLoss_\u211301_0",
+    "Pool.P0002.armLoss",
+    "Pool.P0002.expLoss_constMachine",
+    "Pool.P0002.Machine.regret"
+   ],
+   "statement": "Eq ((Pool.P0002.constMachine 1).regret Pool.P0002.\u211301) 0",
+   "stmt_deps": [
+    "Pool.P0002.constMachine",
+    "Pool.P0002.\u211301",
+    "Pool.P0002.Machine.regret"
+   ],
+   "type_hash": "2550359428",
+   "value_hash": "3905918445"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0002.\u2113A",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "(T : Nat) \u2192 Pool.P0002.LossSeq 2 T",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq"
+   ],
+   "type_hash": "3992124687",
+   "value_hash": "1533420414"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0002.\u211301",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0002.LossSeq 2 2",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq"
+   ],
+   "type_hash": "1755355256",
+   "value_hash": "1410661090"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.armLoss_\u211301_1",
+   "external_refs": 59,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.\u211301",
+    "Pool.P0002.armLoss"
+   ],
+   "statement": "Eq (Pool.P0002.armLoss Pool.P0002.\u211301 1) 0",
+   "stmt_deps": [
+    "Pool.P0002.\u211301",
+    "Pool.P0002.armLoss"
+   ],
+   "type_hash": "2561566837",
+   "value_hash": "799864528"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.regret_ge_half",
+   "external_refs": 285,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.Machine.regretVs_le_regret",
+    "Pool.P0002.lossVal",
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.\u2113A",
+    "Pool.P0002.Machine.act",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.sum_coinProb",
+    "Pool.P0002.Machine.init",
+    "Pool.P0002.Machine.coinProb_nonneg",
+    "Pool.P0002.\u2113B",
+    "Pool.P0002.Machine.regretVs",
+    "Pool.P0002.lossVal_day0_le_pathLoss",
+    "Pool.P0002.armLoss",
+    "Pool.P0002.Machine.coinProb",
+    "Pool.P0002.Machine.pathLoss",
+    "Pool.P0002.Machine.regret"
+   ],
+   "statement": "\u2200 {T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine 2 S R),\n  Or (Real.instLE.le (1 / 2) (M.regret (Pool.P0002.\u2113A (instHAdd.hAdd T 1))))\n    (Real.instLE.le (1 / 2) (M.regret (Pool.P0002.\u2113B (instHAdd.hAdd T 1))))",
+   "stmt_deps": [
+    "Pool.P0002.\u2113A",
+    "Pool.P0002.Machine",
+    "Pool.P0002.\u2113B",
+    "Pool.P0002.Machine.regret"
+   ],
+   "type_hash": "1478959024",
+   "value_hash": "904444815"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.achievable_linear",
+   "external_refs": 205,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.PolylogMem",
+    "Pool.P0002.lossVal",
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.constMachine",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regret_le_iff",
+    "Pool.P0002.Machine.regretVs",
+    "Pool.P0002.Machine.expLoss_le",
+    "Pool.P0002.lossVal_nonneg",
+    "Pool.P0002.armLoss",
+    "Pool.P0002.Machine.regret"
+   ],
+   "statement": "Pool.P0002.AchievableWithPolylogMemory fun x T => T.cast",
+   "stmt_deps": [
+    "Pool.P0002.AchievableWithPolylogMemory"
+   ],
+   "type_hash": "2897485744",
+   "value_hash": "2988158731"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.not_achievable_zero",
+   "external_refs": 195,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.PolylogMem",
+    "Pool.P0002.\u2113A",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.AchievableWithPolylogMemory",
+    "Pool.P0002.\u2113B",
+    "Pool.P0002.regret_ge_half",
+    "Pool.P0002.Machine.regret"
+   ],
+   "statement": "Not (Pool.P0002.AchievableWithPolylogMemory fun x x_1 => 0)",
+   "stmt_deps": [
+    "Pool.P0002.AchievableWithPolylogMemory"
+   ],
+   "type_hash": "306860040",
+   "value_hash": "2119241544"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.fairCoin",
+   "external_refs": 133,
+   "kind": "def",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0002.Machine 2 Unit Bool",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk"
+   ],
+   "type_hash": "4110767760",
+   "value_hash": "4221587918"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.expLoss_constMachine",
+   "external_refs": 55,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.constMachine",
+    "Pool.P0002.Machine.coinProb",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "statement": "\u2200 {n T : Nat} (a : Fin n) (\u2113 : Pool.P0002.LossSeq n T),\n  Eq ((Pool.P0002.constMachine a).expLoss \u2113) (Pool.P0002.armLoss \u2113 a)",
+   "stmt_deps": [
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.constMachine",
+    "Pool.P0002.armLoss"
+   ],
+   "type_hash": "2509496022",
+   "value_hash": "3850138577"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0002.\u2113B",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "(T : Nat) \u2192 Pool.P0002.LossSeq 2 T",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq"
+   ],
+   "type_hash": "3992124687",
+   "value_hash": "3144067053"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.penalty_half_two",
+   "external_refs": 103,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.PolylogMem",
+    "Pool.P0002.\u2113A",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.\u2113B",
+    "Pool.P0002.regret_ge_half",
+    "Pool.P0002.Machine.regret"
+   ],
+   "statement": "Pool.P0002.PolylogMemoryPenalty (fun x => 2) fun x => 1 / 2",
+   "stmt_deps": [
+    "Pool.P0002.PolylogMemoryPenalty"
+   ],
+   "type_hash": "2613778331",
+   "value_hash": "1076769967"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.log_four_lt_two",
+   "external_refs": 241,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "Real.instLT.lt (Real.log 4) 2",
+   "stmt_deps": [],
+   "type_hash": "312749591",
+   "value_hash": "3859632570"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.expLoss_switch",
+   "external_refs": 147,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.Machine.act",
+    "Pool.P0002.Machine.armAt",
+    "Pool.P0002.Machine.mk",
+    "Pool.P0002.Machine.next",
+    "Pool.P0002.switchMachine",
+    "Pool.P0002.\u2113sw",
+    "Pool.P0002.Machine.stateAt",
+    "Pool.P0002.Machine.coinProb",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "statement": "Eq (Pool.P0002.switchMachine.expLoss Pool.P0002.\u2113sw) 2",
+   "stmt_deps": [
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.switchMachine",
+    "Pool.P0002.\u2113sw"
+   ],
+   "type_hash": "735909921",
+   "value_hash": "1399934197"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.armAt_zero",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.Machine.armAt",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R)\n  (\u2113 : Pool.P0002.LossSeq n (instHAdd.hAdd T 1)) (\u03c9 : Fin (instHAdd.hAdd T 1) \u2192 R),\n  Eq (M.armAt \u2113 \u03c9 0) (M.act M.init (\u03c9 0))",
+   "stmt_deps": [
+    "Pool.P0002.Machine.act",
+    "Pool.P0002.Machine.armAt",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.init"
+   ],
+   "type_hash": "3726173552",
+   "value_hash": "3930451933"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.switchMachine",
+   "external_refs": 60,
+   "kind": "def",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0002.Machine 2 (Fin 2) Unit",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk"
+   ],
+   "type_hash": "1672282837",
+   "value_hash": "4285080433"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.lossVal_day0_le_pathLoss",
+   "external_refs": 31,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.armAt_zero",
+    "Pool.P0002.Machine.act",
+    "Pool.P0002.Machine.armAt",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.init",
+    "Pool.P0002.lossVal_nonneg",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "statement": "\u2200 {n T : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (M : Pool.P0002.Machine n S R)\n  (\u2113 : Pool.P0002.LossSeq n (instHAdd.hAdd T 1)) (\u03c9 : Fin (instHAdd.hAdd T 1) \u2192 R),\n  Real.instLE.le (Pool.P0002.lossVal (\u2113 0 (M.act M.init (\u03c9 0)))) (M.pathLoss \u2113 \u03c9)",
+   "stmt_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.Machine.act",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.init",
+    "Pool.P0002.Machine.pathLoss"
+   ],
+   "type_hash": "1877763044",
+   "value_hash": "639974072"
+  },
+  {
+   "axioms": [],
+   "const": "Pool.P0002.\u2113sw",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0002.LossSeq 2 2",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq"
+   ],
+   "type_hash": "1755355256",
+   "value_hash": "175423393"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.one_lt_log_four",
+   "external_refs": 204,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "Real.instLT.lt 1 (Real.log 4)",
+   "stmt_deps": [],
+   "type_hash": "3707636732",
+   "value_hash": "4201360743"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.regret_const0",
+   "external_refs": 80,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.armLoss_\u211301_1",
+    "Pool.P0002.Machine.regretVs_le_regret",
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.constMachine",
+    "Pool.P0002.Machine.regret_le_iff",
+    "Pool.P0002.\u211301",
+    "Pool.P0002.Machine.regretVs",
+    "Pool.P0002.armLoss_\u211301_0",
+    "Pool.P0002.armLoss",
+    "Pool.P0002.expLoss_constMachine",
+    "Pool.P0002.Machine.regret"
+   ],
+   "statement": "Eq ((Pool.P0002.constMachine 0).regret Pool.P0002.\u211301) 2",
+   "stmt_deps": [
+    "Pool.P0002.constMachine",
+    "Pool.P0002.\u211301",
+    "Pool.P0002.Machine.regret"
+   ],
+   "type_hash": "1996618232",
+   "value_hash": "2761399376"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.not_penalty_zero_arms",
+   "external_refs": 32,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.PolylogMem",
+    "Pool.P0002.PolylogMemoryPenalty",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regret"
+   ],
+   "statement": "\u2200 (g : Nat \u2192 Real), Not (Pool.P0002.PolylogMemoryPenalty (fun x => 0) g)",
+   "stmt_deps": [
+    "Pool.P0002.PolylogMemoryPenalty"
+   ],
+   "type_hash": "4031907002",
+   "value_hash": "1178409715"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.not_penalty_too_big",
+   "external_refs": 211,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.PolylogMem",
+    "Pool.P0002.lossVal",
+    "Pool.P0002.PolylogMemoryPenalty",
+    "Pool.P0002.Machine.expLoss",
+    "Pool.P0002.LossSeq",
+    "Pool.P0002.constMachine",
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.regret_le_iff",
+    "Pool.P0002.Machine.regretVs",
+    "Pool.P0002.Machine.expLoss_le",
+    "Pool.P0002.lossVal_nonneg",
+    "Pool.P0002.armLoss",
+    "Pool.P0002.Machine.regret"
+   ],
+   "statement": "Not (Pool.P0002.PolylogMemoryPenalty (fun x => 1) fun T => instHAdd.hAdd T.cast 1)",
+   "stmt_deps": [
+    "Pool.P0002.PolylogMemoryPenalty"
+   ],
+   "type_hash": "4236899044",
+   "value_hash": "1093829617"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.armLoss_\u211301_0",
+   "external_refs": 64,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.lossVal",
+    "Pool.P0002.\u211301",
+    "Pool.P0002.armLoss"
+   ],
+   "statement": "Eq (Pool.P0002.armLoss Pool.P0002.\u211301 0) 2",
+   "stmt_deps": [
+    "Pool.P0002.\u211301",
+    "Pool.P0002.armLoss"
+   ],
+   "type_hash": "2799363455",
+   "value_hash": "113948414"
+  },
+  {
+   "axioms": [
+    "propext"
+   ],
+   "const": "Pool.P0002.\u2113one",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [],
+   "statement": "Pool.P0002.LossSeq 2 1",
+   "stmt_deps": [
+    "Pool.P0002.LossSeq"
+   ],
+   "type_hash": "2044923474",
+   "value_hash": "1942437351"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.not_polylogMem_fin4",
+   "external_refs": 79,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.PolylogMem",
+    "Pool.P0002.log_four_lt_two"
+   ],
+   "statement": "Not (Pool.P0002.PolylogMem 1 1 2 2 (Fin 4))",
+   "stmt_deps": [
+    "Pool.P0002.PolylogMem"
+   ],
+   "type_hash": "2219888724",
+   "value_hash": "1685288010"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0002.Machine.mk.congr_simp",
+   "external_refs": 19,
+   "kind": "theorem",
+   "module": "Pool.P0002.Tests",
+   "proof_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk"
+   ],
+   "statement": "\u2200 {n : Nat} {S : Type u_1} {R : Type u_2} [inst : Fintype R] (init init_1 : S),\n  Eq init init_1 \u2192\n    \u2200 (coin coin_1 : R \u2192 Real) (e_coin : Eq coin coin_1) (coin_nonneg : \u2200 (r : R), Real.instLE.le 0 (coin r))\n      (coin_sum : Eq (Finset.univ.sum fun r => coin r) 1) (act act_1 : S \u2192 R \u2192 Fin n),\n      Eq act act_1 \u2192\n        \u2200 (next next_1 : S \u2192 R \u2192 Bool \u2192 S),\n          Eq next next_1 \u2192\n            Eq\n              { init := init, coin := coin, coin_nonneg := coin_nonneg, coin_sum := coin_sum, act := act, next := next }\n              { init := init_1, coin := coin_1, coin_nonneg := \u22ef, coin_sum := \u22ef, act := act_1, next := next_1 }",
+   "stmt_deps": [
+    "Pool.P0002.Machine",
+    "Pool.P0002.Machine.mk"
+   ],
+   "type_hash": "389567872",
+   "value_hash": "2807146948"
+  }
+ ],
+ "lines": 393,
+ "modules": [
+  "Pool.P0002.Model",
+  "Pool.P0002.Tests"
+ ],
+ "pr": "P0002",
+ "replay": {
+  "Pool.P0002.Model": {
+   "constants": 50,
+   "ok": true,
+   "replay": "Pool.P0002.Model"
+  },
+  "Pool.P0002.Tests": {
+   "constants": 54,
+   "ok": true,
+   "replay": "Pool.P0002.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793755642.2860477,
+ "type": "definition",
+ "violations": [],
+ "wall_s": 34.1,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0002-submit-24e200/ws"
+}

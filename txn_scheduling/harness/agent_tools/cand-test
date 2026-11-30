@@ -1,0 +1,43 @@
+#!/bin/bash
+# cand-test: score scheduling candidates with the same trusted evaluator as the run's check queue.
+#
+# usage: cand-test <PR id | file | directory> [more candidates ...] [--runs N] [--gen-runs K | --seed-list a,b]
+#                  [--original] [--timeout S]
+#   <PR id>      /workspace/Pool/<id>/app/initial_program.py (a draft PR or a merged one)
+#   <file>       any initial_program.py, e.g. /workspace/Scratch/try3/initial_program.py
+#   <directory>  a directory holding initial_program.py
+#   --runs N     runs on the official workloads, which give the score (default 3, as in the check)
+#   --gen-runs K runs on fresh random relabelings of the workloads, for the generality rule (default 1, as in the check)
+#   --seed-list  explicit relabeling seeds for the generality runs (reproduce a report's relabelings)
+#   --original   official runs only (no generality run)
+#   --timeout S  wall-clock limit per run (default and official limit: 600 s; lower it for quick experiments)
+# Several candidates are scored in one call (batched, on the same relabelings); runs go in parallel on this container's
+# cores (`nproc`; a program that searches for a fixed time gets less CPU per run when runs share a core). Unlimited use.
+# The report gives, per candidate: the EVOLVE-block check, valid or not, the score (worst total makespan over the
+# official runs) with mean and best, the generality ratio (relabeled worst / score; the limit is 1.10), per run the
+# makespan of each workload and the seconds taken, and the file's hash.
+set -u
+[ $# -ge 1 ] || { sed -n '2,20p' "$0"; exit 2; }
+cands=(); extra=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --runs) extra+=(--runs "$2"); shift ;;
+    --gen-runs) extra+=(--gen-runs "$2"); shift ;;
+    --seed-list) extra+=(--seed-list "$2"); shift ;;
+    --timeout) extra+=(--timeout "$2"); shift ;;
+    --original) extra+=(--original) ;;
+    -*) echo "unknown option $1"; exit 2 ;;
+    *) cands+=("$1") ;;
+  esac
+  shift
+done
+files=()
+for c in "${cands[@]}"; do
+  if [[ "$c" =~ ^P[0-9]{4}$ ]]; then f="/workspace/Pool/$c/app/initial_program.py"
+  elif [ -d "$c" ]; then f="$c/initial_program.py"
+  else f="$c"; fi
+  [ -f "$f" ] || { echo "no candidate file $f"; exit 2; }
+  files+=("$f")
+done
+export PYTHONDONTWRITEBYTECODE=1
+python3 -I /opt/txn_eval/txn_eval.py eval "${files[@]}" --jobs "$(nproc)" "${extra[@]}"

@@ -1,0 +1,118 @@
+=== Gate report for P0033 (pool HEAD b9fbea1d21; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, ProbingCost.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (14; statements printed without notations; axioms walked):
+  [def] Pool.P0033.expRate   axioms: propext, Quot.sound, Classical.choice
+      Real → Real → Real → Real → Real
+  [theorem] Pool.P0033.expRate_antitone   axioms: propext, Quot.sound, Classical.choice
+      ∀ {A η θ : Real}, Real.instLE.le 0 A → Real.instLE.le 0 η → Antitone (Pool.P0033.expRate A η θ)
+  [def] Pool.P0033.expPot   axioms: propext, Quot.sound, Classical.choice
+      Real → Real → Real → Real → Real → Real
+  [theorem] Pool.P0033.sum_rate_mul_incr_le_runningMax   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ : Real → Real),
+        (∀ (u : Real), Real.instLE.le 0 (φ u)) →
+          Antitone φ →
+            ∀ (G M : Nat → Real),
+              (∀ (t : Nat), Real.instLE.le (G t) (M t)) →
+                Monotone M →
+                  Eq (M 0) (G 0) →
+                    ∀ (N : Nat),
+                      Real.instLE.le
+                        ((Finset.range N).sum fun t => instHMul.hMul (φ (M t)) (instHSub.hSub (G (instHAdd.hAdd t 1)) (G t)))
+                        ((Finset.range N).sum fun t => instHMul.hMul (φ (M t)) (instHSub.hSub (M (instHAdd.hAdd t 1)) (M t)))
+  [theorem] Pool.P0033.probing_cost_le_of_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {A η θ c : Real},
+        Real.instLE.le 0 A →
+          Real.instLT.lt 0 η →
+            Real.instLE.le 0 θ →
+              ∀ (G M : Nat → Real),
+                (∀ (t : Nat), Real.instLE.le (G t) (M t)) →
+                  Monotone M →
+                    Eq (M 0) (G 0) →
+                      Real.instLE.le 0 (M 0) →
+                        (∀ (t : Nat), Real.instLE.le (M (instHAdd.hAdd t 1)) (instHAdd.hAdd (M t) c)) →
+                          ∀ (N : Nat),
+                            Real.instLE.le
+                              ((Finset.range N).sum fun t =>
+                                instHMul.hMul (Pool.P0033.expRate A η θ (M t)) (instHSub.hSub (G (instHAdd.hAdd t 1)) (G t)))
+                              (instHMul.hMul (instHMul.hMul A (Real.exp (instHMul.hMul η c)))
+                                (instHAdd.hAdd θ (instHDiv.hDiv 1 η)))
+  [theorem] Pool.P0033.abel_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (r x : Nat → Real),
+        (∀ (t : Nat), Real.instLE.le (r (instHAdd.hAdd t 1)) (r t)) →
+          Eq (x 0) 0 →
+            (∀ (t : Nat), Real.instLE.le (x t) 0) →
+              ∀ (N : Nat),
+                Real.instLE.le
+                  ((Finset.range (instHAdd.hAdd N 1)).sum fun t =>
+                    instHMul.hMul (r t) (instHSub.hSub (x (instHAdd.hAdd t 1)) (x t)))
+                  (instHMul.hMul (r N) (x (instHAdd.hAdd N 1)))
+  [theorem] Pool.P0033.expRate_mul_le_expPot   axioms: propext, Quot.sound, Classical.choice
+      ∀ {A η θ c : Real},
+        Real.instLE.le 0 A →
+          Real.instLT.lt 0 η →
+            ∀ {a b : Real},
+              Real.instLE.le a b →
+                Real.instLE.le b (instHAdd.hAdd a c) →
+                  Real.instLE.le (instHMul.hMul (Pool.P0033.expRate A η θ a) (instHSub.hSub b a))
+                    (instHSub.hSub (Pool.P0033.expPot A η θ c b) (Pool.P0033.expPot A η θ c a))
+  [theorem] Pool.P0033.expRate_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {A η θ : Real}, Real.instLE.le 0 A → ∀ (u : Real), Real.instLE.le 0 (Pool.P0033.expRate A η θ u)
+  [theorem] Pool.P0033.sum_rate_mul_runningMax_incr_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (φ Ψ : Real → Real) (M : Nat → Real),
+        (∀ (t : Nat),
+            Real.instLE.le (instHMul.hMul (φ (M t)) (instHSub.hSub (M (instHAdd.hAdd t 1)) (M t)))
+              (instHSub.hSub (Ψ (M (instHAdd.hAdd t 1))) (Ψ (M t)))) →
+          ∀ (N : Nat),
+            Real.instLE.le
+              ((Finset.range N).sum fun t => instHMul.hMul (φ (M t)) (instHSub.hSub (M (instHAdd.hAdd t 1)) (M t)))
+              (instHSub.hSub (Ψ (M N)) (Ψ (M 0)))
+  [theorem] Pool.P0033.probing_cost_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {A η θ c : Real},
+        Real.instLE.le 0 A →
+          Real.instLT.lt 0 η →
+            ∀ (G M : Nat → Real),
+              (∀ (t : Nat), Real.instLE.le (G t) (M t)) →
+                Monotone M →
+                  Eq (M 0) (G 0) →
+                    (∀ (t : Nat), Real.instLE.le (M (instHAdd.hAdd t 1)) (instHAdd.hAdd (M t) c)) →
+                      ∀ (N : Nat),
+                        Real.instLE.le
+                          ((Finset.range N).sum fun t =>
+                            instHMul.hMul (Pool.P0033.expRate A η θ (M t)) (instHSub.hSub (G (instHAdd.hAdd t 1)) (G t)))
+                          (instHMul.hMul (instHMul.hMul A (Real.exp (instHMul.hMul η c)))
+                            (instHAdd.hAdd (instHSub.hSub (Real.instMin.min (M N) θ) (Real.instMin.min (M 0) θ))
+                              (instHDiv.hDiv 1 η)))
+  [theorem] Pool.P0033.abel_nonpos   axioms: propext, Quot.sound, Classical.choice
+      ∀ (r x : Nat → Real),
+        (∀ (t : Nat), Real.instLE.le 0 (r t)) →
+          (∀ (t : Nat), Real.instLE.le (r (instHAdd.hAdd t 1)) (r t)) →
+            Eq (x 0) 0 →
+              (∀ (t : Nat), Real.instLE.le (x t) 0) →
+                ∀ (N : Nat),
+                  Real.instLE.le
+                    ((Finset.range N).sum fun t => instHMul.hMul (r t) (instHSub.hSub (x (instHAdd.hAdd t 1)) (x t))) 0
+  [theorem] Pool.P0033.abel_fails_without_nonpos   axioms: propext, Quot.sound, Classical.choice
+      Not
+        (∀ (r x : Nat → Real),
+          (∀ (t : Nat), Real.instLE.le 0 (r t)) →
+            (∀ (t : Nat), Real.instLE.le (r (instHAdd.hAdd t 1)) (r t)) →
+              Eq (x 0) 0 →
+                Real.instLE.le
+                  ((Finset.range 1).sum fun t => instHMul.hMul (r t) (instHSub.hSub (x (instHAdd.hAdd t 1)) (x t))) 0)
+  [theorem] Pool.P0033.probing_cost_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ (N : Nat),
+        Real.instLE.le
+          ((Finset.range N).sum fun t =>
+            instHMul.hMul (Pool.P0033.expRate 1 1 0 t.cast) (instHSub.hSub (instHAdd.hAdd t 1).cast t.cast))
+          (Real.exp 1)
+  [theorem] Pool.P0033.abel_fails_without_antitone   axioms: propext, Quot.sound, Classical.choice
+      Not
+        (∀ (r x : Nat → Real),
+          (∀ (t : Nat), Real.instLE.le 0 (r t)) →
+            Eq (x 0) 0 →
+              (∀ (t : Nat), Real.instLE.le (x t) 0) →
+                Real.instLE.le
+                  ((Finset.range 2).sum fun t => instHMul.hMul (r t) (instHSub.hSub (x (instHAdd.hAdd t 1)) (x t))) 0)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,298 @@
+=== Gate report for P0110 (pool HEAD 26f5d72e93; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Exp3IX.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (47; statements printed without notations; axioms walked):
+  [theorem] Pool.P0110.prob_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [NeZero n] (η ε : Real) (s : Pool.P0110.St n K R) (i : Fin n),
+        Real.instLT.lt 0 (Pool.P0110.prob η ε s i)
+  [theorem] Pool.P0110.inv_reach   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real},
+        Real.instLT.lt 0 η →
+          Real.instLT.lt 0 γ →
+            Real.instLT.lt 0 ε →
+              ∀ {T : Nat},
+                instLENat.le (instHMul.hMul T (Pool.P0110.Mb γ ε)) K →
+                  instLENat.le T R →
+                    ∀ (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+                      instLENat.le t T →
+                        ∀ (s : (Pool.P0110.machine n η γ ε K R).State),
+                          Ne (PMF.instFunLike.coe ((Pool.P0110.machine n η γ ε K R).stateDist ℓ t) s) 0 →
+                            Pool.P0110.Inv η γ ε t s
+  [theorem] Pool.P0110.memBits_machine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (η γ ε : Real) (K R : Nat),
+        Eq (Pool.P0110.machine n η γ ε K R).memBits
+          (instHAdd.hAdd (instHMul.hMul n.cast (Real.logb 2 (instHAdd.hAdd K.cast 1))) (Real.logb 2 (instHAdd.hAdd R.cast 1)))
+  [theorem] Pool.P0110.tuned_whp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (T : Nat),
+        instLENat.le 1 T →
+          ∀ (ℓ : Pool.P0001.LossSeq n) (i : Fin n) {δ : Real},
+            Real.instLT.lt 0 δ →
+              Real.instLE.le δ 1 →
+                Real.instLE.le
+                  (Pool.P0023.probGe (Pool.P0110.tuned n T) ℓ T
+                    (fun s => instHSub.hSub s.snd.val.cast (Pool.P0001.cumLoss ℓ T i))
+                    (instHAdd.hAdd
+                      (instHAdd.hAdd
+                        (instHMul.hMul 2
+                          (instHMul.hMul (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast)) n.cast) T.cast).sqrt)
+                        2)
+                      (instHMul.hMul (Real.log (instHDiv.hDiv 1 δ))
+                        (instHAdd.hAdd 1
+                          (instHDiv.hDiv (instHMul.hMul n.cast T.cast) (instHAdd.hAdd 1 (Real.log n.cast))).sqrt))))
+                  (instHMul.hMul 2 δ)
+  [def] Pool.P0110.gamT   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Real
+  [theorem] Pool.P0110.card_machine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (η γ ε : Real) (K R : Nat),
+        Eq (Fintype.card (Pool.P0110.machine n η γ ε K R).State)
+          (instHMul.hMul (instHPow.hPow (instHAdd.hAdd K 1) n) (instHAdd.hAdd R 1))
+  [def] Pool.P0110.St   axioms: none
+      Nat → Nat → Nat → Type
+  [theorem] Pool.P0110.support_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (s' : M.State),
+        Ne (PMF.instFunLike.coe (M.stateDist ℓ (instHAdd.hAdd t 1)) s') 0 →
+          Exists fun s =>
+            Exists fun a =>
+              And (Ne (PMF.instFunLike.coe (M.stateDist ℓ t) s) 0)
+                (And (Ne (PMF.instFunLike.coe (M.act t s) a) 0) (Ne (PMF.instFunLike.coe (M.next t s a (ℓ t a)) s') 0))
+  [theorem] Pool.P0110.stepExp_machine   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real} (ℓ : Pool.P0001.LossSeq n) (t : Nat) (s : Pool.P0110.St n K R)
+        (f : Pool.P0110.St n K R → Real),
+        Eq (Pool.P0012.stepExp (Pool.P0110.machine n η γ ε K R) ℓ t s f)
+          (Finset.univ.sum fun a => instHMul.hMul (Pool.P0110.prob η ε s a) (f (Pool.P0110.step η γ ε s a (ℓ t a))))
+  [theorem] Pool.P0110.prob_le_one   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [NeZero n] (η ε : Real) (s : Pool.P0110.St n K R) (i : Fin n),
+        Real.instLE.le (Pool.P0110.prob η ε s i) 1
+  [theorem] Pool.P0110.step_counter   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real} (s : Pool.P0110.St n K R) (a : Fin n) (b : Bool),
+        instLENat.le (instHAdd.hAdd (s.fst a).val (Pool.P0110.incr γ ε (Pool.P0110.prob η ε s a) b)) K →
+          ∀ (j : Fin n),
+            Eq ((Pool.P0110.step η γ ε s a b).fst j).val.cast
+              (instHAdd.hAdd (s.fst j).val.cast (ite (Eq j a) (Pool.P0110.incr γ ε (Pool.P0110.prob η ε s a) b).cast 0))
+  [theorem] Pool.P0110.regret_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real},
+        Real.instLT.lt 0 η →
+          Real.instLT.lt 0 γ →
+            Real.instLT.lt 0 ε →
+              ∀ {T : Nat},
+                instLENat.le (instHMul.hMul T (Pool.P0110.Mb γ ε)) K →
+                  instLENat.le T R →
+                    ∀ (ℓ : Pool.P0001.LossSeq n) {δ : Real},
+                      Real.instLT.lt 0 δ →
+                        Real.instLE.le δ 1 →
+                          Real.instLE.le (Pool.P0001.regret (Pool.P0110.machine n η γ ε K R) ℓ T)
+                            (instHAdd.hAdd
+                              (instHAdd.hAdd
+                                (instHAdd.hAdd
+                                  (instHAdd.hAdd (instHDiv.hDiv (Real.log n.cast) η)
+                                    (instHMul.hMul (instHAdd.hAdd γ (instHDiv.hDiv η 2))
+                                      (instHAdd.hAdd (Finset.univ.sum fun j => Pool.P0001.cumLoss ℓ T j)
+                                        (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 δ)) (instHMul.hMul 2 γ)))))
+                                  (instHMul.hMul T.cast (instHMul.hMul (instHAdd.hAdd 1 γ) ε)))
+                                (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 δ)) (instHMul.hMul 2 γ)))
+                              (instHMul.hMul (instHMul.hMul 2 δ) T.cast))
+  [theorem] Pool.P0110.probGe_anti   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (ℓ : Pool.P0001.LossSeq n) (t : Nat) (f : M.State → Real) {c c' : Real},
+        Real.instLE.le c c' → Real.instLE.le (Pool.P0023.probGe M ℓ t f c') (Pool.P0023.probGe M ℓ t f c)
+  [def] Pool.P0110.machine   axioms: propext, Quot.sound, Classical.choice
+      (n : Nat) → [NeZero n] → Real → Real → Real → Nat → Nat → Pool.P0001.Machine n
+  [def] Pool.P0110.actPMF   axioms: propext, Quot.sound, Classical.choice
+      {n K R : Nat} → [NeZero n] → Real → Real → Pool.P0110.St n K R → PMF (Fin n)
+  [def] Pool.P0110.capAdd   axioms: propext, Quot.sound
+      (K : Nat) → Fin (instHAdd.hAdd K 1) → Nat → Fin (instHAdd.hAdd K 1)
+  [def] Pool.P0110.step   axioms: propext, Quot.sound, Classical.choice
+      {n K R : Nat} → [NeZero n] → Real → Real → Real → Pool.P0110.St n K R → Fin n → Bool → Pool.P0110.St n K R
+  [theorem] Pool.P0110.stepExp_Zw_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real},
+        Real.instLT.lt 0 γ →
+          Real.instLT.lt 0 ε →
+            ∀ (w : Fin n → Real),
+              (∀ (j : Fin n), Real.instLE.le 0 (w j)) →
+                (∀ (j : Fin n), Real.instLE.le (w j) 1) →
+                  ∀ (ℓ : Pool.P0001.LossSeq n) (t : Nat) (s : Pool.P0110.St n K R),
+                    (∀ (a : Fin n) (b : Bool),
+                        instLENat.le (instHAdd.hAdd (s.fst a).val (Pool.P0110.incr γ ε (Pool.P0110.prob η ε s a) b)) K) →
+                      Real.instLE.le
+                        (Pool.P0012.stepExp (Pool.P0110.machine n η γ ε K R) ℓ t s fun s' =>
+                          Real.exp (instHMul.hMul (instHMul.hMul 2 γ) (Pool.P0110.Zw w ε ℓ (instHAdd.hAdd t 1) s')))
+                        (Real.exp (instHMul.hMul (instHMul.hMul 2 γ) (Pool.P0110.Zw w ε ℓ t s)))
+  [theorem] Pool.P0110.wt_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} (η ε : Real) (s : Pool.P0110.St n K R) (i : Fin n), Real.instLT.lt 0 (Pool.P0110.wt η ε s i)
+  [def] Pool.P0110.W   axioms: propext, Quot.sound, Classical.choice
+      {n K R : Nat} → Real → Real → Pool.P0110.St n K R → Real
+  [def] Pool.P0110.Mb   axioms: propext, Quot.sound, Classical.choice
+      Real → Real → Nat
+  [theorem] Pool.P0110.W_init   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [NeZero n] (η ε : Real), Eq (Pool.P0110.W η ε { fst := fun x => 0, snd := 0 }) n.cast
+  [theorem] Pool.P0110.expect_counter   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real},
+        Real.instLT.lt 0 η →
+          Real.instLT.lt 0 γ →
+            Real.instLT.lt 0 ε →
+              ∀ {T : Nat},
+                instLENat.le (instHMul.hMul T (Pool.P0110.Mb γ ε)) K →
+                  instLENat.le T R →
+                    ∀ (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+                      instLENat.le t T →
+                        Eq (Pool.P0012.expect (Pool.P0110.machine n η γ ε K R) ℓ t fun s => s.snd.val.cast)
+                          ((Finset.range t).sum fun u => (Pool.P0110.machine n η γ ε K R).expLoss ℓ u)
+  [theorem] Pool.P0110.W_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [NeZero n] (η ε : Real) (s : Pool.P0110.St n K R), Real.instLT.lt 0 (Pool.P0110.W η ε s)
+  [theorem] Pool.P0110.tuned_threshold_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (T : Nat),
+        instLENat.le 1 T →
+          ∀ (ℓ : Pool.P0001.LossSeq n) {δ : Real},
+            Real.instLT.lt 0 δ →
+              Real.instLE.le δ 1 →
+                Real.instLE.le
+                  (instHAdd.hAdd
+                    (instHAdd.hAdd
+                      (instHAdd.hAdd (instHDiv.hDiv (Real.log n.cast) (instHMul.hMul 2 (Pool.P0110.gamT n T)))
+                        (instHMul.hMul
+                          (instHAdd.hAdd (Pool.P0110.gamT n T) (instHDiv.hDiv (instHMul.hMul 2 (Pool.P0110.gamT n T)) 2))
+                          (instHAdd.hAdd (Finset.univ.sum fun j => Pool.P0001.cumLoss ℓ T j)
+                            (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 δ)) (instHMul.hMul 2 (Pool.P0110.gamT n T))))))
+                      (instHMul.hMul T.cast (instHMul.hMul (instHAdd.hAdd 1 (Pool.P0110.gamT n T)) (instHDiv.hDiv 1 T.cast))))
+                    (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 δ)) (instHMul.hMul 2 (Pool.P0110.gamT n T))))
+                  (instHAdd.hAdd
+                    (instHAdd.hAdd
+                      (instHMul.hMul 2 (instHMul.hMul (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast)) n.cast) T.cast).sqrt)
+                      2)
+                    (instHMul.hMul (Real.log (instHDiv.hDiv 1 δ))
+                      (instHAdd.hAdd 1
+                        (instHDiv.hDiv (instHMul.hMul n.cast T.cast) (instHAdd.hAdd 1 (Real.log n.cast))).sqrt)))
+  [def] Pool.P0110.Inv   axioms: propext, Quot.sound, Classical.choice
+      {n K R : Nat} → Real → Real → Real → Nat → Pool.P0110.St n K R → Prop
+  [theorem] Pool.P0110.exp_mix   axioms: propext, Quot.sound, Classical.choice
+      ∀ {w x : Real},
+        Real.instLE.le 0 w →
+          Real.instLE.le w 1 →
+            Real.instLE.le (Real.exp (instHMul.hMul w x)) (instHAdd.hAdd 1 (instHMul.hMul w (instHSub.hSub (Real.exp x) 1)))
+  [theorem] Pool.P0110.tuned_regret_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (T : Nat),
+        instLENat.le 1 T →
+          ∀ (ℓ : Pool.P0001.LossSeq n) {δ : Real},
+            Real.instLT.lt 0 δ →
+              Real.instLE.le δ 1 →
+                Real.instLE.le (Pool.P0001.regret (Pool.P0110.tuned n T) ℓ T)
+                  (instHAdd.hAdd
+                    (instHAdd.hAdd
+                      (instHAdd.hAdd
+                        (instHMul.hMul 2
+                          (instHMul.hMul (instHMul.hMul (instHAdd.hAdd 1 (Real.log n.cast)) n.cast) T.cast).sqrt)
+                        2)
+                      (instHMul.hMul (Real.log (instHDiv.hDiv 1 δ))
+                        (instHAdd.hAdd 1
+                          (instHDiv.hDiv (instHMul.hMul n.cast T.cast) (instHAdd.hAdd 1 (Real.log n.cast))).sqrt)))
+                    (instHMul.hMul (instHMul.hMul 2 δ) T.cast))
+  [def] Pool.P0110.prob   axioms: propext, Quot.sound, Classical.choice
+      {n K R : Nat} → Real → Real → Pool.P0110.St n K R → Fin n → Real
+  [theorem] Pool.P0110.incr_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (γ ε p : Real),
+        Real.instLT.lt 0 γ →
+          Real.instLT.lt 0 ε →
+            Real.instLE.le 0 p →
+              ∀ (b : Bool), instLENat.le (Pool.P0110.incr γ ε p b) (Nat.floor (instHDiv.hDiv 1 (instHMul.hMul γ ε)))
+  [def] Pool.P0110.wt   axioms: propext, Quot.sound, Classical.choice
+      {n K R : Nat} → Real → Real → Pool.P0110.St n K R → Fin n → Real
+  [theorem] Pool.P0110.actPMF_toReal   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] (η ε : Real) (s : Pool.P0110.St n K R) (i : Fin n),
+        Eq (PMF.instFunLike.coe (Pool.P0110.actPMF η ε s) i).toReal (Pool.P0110.prob η ε s i)
+  [def] Pool.P0110.Psi   axioms: propext, Quot.sound, Classical.choice
+      {n K R : Nat} → Real → Real → Real → Pool.P0110.St n K R → Real
+  [theorem] Pool.P0110.Zw_init   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [NeZero n] {ε : Real} (w : Fin n → Real) (ℓ : Pool.P0001.LossSeq n),
+        Eq (Pool.P0110.Zw w ε ℓ 0 { fst := fun x => 0, snd := 0 }) 0
+  [theorem] Pool.P0110.gamT_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (T : Nat), instLENat.le 1 T → Real.instLT.lt 0 (Pool.P0110.gamT n T)
+  [theorem] Pool.P0110.tail_Zw   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real},
+        Real.instLT.lt 0 η →
+          Real.instLT.lt 0 γ →
+            Real.instLT.lt 0 ε →
+              ∀ {T : Nat},
+                instLENat.le (instHMul.hMul T (Pool.P0110.Mb γ ε)) K →
+                  instLENat.le T R →
+                    ∀ (w : Fin n → Real),
+                      (∀ (j : Fin n), Real.instLE.le 0 (w j)) →
+                        (∀ (j : Fin n), Real.instLE.le (w j) 1) →
+                          ∀ (ℓ : Pool.P0001.LossSeq n) {δ : Real},
+                            Real.instLT.lt 0 δ →
+                              Real.instLE.le
+                                (Pool.P0023.probGe (Pool.P0110.machine n η γ ε K R) ℓ T (Pool.P0110.Zw w ε ℓ T)
+                                  (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 δ)) (instHMul.hMul 2 γ)))
+                                δ
+  [def] Pool.P0110.tuned   axioms: propext, Quot.sound, Classical.choice
+      (n : Nat) → [NeZero n] → Nat → Pool.P0001.Machine n
+  [theorem] Pool.P0110.eq_sqrt_of_sq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {x y : Real}, Real.instLE.le 0 x → Eq (instHPow.hPow x 2) y → Eq x y.sqrt
+  [def] Pool.P0110.Zw   axioms: propext, Quot.sound, Classical.choice
+      {n K R : Nat} → (Fin n → Real) → Real → Pool.P0001.LossSeq n → Nat → Pool.P0110.St n K R → Real
+  [theorem] Pool.P0110.regret_whp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real},
+        Real.instLT.lt 0 η →
+          Real.instLT.lt 0 γ →
+            Real.instLT.lt 0 ε →
+              ∀ {T : Nat},
+                instLENat.le (instHMul.hMul T (Pool.P0110.Mb γ ε)) K →
+                  instLENat.le T R →
+                    ∀ (ℓ : Pool.P0001.LossSeq n) (i : Fin n) {δ : Real},
+                      Real.instLT.lt 0 δ →
+                        Real.instLE.le
+                          (Pool.P0023.probGe (Pool.P0110.machine n η γ ε K R) ℓ T
+                            (fun s => instHSub.hSub s.snd.val.cast (Pool.P0001.cumLoss ℓ T i))
+                            (instHAdd.hAdd
+                              (instHAdd.hAdd
+                                (instHAdd.hAdd (instHDiv.hDiv (Real.log n.cast) η)
+                                  (instHMul.hMul (instHAdd.hAdd γ (instHDiv.hDiv η 2))
+                                    (instHAdd.hAdd (Finset.univ.sum fun j => Pool.P0001.cumLoss ℓ T j)
+                                      (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 δ)) (instHMul.hMul 2 γ)))))
+                                (instHMul.hMul T.cast (instHMul.hMul (instHAdd.hAdd 1 γ) ε)))
+                              (instHDiv.hDiv (Real.log (instHDiv.hDiv 1 δ)) (instHMul.hMul 2 γ))))
+                          (instHMul.hMul 2 δ)
+  [def] Pool.P0110.incr   axioms: propext, Quot.sound, Classical.choice
+      Real → Real → Real → Bool → Nat
+  [theorem] Pool.P0110.sum_prob   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [NeZero n] (η ε : Real) (s : Pool.P0110.St n K R),
+        Eq (Finset.univ.sum fun i => Pool.P0110.prob η ε s i) 1
+  [theorem] Pool.P0110.pathwise   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real},
+        Real.instLT.lt 0 η →
+          Real.instLT.lt 0 γ →
+            Real.instLT.lt 0 ε →
+              ∀ {T : Nat},
+                instLENat.le (instHMul.hMul T (Pool.P0110.Mb γ ε)) K →
+                  instLENat.le T R →
+                    ∀ (ℓ : Pool.P0001.LossSeq n) (s : Pool.P0110.St n K R),
+                      Ne (PMF.instFunLike.coe ((Pool.P0110.machine n η γ ε K R).stateDist ℓ T) s) 0 →
+                        ∀ (i : Fin n),
+                          Real.instLE.le (instHSub.hSub s.snd.val.cast (instHMul.hMul ε (s.fst i).val.cast))
+                            (instHAdd.hAdd
+                              (instHAdd.hAdd (instHDiv.hDiv (Real.log n.cast) η)
+                                (instHMul.hMul (instHMul.hMul (instHAdd.hAdd γ (instHDiv.hDiv η 2)) ε)
+                                  (Finset.univ.sum fun j => (s.fst j).val.cast)))
+                              (instHMul.hMul T.cast (instHMul.hMul (instHAdd.hAdd 1 γ) ε)))
+  [theorem] Pool.P0110.Psi_step   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n K R : Nat} [inst : NeZero n] {η γ ε : Real},
+        Real.instLT.lt 0 η →
+          Real.instLT.lt 0 γ →
+            Real.instLT.lt 0 ε →
+              ∀ (s : Pool.P0110.St n K R) (a : Fin n) (b : Bool),
+                instLENat.le (instHAdd.hAdd (s.fst a).val (Pool.P0110.incr γ ε (Pool.P0110.prob η ε s a) b)) K →
+                  instLENat.le (instHAdd.hAdd s.snd.val b.toNat) R →
+                    Real.instLE.le (Pool.P0110.Psi η γ ε (Pool.P0110.step η γ ε s a b))
+                      (instHAdd.hAdd (Pool.P0110.Psi η γ ε s) (instHMul.hMul (instHAdd.hAdd 1 γ) ε))
+  [theorem] Pool.P0110.prob_one_init   axioms: propext, Quot.sound, Classical.choice
+      ∀ {K R : Nat}, Eq (Pool.P0110.prob 1 (1 / 2) { fst := fun x => 0, snd := 0 } 0) 1
+  [theorem] Pool.P0110.incr_half   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0110.incr (1 / 2) (1 / 2) 1 Bool.true) 1
+  [theorem] Pool.P0110.threshold_lt_T   axioms: propext, Quot.sound, Classical.choice
+      Real.instLT.lt
+        (instHAdd.hAdd
+          (instHAdd.hAdd
+            (instHMul.hMul 2 (instHMul.hMul (instHMul.hMul (instHAdd.hAdd 1 (Real.log 3)) 3) (instHPow.hPow 10 6)).sqrt) 2)
+          (instHMul.hMul (Real.log 2)
+            (instHAdd.hAdd 1 (instHDiv.hDiv (instHMul.hMul 3 (instHPow.hPow 10 6)) (instHAdd.hAdd 1 (Real.log 3))).sqrt)))
+        (instHPow.hPow 10 6)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,260 @@
+=== Gate report for P0275 (pool HEAD 5502c0c4e0; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Margins.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (30; statements printed without notations; axioms walked):
+  [def] Pool.P0275.margOf   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Nat) → (ι → Nat) → Nat → (Nat → Nat) → (Nat → Nat → Real) → ι → Nat → Real
+  [theorem] Pool.P0275.margOf_le_Λbar   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] (E thr0 : ι → Nat) (D : Nat) (Bt : Nat → Nat) {Λr : Nat → Nat → Real}
+        {B : Nat → Real},
+        (∀ (j m : Nat), Real.instLE.le (Λr j m) (B j)) →
+          ∀ (x : ι) (c : Nat),
+            Real.instLE.le (Pool.P0275.margOf E thr0 D Bt Λr x c)
+              (Pool.P0275.Λbar D B (Pool.P0065.curT E thr0 D Bt x (instHAdd.hAdd c 1)))
+  [def] Pool.P0275.withΛ   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] → [inst_1 : Fintype ι] → Pool.P0194.ParD n ι → (ι → Nat → Real) → Pool.P0194.ParD n ι
+  [theorem] Pool.P0275.ΛbarP_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρG : Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) (T : Nat)
+        {δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ : Real} (Θn : Nat),
+        Real.instLT.lt 0 η →
+          Real.instLE.le 0 δ →
+            Real.instLT.lt 0 γ →
+              Real.instLT.lt 0 wE →
+                Real.instLE.le 0 Ls →
+                  Real.instLE.le 0 Lb →
+                    Real.instLE.le 0 Lc →
+                      Real.instLE.le 0 Lt →
+                        Real.instLT.lt 0 κ →
+                          Real.instLT.lt 0 xmin →
+                            Real.instLE.le 0 M →
+                              Real.instLE.le 0 P.θ →
+                                ∀ (i : Nat),
+                                  Real.instLE.le 0
+                                    (Pool.P0275.ΛbarP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn i)
+  [theorem] Pool.P0275.ΛbarP_anti   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρG : Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) (T : Nat)
+        (δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ : Real) (Θn i i' : Nat),
+        instLENat.le i i' →
+          Real.instLE.le (Pool.P0275.ΛbarP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn i')
+            (Pool.P0275.ΛbarP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn i)
+  [def] Pool.P0275.ΛbarP   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              Pool.P0194.ParD n ι →
+                Real →
+                  Nat →
+                    Nat →
+                      Nat →
+                        Real →
+                          Real →
+                            (Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) →
+                              Nat →
+                                Real →
+                                  Real →
+                                    Real → Real → Real → Real → Real → Real → Real → Real → Real → Real → Nat → Nat → Real
+  [theorem] Pool.P0275.withMarg_hyps   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (Λr : Nat → Nat → Real)
+        (B : Nat → Real),
+        (∀ (j m : Nat), Real.instLE.le (Λr j m) (B j)) →
+          And
+            (∀ (c : ι) (u : Nat),
+              Real.instLE.le
+                (Λr
+                  (instMinNat.min
+                    (Pool.P0065.curT (Pool.P0275.withMarg P Λr).E (Pool.P0275.withMarg P Λr).thr0 (Pool.P0275.withMarg P Λr).D
+                      (Pool.P0275.withMarg P Λr).Bt c (instHAdd.hAdd u 1))
+                    (instHSub.hSub (Pool.P0275.withMarg P Λr).D 1))
+                  (instHSub.hSub (instHAdd.hAdd u 1) ((Pool.P0275.withMarg P Λr).E c)))
+                ((Pool.P0275.withMarg P Λr).Λ c u))
+            (And
+              (∀ (x : ι) (c : Nat),
+                instLENat.le ((Pool.P0275.withMarg P Λr).E x) c →
+                  Real.instLE.le ((Pool.P0275.withMarg P Λr).Λ x c)
+                    (Pool.P0275.Λbar P.D B
+                      (Pool.P0065.curT (Pool.P0275.withMarg P Λr).E (Pool.P0275.withMarg P Λr).thr0
+                        (Pool.P0275.withMarg P Λr).D (Pool.P0275.withMarg P Λr).Bt x (instHAdd.hAdd c 1))))
+              (∀ (i i' : Nat), instLENat.le i i' → Real.instLE.le (Pool.P0275.Λbar P.D B i') (Pool.P0275.Λbar P.D B i)))
+  [def] Pool.P0275.margP   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] →
+            [inst_1 : Fintype ι] →
+              Pool.P0194.ParD n ι →
+                Real →
+                  Nat →
+                    Nat →
+                      Nat →
+                        Real →
+                          Real →
+                            (Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) →
+                              Nat →
+                                Real →
+                                  Real →
+                                    Real →
+                                      Real → Real → Real → Real → Real → Real → Real → Real → Real → Nat → Pool.P0194.ParD n ι
+  [theorem] Pool.P0275.ΛP_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρG : Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) (T : Nat)
+        {δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ : Real},
+        Real.instLT.lt 0 η →
+          Real.instLE.le 0 δ →
+            Real.instLT.lt 0 γ →
+              Real.instLT.lt 0 wE →
+                Real.instLE.le 0 Ls →
+                  Real.instLE.le 0 Lb →
+                    Real.instLE.le 0 Lc →
+                      Real.instLE.le 0 Lt →
+                        Real.instLT.lt 0 κ →
+                          Real.instLT.lt 0 xmin →
+                            Real.instLE.le 0 M →
+                              Real.instLE.le 0 P.θ →
+                                ∀ (j m : Nat),
+                                  Real.instLE.le 0 (Pool.P0250.ΛP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ j m)
+  [def] Pool.P0275.withMarg   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : LinearOrder ι] → [inst_1 : Fintype ι] → Pool.P0194.ParD n ι → (Nat → Nat → Real) → Pool.P0194.ParD n ι
+  [theorem] Pool.P0275.ΛPc_margP   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρG : Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) (T : Nat)
+        (δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ : Real) (Θn : Nat),
+        Eq
+          (Pool.P0268.ΛPc (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ wE ρG T δ Ls Lb
+            Lc Lt κ xmin M ρ nn TT Θ Θn)
+          (Pool.P0268.ΛPc P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn)
+  [theorem] Pool.P0275.wP_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {A B : Real},
+        Real.instLE.le 0 A → Real.instLE.le 0 B → ∀ (Bt : Nat → Nat) (D i : Nat), Real.instLE.le 0 (Pool.P0250.wP A B Bt D i)
+  [def] Pool.P0275.Λbar   axioms: propext, Quot.sound, Classical.choice
+      Nat → (Nat → Real) → Nat → Real
+  [theorem] Pool.P0275.Λbar_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ (D : Nat) (B : Nat → Real) (j : Nat),
+        Exists fun j' =>
+          And (instLENat.le (instMinNat.min j (instHSub.hSub D 1)) j')
+            (And (instLENat.le j' (instHSub.hSub D 1)) (Eq (Pool.P0275.Λbar D B j) (B j')))
+  [theorem] Pool.P0275.margP_hΛn   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρG : Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) (T : Nat)
+        {δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ : Real} (Θn : Nat),
+        Real.instLE.le 0 P.cB →
+          Real.instLE.le 0 Lb →
+            Real.instLE.le 0 Ls →
+              Real.instLE.le 0 M →
+                ∀ (x : ι) (c : Nat),
+                  instLENat.le
+                      ((Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G
+                            γ wE ρG).E
+                        x)
+                      c →
+                    Real.instLE.le
+                      ((Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G
+                            γ wE ρG).Λ
+                        x c)
+                      (Pool.P0275.ΛbarP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn
+                        (Pool.P0065.curT
+                          (Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L
+                              N G γ wE ρG).E
+                          (Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L
+                              N G γ wE ρG).thr0
+                          (Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L
+                              N G γ wE ρG).D
+                          (Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L
+                              N G γ wE ρG).Bt
+                          x (instHAdd.hAdd c 1)))
+  [theorem] Pool.P0275.Λbar_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ (D : Nat) {B : Nat → Real},
+        (∀ (j : Nat), Real.instLE.le 0 (B j)) → ∀ (j : Nat), Real.instLE.le 0 (Pool.P0275.Λbar D B j)
+  [theorem] Pool.P0275.margOf_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] (E thr0 : ι → Nat) (D : Nat) (Bt : Nat → Nat) {Λr : Nat → Nat → Real},
+        (∀ (j m : Nat), Real.instLE.le 0 (Λr j m)) →
+          ∀ (x : ι) (u : Nat), Real.instLE.le 0 (Pool.P0275.margOf E thr0 D Bt Λr x u)
+  [theorem] Pool.P0275.margOf_link   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [LinearOrder ι] [Fintype ι] (E thr0 : ι → Nat) (D : Nat) (Bt : Nat → Nat) (Λr : Nat → Nat → Real)
+        (x : ι) (u : Nat),
+        Real.instLE.le
+          (Λr (instMinNat.min (Pool.P0065.curT E thr0 D Bt x (instHAdd.hAdd u 1)) (instHSub.hSub D 1))
+            (instHSub.hSub (instHAdd.hAdd u 1) (E x)))
+          (Pool.P0275.margOf E thr0 D Bt Λr x u)
+  [theorem] Pool.P0275.Λbar_anti   axioms: propext, Quot.sound, Classical.choice
+      ∀ (D : Nat) (B : Nat → Real) {i i' : Nat},
+        instLENat.le i i' → Real.instLE.le (Pool.P0275.Λbar D B i') (Pool.P0275.Λbar D B i)
+  [theorem] Pool.P0275.withMarg_Λ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (Λr : Nat → Nat → Real),
+        Eq (Pool.P0275.withMarg P Λr).Λ (Pool.P0275.margOf P.E P.thr0 P.D P.Bt Λr)
+  [theorem] Pool.P0275.le_Λbar   axioms: propext, Quot.sound, Classical.choice
+      ∀ (D : Nat) (B : Nat → Real) (j : Nat),
+        Real.instLE.le (B (instMinNat.min j (instHSub.hSub D 1))) (Pool.P0275.Λbar D B j)
+  [theorem] Pool.P0275.margP_Λ_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρG : Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) (T : Nat)
+        {δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ : Real} (Θn : Nat),
+        Real.instLT.lt 0 η →
+          Real.instLE.le 0 δ →
+            Real.instLT.lt 0 γ →
+              Real.instLT.lt 0 wE →
+                Real.instLE.le 0 Ls →
+                  Real.instLE.le 0 Lb →
+                    Real.instLE.le 0 Lc →
+                      Real.instLE.le 0 Lt →
+                        Real.instLT.lt 0 κ →
+                          Real.instLT.lt 0 xmin →
+                            Real.instLE.le 0 M →
+                              Real.instLE.le 0 P.θ →
+                                ∀ (x : ι) (c : Nat),
+                                  Real.instLE.le 0
+                                    ((Pool.P0225.withAlgG
+                                          (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ
+                                          wE ρG).Λ
+                                      x c)
+  [theorem] Pool.P0275.margP_hΛ'   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : LinearOrder ι] [inst_1 : Fintype ι] (P : Pool.P0194.ParD n ι) (η : Real) (L N G : Nat)
+        (γ wE : Real) (ρG : Pool.P0212.AState ι → Finset ι → Option ι → Bool → Real) (T : Nat)
+        (δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ : Real) (Θn : Nat) (c : ι) (u : Nat),
+        Real.instLE.le
+          (Pool.P0268.ΛPc (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ wE ρG T δ Ls Lb
+            Lc Lt κ xmin M ρ nn TT Θ Θn
+            (instMinNat.min
+              (Pool.P0065.curT
+                (Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ wE
+                    ρG).E
+                (Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ wE
+                    ρG).thr0
+                (Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ wE
+                    ρG).D
+                (Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ wE
+                    ρG).Bt
+                c (instHAdd.hAdd u 1))
+              (instHSub.hSub
+                (Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ wE
+                    ρG).D
+                1))
+            (instHSub.hSub (instHAdd.hAdd u 1)
+              ((Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ wE
+                    ρG).E
+                c)))
+          ((Pool.P0225.withAlgG (Pool.P0275.margP P η L N G γ wE ρG T δ Ls Lb Lc Lt κ xmin M ρ nn TT Θ Θn) η L N G γ wE ρG).Λ
+            c u)
+  [theorem] Pool.P0275.Tests.Λr3_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (j m : Nat), Real.instLE.le (Pool.P0275.Tests.Λr3 j m) (Pool.P0275.Tests.B3 j)
+  [theorem] Pool.P0275.Tests.margOf_values   axioms: propext, Quot.sound, Classical.choice
+      ∀ (u : Nat),
+        Eq (Pool.P0275.margOf (fun x => 0) (fun x => 0) 1 (fun x => 1) Pool.P0275.Tests.Λr3 0 u)
+          (instHAdd.hAdd (instMinNat.min (instHAdd.hAdd u 1) 2).cast 3)
+  [theorem] Pool.P0275.Tests.Λbar_B3_clip   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0275.Λbar 3 Pool.P0275.Tests.B3 7) 3
+  [def] Pool.P0275.Tests.B3   axioms: propext, Quot.sound, Classical.choice
+      Nat → Real
+  [def] Pool.P0275.Tests.Λr3   axioms: propext, Quot.sound, Classical.choice
+      Nat → Nat → Real
+  [theorem] Pool.P0275.Tests.Λbar_B3_0   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0275.Λbar 3 Pool.P0275.Tests.B3 0) 5
+  [theorem] Pool.P0275.Tests.Λbar_B3_1   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0275.Λbar 3 Pool.P0275.Tests.B3 1) 3
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

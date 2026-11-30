@@ -1,0 +1,125 @@
+=== Gate report for P0069 (pool HEAD e2595f628a; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Restart.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (36; statements printed without notations; axioms walked):
+  [theorem] Pool.P0069.dblC_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat}, Real.instLE.le 0 (Pool.P0069.dblC n)
+  [theorem] Pool.P0069.regret_chain_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (E : Nat → Pool.P0001.Machine n) (len : Nat → Nat) (b : Nat → Real),
+        (∀ (j : Nat), Real.instLE.le 0 (b j)) →
+          (∀ (j : Nat) (ℓ : Pool.P0001.LossSeq n) (m : Nat),
+              instLENat.le m (len j) → Real.instLE.le (Pool.P0001.regret (E j) ℓ m) (b j)) →
+            ∀ (r k : Nat) (ℓ : Pool.P0001.LossSeq n) (m : Nat),
+              instLENat.le m (Pool.P0069.start len k (instHAdd.hAdd r 1)) →
+                Real.instLE.le (Pool.P0001.regret (Pool.P0069.chain E len r k) ℓ m)
+                  ((Finset.range (instHAdd.hAdd r 1)).sum fun j =>
+                    ite (instLTNat.lt (Pool.P0069.start len k j) m) (b (instHAdd.hAdd k j)) 0)
+  [def] Pool.P0069.chain   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → (Nat → Pool.P0001.Machine n) → (Nat → Nat) → Nat → Nat → Pool.P0001.Machine n
+  [theorem] Pool.P0069.stateDist_seq_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A B : Pool.P0001.Machine n) (L : Nat) (ℓ : Pool.P0001.LossSeq n) (u : Nat),
+        Eq ((Pool.P0069.seq A B L).stateDist ℓ (instHAdd.hAdd u L)) (PMF.map Sum.inr (B.stateDist (Pool.P0069.shift ℓ L) u))
+  [def] Pool.P0069.shift   axioms: none
+      {n : Nat} → Pool.P0001.LossSeq n → Nat → Pool.P0001.LossSeq n
+  [def] Pool.P0069.dblC   axioms: propext, Quot.sound, Classical.choice
+      Nat → Real
+  [theorem] Pool.P0069.sum_dbl_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (r m : Nat),
+        Real.instLE.le
+          ((Finset.range (instHAdd.hAdd r 1)).sum fun j =>
+            ite (instLTNat.lt (Pool.P0069.start (fun i => instHPow.hPow 2 i) 0 j) m)
+              (instHMul.hMul (Pool.P0069.dblC n) (instHPow.hPow 2 j).sqrt) 0)
+          (instHMul.hMul (instHMul.hMul (instHAdd.hAdd 2 (Real.sqrt 2)) (Pool.P0069.dblC n)) m.cast.sqrt)
+  [theorem] Pool.P0069.armDist_seq_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A B : Pool.P0001.Machine n) (L : Nat) (ℓ : Pool.P0001.LossSeq n) (u : Nat),
+        Eq ((Pool.P0069.seq A B L).armDist ℓ (instHAdd.hAdd u L)) (B.armDist (Pool.P0069.shift ℓ L) u)
+  [theorem] Pool.P0069.start_pow   axioms: propext, Quot.sound, Classical.choice
+      ∀ (j : Nat), Eq (instHAdd.hAdd (Pool.P0069.start (fun i => instHPow.hPow 2 i) 0 j) 1) (instHPow.hPow 2 j)
+  [theorem] Pool.P0069.armDist_seq_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A B : Pool.P0001.Machine n) (L : Nat) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        instLTNat.lt t L → Eq ((Pool.P0069.seq A B L).armDist ℓ t) (A.armDist ℓ t)
+  [theorem] Pool.P0069.regret_seq_of_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A B : Pool.P0001.Machine n) (L : Nat) (ℓ : Pool.P0001.LossSeq n) (m : Nat),
+        instLENat.le m L → Eq (Pool.P0001.regret (Pool.P0069.seq A B L) ℓ m) (Pool.P0001.regret A ℓ m)
+  [theorem] Pool.P0069.expLoss_seq_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A B : Pool.P0001.Machine n) (L : Nat) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        instLTNat.lt t L → Eq ((Pool.P0069.seq A B L).expLoss ℓ t) (A.expLoss ℓ t)
+  [theorem] Pool.P0069.cumLoss_add   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (ℓ : Pool.P0001.LossSeq n) (L m : Nat) (i : Fin n),
+        Eq (Pool.P0001.cumLoss ℓ (instHAdd.hAdd L m) i)
+          (instHAdd.hAdd (Pool.P0001.cumLoss ℓ L i) (Pool.P0001.cumLoss (Pool.P0069.shift ℓ L) m i))
+  [theorem] Pool.P0069.anytimeExp3_regret_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (T : Nat) (ℓ : Pool.P0001.LossSeq n) (m : Nat),
+        instLENat.le m T →
+          Real.instLE.le (Pool.P0001.regret (Pool.P0069.anytimeExp3 n T) ℓ m)
+            (instHMul.hMul (instHMul.hMul (instHAdd.hAdd 2 (Real.sqrt 2)) (Pool.P0069.dblC n)) m.cast.sqrt)
+  [theorem] Pool.P0069.regret_seq_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (A B : Pool.P0001.Machine n) (L : Nat) (ℓ : Pool.P0001.LossSeq n) (m : Nat),
+        Real.instLE.le (Pool.P0001.regret (Pool.P0069.seq A B L) ℓ (instHAdd.hAdd L m))
+          (instHAdd.hAdd (Pool.P0001.regret A ℓ L) (Pool.P0001.regret B (Pool.P0069.shift ℓ L) m))
+  [theorem] Pool.P0069.anytimeExp3_memBits_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (T : Nat),
+        instLENat.le 1 T →
+          Real.instLE.le (Pool.P0069.anytimeExp3 n T).memBits
+            (instHAdd.hAdd (instHMul.hMul n.cast (Real.logb 2 (instHAdd.hAdd (Pool.P0018.Kcap n T).cast 1)))
+              (instHMul.hMul 2 (Real.logb 2 (instHAdd.hAdd T.cast 1))))
+  [def] Pool.P0069.anytimeExp3   axioms: propext, Quot.sound, Classical.choice
+      (n : Nat) → [NeZero n] → Nat → Pool.P0001.Machine n
+  [theorem] Pool.P0069.dbl_epoch_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (j : Nat) (ℓ : Pool.P0001.LossSeq n) (m : Nat),
+        instLENat.le m (instHPow.hPow 2 j) →
+          Real.instLE.le (Pool.P0001.regret (Pool.P0069.dblE n j) ℓ m)
+            (instHMul.hMul (Pool.P0069.dblC n) (instHPow.hPow 2 j).sqrt)
+  [theorem] Pool.P0069.regret_Sub_anytimeExp3_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (T : Nat) {γ : Real} (hγ : Real.instLT.lt 0 γ) (h1 : Real.instLE.le γ 1)
+        (ℓ : Pool.P0001.LossSeq n),
+        Real.instLE.le (Pool.P0001.regret (Pool.P0055.Sub (Pool.P0069.anytimeExp3 n T) γ ⋯ h1) ℓ T)
+          (instHMul.hMul (instHMul.hMul (instHAdd.hAdd 2 (Real.sqrt 2)) (Pool.P0069.dblC n)) (instHDiv.hDiv T.cast γ).sqrt)
+  [def] Pool.P0069.start   axioms: propext, Quot.sound, Classical.choice
+      (Nat → Nat) → Nat → Nat → Nat
+  [theorem] Pool.P0069.sum_sqrt_pow_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (J : Nat),
+        Real.instLE.le ((Finset.range (instHAdd.hAdd J 1)).sum fun j => (instHPow.hPow 2 j).sqrt)
+          (instHMul.hMul (instHAdd.hAdd 2 (Real.sqrt 2)) (instHPow.hPow 2 J).sqrt)
+  [theorem] Pool.P0069.Kcap_mono   axioms: propext, Quot.sound
+      ∀ {n a b : Nat}, instLENat.le a b → instLENat.le (Pool.P0018.Kcap n a) (Pool.P0018.Kcap n b)
+  [theorem] Pool.P0069.regret_zero   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) [NeZero n] (ℓ : Pool.P0001.LossSeq n), Eq (Pool.P0001.regret M ℓ 0) 0
+  [def] Pool.P0069.dblE   axioms: propext, Quot.sound, Classical.choice
+      (n : Nat) → [NeZero n] → Nat → Pool.P0001.Machine n
+  [theorem] Pool.P0069.card_dblE   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (j : Nat),
+        Eq (Fintype.card (Pool.P0069.dblE n j).State)
+          (instHPow.hPow (instHAdd.hAdd (Pool.P0018.Kcap n (instHPow.hPow 2 j)) 1) n)
+  [theorem] Pool.P0069.card_seq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A B : Pool.P0001.Machine n) (L : Nat),
+        Eq (Fintype.card (Pool.P0069.seq A B L).State) (instHAdd.hAdd (Fintype.card A.State) (Fintype.card B.State))
+  [def] Pool.P0069.seq   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → Pool.P0001.Machine n → Pool.P0001.Machine n → Nat → Pool.P0001.Machine n
+  [theorem] Pool.P0069.anytimeExp3_isHomogeneous   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [inst : NeZero n] (T : Nat), (Pool.P0069.anytimeExp3 n T).IsHomogeneous
+  [theorem] Pool.P0069.expLoss_seq_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A B : Pool.P0001.Machine n) (L : Nat) (ℓ : Pool.P0001.LossSeq n) (u : Nat),
+        Eq ((Pool.P0069.seq A B L).expLoss ℓ (instHAdd.hAdd u L)) (B.expLoss (Pool.P0069.shift ℓ L) u)
+  [theorem] Pool.P0069.card_chain   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (E : Nat → Pool.P0001.Machine n) (len : Nat → Nat) (r k : Nat),
+        Eq (Fintype.card (Pool.P0069.chain E len r k).State)
+          ((Finset.range (instHAdd.hAdd r 1)).sum fun j => Fintype.card (E (instHAdd.hAdd k j)).State)
+  [theorem] Pool.P0069.regret_withClock_of_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (M : Pool.P0001.Machine n) (T : Nat) (ℓ : Pool.P0001.LossSeq n) (m : Nat),
+        instLENat.le m (instHAdd.hAdd T 1) → Eq (Pool.P0001.regret (M.withClock T) ℓ m) (Pool.P0001.regret M ℓ m)
+  [theorem] Pool.P0069.bestLoss_add_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} [NeZero n] (ℓ : Pool.P0001.LossSeq n) (L m : Nat),
+        Real.instLE.le (instHAdd.hAdd (Pool.P0001.bestLoss ℓ L) (Pool.P0001.bestLoss (Pool.P0069.shift ℓ L) m))
+          (Pool.P0001.bestLoss ℓ (instHAdd.hAdd L m))
+  [theorem] Pool.P0069.stateDist_seq_lt   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} (A B : Pool.P0001.Machine n) (L : Nat) (ℓ : Pool.P0001.LossSeq n) (t : Nat),
+        instLTNat.lt t L → Eq ((Pool.P0069.seq A B L).stateDist ℓ t) (PMF.map Sum.inl (A.stateDist ℓ t))
+  [theorem] Pool.P0069.zeroThenOne_regret   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L m : Nat), Eq (Pool.P0001.regret (Pool.P0069.zeroThenOne L) Pool.P0001.ℓbad0 (instHAdd.hAdd L m)) L.cast
+  [def] Pool.P0069.zeroThenOne   axioms: propext, Quot.sound, Classical.choice
+      Nat → Pool.P0001.Machine 2
+  [theorem] Pool.P0069.zeroThenOne_expLoss   axioms: propext, Quot.sound, Classical.choice
+      ∀ (L t : Nat), Eq ((Pool.P0069.zeroThenOne L).expLoss Pool.P0001.ℓbad0 t) (ite (instLTNat.lt t L) 1 0)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,66 @@
+audit2 -- Phase 1 (blind) expected failure modes of a formal model of the
+"polylog-memory adversarial bandit, O~(sqrt(nT)) regret" target.
+Written: 2026-11-05T21:46:45-05:00
+Read so far: BRIEF.md, EXPERT_ANSWER.md, paper.txt Section 3/3.1 only.
+
+Q = quantifiers, I = information flow, M = memory, R = randomness, J = junk values, S = side conditions.
+
+Q1 (fatal if present) Machine chosen after the loss sequence (forall l, exists M): trivial, M pulls the best arm.
+Q2 (fatal) Constants C, k chosen after n, T (or k depending on n,T): regret <= T <= C*sqrt(nT) trivially.
+Q3 (fatal) Memory constants allowed to depend on n,T (C_{n,T}): any finite machine passes.
+Q4 (major) Statement only "for some (n,T)", only one n, only eventually along a sparse family, or only n=T^alpha
+           for one alpha; the expert wants all 1<=n<=T for the top target.
+I1 (fatal) act at round t sees l_t (current losses) before choosing: zero regret.
+I2 (fatal/major) next sees more than l_t(i_t): full loss vector, other arms' losses, the identity of the best arm,
+           future losses, cumulative losses, or the whole sequence l.
+I3 (fatal) act/next take the loss sequence or a function of it as a parameter (e.g. machine indexed by l).
+I4 (info)  act/next see round index t, n, T: OK (counter is log T bits).
+I5 (major) Feedback not tied to the sampled arm (feedback drawn from a different coupling than the arm whose loss is
+           charged), e.g. loss charged on E[act] but feedback for a different draw.
+M1 (fatal) Memory measured per execution path as number of DISTINCT states VISITED on that path (<= T+1), or as
+           support size of the state distribution at one time t, instead of the size of the whole state space
+           S_{n,T}. Then an unrestricted algorithm (EXP3 with real weights) passes.
+M2 (fatal) State type allowed to be infinite (e.g. R, N, List) with "memory" measured by something other than
+           card; or Fintype.card of a type that is not the real state (e.g. card of a tag type, with the payload
+           elsewhere).
+M3 (major) Round-dependent state types S_t with memory = max_t log|S_t| is fine; but state types depending on
+           the realised history are a loophole.
+M4 (major) Hidden memory in the machine's dependence on (n,T): allowed by the expert. Hidden memory in transition
+           PROBABILITIES (real numbers) cannot carry loss information since the machine is fixed before l, so
+           harmless; flag only if probabilities may depend on l.
+M5 (major) Memory bound only for the deterministic "core" while extra persistent state rides in the randomness
+           (e.g. a PMF over machines = re-readable random string, model (B) not (A)), or randomness whose draw
+           at round t is a function of earlier draws (shared seed). Model (B) is strictly more generous to the
+           algorithm than the expert's model (A).
+M6 (minor) log_2 vs ln, log(nT) vs log(nT+1): constant factors / edge case nT=1 (log 1 = 0 forces |S|<=1 and
+           regret <= 0 at n=T=1; with n=1 regret is 0 anyway, so harmless).
+R1 (major) Randomness not fresh: a single seed sampled at init and re-read (model B) - easier than asked.
+R2 (minor) Real-valued coin biases instead of fair bits: idealisation; simulable by fresh bits within a round.
+R3 (minor) Within-round computation memory not counted: consistent with the expert ("information that must persist
+           between rounds counts").
+J1 (fatal) Regret uses iInf over an empty set or a set unbounded below on R -> sInf = 0, or min over arms
+           computed with junk; regret sign error (max instead of min, rewards vs losses).
+J2 (fatal) Expected loss via ENNReal.toReal of a sum that can be top -> 0. (Losses bounded, so only if a
+           tsum over an infinite type or an unnormalised measure.)
+J3 (major) Division by zero in a normalised regret (regret/T at T=0) or log 0 = 0 creating a vacuous RHS that
+           is then large, or a bound like C*sqrt(nT)*log(nT)^k with k=0 allowed (fine) / negative C (fatal if
+           allowed and RHS negative... that would make it harder, not easier).
+J4 (major) Nat subtraction / Nat division in the regret or the bound (e.g. T/n truncation, n-1 with n=0).
+J5 (major) Real.sqrt / Real.logb on casts of possibly-zero naturals giving 0 and thereby making the memory
+           bound vacuous in a direction that helps (logb 2 card <= C*... is false-friendly only if the LHS can be
+           made <= 0 by junk, e.g. card computed as 0 for an empty type).
+S1 (fatal/too strong) n = 0 allowed: Fin 0 has no arm, no machine can act -> target unprovable (too strong).
+S2 (info)  n > T allowed: then sqrt(nT) >= T and regret <= T trivially; harmless.
+S3 (major) Horizon off-by-one: rounds 0..T-1 vs 1..T, or regret summed over fewer rounds than the machine plays,
+           or the comparator summed over different rounds than the algorithm.
+S4 (minor) Expected regret vs pseudo-regret: for an oblivious adversary they coincide.
+S5 (major) Losses in [0,1] or R instead of {0,1}: harder (fine). Losses only from a restricted family
+           (stochastic, random order, a fixed finite set of sequences) - easier, fatal.
+H1 (?)     A "homogeneity" condition on the machine (same transition every round) - if required, it is a
+           restriction (harder, harmless for upper bound); if it is a hypothesis that can be vacuous it could
+           be a loophole.
+D1 (major) Definitions that bundle the claim into hypotheses (e.g. "achievable" defined relative to an
+           assumed oracle or a hypothesis that is false/vacuous) - the expert's "assumptions encode the conclusion".
+D2 (major) Type-class / universe tricks: Fintype instance on S supplied as an argument that need not match the
+           real type; S in a universe where card is computed via Nat.card (infinite -> 0!). Nat.card of an
+           infinite type is 0, so logb 2 0 = 0 would make an infinite state space pass the memory bound.

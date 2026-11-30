@@ -1,0 +1,82 @@
+=== Gate report for P0009 (pool HEAD fc65e2bcf0; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Hedge.lean, PR.md
+build (pool HEAD + this PR, offline): OK
+Declarations (12; statements printed without notations; axioms walked):
+  [def] Pool.P0009.weight   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (ι → Real) → Real → (Nat → ι → Real) → Nat → ι → Real
+  [theorem] Pool.P0009.log_sum_weight_succ_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            ∀ (c : Nat → ι → Real),
+              (∀ (t : Nat) (i : ι), Real.instLE.le 0 (c t i)) →
+                ∀ (t : Nat),
+                  Real.instLE.le (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q η c (instHAdd.hAdd t 1) j))
+                    (instHAdd.hAdd
+                      (instHSub.hSub (Real.log (Finset.univ.sum fun j => Pool.P0009.weight q η c t j))
+                        (instHMul.hMul η (Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob q η c t j) (c t j))))
+                      (instHMul.hMul (instHDiv.hDiv (instHPow.hPow η 2) 2)
+                        (Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob q η c t j) (instHPow.hPow (c t j) 2))))
+  [theorem] Pool.P0009.weight_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} {q : ι → Real} {η : Real} (c : Nat → ι → Real) (t : Nat) (i : ι),
+        Eq (Pool.P0009.weight q η c (instHAdd.hAdd t 1) i)
+          (instHMul.hMul (Pool.P0009.weight q η c t i) (Real.exp (instHMul.hMul (Real.instNeg.neg η) (c t i))))
+  [theorem] Pool.P0009.sum_prob   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (c : Nat → ι → Real) (t : Nat), Eq (Finset.univ.sum fun i => Pool.P0009.prob q η c t i) 1
+  [theorem] Pool.P0009.hedge_regret_uniform   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {η : Real} [Nonempty ι],
+        Real.instLT.lt 0 η →
+          ∀ (c : Nat → ι → Real),
+            (∀ (t : Nat) (i : ι), Real.instLE.le 0 (c t i)) →
+              ∀ (T : Nat) (i : ι),
+                Real.instLE.le
+                  (instHSub.hSub
+                    ((Finset.range T).sum fun t =>
+                      Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob (fun x => 1) η c t j) (c t j))
+                    (Pool.P0009.cum c T i))
+                  (instHAdd.hAdd (instHDiv.hDiv (Real.log (Fintype.card ι).cast) η)
+                    (instHMul.hMul (instHDiv.hDiv η 2)
+                      ((Finset.range T).sum fun t =>
+                        Finset.univ.sum fun j =>
+                          instHMul.hMul (Pool.P0009.prob (fun x => 1) η c t j) (instHPow.hPow (c t j) 2))))
+  [def] Pool.P0009.cum   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → (Nat → ι → Real) → Nat → ι → Real
+  [theorem] Pool.P0009.weight_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} {q : ι → Real} {η : Real},
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (c : Nat → ι → Real) (t : Nat) (i : ι), Real.instLT.lt 0 (Pool.P0009.weight q η c t i)
+  [theorem] Pool.P0009.exp_neg_le_quadratic   axioms: propext, Quot.sound, Classical.choice
+      ∀ {x : Real},
+        Real.instLE.le 0 x →
+          Real.instLE.le (Real.exp (Real.instNeg.neg x))
+            (instHAdd.hAdd (instHSub.hSub 1 x) (instHDiv.hDiv (instHPow.hPow x 2) 2))
+  [theorem] Pool.P0009.hedge_regret   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          Real.instLT.lt 0 η →
+            ∀ (c : Nat → ι → Real),
+              (∀ (t : Nat) (i : ι), Real.instLE.le 0 (c t i)) →
+                ∀ (T : Nat) (i : ι),
+                  Real.instLE.le
+                    (instHSub.hSub
+                      ((Finset.range T).sum fun t =>
+                        Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob q η c t j) (c t j))
+                      (Pool.P0009.cum c T i))
+                    (instHAdd.hAdd (instHDiv.hDiv (Real.log (instHDiv.hDiv (Finset.univ.sum fun j => q j) (q i))) η)
+                      (instHMul.hMul (instHDiv.hDiv η 2)
+                        ((Finset.range T).sum fun t =>
+                          Finset.univ.sum fun j => instHMul.hMul (Pool.P0009.prob q η c t j) (instHPow.hPow (c t j) 2))))
+  [def] Pool.P0009.prob   axioms: propext, Quot.sound, Classical.choice
+      {ι : Type u_1} → [Fintype ι] → (ι → Real) → Real → (Nat → ι → Real) → Nat → ι → Real
+  [theorem] Pool.P0009.prob_nonneg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (c : Nat → ι → Real) (t : Nat) (i : ι), Real.instLE.le 0 (Pool.P0009.prob q η c t i)
+  [theorem] Pool.P0009.sum_weight_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ {ι : Type u_1} [inst : Fintype ι] {q : ι → Real} {η : Real} [Nonempty ι],
+        (∀ (i : ι), Real.instLT.lt 0 (q i)) →
+          ∀ (c : Nat → ι → Real) (t : Nat), Real.instLT.lt 0 (Finset.univ.sum fun j => Pool.P0009.weight q η c t j)
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

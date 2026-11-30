@@ -1,0 +1,1130 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 43572,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "DZConc.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "9673a17c4785a7488ea5fe633c8e68ea244ba71ac49c2050ca1ec7bb1d874daf",
+ "head": "828f55bfa02b0c37699d802bed9988332215f41d",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0176",
+   "P0158",
+   "P0139",
+   "P0092",
+   "P0156",
+   "P0065",
+   "P0105",
+   "P0070"
+  ],
+  "tags": [
+   "concentration",
+   "rates",
+   "threads",
+   "upper-bound"
+  ],
+  "title": "Unbiasedness and interval-uniform concentration of the slot data of P0176's per-thread multi-slot process (a C7 concentration input for dzRun, UNIT-scale range only): an active copy's unit increment has mean equal to its unit loss and variance \u2264 B/x at its current thread; for a FIXED retirement rule (not reading the unit coins), with probability \u2265 1 \u2212 |\u03b9|\u00b72(T+1)\u00b2e^{\u2212L}, for every copy and every interval [a,b), the sum of (increment \u2212 loss) over the copy's gated units (member, not retired, EVERY thread fits) is < 2\u221a(L\u00b7\u03a3_{s\u2208[a,b)} B/x_{curT}) + 2\u03c1L with \u03c1 = max(1, max_{[a,b)} B/x_{curT}) (unit range, possibly \u221a(T/n) too large for finest-thread records); no certificate, no regret",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.unit_var",
+   "external_refs": 323,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.obsR",
+    "Pool.P0191.LayOK",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.wU",
+    "Pool.P0176.obsU",
+    "Pool.P0191.sum_prod_sq_sum",
+    "Pool.P0176.wRT",
+    "Pool.P0176.dzIncO",
+    "Pool.P0191.Norm",
+    "Pool.P0176.dzC",
+    "Pool.P0191.round_mean"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9),\n  Pool.P0191.LayOK sl lay \u2192\n    \u2200 (w0 : Real),\n      Pool.P0191.Norm sl xr w0 \u2192\n        \u2200 (sp : Nat \u2192 Nat \u2192 Finset \u03b9) (a : Nat) (ret : Finset \u03b9) (x : \u03b9),\n          Not (SetLike.instMembership.mem ret x) \u2192\n            \u2200 (j0 : Fin D),\n              SetLike.instMembership.mem (Pool.P0176.blockMem Lv sp j0.val) x \u2192\n                (\u2200 (j : Fin D), Ne j j0 \u2192 Not (SetLike.instMembership.mem (Pool.P0176.blockMem Lv sp j.val) x)) \u2192\n                  instLENat.le (Pool.P0176.blockMem Lv sp j0.val).card (sl j0) \u2192\n                    Real.instLT.lt 0 (xr j0) \u2192\n                      Real.instLE.le\n                        (Finset.univ.sum fun zc =>\n                          instHMul.hMul (Pool.P0176.wU sl B xr w0 zc)\n                            (instHPow.hPow\n                              (instHSub.hSub\n                                (Pool.P0176.dzIncO D B Bm xr \u2113r a ret (Pool.P0176.obsU Lv sl B lay sp zc) x)\n                                (Finset.univ.sum fun t => \u2113r (instHAdd.hAdd (instHMul.hMul a B) t.val) x))\n                              2))\n                        (Finset.univ.sum fun t =>\n                          instHDiv.hDiv (instHPow.hPow (\u2113r (instHAdd.hAdd (instHMul.hMul a B) t.val) x) 2) (xr j0))",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.LayOK",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.wU",
+    "Pool.P0176.obsU",
+    "Pool.P0176.dzIncO",
+    "Pool.P0191.Norm"
+   ],
+   "type_hash": "1668128516",
+   "value_hash": "3381668116"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.\u03bdU",
+   "external_refs": 37,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{D : Nat} \u2192\n  (sl : Fin D \u2192 Nat) \u2192\n    (B : Nat) \u2192\n      (xr : Fin D \u2192 Real) \u2192\n        (w0 : Real) \u2192\n          Real.instLE.le 0 w0 \u2192\n            (\u2200 (j : Fin D), Real.instLE.le 0 (xr j)) \u2192 Pool.P0191.Norm sl xr w0 \u2192 PMF (Fin B \u2192 Pool.P0176.RT D sl)",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.wU_nonneg",
+    "Pool.P0176.wU",
+    "Pool.P0191.sum_wU",
+    "Pool.P0191.Norm"
+   ],
+   "type_hash": "3024035536",
+   "value_hash": "3101340946"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.wU_nonneg",
+   "external_refs": 31,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.wRT"
+   ],
+   "statement": "\u2200 {D : Nat} (sl : Fin D \u2192 Nat) (B : Nat) (xr : Fin D \u2192 Real) (w0 : Real),\n  Real.instLE.le 0 w0 \u2192\n    (\u2200 (j : Fin D), Real.instLE.le 0 (xr j)) \u2192\n      \u2200 (zc : Fin B \u2192 Pool.P0176.RT D sl), Real.instLE.le 0 (Pool.P0176.wU sl B xr w0 zc)",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.wU"
+   ],
+   "type_hash": "623630295",
+   "value_hash": "3592114898"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.rC",
+   "external_refs": 9,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 {D : Nat} \u2192 Nat \u2192 (Fin D \u2192 Real) \u2192 (\u03b9 \u2192 Nat) \u2192 (\u03b9 \u2192 Nat) \u2192 (Nat \u2192 Nat) \u2192 \u03b9 \u2192 Nat \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0065.curT",
+    "Pool.P0191.xrN"
+   ],
+   "type_hash": "1906908479",
+   "value_hash": "1292160570"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.DC_eq_run",
+   "external_refs": 73,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.extZ",
+    "Pool.P0176.dzUpd",
+    "Pool.P0191.DC",
+    "Pool.P0156.gChat_succ",
+    "Pool.P0065.startPools",
+    "Pool.P0176.obsR",
+    "Pool.P0191.stAt",
+    "Pool.P0156.gChat",
+    "Pool.P0176.dzRun_congr_z",
+    "Pool.P0156.GSt",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0176.obsU",
+    "Pool.P0156.gRun",
+    "Pool.P0176.extZ_last",
+    "Pool.P0191.gateC",
+    "Pool.P0176.dzIncO",
+    "Pool.P0176.dzRun",
+    "Pool.P0156.GSt.est",
+    "Pool.P0095.members",
+    "Pool.P0191.spAt",
+    "Pool.P0156.gStep",
+    "Pool.P0156.GSt.pools",
+    "Pool.P0156.gInc",
+    "Pool.P0176.extZ_init"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (rh : Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real)\n  (R K : Nat) (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (c : \u03b9) (s : Nat)\n  (\u03c9' : Fin (instHAdd.hAdd s 1) \u2192 Fin B \u2192 Pool.P0176.RT D sl),\n  Eq (Pool.P0191.DC Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 c s \u03c9')\n    (ite (Eq (Pool.P0191.gateC Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 c s (Fin.init \u03c9')) Bool.true)\n      (instHSub.hSub\n        (instHSub.hSub\n          (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev\n            (Pool.P0176.dzUpd D Lv sl B Bm xr \u2113r rh lay (Pool.P0176.extZ sl B \u03c9'))\n            Finset.instEmptyCollection.emptyCollection \u03c9s \u03c6 c (instHAdd.hAdd s 1))\n          (Pool.P0156.gChat E thr0 \u03b8 R K D Lv Bt lev\n            (Pool.P0176.dzUpd D Lv sl B Bm xr \u2113r rh lay (Pool.P0176.extZ sl B \u03c9'))\n            Finset.instEmptyCollection.emptyCollection \u03c9s \u03c6 c s))\n        (Finset.univ.sum fun t => \u2113r (instHAdd.hAdd (instHMul.hMul s B) t.val) c))\n      0)",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.extZ",
+    "Pool.P0176.dzUpd",
+    "Pool.P0191.DC",
+    "Pool.P0156.gChat",
+    "Pool.P0191.gateC"
+   ],
+   "type_hash": "2369579579",
+   "value_hash": "2058023172"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.rC_nonneg",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0065.curT",
+    "Pool.P0191.xrN_pos",
+    "Pool.P0191.xrN"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [LinearOrder \u03b9] [Fintype \u03b9] {D : Nat} (B : Nat) (xr : Fin D \u2192 Real) (E thr0 : \u03b9 \u2192 Nat) (Bt : Nat \u2192 Nat),\n  (\u2200 (j : Fin D), Real.instLT.lt 0 (xr j)) \u2192 \u2200 (c : \u03b9) (s : Nat), Real.instLE.le 0 (Pool.P0191.rC B xr E thr0 Bt c s)",
+   "stmt_deps": [
+    "Pool.P0191.rC"
+   ],
+   "type_hash": "2372303290",
+   "value_hash": "2833762382"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.xrN",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{D : Nat} \u2192 (Fin D \u2192 Real) \u2192 Nat \u2192 Real",
+   "stmt_deps": [],
+   "type_hash": "199734332",
+   "value_hash": "1068354199"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.prob_not_goodDZ_all",
+   "external_refs": 140,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.DC",
+    "Pool.P0191.LayOK",
+    "Pool.P0092.wgt",
+    "Pool.P0158.rmax1",
+    "Pool.P0158.GoodV",
+    "Pool.P0191.gateC",
+    "Pool.P0191.Norm",
+    "Pool.P0191.rC",
+    "Pool.P0191.\u03bdU",
+    "Pool.P0191.prob_not_goodDZ"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (rh : Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real)\n  (R K : Nat) (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n  instLTNat.lt 0 D \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        Pool.P0191.LayOK sl lay \u2192\n          \u2200 (w0 : Real) (hw0 : Real.instLE.le 0 w0) (hxr : \u2200 (j : Fin D), Real.instLT.lt 0 (xr j)),\n            (\u2200 (j : Fin D), Real.instLE.le (xr j) 1) \u2192\n              \u2200 (hN : Pool.P0191.Norm sl xr w0),\n                (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (\u2113r u x)) \u2192\n                  (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (\u2113r u x) 1) \u2192\n                    \u2200 {L : Real},\n                      Real.instLT.lt 0 L \u2192\n                        \u2200 (T : Nat),\n                          Real.instLE.le\n                            (Finset.univ.sum fun \u03c9 =>\n                              instHMul.hMul (Pool.P0092.wgt (Pool.P0191.\u03bdU sl B xr w0 hw0 \u22ef hN) \u03c9)\n                                (ite\n                                  (\u2200 (c : \u03b9),\n                                    Pool.P0158.GoodV (Pool.P0191.DC Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 c)\n                                      (Pool.P0191.gateC Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 c)\n                                      (Pool.P0191.rC B xr E thr0 Bt c)\n                                      (Pool.P0158.rmax1 (Pool.P0191.rC B xr E thr0 Bt c)) L T \u03c9)\n                                  0 1))\n                            (instHMul.hMul (Fintype.card \u03b9).cast\n                              (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2))\n                                (Real.exp (Real.instNeg.neg L))))",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.DC",
+    "Pool.P0191.LayOK",
+    "Pool.P0092.wgt",
+    "Pool.P0158.rmax1",
+    "Pool.P0158.GoodV",
+    "Pool.P0191.gateC",
+    "Pool.P0191.Norm",
+    "Pool.P0191.rC",
+    "Pool.P0191.\u03bdU"
+   ],
+   "type_hash": "477077396",
+   "value_hash": "3018428299"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.Norm",
+   "external_refs": 14,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{D : Nat} \u2192 (Fin D \u2192 Nat) \u2192 (Fin D \u2192 Real) \u2192 Real \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.wRT"
+   ],
+   "type_hash": "617884200",
+   "value_hash": "3535269727"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.prob_not_goodDZ",
+   "external_refs": 56,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.DC",
+    "Pool.P0191.LayOK",
+    "Pool.P0092.wgt",
+    "Pool.P0158.rmax1",
+    "Pool.P0158.GoodV",
+    "Pool.P0191.gateC",
+    "Pool.P0191.Norm",
+    "Pool.P0158.IncrV",
+    "Pool.P0158.rmax1_pos",
+    "Pool.P0191.rC_nonneg",
+    "Pool.P0158.prob_not_goodV",
+    "Pool.P0191.rC",
+    "Pool.P0191.\u03bdU",
+    "Pool.P0158.le_rmax1",
+    "Pool.P0191.incrV_DC"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (rh : Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real)\n  (R K : Nat) (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n  instLTNat.lt 0 D \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        Pool.P0191.LayOK sl lay \u2192\n          \u2200 (w0 : Real) (hw0 : Real.instLE.le 0 w0) (hxr : \u2200 (j : Fin D), Real.instLT.lt 0 (xr j)),\n            (\u2200 (j : Fin D), Real.instLE.le (xr j) 1) \u2192\n              \u2200 (hN : Pool.P0191.Norm sl xr w0),\n                (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (\u2113r u x)) \u2192\n                  (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (\u2113r u x) 1) \u2192\n                    \u2200 (c : \u03b9) {L : Real},\n                      Real.instLT.lt 0 L \u2192\n                        \u2200 (T : Nat),\n                          Real.instLE.le\n                            (Finset.univ.sum fun \u03c9 =>\n                              instHMul.hMul (Pool.P0092.wgt (Pool.P0191.\u03bdU sl B xr w0 hw0 \u22ef hN) \u03c9)\n                                (ite\n                                  (Pool.P0158.GoodV (Pool.P0191.DC Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 c)\n                                    (Pool.P0191.gateC Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 c)\n                                    (Pool.P0191.rC B xr E thr0 Bt c) (Pool.P0158.rmax1 (Pool.P0191.rC B xr E thr0 Bt c))\n                                    L T \u03c9)\n                                  0 1))\n                            (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd T.cast 1) 2))\n                              (Real.exp (Real.instNeg.neg L)))",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.DC",
+    "Pool.P0191.LayOK",
+    "Pool.P0092.wgt",
+    "Pool.P0158.rmax1",
+    "Pool.P0158.GoodV",
+    "Pool.P0191.gateC",
+    "Pool.P0191.Norm",
+    "Pool.P0191.rC",
+    "Pool.P0191.\u03bdU"
+   ],
+   "type_hash": "672246253",
+   "value_hash": "2756312180"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.sum_prod_sq_sum",
+   "external_refs": 110,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0191.sum_prod_coord",
+    "Pool.P0191.sum_prod_coord2"
+   ],
+   "statement": "\u2200 {Y : Type u_1} [inst : Fintype Y] {B : Nat} (w : Y \u2192 Real),\n  Eq (Finset.univ.sum fun y => w y) 1 \u2192\n    \u2200 (g : Fin B \u2192 Y \u2192 Real),\n      (\u2200 (t : Fin B), Eq (Finset.univ.sum fun y => instHMul.hMul (w y) (g t y)) 0) \u2192\n        Eq\n          (Finset.univ.sum fun z =>\n            instHMul.hMul (Finset.univ.prod fun t => w (z t)) (instHPow.hPow (Finset.univ.sum fun t => g t (z t)) 2))\n          (Finset.univ.sum fun t => Finset.univ.sum fun y => instHMul.hMul (w y) (instHPow.hPow (g t y) 2))",
+   "stmt_deps": [],
+   "type_hash": "758599505",
+   "value_hash": "4281256938"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.start_loc",
+   "external_refs": 27,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0065.tpools_ok",
+    "Pool.P0065.startPools",
+    "Pool.P0156.gChat",
+    "Pool.P0065.curT",
+    "Pool.P0156.gRun_pools_eq",
+    "Pool.P0156.gRun",
+    "Pool.P0065.start_ok",
+    "Pool.P0156.GSt.pools",
+    "Pool.P0065.tpools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) {\u03c3 : Type},\n  instLTNat.lt 0 D \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        \u2200 (upd : Nat \u2192 (Nat \u2192 Nat \u2192 Finset \u03b9) \u2192 (\u03b9 \u2192 Nat \u2192 Real) \u2192 \u03c3 \u2192 Prod (\u03b9 \u2192 Real) \u03c3) (aux0 : \u03c3) (\u03c9s : \u03b9 \u2192 Bool)\n          (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (s : Nat) {c : \u03b9} {r \u2113 : Nat},\n          SetLike.instMembership.mem\n              (Pool.P0065.startPools E thr0 D Lv Bt \u03c9s s\n                (Pool.P0156.gRun E thr0 \u03b8 R K D Lv Bt lev upd aux0 \u03c9s \u03c6 s).pools r \u2113)\n              c \u2192\n            And (Eq r (Pool.P0065.curT E thr0 D Bt c s)) (instLTNat.lt r D)",
+   "stmt_deps": [
+    "Pool.P0065.startPools",
+    "Pool.P0065.curT",
+    "Pool.P0156.gRun",
+    "Pool.P0156.GSt.pools"
+   ],
+   "type_hash": "2312354154",
+   "value_hash": "523362364"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.stAt",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      {D : Nat} \u2192\n        Nat \u2192\n          (sl : Fin D \u2192 Nat) \u2192\n            (B : Nat) \u2192\n              Real \u2192\n                (Fin D \u2192 Real) \u2192\n                  (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                    (Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) \u2192\n                      (\u03b9 \u2192 Nat) \u2192\n                        (\u03b9 \u2192 Nat) \u2192\n                          Real \u2192\n                            Nat \u2192\n                              (K : Nat) \u2192\n                                (Nat \u2192 Nat) \u2192\n                                  (Nat \u2192 Nat \u2192 Nat) \u2192\n                                    ((j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9) \u2192\n                                      (\u03b9 \u2192 Bool) \u2192\n                                        (Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192\n                                          (s : Nat) \u2192 (Fin s \u2192 Fin B \u2192 Pool.P0176.RT D sl) \u2192 Pool.P0156.GSt \u03b9 (Finset \u03b9)",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.extZ",
+    "Pool.P0156.GSt",
+    "Pool.P0176.dzRun"
+   ],
+   "type_hash": "2750333416",
+   "value_hash": "526368906"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.LayOK.casesOn",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [inst : LinearOrder \u03b9] \u2192\n    {D : Nat} \u2192\n      {sl : Fin D \u2192 Nat} \u2192\n        {lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9} \u2192\n          {motive : Pool.P0191.LayOK sl lay \u2192 Sort u} \u2192\n            (t : Pool.P0191.LayOK sl lay) \u2192\n              ((one :\n                    \u2200 (j : Fin D) (V : Finset \u03b9) (x : \u03b9),\n                      instLENat.le V.card (sl j) \u2192\n                        SetLike.instMembership.mem V x \u2192\n                          Eq (Finset.filter (fun k => Eq (lay j V k) (Option.some x)) Finset.univ).card 1) \u2192\n                  (mem :\n                      \u2200 (j : Fin D) (V : Finset \u03b9) (k : Fin (sl j)) (y : \u03b9),\n                        Eq (lay j V k) (Option.some y) \u2192 SetLike.instMembership.mem V y) \u2192\n                    motive \u22ef) \u2192\n                motive t",
+   "stmt_deps": [
+    "Pool.P0191.LayOK",
+    "Pool.P0191.LayOK.mk"
+   ],
+   "type_hash": "3024252606",
+   "value_hash": "2634197196"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.\u03bdU.congr_simp",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.Norm",
+    "Pool.P0191.\u03bdU"
+   ],
+   "statement": "\u2200 {D : Nat} (sl : Fin D \u2192 Nat) (B : Nat) (xr xr_1 : Fin D \u2192 Real) (e_xr : Eq xr xr_1) (w0 w0_1 : Real)\n  (e_w0 : Eq w0 w0_1) (hw0 : Real.instLE.le 0 w0) (hxr : \u2200 (j : Fin D), Real.instLE.le 0 (xr j))\n  (hN : Pool.P0191.Norm sl xr w0), Eq (Pool.P0191.\u03bdU sl B xr w0 hw0 hxr hN) (Pool.P0191.\u03bdU sl B xr_1 w0_1 \u22ef \u22ef \u22ef)",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.Norm",
+    "Pool.P0191.\u03bdU"
+   ],
+   "type_hash": "3228291290",
+   "value_hash": "3132136853"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.LayOK.one",
+   "external_refs": 20,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0191.LayOK"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] {D : Nat} {sl : Fin D \u2192 Nat} {lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9},\n  Pool.P0191.LayOK sl lay \u2192\n    \u2200 (j : Fin D) (V : Finset \u03b9) (x : \u03b9),\n      instLENat.le V.card (sl j) \u2192\n        SetLike.instMembership.mem V x \u2192 Eq (Finset.filter (fun k => Eq (lay j V k) (Option.some x)) Finset.univ).card 1",
+   "stmt_deps": [
+    "Pool.P0191.LayOK"
+   ],
+   "type_hash": "2293679968",
+   "value_hash": "3769529041"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.layOK_sort",
+   "external_refs": 61,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0191.LayOK.mk",
+    "Pool.P0105.slotSum_occSort",
+    "Pool.P0095.occSort",
+    "Pool.P0176.sortLay",
+    "Pool.P0191.one_of_slotSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [Fintype \u03b9] {D : Nat} (sl : Fin D \u2192 Nat),\n  Pool.P0191.LayOK sl (Pool.P0176.sortLay sl)",
+   "stmt_deps": [
+    "Pool.P0191.LayOK",
+    "Pool.P0176.sortLay"
+   ],
+   "type_hash": "1820497540",
+   "value_hash": "4138859853"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.wgt_\u03bdU",
+   "external_refs": 25,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0092.wgt",
+    "Pool.P0191.\u03bdU_toReal",
+    "Pool.P0176.wU",
+    "Pool.P0191.Norm",
+    "Pool.P0191.\u03bdU",
+    "Pool.P0070.wR"
+   ],
+   "statement": "\u2200 {D : Nat} (sl : Fin D \u2192 Nat) (B : Nat) (xr : Fin D \u2192 Real) (w0 : Real) (hw0 : Real.instLE.le 0 w0)\n  (hxr : \u2200 (j : Fin D), Real.instLE.le 0 (xr j)) (hN : Pool.P0191.Norm sl xr w0) {T : Nat}\n  (\u03c9 : Fin T \u2192 Fin B \u2192 Pool.P0176.RT D sl),\n  Eq (Pool.P0092.wgt (Pool.P0191.\u03bdU sl B xr w0 hw0 hxr hN) \u03c9) (Pool.P0070.wR (Pool.P0176.wU sl B xr w0) \u03c9)",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0092.wgt",
+    "Pool.P0176.wU",
+    "Pool.P0191.Norm",
+    "Pool.P0191.\u03bdU",
+    "Pool.P0070.wR"
+   ],
+   "type_hash": "4059000690",
+   "value_hash": "3289813488"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.layOK_last",
+   "external_refs": 50,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0105.lastList_toFinset",
+    "Pool.P0191.LayOK.mk",
+    "Pool.P0105.slotSum_occLast",
+    "Pool.P0105.occLast_eq_lastList",
+    "Pool.P0105.lastList",
+    "Pool.P0191.one_of_slotSum",
+    "Pool.P0095.occLast",
+    "Pool.P0176.lastLay"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [Fintype \u03b9] {D : Nat} (sl : Fin D \u2192 Nat) (c : \u03b9),\n  Pool.P0191.LayOK sl (Pool.P0176.lastLay sl c)",
+   "stmt_deps": [
+    "Pool.P0191.LayOK",
+    "Pool.P0176.lastLay"
+   ],
+   "type_hash": "4262413681",
+   "value_hash": "3764705333"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.sum_wU",
+   "external_refs": 43,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.wU",
+    "Pool.P0176.wRT",
+    "Pool.P0191.Norm"
+   ],
+   "statement": "\u2200 {D : Nat} (sl : Fin D \u2192 Nat) (B : Nat) (xr : Fin D \u2192 Real) (w0 : Real),\n  Pool.P0191.Norm sl xr w0 \u2192 Eq (Finset.univ.sum fun zc => Pool.P0176.wU sl B xr w0 zc) 1",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.wU",
+    "Pool.P0191.Norm"
+   ],
+   "type_hash": "1596738769",
+   "value_hash": "1468170935"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.LayOK.mk",
+   "external_refs": 20,
+   "kind": "constructor",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] {D : Nat} {sl : Fin D \u2192 Nat} {lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9},\n  (\u2200 (j : Fin D) (V : Finset \u03b9) (x : \u03b9),\n      instLENat.le V.card (sl j) \u2192\n        SetLike.instMembership.mem V x \u2192\n          Eq (Finset.filter (fun k => Eq (lay j V k) (Option.some x)) Finset.univ).card 1) \u2192\n    (\u2200 (j : Fin D) (V : Finset \u03b9) (k : Fin (sl j)) (y : \u03b9),\n        Eq (lay j V k) (Option.some y) \u2192 SetLike.instMembership.mem V y) \u2192\n      Pool.P0191.LayOK sl lay",
+   "stmt_deps": [
+    "Pool.P0191.LayOK"
+   ],
+   "type_hash": "565167993",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.incrV_DC",
+   "external_refs": 337,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.DC",
+    "Pool.P0191.inc_bounds",
+    "Pool.P0191.stAt",
+    "Pool.P0191.LayOK",
+    "Pool.P0065.curT",
+    "Pool.P0191.\u03bdU_toReal",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.wU",
+    "Pool.P0191.sum_wU",
+    "Pool.P0191.active_block",
+    "Pool.P0158.IncrV.mk",
+    "Pool.P0156.GSt",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0176.obsU",
+    "Pool.P0191.xrN",
+    "Pool.P0191.gateC",
+    "Pool.P0176.dzIncO",
+    "Pool.P0191.Norm",
+    "Pool.P0191.unit_mean",
+    "Pool.P0158.IncrV",
+    "Pool.P0176.Fits",
+    "Pool.P0191.rC_nonneg",
+    "Pool.P0191.rC",
+    "Pool.P0191.\u03bdU",
+    "Pool.P0095.members",
+    "Pool.P0191.spAt",
+    "Pool.P0191.unit_var"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (rh : Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real)\n  (R K : Nat) (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n  instLTNat.lt 0 D \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        Pool.P0191.LayOK sl lay \u2192\n          \u2200 (w0 : Real) (hw0 : Real.instLE.le 0 w0) (hxr : \u2200 (j : Fin D), Real.instLT.lt 0 (xr j)),\n            (\u2200 (j : Fin D), Real.instLE.le (xr j) 1) \u2192\n              \u2200 (hN : Pool.P0191.Norm sl xr w0),\n                (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (\u2113r u x)) \u2192\n                  (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (\u2113r u x) 1) \u2192\n                    \u2200 (c : \u03b9),\n                      And\n                        (Pool.P0158.IncrV (Pool.P0191.\u03bdU sl B xr w0 hw0 \u22ef hN)\n                          (Pool.P0191.DC Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 c)\n                          (Pool.P0191.rC B xr E thr0 Bt c) (Pool.P0191.rC B xr E thr0 Bt c))\n                        (\u2200 (s : Nat) (\u03c9 : Fin s \u2192 Fin B \u2192 Pool.P0176.RT D sl) (z : Fin B \u2192 Pool.P0176.RT D sl),\n                          Real.instLE.le (Real.instNeg.neg (Pool.P0191.rC B xr E thr0 Bt c s))\n                            (Pool.P0191.DC Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 c s (Fin.snoc \u03c9 z)))",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.DC",
+    "Pool.P0191.LayOK",
+    "Pool.P0191.Norm",
+    "Pool.P0158.IncrV",
+    "Pool.P0191.rC",
+    "Pool.P0191.\u03bdU"
+   ],
+   "type_hash": "720993722",
+   "value_hash": "4238313941"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.LayOK.rec",
+   "external_refs": 20,
+   "kind": "recursor",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [inst : LinearOrder \u03b9] \u2192\n    {D : Nat} \u2192\n      {sl : Fin D \u2192 Nat} \u2192\n        {lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9} \u2192\n          {motive : Pool.P0191.LayOK sl lay \u2192 Sort u} \u2192\n            ((one :\n                  \u2200 (j : Fin D) (V : Finset \u03b9) (x : \u03b9),\n                    instLENat.le V.card (sl j) \u2192\n                      SetLike.instMembership.mem V x \u2192\n                        Eq (Finset.filter (fun k => Eq (lay j V k) (Option.some x)) Finset.univ).card 1) \u2192\n                (mem :\n                    \u2200 (j : Fin D) (V : Finset \u03b9) (k : Fin (sl j)) (y : \u03b9),\n                      Eq (lay j V k) (Option.some y) \u2192 SetLike.instMembership.mem V y) \u2192\n                  motive \u22ef) \u2192\n              (t : Pool.P0191.LayOK sl lay) \u2192 motive t",
+   "stmt_deps": [
+    "Pool.P0191.LayOK",
+    "Pool.P0191.LayOK.mk"
+   ],
+   "type_hash": "1096101430",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.round_mean",
+   "external_refs": 129,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.obsR",
+    "Pool.P0191.LayOK",
+    "Pool.P0191.LayOK.mem",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.wRT",
+    "Pool.P0191.LayOK.one",
+    "Pool.P0176.dzC"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (xr : Fin D \u2192 Real)\n  (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9),\n  Pool.P0191.LayOK sl lay \u2192\n    \u2200 (w0 : Real) (sp : Nat \u2192 Nat \u2192 Finset \u03b9) (a : Nat) (x : \u03b9) (t : Fin B) (j0 : Fin D),\n      SetLike.instMembership.mem (Pool.P0176.blockMem Lv sp j0.val) x \u2192\n        (\u2200 (j : Fin D), Ne j j0 \u2192 Not (SetLike.instMembership.mem (Pool.P0176.blockMem Lv sp j.val) x)) \u2192\n          instLENat.le (Pool.P0176.blockMem Lv sp j0.val).card (sl j0) \u2192\n            Ne (xr j0) 0 \u2192\n              \u2200 (f : Real \u2192 Real),\n                Eq (f 0) 0 \u2192\n                  Eq\n                    (Finset.univ.sum fun r =>\n                      instHMul.hMul (Pool.P0176.wRT sl xr w0 r)\n                        (f (Pool.P0176.dzC D B xr \u2113r a x t (Pool.P0176.obsR D Lv sl lay sp r))))\n                    (instHMul.hMul (xr j0) (f (instHDiv.hDiv (\u2113r (instHAdd.hAdd (instHMul.hMul a B) t.val) x) (xr j0))))",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.obsR",
+    "Pool.P0191.LayOK",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.wRT",
+    "Pool.P0176.dzC"
+   ],
+   "type_hash": "4219154784",
+   "value_hash": "577157843"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.sum_prod_coord",
+   "external_refs": 65,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "\u2200 {Y : Type u_1} [inst : Fintype Y] {B : Nat} (w : Y \u2192 Real),\n  Eq (Finset.univ.sum fun y => w y) 1 \u2192\n    \u2200 (s : Fin B) (h : Y \u2192 Real),\n      Eq (Finset.univ.sum fun z => instHMul.hMul (Finset.univ.prod fun t => w (z t)) (h (z s)))\n        (Finset.univ.sum fun y => instHMul.hMul (w y) (h y))",
+   "stmt_deps": [],
+   "type_hash": "1075280657",
+   "value_hash": "3780978329"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.LayOK",
+   "external_refs": 20,
+   "kind": "inductive",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 [LinearOrder \u03b9] \u2192 {D : Nat} \u2192 (sl : Fin D \u2192 Nat) \u2192 ((j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0191.LayOK.mk"
+   ],
+   "type_hash": "1949195205",
+   "value_hash": "0"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.inc_bounds",
+   "external_refs": 140,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.dzC_le",
+    "Pool.P0176.obsR",
+    "Pool.P0191.LayOK",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.obsU",
+    "Pool.P0176.dzIncO",
+    "Pool.P0176.dzC"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9),\n  Pool.P0191.LayOK sl lay \u2192\n    (\u2200 (j : Fin D), Real.instLT.lt 0 (xr j)) \u2192\n      (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (\u2113r u x)) \u2192\n        (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (\u2113r u x) 1) \u2192\n          \u2200 (sp : Nat \u2192 Nat \u2192 Finset \u03b9) (a : Nat) (ret : Finset \u03b9) (x : \u03b9),\n            Not (SetLike.instMembership.mem ret x) \u2192\n              \u2200 (j0 : Fin D),\n                (\u2200 (j : Fin D), Ne j j0 \u2192 Not (SetLike.instMembership.mem (Pool.P0176.blockMem Lv sp j.val) x)) \u2192\n                  \u2200 (zc : Fin B \u2192 Pool.P0176.RT D sl),\n                    And (Real.instLE.le 0 (Pool.P0176.dzIncO D B Bm xr \u2113r a ret (Pool.P0176.obsU Lv sl B lay sp zc) x))\n                      (Real.instLE.le (Pool.P0176.dzIncO D B Bm xr \u2113r a ret (Pool.P0176.obsU Lv sl B lay sp zc) x)\n                        (instHDiv.hDiv B.cast (xr j0)))",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.LayOK",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.obsU",
+    "Pool.P0176.dzIncO"
+   ],
+   "type_hash": "831771554",
+   "value_hash": "3500330496"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.DC",
+   "external_refs": 32,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      {D : Nat} \u2192\n        Nat \u2192\n          (sl : Fin D \u2192 Nat) \u2192\n            (B : Nat) \u2192\n              Real \u2192\n                (Fin D \u2192 Real) \u2192\n                  (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                    (Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) \u2192\n                      (\u03b9 \u2192 Nat) \u2192\n                        (\u03b9 \u2192 Nat) \u2192\n                          Real \u2192\n                            Nat \u2192\n                              (K : Nat) \u2192\n                                (Nat \u2192 Nat) \u2192\n                                  (Nat \u2192 Nat \u2192 Nat) \u2192\n                                    ((j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9) \u2192\n                                      (\u03b9 \u2192 Bool) \u2192\n                                        (Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192\n                                          \u03b9 \u2192 (s : Nat) \u2192 (Fin (instHAdd.hAdd s 1) \u2192 Fin B \u2192 Pool.P0176.RT D sl) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.stAt",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0176.obsU",
+    "Pool.P0191.gateC",
+    "Pool.P0176.dzIncO",
+    "Pool.P0191.spAt"
+   ],
+   "type_hash": "102509211",
+   "value_hash": "464801393"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.active_block",
+   "external_refs": 50,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.extZ",
+    "Pool.P0176.dzUpd",
+    "Pool.P0191.start_loc",
+    "Pool.P0065.curT",
+    "Pool.P0176.blockMem",
+    "Pool.P0095.members",
+    "Pool.P0191.spAt"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (rh : Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real)\n  (R K : Nat) (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9)\n  (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n  instLTNat.lt 0 D \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        \u2200 (c : \u03b9) (s : Nat) (\u03c9 : Fin s \u2192 Fin B \u2192 Pool.P0176.RT D sl),\n          SetLike.instMembership.mem\n              (Pool.P0095.members D Lv (Pool.P0191.spAt Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 s \u03c9)) c \u2192\n            Exists fun h =>\n              And\n                (SetLike.instMembership.mem\n                  (Pool.P0176.blockMem Lv (Pool.P0191.spAt Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 s \u03c9)\n                    \u27e8Pool.P0065.curT E thr0 D Bt c s, h\u27e9.val)\n                  c)\n                (\u2200 (j : Fin D),\n                  Ne j \u27e8Pool.P0065.curT E thr0 D Bt c s, h\u27e9 \u2192\n                    Not\n                      (SetLike.instMembership.mem\n                        (Pool.P0176.blockMem Lv (Pool.P0191.spAt Lv sl B Bm xr \u2113r rh E thr0 \u03b8 R K Bt lev lay \u03c9s \u03c6 s \u03c9)\n                          j.val)\n                        c))",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0065.curT",
+    "Pool.P0176.blockMem",
+    "Pool.P0095.members",
+    "Pool.P0191.spAt"
+   ],
+   "type_hash": "3998036186",
+   "value_hash": "4253017413"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.dzC_le",
+   "external_refs": 105,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.obsR",
+    "Pool.P0191.LayOK",
+    "Pool.P0191.LayOK.mem",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.dzC"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (xr : Fin D \u2192 Real)\n  (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9),\n  Pool.P0191.LayOK sl lay \u2192\n    (\u2200 (j : Fin D), Real.instLT.lt 0 (xr j)) \u2192\n      (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le 0 (\u2113r u x)) \u2192\n        (\u2200 (u : Nat) (x : \u03b9), Real.instLE.le (\u2113r u x) 1) \u2192\n          \u2200 (sp : Nat \u2192 Nat \u2192 Finset \u03b9) (a : Nat) (x : \u03b9) (t : Fin B) (j0 : Fin D),\n            (\u2200 (j : Fin D), Ne j j0 \u2192 Not (SetLike.instMembership.mem (Pool.P0176.blockMem Lv sp j.val) x)) \u2192\n              \u2200 (r : Pool.P0176.RT D sl),\n                And (Real.instLE.le 0 (Pool.P0176.dzC D B xr \u2113r a x t (Pool.P0176.obsR D Lv sl lay sp r)))\n                  (Real.instLE.le (Pool.P0176.dzC D B xr \u2113r a x t (Pool.P0176.obsR D Lv sl lay sp r))\n                    (instHDiv.hDiv 1 (xr j0)))",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.obsR",
+    "Pool.P0191.LayOK",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.dzC"
+   ],
+   "type_hash": "617041278",
+   "value_hash": "811714400"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.LayOK.mem",
+   "external_refs": 10,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0191.LayOK"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] {D : Nat} {sl : Fin D \u2192 Nat} {lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9},\n  Pool.P0191.LayOK sl lay \u2192\n    \u2200 (j : Fin D) (V : Finset \u03b9) (k : Fin (sl j)) (y : \u03b9),\n      Eq (lay j V k) (Option.some y) \u2192 SetLike.instMembership.mem V y",
+   "stmt_deps": [
+    "Pool.P0191.LayOK"
+   ],
+   "type_hash": "2209718709",
+   "value_hash": "3319118342"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.xrN_pos",
+   "external_refs": 33,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0191.xrN"
+   ],
+   "statement": "\u2200 {D : Nat} (xr : Fin D \u2192 Real),\n  (\u2200 (j : Fin D), Real.instLT.lt 0 (xr j)) \u2192 \u2200 (i : Nat), Real.instLT.lt 0 (Pool.P0191.xrN xr i)",
+   "stmt_deps": [
+    "Pool.P0191.xrN"
+   ],
+   "type_hash": "696162294",
+   "value_hash": "3281727352"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.one_of_slotSum",
+   "external_refs": 87,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0105.SlotSum"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [Fintype \u03b9] {s : Nat} (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9),\n  Pool.P0105.SlotSum s occ \u2192\n    \u2200 (V : Finset \u03b9),\n      instLENat.le V.card s \u2192\n        \u2200 (x : \u03b9),\n          SetLike.instMembership.mem V x \u2192 Eq (Finset.filter (fun k => Eq (occ V k) (Option.some x)) Finset.univ).card 1",
+   "stmt_deps": [
+    "Pool.P0105.SlotSum"
+   ],
+   "type_hash": "1691831200",
+   "value_hash": "1773755420"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.spAt",
+   "external_refs": 8,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      {D : Nat} \u2192\n        Nat \u2192\n          (sl : Fin D \u2192 Nat) \u2192\n            (B : Nat) \u2192\n              Real \u2192\n                (Fin D \u2192 Real) \u2192\n                  (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                    (Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) \u2192\n                      (\u03b9 \u2192 Nat) \u2192\n                        (\u03b9 \u2192 Nat) \u2192\n                          Real \u2192\n                            Nat \u2192\n                              (K : Nat) \u2192\n                                (Nat \u2192 Nat) \u2192\n                                  (Nat \u2192 Nat \u2192 Nat) \u2192\n                                    ((j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9) \u2192\n                                      (\u03b9 \u2192 Bool) \u2192\n                                        (Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192\n                                          (s : Nat) \u2192 (Fin s \u2192 Fin B \u2192 Pool.P0176.RT D sl) \u2192 Nat \u2192 Nat \u2192 Finset \u03b9",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0065.startPools",
+    "Pool.P0191.stAt",
+    "Pool.P0156.GSt.pools"
+   ],
+   "type_hash": "1758933664",
+   "value_hash": "4210085858"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.gateC",
+   "external_refs": 19,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      {D : Nat} \u2192\n        Nat \u2192\n          (sl : Fin D \u2192 Nat) \u2192\n            (B : Nat) \u2192\n              Real \u2192\n                (Fin D \u2192 Real) \u2192\n                  (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                    (Nat \u2192 \u03b9 \u2192 (Nat \u2192 Real) \u2192 Bool) \u2192\n                      (\u03b9 \u2192 Nat) \u2192\n                        (\u03b9 \u2192 Nat) \u2192\n                          Real \u2192\n                            Nat \u2192\n                              (K : Nat) \u2192\n                                (Nat \u2192 Nat) \u2192\n                                  (Nat \u2192 Nat \u2192 Nat) \u2192\n                                    ((j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9) \u2192\n                                      (\u03b9 \u2192 Bool) \u2192\n                                        (Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192\n                                          \u03b9 \u2192 (s : Nat) \u2192 (Fin s \u2192 Fin B \u2192 Pool.P0176.RT D sl) \u2192 Bool",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.stAt",
+    "Pool.P0156.GSt.aux",
+    "Pool.P0176.Fits",
+    "Pool.P0095.members",
+    "Pool.P0191.spAt"
+   ],
+   "type_hash": "960146652",
+   "value_hash": "2189879022"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.LayOK.recOn",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [inst : LinearOrder \u03b9] \u2192\n    {D : Nat} \u2192\n      {sl : Fin D \u2192 Nat} \u2192\n        {lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9} \u2192\n          {motive : Pool.P0191.LayOK sl lay \u2192 Sort u} \u2192\n            (t : Pool.P0191.LayOK sl lay) \u2192\n              ((one :\n                    \u2200 (j : Fin D) (V : Finset \u03b9) (x : \u03b9),\n                      instLENat.le V.card (sl j) \u2192\n                        SetLike.instMembership.mem V x \u2192\n                          Eq (Finset.filter (fun k => Eq (lay j V k) (Option.some x)) Finset.univ).card 1) \u2192\n                  (mem :\n                      \u2200 (j : Fin D) (V : Finset \u03b9) (k : Fin (sl j)) (y : \u03b9),\n                        Eq (lay j V k) (Option.some y) \u2192 SetLike.instMembership.mem V y) \u2192\n                    motive \u22ef) \u2192\n                motive t",
+   "stmt_deps": [
+    "Pool.P0191.LayOK",
+    "Pool.P0191.LayOK.mk",
+    "Pool.P0191.LayOK.casesOn"
+   ],
+   "type_hash": "3024252606",
+   "value_hash": "2344363579"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.unit_mean",
+   "external_refs": 121,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.obsR",
+    "Pool.P0191.LayOK",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.wU",
+    "Pool.P0176.obsU",
+    "Pool.P0191.sum_prod_sum",
+    "Pool.P0176.wRT",
+    "Pool.P0176.dzIncO",
+    "Pool.P0191.Norm",
+    "Pool.P0176.dzC",
+    "Pool.P0191.round_mean"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [Fintype \u03b9] {D : Nat} (Lv : Nat) (sl : Fin D \u2192 Nat) (B : Nat) (Bm : Real)\n  (xr : Fin D \u2192 Real) (\u2113r : Nat \u2192 \u03b9 \u2192 Real) (lay : (j : Fin D) \u2192 Finset \u03b9 \u2192 Fin (sl j) \u2192 Option \u03b9),\n  Pool.P0191.LayOK sl lay \u2192\n    \u2200 (w0 : Real),\n      Pool.P0191.Norm sl xr w0 \u2192\n        \u2200 (sp : Nat \u2192 Nat \u2192 Finset \u03b9) (a : Nat) (ret : Finset \u03b9) (x : \u03b9),\n          Not (SetLike.instMembership.mem ret x) \u2192\n            \u2200 (j0 : Fin D),\n              SetLike.instMembership.mem (Pool.P0176.blockMem Lv sp j0.val) x \u2192\n                (\u2200 (j : Fin D), Ne j j0 \u2192 Not (SetLike.instMembership.mem (Pool.P0176.blockMem Lv sp j.val) x)) \u2192\n                  instLENat.le (Pool.P0176.blockMem Lv sp j0.val).card (sl j0) \u2192\n                    Ne (xr j0) 0 \u2192\n                      Eq\n                        (Finset.univ.sum fun zc =>\n                          instHMul.hMul (Pool.P0176.wU sl B xr w0 zc)\n                            (Pool.P0176.dzIncO D B Bm xr \u2113r a ret (Pool.P0176.obsU Lv sl B lay sp zc) x))\n                        (Finset.univ.sum fun t => \u2113r (instHAdd.hAdd (instHMul.hMul a B) t.val) x)",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.LayOK",
+    "Pool.P0176.blockMem",
+    "Pool.P0176.wU",
+    "Pool.P0176.obsU",
+    "Pool.P0176.dzIncO",
+    "Pool.P0191.Norm"
+   ],
+   "type_hash": "4113496183",
+   "value_hash": "893873384"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.sum_prod_sum",
+   "external_refs": 40,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0191.sum_prod_coord"
+   ],
+   "statement": "\u2200 {Y : Type u_1} [inst : Fintype Y] {B : Nat} (w : Y \u2192 Real),\n  Eq (Finset.univ.sum fun y => w y) 1 \u2192\n    \u2200 (g : Fin B \u2192 Y \u2192 Real),\n      Eq\n        (Finset.univ.sum fun z =>\n          instHMul.hMul (Finset.univ.prod fun t => w (z t)) (Finset.univ.sum fun t => g t (z t)))\n        (Finset.univ.sum fun t => Finset.univ.sum fun y => instHMul.hMul (w y) (g t y))",
+   "stmt_deps": [],
+   "type_hash": "919736293",
+   "value_hash": "3705700759"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.sum_prod_coord2",
+   "external_refs": 77,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [],
+   "statement": "\u2200 {Y : Type u_1} [inst : Fintype Y] {B : Nat} (w : Y \u2192 Real),\n  Eq (Finset.univ.sum fun y => w y) 1 \u2192\n    \u2200 {s s' : Fin B},\n      Ne s s' \u2192\n        \u2200 (h k : Y \u2192 Real),\n          Eq\n            (Finset.univ.sum fun z =>\n              instHMul.hMul (Finset.univ.prod fun t => w (z t)) (instHMul.hMul (h (z s)) (k (z s'))))\n            (instHMul.hMul (Finset.univ.sum fun y => instHMul.hMul (w y) (h y))\n              (Finset.univ.sum fun y => instHMul.hMul (w y) (k y)))",
+   "stmt_deps": [],
+   "type_hash": "996046806",
+   "value_hash": "1999569050"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.\u03bdU_toReal",
+   "external_refs": 21,
+   "kind": "theorem",
+   "module": "Pool.P0191.DZConc",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0191.wU_nonneg",
+    "Pool.P0176.wU",
+    "Pool.P0191.Norm",
+    "Pool.P0191.\u03bdU"
+   ],
+   "statement": "\u2200 {D : Nat} (sl : Fin D \u2192 Nat) (B : Nat) (xr : Fin D \u2192 Real) (w0 : Real) (hw0 : Real.instLE.le 0 w0)\n  (hxr : \u2200 (j : Fin D), Real.instLE.le 0 (xr j)) (hN : Pool.P0191.Norm sl xr w0) (zc : Fin B \u2192 Pool.P0176.RT D sl),\n  Eq (PMF.instFunLike.coe (Pool.P0191.\u03bdU sl B xr w0 hw0 hxr hN) zc).toReal (Pool.P0176.wU sl B xr w0 zc)",
+   "stmt_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.wU",
+    "Pool.P0191.Norm",
+    "Pool.P0191.\u03bdU"
+   ],
+   "type_hash": "3840486180",
+   "value_hash": "2400031602"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.Tests.norm2",
+   "external_refs": 110,
+   "kind": "theorem",
+   "module": "Pool.P0191.Tests",
+   "proof_deps": [
+    "Pool.P0176.RT",
+    "Pool.P0176.wRT",
+    "Pool.P0191.Norm"
+   ],
+   "statement": "Pool.P0191.Norm (fun x => 2) (fun x => 1 / 4) (1 / 2)",
+   "stmt_deps": [
+    "Pool.P0191.Norm"
+   ],
+   "type_hash": "2158688049",
+   "value_hash": "638338935"
+  },
+  {
+   "axioms": [
+    "Quot.sound",
+    "propext",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0191.Tests.blk01",
+   "external_refs": 32,
+   "kind": "theorem",
+   "module": "Pool.P0191.Tests",
+   "proof_deps": [
+    "Pool.P0176.blockMem"
+   ],
+   "statement": "Eq (Pool.P0176.blockMem 1 (fun x x_1 => Finset.instInsert.insert 0 (Finset.instSingleton.singleton 1)) (Fin.val 0))\n  (Finset.instInsert.insert 0 (Finset.instSingleton.singleton 1))",
+   "stmt_deps": [
+    "Pool.P0176.blockMem"
+   ],
+   "type_hash": "1026718522",
+   "value_hash": "1439621763"
+  }
+ ],
+ "lines": 596,
+ "modules": [
+  "Pool.P0191.DZConc",
+  "Pool.P0191.Tests"
+ ],
+ "pr": "P0191",
+ "replay": {
+  "Pool.P0191.DZConc": {
+   "constants": 86,
+   "ok": true,
+   "replay": "Pool.P0191.DZConc"
+  },
+  "Pool.P0191.Tests": {
+   "constants": 2,
+   "ok": true,
+   "replay": "Pool.P0191.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793902777.6711497,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 33.4,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0191-merge-bf3fbf/ws"
+}

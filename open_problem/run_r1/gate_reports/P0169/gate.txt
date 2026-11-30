@@ -1,0 +1,135 @@
+=== Gate report for P0169 (pool HEAD a8cd8d5f9f; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: PR.md, Recur.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (17; statements printed without notations; axioms walked):
+  [theorem] Pool.P0169.step_alg   axioms: propext, Quot.sound, Classical.choice
+      ∀ {C K A lam r e : Real},
+        Real.instLT.lt 0 C →
+          Real.instLT.lt 0 K →
+            Real.instLT.lt 0 A →
+              Eq lam (instHDiv.hDiv C (instHMul.hMul K A)) →
+                Real.instLE.le lam 1 →
+                  Real.instLT.lt 0 r →
+                    Real.instLE.le 0 e →
+                      Real.instLE.le (instHMul.hMul (instHMul.hMul 4 C) K) A →
+                        have d := instHDiv.hDiv e (instHAdd.hAdd 1 e);
+                        Real.instLE.le
+                          (instHAdd.hAdd
+                            (instHMul.hMul C
+                              (instHPow.hPow (instHMul.hMul lam (instHPow.hPow r (Real.instNeg.neg d)))
+                                (Real.instNeg.neg (1 / 2))))
+                            (instHMul.hMul (instHMul.hMul K A)
+                              (instHMul.hMul
+                                (instHPow.hPow (instHMul.hMul lam (instHPow.hPow r (Real.instNeg.neg d))) (1 / 2))
+                                (instHPow.hPow (instHMul.hMul (instHMul.hMul lam (instHPow.hPow r (Real.instNeg.neg d))) r)
+                                  e))))
+                          (instHMul.hMul A (instHPow.hPow r (instHDiv.hDiv d 2)))
+  [theorem] Pool.P0169.eps_le_half   axioms: propext, Quot.sound, Classical.choice
+      ∀ (k : Nat), Real.instLE.le (Pool.P0169.eps k) (1 / 2)
+  [def] Pool.P0169.qOpt   axioms: propext, Quot.sound, Classical.choice
+      Real → Real → Real → Real → Nat → Real → Real
+  [theorem] Pool.P0169.Aconst_props   axioms: propext, Quot.sound, Classical.choice
+      ∀ {C K q0 : Real},
+        Real.instLT.lt 0 C →
+          Real.instLT.lt 0 K →
+            Real.instLT.lt 0 q0 →
+              And (Real.instLE.le 1 (Pool.P0169.Aconst C K q0))
+                (And (Real.instLE.le (instHMul.hMul (instHMul.hMul 4 C) K) (Pool.P0169.Aconst C K q0))
+                  (And (Real.instLE.le (instHDiv.hDiv C (instHMul.hMul K q0)) (Pool.P0169.Aconst C K q0))
+                    (Real.instLE.le (instHPow.hPow (instHDiv.hDiv K C) 3) (Pool.P0169.Aconst C K q0))))
+  [theorem] Pool.P0169.recursion_bound   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n C K q0 : Real),
+        Real.instLT.lt 0 n →
+          Real.instLT.lt 0 C →
+            Real.instLT.lt 0 K →
+              Real.instLT.lt 0 q0 →
+                Real.instLE.le q0 1 →
+                  ∀ (R : Nat → Real → Real),
+                    (∀ (k : Nat) (m : Real), Real.instLE.le 0 m → Real.instLE.le (R k m) m) →
+                      (∀ (k : Nat) (m : Real),
+                          Real.instLE.le n m →
+                            Real.instLT.lt (Pool.P0169.Aconst C K q0) (instHDiv.hDiv m n).sqrt →
+                              Real.instLE.le (R (instHAdd.hAdd k 1) m)
+                                (instHAdd.hAdd
+                                  (instHMul.hMul C (instHDiv.hDiv (instHMul.hMul n m) (Pool.P0169.qOpt n C K q0 k m)).sqrt)
+                                  (instHMul.hMul K (R k (instHMul.hMul (Pool.P0169.qOpt n C K q0 k m) m))))) →
+                        ∀ (k : Nat) (m : Real),
+                          Real.instLE.le n m →
+                            Real.instLE.le (R k m)
+                              (instHMul.hMul (instHMul.hMul (Pool.P0169.Aconst C K q0) (instHMul.hMul n m).sqrt)
+                                (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0169.eps k)))
+  [def] Pool.P0169.eps   axioms: propext, Quot.sound, Classical.choice
+      Nat → Real
+  [theorem] Pool.P0169.eps_succ   axioms: propext, Quot.sound, Classical.choice
+      ∀ (k : Nat),
+        Eq (Pool.P0169.eps (instHAdd.hAdd k 1))
+          (instHDiv.hDiv (Pool.P0169.eps k) (instHMul.hMul 2 (instHAdd.hAdd 1 (Pool.P0169.eps k))))
+  [theorem] Pool.P0169.recursion_bound_forall   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n C K q0 : Real),
+        Real.instLT.lt 0 n →
+          Real.instLT.lt 0 C →
+            Real.instLT.lt 0 K →
+              Real.instLT.lt 0 q0 →
+                Real.instLE.le q0 1 →
+                  ∀ (R : Nat → Real → Real),
+                    (∀ (k : Nat) (m : Real), Real.instLE.le 0 m → Real.instLE.le (R k m) m) →
+                      (∀ (k : Nat) (m q : Real),
+                          Real.instLE.le n m →
+                            Real.instLT.lt 0 q →
+                              Real.instLE.le q q0 →
+                                Real.instLE.le (R (instHAdd.hAdd k 1) m)
+                                  (instHAdd.hAdd (instHMul.hMul C (instHDiv.hDiv (instHMul.hMul n m) q).sqrt)
+                                    (instHMul.hMul K (R k (instHMul.hMul q m))))) →
+                        ∀ (k : Nat) (m : Real),
+                          Real.instLE.le n m →
+                            Real.instLE.le (R k m)
+                              (instHMul.hMul (instHMul.hMul (Pool.P0169.Aconst C K q0) (instHMul.hMul n m).sqrt)
+                                (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0169.eps k)))
+  [theorem] Pool.P0169.two_pow_ge   axioms: propext, Quot.sound, Classical.choice
+      ∀ (k : Nat), Real.instLE.le 4 (instHPow.hPow 2 (instHAdd.hAdd k 2))
+  [def] Pool.P0169.Aconst   axioms: propext, Quot.sound, Classical.choice
+      Real → Real → Real → Real
+  [theorem] Pool.P0169.qOpt_spec   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n C K q0 : Real},
+        Real.instLT.lt 0 n →
+          Real.instLT.lt 0 C →
+            Real.instLT.lt 0 K →
+              Real.instLT.lt 0 q0 →
+                Real.instLE.le q0 1 →
+                  ∀ (k : Nat) {m : Real},
+                    Real.instLE.le n m →
+                      Real.instLT.lt (Pool.P0169.Aconst C K q0) (instHDiv.hDiv m n).sqrt →
+                        And (Real.instLT.lt 0 (Pool.P0169.qOpt n C K q0 k m))
+                          (And (Real.instLE.le (Pool.P0169.qOpt n C K q0 k m) q0)
+                            (Real.instLE.le n (instHMul.hMul (Pool.P0169.qOpt n C K q0 k m) m)))
+  [theorem] Pool.P0169.eps_pos   axioms: propext, Quot.sound, Classical.choice
+      ∀ (k : Nat), Real.instLT.lt 0 (Pool.P0169.eps k)
+  [theorem] Pool.P0169.sqrt_nqm   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n m q : Real),
+        Real.instLT.lt 0 n →
+          Real.instLT.lt 0 m →
+            Real.instLT.lt 0 q →
+              Eq (instHMul.hMul n (instHMul.hMul q m)).sqrt (instHMul.hMul (instHMul.hMul n m).sqrt (instHPow.hPow q (1 / 2)))
+  [theorem] Pool.P0169.sqrt_nm_mul   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n m q : Real),
+        Real.instLT.lt 0 n →
+          Real.instLT.lt 0 m →
+            Real.instLT.lt 0 q →
+              Eq (instHDiv.hDiv (instHMul.hMul n m) q).sqrt
+                (instHMul.hMul (instHMul.hMul n m).sqrt (instHPow.hPow q (Real.instNeg.neg (1 / 2))))
+  [theorem] Pool.P0169.depth_bound   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Real) (k : Nat),
+        Real.instLT.lt 0 n →
+          Real.instLE.le n T →
+            Real.instLE.le (Real.logb 2 (instHDiv.hDiv T n)) (instHPow.hPow 2 (instHAdd.hAdd k 1)) →
+              Real.instLE.le (instHPow.hPow (instHDiv.hDiv T n) (Pool.P0169.eps k)) 2
+  [theorem] Pool.P0169.eps_zero   axioms: propext, Quot.sound, Classical.choice
+      Eq (Pool.P0169.eps 0) (1 / 2)
+  [theorem] Pool.P0169.Tests.rate_one   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n m : Real),
+        Real.instLT.lt 0 n →
+          Real.instLT.lt 0 m →
+            Eq (instHMul.hMul (instHMul.hMul n m).sqrt (instHPow.hPow (instHDiv.hDiv m n) (Pool.P0169.eps 1)))
+              (instHMul.hMul (instHPow.hPow n (1 / 3)) (instHPow.hPow m (2 / 3)))
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

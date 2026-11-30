@@ -1,0 +1,157 @@
+=== Gate report for P0292 (pool HEAD b5ae04477e; gate version a4b47974b0d9f0dd) ===
+type: conditional; files: Assembly.lean, PR.md, Statement.lean, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (14; statements printed without notations; axioms walked):
+  [def] Pool.P0292.vF   axioms: propext, Quot.sound, Classical.choice
+      (n T : Nat) →
+        [inst : NeZero n] →
+          (q : Real) →
+            (A : Pool.P0050.CoinAlg n) →
+              Pool.P0001.LossSeq n →
+                Pool.P0194.RC (Pool.P0284.famM n T q A).P →
+                  (Pool.P0116.Arr (Pool.P0201.pp (Pool.P0284.famM n T q A)) (Pool.P0284.Tp T) → Bool) →
+                    (Nat → Pool.P0194.RC (Pool.P0284.famM n T q A).P) → Nat → Real
+  [theorem] Pool.P0292.notFitAll_famM'   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        instLENat.le 1 n →
+          Real.instLT.lt 0 q →
+            Real.instLE.le q (1 / 32) →
+              ∀ (ℓ : Pool.P0001.LossSeq n) (rc₀ : Pool.P0194.RC (Pool.P0287.QF n T q A)),
+                Real.instLE.le
+                  (Finset.univ.sum fun ω2 =>
+                    instHMul.hMul
+                      (Pool.P0048.wtv (Pool.P0091.pC (instHDiv.hDiv 1 n.cast) (Pool.P0261.qf n (Pool.P0284.Tp T))) ω2)
+                      (Finset.univ.sum fun rc =>
+                        instHMul.hMul (Pool.P0202.pw (Pool.P0194.wR (Pool.P0287.QF n T q A)) rc)
+                          (ite
+                            (Pool.P0257.FitAll (Pool.P0287.QF n T q A) (Pool.P0284.Tp T) ℓ rc₀
+                              (Pool.P0082.ωsC (Pool.P0287.QF n T q A).E (Pool.P0284.Tp T) (Pool.P0287.QF n T q A).D
+                                (Pool.P0261.Ld (Pool.P0284.Tp T)) (Pool.P0287.QF n T q A).K ω2)
+                              (Pool.P0082.φC (Pool.P0284.Tp T) (Pool.P0287.QF n T q A).D (Pool.P0261.Ld (Pool.P0284.Tp T))
+                                (Pool.P0287.QF n T q A).K ω2)
+                              rc)
+                            0 1)))
+                  (instHDiv.hDiv 1 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2))
+  [def] Pool.P0292.GoodBound   axioms: propext, Quot.sound, Classical.choice
+      Real → Nat → Prop
+  [theorem] Pool.P0292.regret_famM_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        instLENat.le 1 n →
+          instLENat.le n T →
+            ∀ (hq : Real.instLT.lt 0 q) (hq1 : Real.instLE.le q (1 / 32)),
+              Real.instLE.le (instHDiv.hDiv n.cast T.cast) q →
+                ∀ (ℓ : Pool.P0001.LossSeq n)
+                  (ω₀ : Prod (Pool.P0201.Yc (Pool.P0284.famM n T q A)) (Pool.P0201.Zc (Pool.P0284.famM n T q A)))
+                  (rc₀ : Pool.P0194.RC (Pool.P0284.famM n T q A).P),
+                  Real.instLE.le
+                    (Pool.P0001.regret (Pool.P0201.mach (Pool.P0284.famM n T q A)).toMachine ℓ
+                      (instHAdd.hAdd (Pool.P0284.Tp T) 1))
+                    (instHAdd.hAdd
+                      (instHAdd.hAdd
+                        (instHAdd.hAdd 6
+                          (instHMul.hMul
+                            (instHAdd.hAdd
+                              (instHAdd.hAdd (Pool.P0284.famM n T q A).P.wB
+                                (Finset.univ.sum fun s => (Pool.P0284.famM n T q A).P.xr s.fst))
+                              (instHMul.hMul (Finset.univ.sum fun j => ((Pool.P0284.famM n T q A).P.sl j).cast)
+                                (Finset.univ.sum fun j => (Pool.P0284.famM n T q A).P.xr j)))
+                            (Pool.P0001.regret
+                              (Pool.P0055.Sub (Pool.P0284.famM n T q A).P.AB.toMachine (Pool.P0284.famM n T q A).P.wB ⋯ ⋯)
+                              (Pool.P0206.sh ℓ) (Pool.P0284.Tp T))))
+                        (instHMul.hMul (instHMul.hMul 5000000000000000 (instHPow.hPow (Pool.P0291.Λ n T) 28))
+                          (Pool.P0291.Q n T q)))
+                      (Finset.univ.sum fun arr =>
+                        instHMul.hMul
+                          (Pool.P0048.wtv (Pool.P0091.pC (Pool.P0284.famM n T q A).ps (Pool.P0284.famM n T q A).q) arr)
+                          (Pool.P0258.goodTermP2 (Pool.P0284.famM n T q A).P (Pool.P0206.sh ℓ)
+                            (Pool.P0082.ωsC (Pool.P0284.famM n T q A).P.E (Pool.P0284.Tp T) (Pool.P0284.famM n T q A).P.D
+                              (Pool.P0284.famM n T q A).Lf (Pool.P0284.famM n T q A).P.K arr)
+                            (Pool.P0082.φC (Pool.P0284.Tp T) (Pool.P0284.famM n T q A).P.D (Pool.P0284.famM n T q A).Lf
+                              (Pool.P0284.famM n T q A).P.K arr)
+                            ⋯ ⋯ ⋯ rc₀ (Pool.P0284.Tp T) (Pool.P0284.Lx n T) (Pool.P0292.vF n T q A ℓ rc₀ arr)
+                            (Poo
+  [theorem] Pool.P0292.badT_famM   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        instLENat.le 1 n →
+          Real.instLT.lt 0 q →
+            Real.instLE.le q (1 / 32) →
+              ∀ (ℓ : Pool.P0001.LossSeq n) (rc₀ : Pool.P0194.RC (Pool.P0284.famM n T q A).P),
+                Real.instLE.le
+                  (Finset.univ.sum fun arr =>
+                    instHMul.hMul
+                      (Pool.P0048.wtv (Pool.P0091.pC (Pool.P0284.famM n T q A).ps (Pool.P0284.famM n T q A).q) arr)
+                      (Pool.P0246.badTermP (Pool.P0284.famM n T q A).P (Pool.P0206.sh ℓ)
+                        (Pool.P0082.ωsC (Pool.P0284.famM n T q A).P.E (Pool.P0284.Tp T) (Pool.P0284.famM n T q A).P.D
+                          (Pool.P0284.famM n T q A).Lf (Pool.P0284.famM n T q A).P.K arr)
+                        (Pool.P0082.φC (Pool.P0284.Tp T) (Pool.P0284.famM n T q A).P.D (Pool.P0284.famM n T q A).Lf
+                          (Pool.P0284.famM n T q A).P.K arr)
+                        rc₀ (Pool.P0284.Tp T) (Pool.P0284.Lx n T) (Pool.P0292.vF n T q A ℓ rc₀ arr) (Pool.P0292.ρF n T q A) 0
+                        (Pool.P0292.rF n T q A ℓ rc₀ arr)))
+                  (instHAdd.hAdd
+                    (instHAdd.hAdd
+                      (instHMul.hMul 2 (instHDiv.hDiv 1 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2)))
+                      (instHAdd.hAdd
+                        (instHMul.hMul (Fintype.card (Pool.P0261.CpG n (Pool.P0284.Tp T))).cast
+                          (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2))
+                            (Real.exp (Real.instNeg.neg (Pool.P0284.Lx n T)))))
+                        (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2))
+                          (Real.exp (Real.instNeg.neg (Pool.P0284.Lx n T))))))
+                    (instHMul.hMul (instHAdd.hAdd (Fintype.card (Pool.P0261.CpG n (Pool.P0284.Tp T))).cast 2)
+                      (instHMul.hMul (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2)
+                        (Real.exp (Real.instNeg.neg (Pool.P0284.Lx n T))))))
+  [def] Pool.P0292.rF   axioms: propext, Quot.sound, Classical.choice
+      (n T : Nat) →
+        [inst : NeZero n] →
+          (q : Real) →
+            (A : Pool.P0050.CoinAlg n) →
+              Pool.P0001.LossSeq n →
+                Pool.P0194.RC (Pool.P0284.famM n T q A).P →
+                  (Pool.P0116.Arr (Pool.P0201.pp (Pool.P0284.famM n T q A)) (Pool.P0284.Tp T) → Bool) →
+                    (Nat → Pool.P0194.RC (Pool.P0284.famM n T q A).P) → Pool.P0261.CpG n (Pool.P0284.Tp T) → Nat → Real
+  [def] Pool.P0292.ρF   axioms: propext, Quot.sound, Classical.choice
+      (n : Nat) → Nat → [NeZero n] → Real → Pool.P0050.CoinAlg n → Real
+  [theorem] Pool.P0292.famHyp_of_good   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Cg : Real} {kg : Nat}, Pool.P0292.GoodBound Cg kg → Pool.P0278.FamHyp (Pool.P0292.CF Cg) (Nat.instMax.max 28 kg)
+  [theorem] Pool.P0292.hΛ0_F   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        Real.instLT.lt 0 q →
+          Real.instLE.le q (1 / 32) →
+            ∀ (x : Pool.P0261.CpG n (Pool.P0284.Tp T)) (c : Nat), Real.instLE.le 0 ((Pool.P0284.famM n T q A).P.Λ x c)
+  [theorem] Pool.P0292.Tp_badB_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n],
+        Real.instLE.le
+          (instHMul.hMul (Pool.P0284.Tp T).cast
+            (instHAdd.hAdd
+              (instHAdd.hAdd (instHMul.hMul 2 (instHDiv.hDiv 1 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2)))
+                (instHAdd.hAdd
+                  (instHMul.hMul (Fintype.card (Pool.P0261.CpG n (Pool.P0284.Tp T))).cast
+                    (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2))
+                      (Real.exp (Real.instNeg.neg (Pool.P0284.Lx n T)))))
+                  (instHMul.hMul (instHMul.hMul 2 (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2))
+                    (Real.exp (Real.instNeg.neg (Pool.P0284.Lx n T))))))
+              (instHMul.hMul (instHAdd.hAdd (Fintype.card (Pool.P0261.CpG n (Pool.P0284.Tp T))).cast 2)
+                (instHMul.hMul (instHPow.hPow (instHAdd.hAdd (Pool.P0284.Tp T).cast 1) 2)
+                  (Real.exp (Real.instNeg.neg (Pool.P0284.Lx n T)))))))
+          3
+  [theorem] Pool.P0292.Tp_ovf_famM'   axioms: propext, Quot.sound, Classical.choice
+      ∀ (n T : Nat) [inst : NeZero n] (q : Real) (A : Pool.P0050.CoinAlg n),
+        instLENat.le 1 n →
+          Real.instLT.lt 0 q →
+            Real.instLE.le q (1 / 32) →
+              ∀ (ℓ : Pool.P0001.LossSeq n) (rc₀ : Pool.P0194.RC (Pool.P0284.famM n T q A).P),
+                Real.instLE.le
+                  (instHMul.hMul (Pool.P0284.Tp T).cast
+                    (Finset.univ.sum fun arr =>
+                      instHMul.hMul
+                        (Pool.P0048.wtv (Pool.P0091.pC (Pool.P0284.famM n T q A).ps (Pool.P0284.famM n T q A).q) arr)
+                        (Pool.P0217.ovf (Pool.P0284.famM n T q A) (Pool.P0284.Tp T) ℓ rc₀ arr)))
+                  1
+  [def] Pool.P0292.CF   axioms: propext, Quot.sound, Classical.choice
+      Real → Real
+  [theorem] Pool.P0292.main   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Cg : Real} {kg : Nat}, Pool.P0292.GoodBound Cg kg → Pool.P0001.MinimaxPolylogAchievable
+  [theorem] Pool.P0292.famHyp   axioms: propext, Quot.sound, Classical.choice
+      ∀ {Cg : Real} {kg : Nat}, Pool.P0292.GoodBound Cg kg → Pool.P0278.FamHyp (Pool.P0292.CF Cg) (Nat.instMax.max 28 kg)
+  CLAIM Pool.P0292.main (upper bound: Õ(√(nT)) regret with polylog(nT) bits, conditional on GoodBound Cg kg): found
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

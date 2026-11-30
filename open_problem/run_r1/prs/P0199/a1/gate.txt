@@ -1,0 +1,516 @@
+=== Gate report for P0199 (pool HEAD 1fcf81a783; gate version a4b47974b0d9f0dd) ===
+type: lemma; files: Corr.lean, PR.md, Tests.lean
+build (pool HEAD + this PR, offline): OK
+Declarations (67; statements printed without notations; axioms walked):
+  [theorem] Pool.P0199.tab_step   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            ∀ {c d : ι},
+              SetLike.instMembership.mem (Pool.P0078.U s.fst.val) c →
+                SetLike.instMembership.mem (Pool.P0078.U s.fst.val) d →
+                  instLENat.le (m.P.E c) (m.P.E d) →
+                    Eq
+                      (instHAdd.hAdd (s.fst.val.snd.fst c d).val
+                          (Pool.P0190.βM m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s) c)).cast
+                      (instHSub.hSub ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est c (instHAdd.hAdd u 1))
+                        ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est c (m.P.E d)))
+  [theorem] Pool.P0199.rawN_code   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            ∀ (c : ι),
+              Eq ((Pool.P0199.rawN s).snd.snd c)
+                (ite (SetLike.instMembership.mem (Pool.P0078.U (Pool.P0199.rawN s)) c)
+                  (Pool.P0104.encH (Pool.P0190.pp m) fun x =>
+                    ite (SetLike.instMembership.mem (Pool.P0078.U s.fst.val) c)
+                      {
+                        fst :=
+                          ite
+                            (SetLike.instMembership.mem (Pool.P0190.retN m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s)) c)
+                            1 0,
+                        snd := Pool.P0190.kE m s.fst.val c }
+                      { fst := 0,
+                        snd := Pool.P0104.capF m.TB (Pool.P0190.kBn m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s)) })
+                  0)
+  [def] Pool.P0199.φM   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : LinearOrder ι] →
+              (m : Pool.P0190.MPar n ι) →
+                (Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) → Nat → Nat → Nat → Fin m.P.K → ι → Bool
+  [theorem] Pool.P0199.E_le_of_U   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s → ∀ {d : ι}, SetLike.instMembership.mem (Pool.P0078.U s.fst.val) d → instLENat.le (m.P.E d) u
+  [theorem] Pool.P0199.pools_step   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            Eq
+              (Pool.P0065.startPools m.P.E m.P.thr0 m.P.D m.P.Lv m.P.Bt
+                (Pool.P0104.ωz (Pool.P0190.pp m) (ω (instHAdd.hAdd u 1)).snd.snd) (instHAdd.hAdd u 1) fun r =>
+                ite (Nat.instDvd.dvd (m.P.Bt r) (instHAdd.hAdd u 1))
+                  (Pool.P0052.mergeUpTo m.P.E
+                    (Pool.P0104.Cm (Pool.P0190.pp m) (Pool.P0078.U s.fst.val)
+                      (fun c d =>
+                        instHAdd.hAdd (s.fst.val.snd.fst c d).val
+                          (Pool.P0190.βM m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s) c))
+                      u)
+                    m.P.θ m.P.R m.P.K (Pool.P0104.φz (Pool.P0190.pp m) (ω (instHAdd.hAdd u 1)).snd.snd r) u (m.P.lev r u)
+                    (Pool.P0104.pl (Pool.P0190.pp m) s.fst.val r))
+                  (Pool.P0104.pl (Pool.P0190.pp m) s.fst.val r))
+              (Pool.P0199.SPu m ℓ ω (instHAdd.hAdd u 1))
+  [theorem] Pool.P0199.clock_ne   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Inv ℓ ω u s → Ne s.snd.snd.snd.snd.val 0
+  [def] Pool.P0199.bU   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : DecidableEq ι] →
+              [inst_2 : LinearOrder ι] →
+                {m : Pool.P0190.MPar n ι} →
+                  {ℓ : Pool.P0001.LossSeq n} →
+                    {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} → {u : Nat} → Pool.P0190.St m → Bool
+  [theorem] Pool.P0199.startPools_ωz'   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat},
+        Pool.P0199.Hyp m →
+          ∀ (P : Nat → Nat → Finset ι),
+            Eq
+              (Pool.P0065.startPools m.P.E m.P.thr0 m.P.D m.P.Lv m.P.Bt
+                (Pool.P0104.ωz (Pool.P0190.pp m) (ω (instHAdd.hAdd u 1)).snd.snd) (instHAdd.hAdd u 1) P)
+              (Pool.P0065.startPools m.P.E m.P.thr0 m.P.D m.P.Lv m.P.Bt (Pool.P0199.ωsM m ω) (instHAdd.hAdd u 1) P)
+  [def] Pool.P0199.Zr   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : LinearOrder ι] →
+              (m : Pool.P0190.MPar n ι) →
+                Pool.P0001.LossSeq n → (Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) → Nat → Pool.P0156.GSt ι (Finset ι)
+  [theorem] Pool.P0199.rawN_table   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            ∀ (c d : ι),
+              Eq ((Pool.P0199.rawN s).snd.fst c d)
+                (ite
+                  (And (SetLike.instMembership.mem (Pool.P0078.U (Pool.P0199.rawN s)) c)
+                    (And (SetLike.instMembership.mem (Pool.P0078.U (Pool.P0199.rawN s)) d)
+                      (And (SetLike.instMembership.mem (Pool.P0078.U s.fst.val) c)
+                        (SetLike.instMembership.mem (Pool.P0078.U s.fst.val) d))))
+                  (Pool.P0104.capF m.TT
+                    (instHAdd.hAdd (s.fst.val.snd.fst c d).val
+                      (Pool.P0190.βM m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s) c)))
+                  0)
+  [theorem] Pool.P0199.act_run   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)},
+        Pool.P0199.Hyp m →
+          ∀ {W : Nat},
+            instLENat.le 1 W →
+              (∀ (v : Nat) (c : ι), instLENat.le (m.mw v c) W) →
+                ∀ (u : Nat),
+                  instLENat.le (instHMul.hMul u W) m.TT →
+                    instLENat.le u m.TB →
+                      instLENat.le (instHAdd.hAdd u 1) m.Tc →
+                        (∀ (v : Nat),
+                            instLENat.le v u →
+                              instLENat.le (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω v)).card m.Ns) →
+                          Eq
+                            ((Pool.P0190.mach m).act (instHAdd.hAdd u 1) ((Pool.P0190.mach m).run ℓ ω (instHAdd.hAdd u 1))
+                              (ω (instHAdd.hAdd u 1)).fst)
+                            (Pool.P0181.play m.P (Pool.P0199.sh ℓ) (Pool.P0199.ωR m ω) (Pool.P0199.ωsM m ω)
+                              (Pool.P0199.φM m ω) u)
+  [theorem] Pool.P0199.capF_val   axioms: propext
+      ∀ {M v : Nat}, instLENat.le v M → Eq (Pool.P0104.capF M v).val v
+  [def] Pool.P0199.ωsM   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : LinearOrder ι] → (m : Pool.P0190.MPar n ι) → (Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) → ι → Bool
+  [theorem] Pool.P0199.mem_aux_succ'   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} (u : Nat) (c : ι),
+        Iff (SetLike.instMembership.mem (Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).aux c)
+          (Or (SetLike.instMembership.mem (Pool.P0199.Zr m ℓ ω u).aux c)
+            (And (SetLike.instMembership.mem (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω u)) c)
+              (Eq
+                (Pool.P0181.rhZ m.P (Pool.P0199.sh ℓ) (Pool.P0199.ωR m ω) u c
+                  ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est c))
+                Bool.true)))
+  [def] Pool.P0199.incZ   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : LinearOrder ι] →
+              {m : Pool.P0190.MPar n ι} →
+                {ℓ : Pool.P0001.LossSeq n} → {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} → Nat → ι → Real
+  [theorem] Pool.P0199.kBc_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] (m : Pool.P0190.MPar n ι)
+        (ℓ : Pool.P0001.LossSeq n) (ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) (u : Nat),
+        instLENat.le (Pool.P0199.kBc m ℓ ω u) u
+  [def] Pool.P0199.Inv   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : DecidableEq ι] →
+              [inst_2 : LinearOrder ι] →
+                {m : Pool.P0190.MPar n ι} →
+                  Pool.P0001.LossSeq n → (Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) → Nat → Pool.P0190.St m → Prop
+  [theorem] Pool.P0199.occM_of_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            Eq (Pool.P0190.occM m s (ω (instHAdd.hAdd u 1)).fst)
+              (Pool.P0181.slotOcc m.P (Pool.P0199.sh ℓ) (Pool.P0199.ωR m ω) (Pool.P0199.ωsM m ω) (Pool.P0199.φM m ω) u)
+  [theorem] Pool.P0199.memb_of_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s → Eq (Pool.P0190.memb m s.fst.val) (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω u))
+  [theorem] Pool.P0199.Zr_succ_est   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} (u : Nat),
+        Eq (Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est (Pool.P0156.gStep u (Pool.P0199.incZ u) (Pool.P0199.Zr m ℓ ω u).est)
+  [theorem] Pool.P0199.kBn_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            Eq (Pool.P0190.kBn m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s)) (Pool.P0199.kBc m ℓ ω (instHAdd.hAdd u 1))
+  [theorem] Pool.P0199.retS_of_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            ∀ (c : ι),
+              Iff (SetLike.instMembership.mem (Pool.P0190.retS m s.fst.val) c)
+                (And (SetLike.instMembership.mem (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω u)) c)
+                  (SetLike.instMembership.mem (Pool.P0199.Zr m ℓ ω u).aux c))
+  [theorem] Pool.P0199.est_eq_sum   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} (c : ι) (u t : Nat),
+        instLENat.le t u → Eq ((Pool.P0199.Zr m ℓ ω u).est c t) ((Finset.range t).sum fun w => Pool.P0199.incZ w c)
+  [theorem] Pool.P0199.retN_iff   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            ∀ {c : ι},
+              SetLike.instMembership.mem (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω u)) c →
+                Iff (SetLike.instMembership.mem (Pool.P0190.retN m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s)) c)
+                  (SetLike.instMembership.mem (Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).aux c)
+  [theorem] Pool.P0199.pools_eq_tpools   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        (ℓ : Pool.P0001.LossSeq n) (ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) (u : Nat),
+        Eq (Pool.P0199.Zr m ℓ ω u).pools
+          (Pool.P0065.tpools m.P.E m.P.thr0
+            (Pool.P0156.gChat m.P.E m.P.thr0 m.P.θ m.P.R m.P.K m.P.D m.P.Lv m.P.Bt m.P.lev
+              (Pool.P0156.zUpd m.P.D m.P.Lv m.P.S (Pool.P0181.Lz m.P (Pool.P0199.sh ℓ)) m.P.occ
+                (fun v => (Pool.P0199.ωR m ω v).fst) (Pool.P0181.rhZ m.P (Pool.P0199.sh ℓ) (Pool.P0199.ωR m ω)))
+              Finset.instEmptyCollection.emptyCollection (Pool.P0199.ωsM m ω) (Pool.P0199.φM m ω))
+            m.P.θ m.P.R m.P.K m.P.D m.P.Lv m.P.Bt m.P.lev (Pool.P0199.ωsM m ω) (Pool.P0199.φM m ω) u)
+  [theorem] Pool.P0199.Bh_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] (m : Pool.P0190.MPar n ι)
+        (ℓ : Pool.P0001.LossSeq n) (ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) (u : Nat),
+        Eq (Pool.P0181.Bh m.P (Pool.P0199.sh ℓ) (Pool.P0199.ωR m ω) u) (instHMul.hMul m.P.cB (Pool.P0199.kBc m ℓ ω u).cast)
+  [theorem] Pool.P0199.est_succ_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u t : Nat},
+        instLENat.le t u → ∀ (c : ι), Eq ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est c t) ((Pool.P0199.Zr m ℓ ω u).est c t)
+  [theorem] Pool.P0199.playM_of_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            Eq (Pool.P0190.playM m s (ω (instHAdd.hAdd u 1)).fst)
+              (Pool.P0181.play m.P (Pool.P0199.sh ℓ) (Pool.P0199.ωR m ω) (Pool.P0199.ωsM m ω) (Pool.P0199.φM m ω) u)
+  [def] Pool.P0199.SPu   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : LinearOrder ι] →
+              (m : Pool.P0190.MPar n ι) →
+                Pool.P0001.LossSeq n → (Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) → Nat → Nat → Nat → Finset ι
+  [theorem] Pool.P0199.U_of_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            ∀ (c : ι),
+              Iff (SetLike.instMembership.mem (Pool.P0078.U s.fst.val) c)
+                (SetLike.instMembership.mem (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω u)) c)
+  [def] Pool.P0199.sh   axioms: none
+      {n : Nat} → Pool.P0001.LossSeq n → Pool.P0001.LossSeq n
+  [theorem] Pool.P0199.chM_of_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            Eq (Pool.P0190.chM m s (ω (instHAdd.hAdd u 1)).fst)
+              (Pool.P0181.algCh m.P (Pool.P0199.sh ℓ) (Pool.P0199.ωR m ω) (Pool.P0199.ωsM m ω) (Pool.P0199.φM m ω) u)
+  [theorem] Pool.P0199.playM_of_ne   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {s : Pool.P0190.St m},
+        Ne s.snd.snd.snd.snd.val 0 →
+          ∀ (y : Pool.P0190.Yc m),
+            Eq (Pool.P0190.playM m s y)
+              (ite (Eq (m.P.isSlot y.fst) Bool.true) (Pool.P0190.armM m s y (Pool.P0190.occM m s y))
+                (ite (Eq (m.P.isBase y.fst) Bool.true) (Pool.P0190.bA m s y) (Pool.P0190.armM m s y (Pool.P0190.chM m s y))))
+  [inductive] Pool.P0199.Hyp   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} → {ι : Type} → [inst : Fintype ι] → [inst_1 : LinearOrder ι] → Pool.P0190.MPar n ι → Prop
+  [constructor] Pool.P0199.Hyp.mk   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {m : Pool.P0190.MPar n ι},
+        instLTNat.lt 0 m.P.D →
+          instLTNat.lt 0 m.P.Lv →
+            (∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (m.P.lev r a) 1) m.P.Lv) →
+              (∀ (u : Nat) (c : ι), Eq (instHMul.hMul m.P.S.cast (m.P.Lw u c)) (m.mw u c).cast) → Pool.P0199.Hyp m
+  [theorem] Pool.P0199.Hyp.hD   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {m : Pool.P0190.MPar n ι},
+        Pool.P0199.Hyp m → instLTNat.lt 0 m.P.D
+  [theorem] Pool.P0199.SPu_E_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        (ℓ : Pool.P0001.LossSeq n) (ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)),
+        Pool.P0199.Hyp m →
+          ∀ {u r l : Nat} {c : ι}, SetLike.instMembership.mem (Pool.P0199.SPu m ℓ ω u r l) c → instLENat.le (m.P.E c) u
+  [theorem] Pool.P0199.Zr_succ_pools   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} (u r : Nat),
+        Eq ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).pools r)
+          (ite (Nat.instDvd.dvd (m.P.Bt r) (instHAdd.hAdd u 1))
+            (Pool.P0052.mergeUpTo m.P.E (Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est m.P.θ m.P.R m.P.K (Pool.P0199.φM m ω r)
+              u (m.P.lev r u) (Pool.P0199.SPu m ℓ ω u r))
+            (Pool.P0199.SPu m ℓ ω u r))
+  [theorem] Pool.P0199.E_lt_of_aux   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)},
+        Pool.P0199.Hyp m →
+          ∀ {u : Nat} {c : ι}, SetLike.instMembership.mem (Pool.P0199.Zr m ℓ ω u).aux c → instLTNat.lt (m.P.E c) u
+  [def] Pool.P0199.rawN   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : DecidableEq ι] →
+              [inst_2 : LinearOrder ι] →
+                {m : Pool.P0190.MPar n ι} →
+                  {ℓ : Pool.P0001.LossSeq n} →
+                    {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} → {u : Nat} → Pool.P0190.St m → Pool.P0190.Raw m
+  [theorem] Pool.P0199.inv_step   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          ∀ {W : Nat},
+            instLENat.le 1 W →
+              (∀ (v : Nat) (c : ι), instLENat.le (m.mw v c) W) →
+                instLENat.le (instHMul.hMul (instHAdd.hAdd u 1) W) m.TT →
+                  instLENat.le (instHAdd.hAdd u 1) m.TB →
+                    instLENat.le (instHAdd.hAdd (instHAdd.hAdd u 1) 1) m.Tc →
+                      instLENat.le (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω (instHAdd.hAdd u 1))).card m.Ns →
+                        Pool.P0199.Inv ℓ ω u s →
+                          Pool.P0199.Inv ℓ ω (instHAdd.hAdd u 1)
+                            (Pool.P0190.updM m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s) (ω (instHAdd.hAdd u 1)).snd)
+  [theorem] Pool.P0199.run_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)},
+        Pool.P0199.Hyp m →
+          ∀ {W : Nat},
+            instLENat.le 1 W →
+              (∀ (v : Nat) (c : ι), instLENat.le (m.mw v c) W) →
+                ∀ (u : Nat),
+                  instLENat.le (instHMul.hMul u W) m.TT →
+                    instLENat.le u m.TB →
+                      instLENat.le (instHAdd.hAdd u 1) m.Tc →
+                        (∀ (v : Nat),
+                            instLENat.le v u →
+                              instLENat.le (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω v)).card m.Ns) →
+                          Pool.P0199.Inv ℓ ω u ((Pool.P0190.mach m).run ℓ ω (instHAdd.hAdd u 1))
+  [theorem] Pool.P0199.actv_of_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            Eq (Pool.P0190.actv m s.fst.val)
+              (Pool.P0181.active m.P (Pool.P0199.sh ℓ) (Pool.P0199.ωR m ω) (Pool.P0199.ωsM m ω) (Pool.P0199.φM m ω) u)
+  [theorem] Pool.P0199.E_of_new   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)},
+        Pool.P0199.Hyp m →
+          ∀ {u : Nat} {c : ι},
+            SetLike.instMembership.mem (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω (instHAdd.hAdd u 1))) c →
+              Not (SetLike.instMembership.mem (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω u)) c) →
+                Eq (m.P.E c) (instHAdd.hAdd u 1)
+  [theorem] Pool.P0199.βM_eq   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            ∀ {c : ι},
+              SetLike.instMembership.mem (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω u)) c →
+                Eq (Pool.P0190.βM m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s) c).cast (Pool.P0199.incZ u c)
+  [def] Pool.P0199.kBc   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : LinearOrder ι] →
+              (m : Pool.P0190.MPar n ι) → Pool.P0001.LossSeq n → (Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) → Nat → Nat
+  [theorem] Pool.P0199.rawN_fst   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            Eq (Pool.P0199.rawN s).fst (Pool.P0104.mkP (Pool.P0190.pp m) (Pool.P0199.SPu m ℓ ω (instHAdd.hAdd u 1)))
+  [theorem] Pool.P0199.incZ_bounds   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)},
+        Pool.P0199.Hyp m →
+          ∀ {W : Nat},
+            instLENat.le 1 W →
+              (∀ (v : Nat) (c : ι), instLENat.le (m.mw v c) W) →
+                ∀ (v : Nat) (c : ι),
+                  And (Real.instLE.le 0 (Pool.P0199.incZ v c)) (Real.instLE.le (Pool.P0199.incZ v c) W.cast)
+  [def] Pool.P0199.ωR   axioms: propext, Quot.sound, Classical.choice
+      {n : Nat} →
+        {ι : Type} →
+          [inst : Fintype ι] →
+            [inst_1 : LinearOrder ι] →
+              (m : Pool.P0190.MPar n ι) → (Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)) → Nat → Pool.P0181.RC m.P
+  [theorem] Pool.P0199.agree_Cm   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            Pool.P0068.AgreeOn m.P.E
+              (Pool.P0104.Cm (Pool.P0190.pp m) (Pool.P0078.U s.fst.val)
+                (fun c d =>
+                  instHAdd.hAdd (s.fst.val.snd.fst c d).val
+                    (Pool.P0190.βM m s (ω (instHAdd.hAdd u 1)).fst (Pool.P0199.bU s) c))
+                u)
+              (Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est (Pool.P0078.U s.fst.val)
+              (Pool.P0068.bp m.P.E (instHAdd.hAdd u 1) (Pool.P0078.U s.fst.val))
+  [theorem] Pool.P0199.mem_U_rawN   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Hyp m →
+          Pool.P0199.Inv ℓ ω u s →
+            ∀ (c : ι),
+              Iff (SetLike.instMembership.mem (Pool.P0078.U (Pool.P0199.rawN s)) c)
+                (SetLike.instMembership.mem (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω (instHAdd.hAdd u 1))) c)
+  [theorem] Pool.P0199.est_succ_top   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} (u : Nat) (c : ι),
+        Eq ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est c (instHAdd.hAdd u 1))
+          (instHAdd.hAdd ((Pool.P0199.Zr m ℓ ω u).est c u) (Pool.P0199.incZ u c))
+  [theorem] Pool.P0199.bp_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {u : Nat} {s : Pool.P0190.St m},
+        (∀ (d : ι), SetLike.instMembership.mem (Pool.P0078.U s.fst.val) d → instLENat.le (m.P.E d) u) →
+          ∀ {e : Nat},
+            Set.instMembership.mem (Pool.P0068.bp m.P.E (instHAdd.hAdd u 1) (Pool.P0078.U s.fst.val)) e →
+              instLENat.le e (instHAdd.hAdd u 1)
+  [theorem] Pool.P0199.Hyp.hlev   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {m : Pool.P0190.MPar n ι},
+        Pool.P0199.Hyp m → ∀ (r a : Nat), instLTNat.lt (instHAdd.hAdd (m.P.lev r a) 1) m.P.Lv
+  [theorem] Pool.P0199.updM_of_ne   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {s : Pool.P0190.St m},
+        Ne s.snd.snd.snd.snd.val 0 →
+          ∀ (y : Pool.P0190.Yc m) (b : Bool) (z : Pool.P0190.Zc m),
+            Eq (Pool.P0190.updM m s y b z)
+              { fst := Pool.P0104.validate (Pool.P0190.pp m) (Pool.P0190.poolUpd m s y b z.snd),
+                snd :=
+                  { fst := ite (Eq (m.P.isBase y.fst) Bool.true) (m.P.AB.upd 0 s.snd.fst y.snd.snd b z.fst) s.snd.fst,
+                    snd :=
+                      { fst := Pool.P0104.capF m.TB (Pool.P0190.kBn m s y b),
+                        snd :=
+                          {
+                            fst :=
+                              ite (Eq (Pool.P0181.isExp m.P y.fst) Bool.true)
+                                (m.P.updA s.snd.snd.snd.fst (Pool.P0190.actv m s.fst.val) y.snd.fst (Pool.P0190.chM m s y) b)
+                                s.snd.snd.snd.fst,
+                            snd := Pool.P0104.capF m.Tc (instHAdd.hAdd s.snd.snd.snd.snd.val 1) } } } }
+  [theorem] Pool.P0199.SPu_ok   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        (ℓ : Pool.P0001.LossSeq n) (ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)),
+        Pool.P0199.Hyp m → ∀ (u : Nat), Pool.P0065.StartOK m.P.E m.P.thr0 m.P.D m.P.Lv m.P.Bt u (Pool.P0199.SPu m ℓ ω u)
+  [theorem] Pool.P0199.mem_members_SPu   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        (ℓ : Pool.P0001.LossSeq n) (ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)),
+        Pool.P0199.Hyp m →
+          ∀ {u : Nat} {c : ι},
+            Iff (SetLike.instMembership.mem (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω u)) c)
+              (Exists fun r => Exists fun l => SetLike.instMembership.mem (Pool.P0199.SPu m ℓ ω u r l) c)
+  [theorem] Pool.P0199.inv_zero   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)},
+        Pool.P0199.Hyp m →
+          instLENat.le 1 m.Tc →
+            instLENat.le (Pool.P0095.members m.P.D m.P.Lv (Pool.P0199.SPu m ℓ ω 0)).card m.Ns →
+              Pool.P0199.Inv ℓ ω 0
+                ((Pool.P0190.mach m).upd 0 (Pool.P0190.mach m).s0 (ω 0).fst
+                  (ℓ 0 ((Pool.P0190.mach m).act 0 (Pool.P0190.mach m).s0 (ω 0).fst)) (ω 0).snd)
+  [theorem] Pool.P0199.Hyp.hLv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {m : Pool.P0190.MPar n ι},
+        Pool.P0199.Hyp m → instLTNat.lt 0 m.P.Lv
+  [theorem] Pool.P0199.Hyp.hmw   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : LinearOrder ι] {m : Pool.P0190.MPar n ι},
+        Pool.P0199.Hyp m → ∀ (u : Nat) (c : ι), Eq (instHMul.hMul m.P.S.cast (m.P.Lw u c)) (m.mw u c).cast
+  [theorem] Pool.P0199.rd_of_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Inv ℓ ω u s → Eq (Pool.P0190.rd m s) u
+  [theorem] Pool.P0199.data_le   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat},
+        Pool.P0199.Hyp m →
+          ∀ {W : Nat},
+            instLENat.le 1 W →
+              (∀ (v : Nat) (c : ι), instLENat.le (m.mw v c) W) →
+                ∀ (c : ι) {e : Nat},
+                  instLENat.le e (instHAdd.hAdd u 1) →
+                    And
+                      (Real.instLE.le 0
+                        (instHSub.hSub ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est c (instHAdd.hAdd u 1))
+                          ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est c e)))
+                      (Real.instLE.le
+                        (instHSub.hSub ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est c (instHAdd.hAdd u 1))
+                          ((Pool.P0199.Zr m ℓ ω (instHAdd.hAdd u 1)).est c e))
+                        (instHMul.hMul (instHAdd.hAdd u.cast 1) W.cast))
+  [theorem] Pool.P0199.bA_of_inv   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        {ℓ : Pool.P0001.LossSeq n} {ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)} {u : Nat} {s : Pool.P0190.St m},
+        Pool.P0199.Inv ℓ ω u s →
+          Eq (Pool.P0190.bA m s (ω (instHAdd.hAdd u 1)).fst) (Pool.P0181.bAct m.P (Pool.P0199.sh ℓ) (Pool.P0199.ωR m ω) u)
+  [theorem] Pool.P0199.SPu_inRange   axioms: propext, Quot.sound, Classical.choice
+      ∀ {n : Nat} {ι : Type} [inst : Fintype ι] [DecidableEq ι] [inst_2 : LinearOrder ι] {m : Pool.P0190.MPar n ι}
+        (ℓ : Pool.P0001.LossSeq n) (ω : Nat → Prod (Pool.P0190.Yc m) (Pool.P0190.Zc m)),
+        Pool.P0199.Hyp m → ∀ (u : Nat), Pool.P0104.InRange (Pool.P0190.pp m) (Pool.P0199.SPu m ℓ ω u)
+  [theorem] Pool.P0199.Tests.act_run_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ (lam : Real) (ℓ : Pool.P0001.LossSeq 2)
+        (ω : Nat → Prod (Pool.P0190.Yc (Pool.P0190.Tests.mp lam)) (Pool.P0190.Zc (Pool.P0190.Tests.mp lam))) (u : Nat),
+        instLENat.le u 9 →
+          Eq
+            ((Pool.P0190.mach (Pool.P0190.Tests.mp lam)).act (instHAdd.hAdd u 1)
+              ((Pool.P0190.mach (Pool.P0190.Tests.mp lam)).run ℓ ω (instHAdd.hAdd u 1)) (ω (instHAdd.hAdd u 1)).fst)
+            (Pool.P0181.play (Pool.P0190.Tests.mp lam).P (Pool.P0199.sh ℓ) (Pool.P0199.ωR (Pool.P0190.Tests.mp lam) ω)
+              (Pool.P0199.ωsM (Pool.P0190.Tests.mp lam) ω) (Pool.P0199.φM (Pool.P0190.Tests.mp lam) ω) u)
+  [theorem] Pool.P0199.Tests.hyp_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ (lam : Real), Pool.P0199.Hyp (Pool.P0190.Tests.mp lam)
+  [theorem] Pool.P0199.Tests.fit_instance   axioms: propext, Quot.sound, Classical.choice
+      ∀ (lam : Real) (ℓ : Pool.P0001.LossSeq 2)
+        (ω : Nat → Prod (Pool.P0190.Yc (Pool.P0190.Tests.mp lam)) (Pool.P0190.Zc (Pool.P0190.Tests.mp lam))) (v : Nat),
+        instLENat.le
+          (Pool.P0095.members (Pool.P0190.Tests.mp lam).P.D (Pool.P0190.Tests.mp lam).P.Lv
+              (Pool.P0199.SPu (Pool.P0190.Tests.mp lam) ℓ ω v)).card
+          (Pool.P0190.Tests.mp lam).Ns
+RESULT: PASSED
+Note: the gate checks compilation, the kernel re-check, axioms and the PR rules. Whether a statement means what its description says is for the peer reviewers.

@@ -1,0 +1,849 @@
+{
+ "build_errors": [],
+ "built": true,
+ "bytes": 39568,
+ "checker_errors": [],
+ "claims": [],
+ "files": [
+  "FOCount.lean",
+  "PR.md",
+  "Tests.lean"
+ ],
+ "gate_version": "a4b47974b0d9f0dd",
+ "hash": "fde5a9f032d281e03a61a04b27ed0bfd997e6d487eca2f975a6608aa2053babe",
+ "head": "ed72bb4ae39eb77114c2d1ee679edddc34583cc1",
+ "header": {
+  "challenges": [],
+  "depends": [
+   "P0048",
+   "P0065",
+   "P0081",
+   "P0082",
+   "P0083",
+   "P0095",
+   "P0097",
+   "P0105",
+   "P0111",
+   "P0115"
+  ],
+  "tags": [
+   "one-free-query",
+   "counting",
+   "pool",
+   "upper-bound"
+  ],
+  "title": "Bad walk points of the one-free-observation threaded process (FO analogue of P0082's count_bad): E[#opportunities whose unsampled comparator copy, forced into its own copy-last run, is never evicted] \u2264 D\u00b7Lv\u00b7S/\u03c0 + D\u00b7NE\u00b7P(actual run uses \u2265 s slots or has a sub-pool \u2265 S), over sampling/filter coins AND i.i.d. uniform slots; via a real-weighted P0048 count and P0111's law step per opportunity",
+  "type": "lemma"
+ },
+ "inventory": [
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.card_surv_le",
+   "external_refs": 202,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0111.traj",
+    "Pool.P0082.card_alive_le",
+    "Pool.P0095.foRun_pools_eq",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun",
+    "Pool.P0119.SurvT",
+    "Pool.P0095.occSort",
+    "Pool.P0095.Chat",
+    "Pool.P0065.tpools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE : Nat},\n  instLTNat.lt 0 D \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9),\n          (\u2200 (j a : Nat),\n              instLENat.le j (instHSub.hSub D 1) \u2192\n                Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a) \u2192\n            (\u2200 (j a : Nat),\n                instLENat.le j (instHSub.hSub D 1) \u2192\n                  Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (thr0 (cstar j a)) j) \u2192\n              \u2200 (\u03c9s : \u03b9 \u2192 Bool) (\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) (y : Nat \u2192 Fin s) (S : Nat),\n                Real.instLE.le\n                  (Finset.filter\n                        (fun ja =>\n                          And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n                            (Pool.P0119.SurvT D Lv NE S (cstar ja.fst.val ja.snd.val)\n                              (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L \u03c9s \u03c6 (Pool.P0095.occSort s) NE y)))\n                        Finset.univ).card.cast\n                  (instHMul.hMul (instHMul.hMul D.cast Lv.cast) S.cast)",
+   "stmt_deps": [
+    "Pool.P0111.traj",
+    "Pool.P0119.SurvT",
+    "Pool.P0095.occSort"
+   ],
+   "type_hash": "3722039259",
+   "value_hash": "2970379670"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.card_bad_le",
+   "external_refs": 220,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0111.traj",
+    "Pool.P0119.GoodA",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0119.bad_le",
+    "Pool.P0065.forceF",
+    "Pool.P0095.Chat",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0111.NoOverflow",
+    "Pool.P0095.occLast"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE Lt : Nat} (cstar : Nat \u2192 Nat \u2192 \u03b9),\n  (\u2200 (j a : Nat),\n      instLENat.le j (instHSub.hSub D 1) \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a) \u2192\n    instLTNat.lt 0 D \u2192\n      \u2200 (S : Nat) (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool) (yy : Nat \u2192 Fin s),\n        Real.instLE.le\n          (Finset.filter\n                (fun ja =>\n                  And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n                    (And (Eq (Pool.P0082.\u03c9sC E NE D Lt K \u03c9 (cstar ja.fst.val ja.snd.val)) Bool.false)\n                      (Eq\n                        (Pool.P0065.evict E thr0\n                          (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L\n                            (Pool.P0095.occLast s (cstar ja.fst.val ja.snd.val))\n                            (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val))\n                            (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val)) yy)\n                          \u03b8 R K D Lv Bt lev NE cstar (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (Pool.P0082.\u03c6C NE D Lt K \u03c9)\n                          ja.fst.val ja.snd.val)\n                        Option.none)))\n                Finset.univ).card.cast\n          (instHAdd.hAdd\n            (Finset.univ.sum fun ja =>\n              ite\n                (And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n                  (And\n                    (Pool.P0111.NoOverflow E thr0 D Lv Bt s\n                      (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val)) NE\n                      (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L\n                        (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val))\n                        (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val))\n                        (Pool.P0095.occLast s (cstar ja.fst.val ja.snd.val)) NE yy))\n                    (Pool.P0119.SurvT D Lv NE S (cstar ja.fst.val ja.snd.val)\n                      (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L\n                        (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val))\n                        (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val))\n                        (Pool.P0095.occLast s (cstar ja.fst.val ja.snd.val)) NE yy))))\n                1 0)\n            (instHMul.hMul (instHMul.hMul D.cast NE.cast)\n              (ite\n                (Pool.P0119.GoodA E thr0 \u03b8 R K D Lv Bt lev s L NE S (Pool.P0082.\u03c9sC E NE D Lt K \u03c9)\n                  (Pool.P0082.\u03c6C NE D Lt K \u03c9) yy)\n                0 1)))",
+   "stmt_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0111.traj",
+    "Pool.P0119.GoodA",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0065.forceF",
+    "Pool.P0095.Chat",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0111.NoOverflow",
+    "Pool.P0095.occLast"
+   ],
+   "type_hash": "1844560692",
+   "value_hash": "2287491674"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.SopG.congr_simp",
+   "external_refs": 20,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0119.SopG"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] (E E_1 : \u03b9 \u2192 Nat) (e_E : Eq E E_1) (thr0 thr0_1 : \u03b9 \u2192 Nat),\n  Eq thr0 thr0_1 \u2192\n    \u2200 (K D : Nat) (Bt Bt_1 : Nat \u2192 Nat) (e_Bt : Eq Bt Bt_1) (lev lev_1 : Nat \u2192 Nat \u2192 Nat),\n      Eq lev lev_1 \u2192\n        \u2200 {NE Lt : Nat} (cstar cstar_1 : Nat \u2192 Nat \u2192 \u03b9) (e_cstar : Eq cstar cstar_1)\n          (hE :\n            \u2200 (j a : Nat),\n              instLENat.le j (instHSub.hSub D 1) \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a)\n          (hD : instLTNat.lt 0 D) (ja ja_1 : Prod (Fin D) (Fin NE)),\n          Eq ja ja_1 \u2192\n            Eq (Pool.P0119.SopG E thr0 K D Bt lev cstar hE hD ja)\n              (Pool.P0119.SopG E_1 thr0_1 K D Bt_1 lev_1 cstar_1 \u22ef hD ja_1)",
+   "stmt_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0119.SopG"
+   ],
+   "type_hash": "252620325",
+   "value_hash": "2341501928"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.fG_nonneg",
+   "external_refs": 32,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC",
+    "Pool.P0119.fSurv_nonneg",
+    "Pool.P0119.fG"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE Lt : Nat} [inst_2 : NeZero s] (cstar : Nat \u2192 Nat \u2192 \u03b9)\n  (S : Nat) (ja : Prod (Fin D) (Fin NE)) (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool),\n  Real.instLE.le 0 (Pool.P0119.fG E thr0 \u03b8 R K D Lv Bt lev s L cstar S ja \u03c9)",
+   "stmt_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0119.fG"
+   ],
+   "type_hash": "1290692149",
+   "value_hash": "4070108763"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.cap_fG",
+   "external_refs": 66,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC",
+    "Pool.P0119.cap_fSurv",
+    "Pool.P0082.oppVal",
+    "Pool.P0119.fG_nonneg",
+    "Pool.P0048.EvS",
+    "Pool.P0119.fG"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE Lt : Nat} [inst_2 : NeZero s],\n  instLTNat.lt 0 D \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9),\n          (\u2200 (j a : Nat),\n              instLENat.le j (instHSub.hSub D 1) \u2192\n                Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a) \u2192\n            (\u2200 (j a : Nat),\n                instLENat.le j (instHSub.hSub D 1) \u2192\n                  Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (thr0 (cstar j a)) j) \u2192\n              \u2200 (S : Nat) (Sop : Prod (Fin D) (Fin NE) \u2192 Finset (Prod (Pool.P0082.SlotC NE D Lt K) \u03b9))\n                (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool),\n                Real.instLE.le\n                  (Finset.univ.sum fun ja =>\n                    ite (Pool.P0048.EvS (Sop ja) Pool.P0082.oppVal \u03c9)\n                      (Pool.P0119.fG E thr0 \u03b8 R K D Lv Bt lev s L cstar S ja \u03c9) 0)\n                  (instHMul.hMul (instHMul.hMul D.cast Lv.cast) S.cast)",
+   "stmt_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0082.oppVal",
+    "Pool.P0048.EvS",
+    "Pool.P0119.fG"
+   ],
+   "type_hash": "2513280094",
+   "value_hash": "2312542061"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.forced_count_real",
+   "external_refs": 138,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0048.wtv_nonneg",
+    "Pool.P0048.piS",
+    "Pool.P0048.sum_event_force",
+    "Pool.P0048.force",
+    "Pool.P0048.wtv",
+    "Pool.P0048.EvS",
+    "Pool.P0048.sum_wtv",
+    "Pool.P0048.force_eq_self"
+   ],
+   "statement": "\u2200 {\u03ba : Type u_1} [inst : Fintype \u03ba] [inst_1 : DecidableEq \u03ba] {\u03b1 : Type u_2} [inst_2 : Fintype \u03b1] (p : \u03ba \u2192 Real),\n  (\u2200 (x : \u03ba), Real.instLE.le 0 (p x)) \u2192\n    (\u2200 (x : \u03ba), Real.instLE.le (p x) 1) \u2192\n      \u2200 (S : \u03b1 \u2192 Finset \u03ba) (v : \u03b1 \u2192 \u03ba \u2192 Bool) (f : \u03b1 \u2192 (\u03ba \u2192 Bool) \u2192 Real),\n        (\u2200 (a : \u03b1) (\u03c9 : \u03ba \u2192 Bool), Real.instLE.le 0 (f a \u03c9)) \u2192\n          \u2200 (P \u03c0 : Real),\n            Real.instLT.lt 0 \u03c0 \u2192\n              (\u2200 (a : \u03b1), Real.instLE.le \u03c0 (Pool.P0048.piS p (S a) (v a))) \u2192\n                (\u2200 (\u03c9 : \u03ba \u2192 Bool),\n                    Real.instLE.le (Finset.univ.sum fun a => ite (Pool.P0048.EvS (S a) (v a) \u03c9) (f a \u03c9) 0) P) \u2192\n                  Real.instLE.le\n                    (Finset.univ.sum fun \u03c9 =>\n                      instHMul.hMul (Pool.P0048.wtv p \u03c9)\n                        (Finset.univ.sum fun a => f a (Pool.P0048.force (S a) (v a) \u03c9)))\n                    (instHDiv.hDiv P \u03c0)",
+   "stmt_deps": [
+    "Pool.P0048.piS",
+    "Pool.P0048.force",
+    "Pool.P0048.wtv",
+    "Pool.P0048.EvS"
+   ],
+   "type_hash": "1669247733",
+   "value_hash": "694152556"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.forced_law",
+   "external_refs": 62,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0119.fSurv",
+    "Pool.P0111.law_occSort_occLast",
+    "Pool.P0048.force",
+    "Pool.P0082.SlotC",
+    "Pool.P0082.oppVal",
+    "Pool.P0111.traj",
+    "Pool.P0105.extY",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0095.occSort",
+    "Pool.P0119.foRun_force_eq",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0065.forceS",
+    "Pool.P0111.NoOverflow",
+    "Pool.P0095.occLast",
+    "Pool.P0119.\u03c9sC_force"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE Lt : Nat} [inst_2 : NeZero s] (S : Nat) (c : \u03b9)\n  (hc : instLTNat.lt (E c) NE) (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool),\n  Eq\n    (Finset.univ.sum fun yy =>\n      instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) yy)\n        (ite\n          (And\n            (Pool.P0111.NoOverflow E thr0 D Lv Bt s (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) c) NE\n              (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) c)\n                (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9) c) (Pool.P0095.occLast s c) NE (Pool.P0105.extY s yy)))\n            (Pool.P0119.SurvT D Lv NE S c\n              (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) c)\n                (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9) c) (Pool.P0095.occLast s c) NE\n                (Pool.P0105.extY s yy))))\n          1 0))\n    (Pool.P0119.fSurv E thr0 \u03b8 R K D Lv Bt lev s L S c\n      (Pool.P0048.force (Pool.P0082.oppSet E thr0 D Bt lev NE Lt K c hc) Pool.P0082.oppVal \u03c9))",
+   "stmt_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0119.fSurv",
+    "Pool.P0048.force",
+    "Pool.P0082.SlotC",
+    "Pool.P0082.oppVal",
+    "Pool.P0111.traj",
+    "Pool.P0105.extY",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0065.forceS",
+    "Pool.P0111.NoOverflow",
+    "Pool.P0095.occLast"
+   ],
+   "type_hash": "3180988001",
+   "value_hash": "432256453"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.fSurv",
+   "external_refs": 34,
+   "kind": "def",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      (\u03b9 \u2192 Nat) \u2192\n        (\u03b9 \u2192 Nat) \u2192\n          Real \u2192\n            Nat \u2192\n              (K D : Nat) \u2192\n                Nat \u2192\n                  (Nat \u2192 Nat) \u2192\n                    (Nat \u2192 Nat \u2192 Nat) \u2192\n                      (s : Nat) \u2192\n                        (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                          {NE Lt : Nat} \u2192 [NeZero s] \u2192 Nat \u2192 \u03b9 \u2192 (Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0111.traj",
+    "Pool.P0105.extY",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0095.occSort",
+    "Pool.P0070.wR",
+    "Pool.P0111.NoOverflow"
+   ],
+   "type_hash": "381813749",
+   "value_hash": "1794121309"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.fG",
+   "external_refs": 20,
+   "kind": "def",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      (\u03b9 \u2192 Nat) \u2192\n        (\u03b9 \u2192 Nat) \u2192\n          Real \u2192\n            Nat \u2192\n              (K D : Nat) \u2192\n                Nat \u2192\n                  (Nat \u2192 Nat) \u2192\n                    (Nat \u2192 Nat \u2192 Nat) \u2192\n                      (s : Nat) \u2192\n                        (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                          {NE Lt : Nat} \u2192\n                            [NeZero s] \u2192\n                              (Nat \u2192 Nat \u2192 \u03b9) \u2192\n                                Nat \u2192 Prod (Fin D) (Fin NE) \u2192 (Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool) \u2192 Real",
+   "stmt_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC"
+   ],
+   "type_hash": "783606076",
+   "value_hash": "2359347261"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.\u03c9sC_force",
+   "external_refs": 58,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0048.force",
+    "Pool.P0082.SlotC",
+    "Pool.P0082.oppVal",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0065.forceS",
+    "Pool.P0082.mem_oppSet_inl"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (K D : Nat) (Bt : Nat \u2192 Nat) (lev : Nat \u2192 Nat \u2192 Nat)\n  {NE Lt : Nat} (c : \u03b9) (hc : instLTNat.lt (E c) NE) (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool),\n  Eq\n    (Pool.P0082.\u03c9sC E NE D Lt K (Pool.P0048.force (Pool.P0082.oppSet E thr0 D Bt lev NE Lt K c hc) Pool.P0082.oppVal \u03c9))\n    (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) c)",
+   "stmt_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0048.force",
+    "Pool.P0082.SlotC",
+    "Pool.P0082.oppVal",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0065.forceS"
+   ],
+   "type_hash": "3809438745",
+   "value_hash": "3827643604"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.cap_fSurv",
+   "external_refs": 160,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC",
+    "Pool.P0119.fSurv_grid",
+    "Pool.P0111.traj",
+    "Pool.P0105.extY",
+    "Pool.P0119.card_surv_le",
+    "Pool.P0119.wR_nonneg_s",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0097.sum_wR",
+    "Pool.P0095.occSort",
+    "Pool.P0070.wR",
+    "Pool.P0111.NoOverflow"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE Lt : Nat} [inst_2 : NeZero s],\n  instLTNat.lt 0 D \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9),\n          (\u2200 (j a : Nat),\n              instLENat.le j (instHSub.hSub D 1) \u2192\n                Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a) \u2192\n            (\u2200 (j a : Nat),\n                instLENat.le j (instHSub.hSub D 1) \u2192\n                  Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (thr0 (cstar j a)) j) \u2192\n              \u2200 (S : Nat) (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool),\n                Real.instLE.le\n                  (Finset.univ.sum fun ja =>\n                    ite (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n                      (Pool.P0119.fSurv E thr0 \u03b8 R K D Lv Bt lev s L S (cstar ja.fst.val ja.snd.val) \u03c9) 0)\n                  (instHMul.hMul (instHMul.hMul D.cast Lv.cast) S.cast)",
+   "stmt_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC"
+   ],
+   "type_hash": "3055796441",
+   "value_hash": "1925732631"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.fSurv_nonneg",
+   "external_refs": 67,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0111.traj",
+    "Pool.P0105.extY",
+    "Pool.P0119.wR_nonneg_s",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0095.occSort",
+    "Pool.P0070.wR",
+    "Pool.P0111.NoOverflow"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE Lt : Nat} [inst_2 : NeZero s] (S : Nat) (c : \u03b9)\n  (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool),\n  Real.instLE.le 0 (Pool.P0119.fSurv E thr0 \u03b8 R K D Lv Bt lev s L S c \u03c9)",
+   "stmt_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC"
+   ],
+   "type_hash": "118876596",
+   "value_hash": "220228912"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.wR_nonneg_s",
+   "external_refs": 58,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [],
+   "statement": "\u2200 (s : Nat) {T : Nat} (yy : Fin T \u2192 Fin s), Real.instLE.le 0 (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) yy)",
+   "stmt_deps": [
+    "Pool.P0070.wR"
+   ],
+   "type_hash": "781698277",
+   "value_hash": "2820096400"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.SopG",
+   "external_refs": 91,
+   "kind": "def",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [LinearOrder \u03b9] \u2192\n    (E : \u03b9 \u2192 Nat) \u2192\n      (\u03b9 \u2192 Nat) \u2192\n        (K D : Nat) \u2192\n          (Bt : Nat \u2192 Nat) \u2192\n            (Nat \u2192 Nat \u2192 Nat) \u2192\n              {NE Lt : Nat} \u2192\n                (cstar : Nat \u2192 Nat \u2192 \u03b9) \u2192\n                  (\u2200 (j a : Nat),\n                      instLENat.le j (instHSub.hSub D 1) \u2192\n                        Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a) \u2192\n                    instLTNat.lt 0 D \u2192 Prod (Fin D) (Fin NE) \u2192 Finset (Prod (Pool.P0082.SlotC NE D Lt K) \u03b9)",
+   "stmt_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0082.SlotC"
+   ],
+   "type_hash": "3082488729",
+   "value_hash": "1042656587"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.foRun_force_eq",
+   "external_refs": 79,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0081.InSlotsT",
+    "Pool.P0119.foRun_congr_slots",
+    "Pool.P0082.mem_oppSet_inr",
+    "Pool.P0048.force",
+    "Pool.P0065.curT",
+    "Pool.P0082.SlotC",
+    "Pool.P0082.oppVal",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0065.forceF",
+    "Pool.P0065.forceS",
+    "Pool.P0082.mem_oppSet_inl"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9) (y : Nat \u2192 Fin s)\n  {NE Lt : Nat} (c : \u03b9) (hc : instLTNat.lt (E c) NE) (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool) (a : Nat),\n  Eq\n    (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ\n      (Pool.P0082.\u03c9sC E NE D Lt K\n        (Pool.P0048.force (Pool.P0082.oppSet E thr0 D Bt lev NE Lt K c hc) Pool.P0082.oppVal \u03c9))\n      (Pool.P0082.\u03c6C NE D Lt K (Pool.P0048.force (Pool.P0082.oppSet E thr0 D Bt lev NE Lt K c hc) Pool.P0082.oppVal \u03c9))\n      y a)\n    (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) c)\n      (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9) c) y a)",
+   "stmt_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0048.force",
+    "Pool.P0082.SlotC",
+    "Pool.P0082.oppVal",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0065.forceF",
+    "Pool.P0065.forceS"
+   ],
+   "type_hash": "3034611253",
+   "value_hash": "1652836820"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.fG.congr_simp",
+   "external_refs": 14,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0119.fG"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E E_1 : \u03b9 \u2192 Nat),\n  Eq E E_1 \u2192\n    \u2200 (thr0 thr0_1 : \u03b9 \u2192 Nat),\n      Eq thr0 thr0_1 \u2192\n        \u2200 (\u03b8 \u03b8_1 : Real),\n          Eq \u03b8 \u03b8_1 \u2192\n            \u2200 (R R_1 : Nat),\n              Eq R R_1 \u2192\n                \u2200 (K D Lv Lv_1 : Nat),\n                  Eq Lv Lv_1 \u2192\n                    \u2200 (Bt Bt_1 : Nat \u2192 Nat),\n                      Eq Bt Bt_1 \u2192\n                        \u2200 (lev lev_1 : Nat \u2192 Nat \u2192 Nat),\n                          Eq lev lev_1 \u2192\n                            \u2200 (s s_1 : Nat) (e_s : Eq s s_1) (L L_1 : Nat \u2192 \u03b9 \u2192 Real),\n                              Eq L L_1 \u2192\n                                \u2200 {NE Lt : Nat} [inst_2 : NeZero s] (cstar cstar_1 : Nat \u2192 Nat \u2192 \u03b9),\n                                  Eq cstar cstar_1 \u2192\n                                    \u2200 (S S_1 : Nat),\n                                      Eq S S_1 \u2192\n                                        \u2200 (ja ja_1 : Prod (Fin D) (Fin NE)),\n                                          Eq ja ja_1 \u2192\n                                            \u2200 (\u03c9 \u03c9_1 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool),\n                                              Eq \u03c9 \u03c9_1 \u2192\n                                                Eq (Pool.P0119.fG E thr0 \u03b8 R K D Lv Bt lev s L cstar S ja \u03c9)\n                                                  (Pool.P0119.fG E_1 thr0_1 \u03b8_1 R_1 K D Lv_1 Bt_1 lev_1 s_1 L_1 cstar_1\n                                                    S_1 ja_1 \u03c9_1)",
+   "stmt_deps": [
+    "Pool.P0082.SlotC",
+    "Pool.P0119.fG"
+   ],
+   "type_hash": "654449049",
+   "value_hash": "1793080349"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.GoodA",
+   "external_refs": 17,
+   "kind": "def",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192\n  [LinearOrder \u03b9] \u2192\n    [Fintype \u03b9] \u2192\n      (\u03b9 \u2192 Nat) \u2192\n        (\u03b9 \u2192 Nat) \u2192\n          Real \u2192\n            Nat \u2192\n              (K : Nat) \u2192\n                Nat \u2192\n                  Nat \u2192\n                    (Nat \u2192 Nat) \u2192\n                      (Nat \u2192 Nat \u2192 Nat) \u2192\n                        (s : Nat) \u2192\n                          (Nat \u2192 \u03b9 \u2192 Real) \u2192\n                            Nat \u2192 Nat \u2192 (\u03b9 \u2192 Bool) \u2192 (Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool) \u2192 (Nat \u2192 Fin s) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.foRun",
+    "Pool.P0095.occSort",
+    "Pool.P0111.Vst"
+   ],
+   "type_hash": "597549188",
+   "value_hash": "255953237"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.hper_fG",
+   "external_refs": 161,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0119.fSurv",
+    "Pool.P0048.force",
+    "Pool.P0082.SlotC",
+    "Pool.P0082.oppVal",
+    "Pool.P0111.traj",
+    "Pool.P0105.extY",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0119.fG",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0119.forced_law",
+    "Pool.P0065.forceS",
+    "Pool.P0111.NoOverflow",
+    "Pool.P0095.occLast",
+    "Pool.P0119.SopG"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE Lt : Nat} [inst_2 : NeZero s] (cstar : Nat \u2192 Nat \u2192 \u03b9)\n  (hE :\n    \u2200 (j a : Nat),\n      instLENat.le j (instHSub.hSub D 1) \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a)\n  (hD : instLTNat.lt 0 D) (S : Nat) (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool) (ja : Prod (Fin D) (Fin NE)),\n  Eq\n    (Finset.univ.sum fun yy =>\n      instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) yy)\n        (ite\n          (And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n            (And\n              (Pool.P0111.NoOverflow E thr0 D Lv Bt s\n                (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val)) NE\n                (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L\n                  (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val))\n                  (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val))\n                  (Pool.P0095.occLast s (cstar ja.fst.val ja.snd.val)) NE (Pool.P0105.extY s yy)))\n              (Pool.P0119.SurvT D Lv NE S (cstar ja.fst.val ja.snd.val)\n                (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L\n                  (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val))\n                  (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9) (cstar ja.fst.val ja.snd.val))\n                  (Pool.P0095.occLast s (cstar ja.fst.val ja.snd.val)) NE (Pool.P0105.extY s yy)))))\n          1 0))\n    (Pool.P0119.fG E thr0 \u03b8 R K D Lv Bt lev s L cstar S ja\n      (Pool.P0048.force (Pool.P0119.SopG E thr0 K D Bt lev cstar hE hD ja) Pool.P0082.oppVal \u03c9))",
+   "stmt_deps": [
+    "Pool.P0048.force",
+    "Pool.P0082.SlotC",
+    "Pool.P0082.oppVal",
+    "Pool.P0111.traj",
+    "Pool.P0105.extY",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0119.fG",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0065.forceS",
+    "Pool.P0111.NoOverflow",
+    "Pool.P0095.occLast",
+    "Pool.P0119.SopG"
+   ],
+   "type_hash": "3564975728",
+   "value_hash": "2829724808"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.fSurv_grid",
+   "external_refs": 90,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC",
+    "Pool.P0111.traj",
+    "Pool.P0105.extY",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0095.occSort",
+    "Pool.P0070.wR",
+    "Pool.P0111.NoOverflow"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE Lt : Nat} [inst_2 : NeZero s] (cstar : Nat \u2192 Nat \u2192 \u03b9)\n  (S : Nat) (ja : Prod (Fin D) (Fin NE)) (\u03c9 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool),\n  Eq\n    (ite (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n      (Pool.P0119.fSurv E thr0 \u03b8 R K D Lv Bt lev s L S (cstar ja.fst.val ja.snd.val) \u03c9) 0)\n    (Finset.univ.sum fun yy =>\n      instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) yy)\n        (ite\n          (And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n            (And\n              (Pool.P0111.NoOverflow E thr0 D Lv Bt s (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) NE\n                (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (Pool.P0082.\u03c6C NE D Lt K \u03c9)\n                  (Pool.P0095.occSort s) NE (Pool.P0105.extY s yy)))\n              (Pool.P0119.SurvT D Lv NE S (cstar ja.fst.val ja.snd.val)\n                (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0082.\u03c9sC E NE D Lt K \u03c9) (Pool.P0082.\u03c6C NE D Lt K \u03c9)\n                  (Pool.P0095.occSort s) NE (Pool.P0105.extY s yy)))))\n          1 0))",
+   "stmt_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC",
+    "Pool.P0111.traj",
+    "Pool.P0105.extY",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0095.occSort",
+    "Pool.P0070.wR",
+    "Pool.P0111.NoOverflow"
+   ],
+   "type_hash": "3113346706",
+   "value_hash": "963485485"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.foRun_congr_slots",
+   "external_refs": 92,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.obsAt",
+    "Pool.P0081.InSlotsT",
+    "Pool.P0065.startPools",
+    "Pool.P0095.FOSt.casesOn",
+    "Pool.P0065.curT",
+    "Pool.P0095.est_eq_Chat",
+    "Pool.P0095.FOSt.mk",
+    "Pool.P0082.tpools_congr_slots",
+    "Pool.P0095.foRun_pools_eq",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun",
+    "Pool.P0095.foRun_succ_est",
+    "Pool.P0095.Chat",
+    "Pool.P0095.Chat_succ",
+    "Pool.P0095.members",
+    "Pool.P0095.estStep",
+    "Pool.P0083.tpools_congr",
+    "Pool.P0065.tpools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (occ : Finset \u03b9 \u2192 Fin s \u2192 Option \u03b9) (y : Nat \u2192 Fin s)\n  (\u03c9s : \u03b9 \u2192 Bool) (c : \u03b9) (\u03c6 \u03c6' : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool),\n  (\u2200 (r x \u2113 : Nat) (k : Fin K) (d : \u03b9),\n      Ne (\u03c6 r x \u2113 k d) (\u03c6' r x \u2113 k d) \u2192\n        And (Eq d c) (Not (And (Eq r (Pool.P0065.curT E thr0 D Bt c x)) (Pool.P0081.InSlotsT E thr0 D Bt lev c x \u2113)))) \u2192\n    \u2200 (a : Nat),\n      Eq (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6 y a)\n        (Pool.P0095.foRun E thr0 \u03b8 R K D Lv Bt lev s L occ \u03c9s \u03c6' y a)",
+   "stmt_deps": [
+    "Pool.P0081.InSlotsT",
+    "Pool.P0065.curT",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun"
+   ],
+   "type_hash": "1789093390",
+   "value_hash": "2406645245"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.count_bad_FO",
+   "external_refs": 213,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0048.wtv_nonneg",
+    "Pool.P0048.piS",
+    "Pool.P0048.force",
+    "Pool.P0082.SlotC",
+    "Pool.P0065.BtHyp",
+    "Pool.P0082.oppVal",
+    "Pool.P0111.traj",
+    "Pool.P0119.GoodA",
+    "Pool.P0105.extY",
+    "Pool.P0048.wtv",
+    "Pool.P0119.cap_fG",
+    "Pool.P0119.fG_nonneg",
+    "Pool.P0048.EvS",
+    "Pool.P0119.wR_nonneg_s",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0119.card_bad_le",
+    "Pool.P0119.SurvT",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0119.fG",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0095.Chat",
+    "Pool.P0119.hper_fG",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0065.BtHyp.hD",
+    "Pool.P0111.NoOverflow",
+    "Pool.P0095.occLast",
+    "Pool.P0119.forced_count_real",
+    "Pool.P0119.SopG",
+    "Pool.P0082.coinFintype"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) {NE Lt : Nat} [inst_2 : NeZero s],\n  Pool.P0065.BtHyp D Bt \u2192\n    instLTNat.lt 0 Lv \u2192\n      (\u2200 (r a : Nat), instLTNat.lt (instHAdd.hAdd (lev r a) 1) Lv) \u2192\n        \u2200 (cstar : Nat \u2192 Nat \u2192 \u03b9)\n          (hE :\n            \u2200 (j a : Nat),\n              instLENat.le j (instHSub.hSub D 1) \u2192 Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (E (cstar j a)) a),\n          (\u2200 (j a : Nat),\n              instLENat.le j (instHSub.hSub D 1) \u2192\n                Nat.instDvd.dvd (Bt j) a \u2192 instLTNat.lt a NE \u2192 Eq (thr0 (cstar j a)) j) \u2192\n            \u2200 (p : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Real),\n              (\u2200 (x : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9), Real.instLE.le 0 (p x)) \u2192\n                (\u2200 (x : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9), Real.instLE.le (p x) 1) \u2192\n                  \u2200 (\u03c0 : Real),\n                    Real.instLT.lt 0 \u03c0 \u2192\n                      Real.instLE.le \u03c0 1 \u2192\n                        (\u2200 (j : Fin D) (a : Fin NE) (h : Nat.instDvd.dvd (Bt j.val) a.val),\n                            Real.instLE.le \u03c0\n                              (Pool.P0048.piS p (Pool.P0082.oppSet E thr0 D Bt lev NE Lt K (cstar j.val a.val) \u22ef)\n                                Pool.P0082.oppVal)) \u2192\n                          \u2200 (S : Nat),\n                            Real.instLE.le\n                              (Finset.univ.sum fun \u03c9 =>\n                                instHMul.hMul (Pool.P0048.wtv p \u03c9)\n                                  (Finset.univ.sum fun yy =>\n                                    instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) yy)\n                                      (Finset.filter\n                                            (fun ja =>\n                                              And (Nat.instDvd.dvd (Bt ja.fst.val) ja.snd.val)\n                                                (And\n                                                  (Eq (Pool.P0082.\u03c9sC E NE D Lt K \u03c9 (cstar ja.fst.val ja.snd.val))\n                                                    Bool.false)\n                                                  (Eq\n                                                    (Pool.P0065.evict E thr0\n                                                      (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L\n                                                        (Pool.P0095.occLast s (cstar ja.fst.val ja.snd.val))\n                                                        (Pool.P0065.forceS (Pool.P0082.\u03c9sC E NE D Lt K \u03c9)\n                                                          (cstar ja.fst.val ja.snd.val))\n                                                        (Pool.P0065.forceF K (Pool.P0082.\u03c6C NE D Lt K \u03c9)\n                                                          (cstar ja.fst.val ja.snd.val))\n                                                        (Pool.P0105.extY s yy))\n                                                      \u03b8 R K D Lv Bt lev NE cstar (Pool.P0082.\u03c9sC E NE D Lt K \u03c9)\n                                                      (Pool.P0082.\u03c6C NE D Lt K \u03c9) ja.fst.val ja.snd.val)\n                                                    Option.none)))\n                                            Finset.univ).card.cast))\n                              (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul (instHMul.hMul D.cast Lv.cast) S.cast) \u03c0)\n                                (instHMul.hMul (instHMul.hMul D.cast NE.cast)\n                                  (Finset.univ.sum fun \u03c9 =>\n                                    instHMul.hMul (Pool.P0048.wtv p \u03c9)\n                                      (Finset.univ.sum fun yy =>\n                                        instHMul.hMul (Pool.P0070.wR (fun x => instHDiv.hDiv 1 s.cast) yy)\n                                          (ite\n                                            (Pool.P0119.GoodA E thr0 \u03b8 R K D Lv Bt lev s L NE S\n                                     ",
+   "stmt_deps": [
+    "Pool.P0082.oppSet",
+    "Pool.P0048.piS",
+    "Pool.P0082.SlotC",
+    "Pool.P0065.BtHyp",
+    "Pool.P0082.oppVal",
+    "Pool.P0119.GoodA",
+    "Pool.P0105.extY",
+    "Pool.P0048.wtv",
+    "Pool.P0082.\u03c9sC",
+    "Pool.P0082.\u03c6C",
+    "Pool.P0065.forceF",
+    "Pool.P0070.wR",
+    "Pool.P0095.Chat",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0095.occLast",
+    "Pool.P0082.coinFintype"
+   ],
+   "type_hash": "3195403266",
+   "value_hash": "2950784781"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.SurvT",
+   "external_refs": 12,
+   "kind": "def",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [],
+   "statement": "{\u03b9 : Type} \u2192 Nat \u2192 Nat \u2192 Nat \u2192 Nat \u2192 \u03b9 \u2192 (Nat \u2192 Pool.P0095.FOSt \u03b9) \u2192 Prop",
+   "stmt_deps": [
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt"
+   ],
+   "type_hash": "2980191165",
+   "value_hash": "945998837"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.fSurv.congr_simp",
+   "external_refs": 13,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E E_1 : \u03b9 \u2192 Nat),\n  Eq E E_1 \u2192\n    \u2200 (thr0 thr0_1 : \u03b9 \u2192 Nat),\n      Eq thr0 thr0_1 \u2192\n        \u2200 (\u03b8 \u03b8_1 : Real),\n          Eq \u03b8 \u03b8_1 \u2192\n            \u2200 (R R_1 : Nat),\n              Eq R R_1 \u2192\n                \u2200 (K D Lv Lv_1 : Nat),\n                  Eq Lv Lv_1 \u2192\n                    \u2200 (Bt Bt_1 : Nat \u2192 Nat),\n                      Eq Bt Bt_1 \u2192\n                        \u2200 (lev lev_1 : Nat \u2192 Nat \u2192 Nat),\n                          Eq lev lev_1 \u2192\n                            \u2200 (s s_1 : Nat) (e_s : Eq s s_1) (L L_1 : Nat \u2192 \u03b9 \u2192 Real),\n                              Eq L L_1 \u2192\n                                \u2200 {NE Lt : Nat} [inst_2 : NeZero s] (S S_1 : Nat),\n                                  Eq S S_1 \u2192\n                                    \u2200 (c c_1 : \u03b9),\n                                      Eq c c_1 \u2192\n                                        \u2200 (\u03c9 \u03c9_1 : Prod (Pool.P0082.SlotC NE D Lt K) \u03b9 \u2192 Bool),\n                                          Eq \u03c9 \u03c9_1 \u2192\n                                            Eq (Pool.P0119.fSurv E thr0 \u03b8 R K D Lv Bt lev s L S c \u03c9)\n                                              (Pool.P0119.fSurv E_1 thr0_1 \u03b8_1 R_1 K D Lv_1 Bt_1 lev_1 s_1 L_1 S_1 c_1\n                                                \u03c9_1)",
+   "stmt_deps": [
+    "Pool.P0119.fSurv",
+    "Pool.P0082.SlotC"
+   ],
+   "type_hash": "4194819195",
+   "value_hash": "1626972517"
+  },
+  {
+   "axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+   ],
+   "const": "Pool.P0119.bad_le",
+   "external_refs": 221,
+   "kind": "theorem",
+   "module": "Pool.P0119.FOCount",
+   "proof_deps": [
+    "Pool.P0115.Vat_forced_card_le",
+    "Pool.P0095.FOSt.pools",
+    "Pool.P0095.FOSt.est",
+    "Pool.P0095.fo_forced_erase",
+    "Pool.P0111.traj",
+    "Pool.P0119.GoodA",
+    "Pool.P0095.foRun_pools_eq",
+    "Pool.P0095.FOSt",
+    "Pool.P0095.foRun",
+    "Pool.P0119.SurvT",
+    "Pool.P0095.occSort",
+    "Pool.P0065.forceF",
+    "Pool.P0095.Chat",
+    "Pool.P0105.Vat",
+    "Pool.P0095.foRun_free_eq",
+    "Pool.P0111.Vst",
+    "Pool.P0065.Alive",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0111.NoOverflow",
+    "Pool.P0095.occLast",
+    "Pool.P0065.tpools"
+   ],
+   "statement": "\u2200 {\u03b9 : Type} [inst : LinearOrder \u03b9] [inst_1 : Fintype \u03b9] (E thr0 : \u03b9 \u2192 Nat) (\u03b8 : Real) (R K D Lv : Nat) (Bt : Nat \u2192 Nat)\n  (lev : Nat \u2192 Nat \u2192 Nat) (s : Nat) (L : Nat \u2192 \u03b9 \u2192 Real) (T S : Nat) (cstar : Nat \u2192 Nat \u2192 \u03b9) {\u03c9s : \u03b9 \u2192 Bool}\n  {\u03c6 : Nat \u2192 Nat \u2192 Nat \u2192 Fin K \u2192 \u03b9 \u2192 Bool} (y : Nat \u2192 Fin s) {j a : Nat},\n  instLTNat.lt a T \u2192\n    Eq (\u03c9s (cstar j a)) Bool.false \u2192\n      Eq\n          (Pool.P0065.evict E thr0\n            (Pool.P0095.Chat E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0095.occLast s (cstar j a))\n              (Pool.P0065.forceS \u03c9s (cstar j a)) (Pool.P0065.forceF K \u03c6 (cstar j a)) y)\n            \u03b8 R K D Lv Bt lev T cstar \u03c9s \u03c6 j a)\n          Option.none \u2192\n        Real.instLE.le 1\n          (instHAdd.hAdd\n            (ite\n              (And\n                (Pool.P0111.NoOverflow E thr0 D Lv Bt s (Pool.P0065.forceS \u03c9s (cstar j a)) T\n                  (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0065.forceS \u03c9s (cstar j a))\n                    (Pool.P0065.forceF K \u03c6 (cstar j a)) (Pool.P0095.occLast s (cstar j a)) T y))\n                (Pool.P0119.SurvT D Lv T S (cstar j a)\n                  (Pool.P0111.traj E thr0 \u03b8 R K D Lv Bt lev s L (Pool.P0065.forceS \u03c9s (cstar j a))\n                    (Pool.P0065.forceF K \u03c6 (cstar j a)) (Pool.P0095.occLast s (cstar j a)) T y)))\n              1 0)\n            (ite (Pool.P0119.GoodA E thr0 \u03b8 R K D Lv Bt lev s L T S \u03c9s \u03c6 y) 0 1))",
+   "stmt_deps": [
+    "Pool.P0111.traj",
+    "Pool.P0119.GoodA",
+    "Pool.P0119.SurvT",
+    "Pool.P0065.forceF",
+    "Pool.P0095.Chat",
+    "Pool.P0065.evict",
+    "Pool.P0065.forceS",
+    "Pool.P0111.NoOverflow",
+    "Pool.P0095.occLast"
+   ],
+   "type_hash": "118563009",
+   "value_hash": "271815296"
+  }
+ ],
+ "lines": 603,
+ "modules": [
+  "Pool.P0119.FOCount",
+  "Pool.P0119.Tests"
+ ],
+ "pr": "P0119",
+ "replay": {
+  "Pool.P0119.FOCount": {
+   "constants": 38,
+   "ok": true,
+   "replay": "Pool.P0119.FOCount"
+  },
+  "Pool.P0119.Tests": {
+   "constants": 0,
+   "ok": true,
+   "replay": "Pool.P0119.Tests"
+  }
+ },
+ "stage": "done",
+ "status": "passed",
+ "t": 1793771849.3215568,
+ "type": "lemma",
+ "violations": [],
+ "wall_s": 36.7,
+ "ws": "<root>/changes/0.3_math_sliding_window/compose/runs/r1/gate_work/P0119-submit-424061/ws"
+}
