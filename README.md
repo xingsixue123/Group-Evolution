@@ -1,6 +1,8 @@
 # Group Evolution
 
-Code and run records for the paper on group evolution (under review).
+[![arXiv](https://img.shields.io/badge/arXiv-2612.00750-b31b1b.svg)](https://arxiv.org/abs/2612.00750)
+
+Code and run records for the paper [Agentic Group Evolution for Frontier Scientific Discovery](https://arxiv.org/abs/2612.00750).
 
 ## Contents
 
@@ -42,6 +44,17 @@ bash open_problem/harness/scripts/py.sh save_token.py default
 ```
 
 Then follow `open_problem/README.md` or `tcsexam_lite/README.md`.
+
+## Citation
+
+```bibtex
+@article{xing2026agentic,
+  title={Agentic Group Evolution for Frontier Scientific Discovery},
+  author={Xing, Sixue and Wu, Kerui and He, Haoyu and Guo, Yipin and Shi, Yiyu},
+  journal={arXiv preprint arXiv:2612.00750},
+  year={2026}
+}
+```
 
 ## License
 
