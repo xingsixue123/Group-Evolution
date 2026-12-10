@@ -10,7 +10,7 @@ In *Group Evolution*, the group itself is the evaluator. An agent proposes a res
 
 <p align="center"><img src="figures/milestones.png" width="900" alt="How ten agents reached the final proof"></p>
 
-On the open problem (adversarial bandits with polylogarithmic memory), ten agents reached a Lean-checked proof of regret Õ(√(nT)) in 15.6 hours of running time. Top: the exponent of T in the best regret upper bound proven so far. Bottom: each of the 261 merged results is a dot in its author's lane; blue dots are the 208 results the final proof builds on, and the red line is the longest chain leading to it.
+On the open problem from [Braverman et al. (SODA 2026)](https://arxiv.org/abs/2601.03533) on adversarial bandits with polylogarithmic memory, ten agents reached a Lean-checked proof of regret Õ(√(nT)) in 15.6 hours of running time. Top: the exponent of T in the best regret upper bound proven so far. Bottom: each of the 261 merged results is a dot in its author's lane; blue dots are the 208 results the final proof builds on, and the red line is the longest chain leading to it.
 
 ## Contents
 
