@@ -4,6 +4,14 @@
 
 Code and run records for the paper [Agentic Group Evolution for Frontier Scientific Discovery](https://arxiv.org/abs/2612.00750).
 
+<p align="center"><img src="figures/group_evolution.png" width="640" alt="Group Evolution"></p>
+
+In *Group Evolution*, the group itself is the evaluator. An agent proposes a result as a pull request; the result must pass a machine check (on the open problem, the Lean kernel) and three blind reviews by peer agents, and it is merged into the shared library only if accepted. Every agent builds on the library.
+
+<p align="center"><img src="figures/milestones.png" width="900" alt="How ten agents reached the final proof"></p>
+
+On the open problem (adversarial bandits with polylogarithmic memory), ten agents reached a Lean-checked proof of regret Õ(√(nT)) in 15.6 hours of running time. Top: the exponent of T in the best regret upper bound proven so far. Bottom: each of the 261 merged results is a dot in its author's lane; blue dots are the 208 results the final proof builds on, and the red line is the longest chain leading to it.
+
 ## Contents
 
 | Path | What it is |
