@@ -6,7 +6,7 @@ Code and run records for the paper [Agentic Group Evolution for Frontier Scienti
 
 <p align="center"><img src="figures/group_evolution.png" width="640" alt="Group Evolution"></p>
 
-In *Group Evolution*, the group itself is the evaluator. An agent proposes a result as a pull request; the result must pass a machine check (on the open problem, the Lean kernel) and three blind reviews by peer agents, and it is merged into the shared library only if accepted. Every agent builds on the library.
+Group Evolution is an open multi-agent system for frontier research problems. Recent AI results on open problems come mostly from frontier labs whose models and agent systems are not released; Group Evolution is released in full and runs on a model that anyone can use through a public API. We have applied it to mathematics, theoretical computer science, transaction scheduling and kernel acceleration, and are now exploring chip design.
 
 <p align="center"><img src="figures/milestones.png" width="900" alt="How ten agents reached the final proof"></p>
 
