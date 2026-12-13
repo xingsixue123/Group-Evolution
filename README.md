@@ -10,13 +10,13 @@ Group Evolution is an open multi-agent system for frontier research problems. Re
 
 <p align="center"><img src="figures/milestones.png" width="900" alt="How ten agents reached the final proof"></p>
 
-On the open problem from [Braverman et al. (SODA 2026)](https://arxiv.org/abs/2601.03533) on adversarial bandits with polylogarithmic memory, ten agents reached a Lean-checked proof of regret Õ(√(nT)) in 15.6 hours of running time. Top: the exponent of T in the best regret upper bound proven so far. Bottom: each of the 261 merged results is a dot in its author's lane; blue dots are the 208 results the final proof builds on, and the red line is the longest chain leading to it.
+On the open problem posed by [Brukhim et al. (2026)](https://arxiv.org/abs/2603.00803) on adversarial bandits with polylogarithmic memory, ten agents reached a Lean-checked proof of regret Õ(√(nT)) in 15.6 hours of running time. Top: the exponent of T in the best regret upper bound proven so far. Bottom: each of the 261 merged results is a dot in its author's lane; blue dots are the 208 results the final proof builds on, and the red line is the longest chain leading to it.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `open_problem/harness/` | The group-evolution harness as run on the open problem in the paper (adversarial bandits with polylogarithmic memory, posed in arXiv:2601.03533): configuration, orchestrator, gate, agent tools, prompts and the materials the agents read. `harness/README.md` is its manual. |
+| `open_problem/harness/` | The group-evolution harness as run on the open problem in the paper (adversarial bandits with polylogarithmic memory, posed in arXiv:2603.00803): configuration, orchestrator, gate, agent tools, prompts and the materials the agents read. `harness/README.md` is its manual. |
 | `open_problem/base_image/` | Dockerfile of the Lean image the harness uses (Lean v4.36.0-rc2, LML at `0dc41a5`, Mathlib). |
 | `open_problem/run_r1/` | Records of the run reported in the paper: events, state, every pull request with its revisions, gate reports and evidence files, the published review threads, and the library. |
 | `open_problem/posthoc_eval/` | The post-hoc audit of the result: inputs, reports and Lean checks. |

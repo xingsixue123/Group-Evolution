@@ -1,6 +1,6 @@
 # Open problem: adversarial bandits with polylogarithmic memory
 
-The problem is posed in Braverman, Garg, Wang, Woodruff and Zhou, *Online Learning with Limited Information in the Sliding Window Model* (arXiv:2601.03533). `harness/materials/BRIEF.md` states it as the agents received it.
+The question was left open by Brukhim, Cesa-Bianchi and Ciliberto (arXiv:2603.00803); the setting and the earlier bounds are those of Braverman, Garg, Wang, Woodruff and Zhou, *Online Learning with Limited Information in the Sliding Window Model* (arXiv:2601.03533), the source paper the agents read. `harness/materials/BRIEF.md` states it as the agents received it.
 
 ## Run it
 
